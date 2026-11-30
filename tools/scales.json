@@ -21,6 +21,7 @@
   "body_curated": {"factor": 3},
   "transport_curated": {"factor": 3},
   "tv_episodes_tr": {"factor": 3},
+  "film_admissions_tr": {"factor": 2},
   "space_curated": {"factor": 3},
   "animals_mass": {"factor": 4},
   "anage_birth_weight": {"factor": 4},

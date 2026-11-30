@@ -1194,3 +1194,324 @@
 2|75|bölüm|tr:Dudaktan Kalbe (dizi, 2007)|final|Dudaktan Kalbe dizisi toplam kaç bölüm sürmüştür?
 2|79|bölüm|tr:Sıla (dizi)|final|Sıla dizisi toplam kaç bölüm sürmüştür?
 2|751|bölüm|tr:Arka Sokaklar (dizi)|bittiğini|Arka Sokaklar dizisi toplam kaç bölüm sürmüştür?
+
+# --- 2026-11-30, dış asistan partisi 1 (diziler, edebiyat ve basın, filmler, şarkılar, spor) ---
+# tv_finale_tr|sanat
+1|2004||tr:Avrupa Yakası (dizi)|sezon,tarihinde|Avrupa Yakası dizisi hangi yıl yayımlanmaya başlamıştır?
+1|2005||tr:Kurtlar Vadisi (dizi)|tarihinde,yayımlanan|İlk Kurtlar Vadisi dizisi hangi yıl final yapmıştır?
+1|2007||tr:Kavak Yelleri (dizi, 2007)|tarihinde,yayımlanmaya|Kavak Yelleri dizisi hangi yıl yayımlanmaya başlamıştır?
+1|2009||tr:Ezel (dizi)|tarihinde,yayımlanmaya|Ezel dizisi hangi yıl yayımlanmaya başlamıştır?
+1|2010||tr:Aşk-ı Memnu (dizi, 2008)|tarihinde,yayımlanan|Aşk-ı Memnu dizisi hangi yıl final yapmıştır?
+1|2010||tr:Yaprak Dökümü (dizi, 2006)|tarihinde,yayımlanan|2006 yapımı Yaprak Dökümü dizisi hangi yıl final yapmıştır?
+1|2012||tr:Fatmagül'ün Suçu ne? (dizi)|tarihinde,yayımlanan|Fatmagül'ün Suçu Ne? dizisi hangi yıl final yapmıştır?
+1|2012||tr:Suskunlar (dizi)|tarihinde,yayımlanmaya|Suskunlar dizisi hangi yıl yayımlanmaya başlamıştır?
+1|2013||tr:Kuzey Güney|tarihinde,yayımlanan|Kuzey Güney dizisi hangi yıl final yapmıştır?
+1|2013||tr:Öyle Bir Geçer Zaman ki|tarihinde,yayımlanan|Öyle Bir Geçer Zaman ki dizisi hangi yıl final yapmıştır?
+1|2014||tr:Muhteşem Yüzyıl|tarihinde,yayımlanan|Muhteşem Yüzyıl dizisi hangi yıl final yapmıştır?
+1|2015||tr:Karadayı (dizi)|tarihinde,yayımlanan|Karadayı dizisi hangi yıl final yapmıştır?
+1|2015||tr:Kardeş Payı|nisan,yayınlanan|Kardeş Payı dizisi hangi yıl final yapmıştır?
+1|2015||tr:Medcezir (dizi)|haziran,yayınlanan|Medcezir dizisi hangi yıl final yapmıştır?
+1|2016||tr:Güneşin Kızları|tarihinde,yayınlanan|Güneşin Kızları dizisi hangi yıl final yapmıştır?
+1|2016||tr:İçerde|bölümü,tarihinde|İçerde dizisi hangi yıl yayımlanmaya başlamıştır?
+1|2017||tr:Kiralık Aşk|tarihinde,yayımlanan|Kiralık Aşk dizisi hangi yıl final yapmıştır?
+1|2017||tr:Poyraz Karayel|tarihinde,yayımlanan|Poyraz Karayel dizisi hangi yıl final yapmıştır?
+1|2018||tr:Kırgın Çiçekler|tarihinde,yayımlanan|Kırgın Çiçekler dizisi hangi yıl final yapmıştır?
+1|2019||tr:Erkenci Kuş|tarihinde,yayımlanan|Erkenci Kuş dizisi hangi yıl final yapmıştır?
+1|2019||tr:İstanbullu Gelin|tarihinde,yayımlanan|İstanbullu Gelin dizisi hangi yıl final yapmıştır?
+1|2019||tr:Sen Anlat Karadeniz|tarihinde,yayımlanan|Sen Anlat Karadeniz dizisi hangi yıl final yapmıştır?
+1|2020||tr:Kırmızı Oda|tarihinde,yayınlanmaya|Kırmızı Oda dizisi hangi yıl yayımlanmaya başlamıştır?
+1|2021||tr:Çukur (dizi)|tarihinde,yayımlanan|Çukur dizisi hangi yıl final yapmıştır?
+1|2021||tr:Mucize Doktor|tarihinde,yayımlanan|Mucize Doktor dizisi hangi yıl final yapmıştır?
+1|2021||tr:Sen Çal Kapımı|tarihinde,yayımlanan|Sen Çal Kapımı dizisi hangi yıl final yapmıştır?
+1|2022||tr:Bir Zamanlar Çukurova|tarihinde,yayımlanan|Bir Zamanlar Çukurova dizisi hangi yıl final yapmıştır?
+1|2022||tr:Masumlar Apartmanı|tarihinde,yayımlanan|Masumlar Apartmanı dizisi hangi yıl final yapmıştır?
+1|2022||tr:Sadakatsiz|tarihinde,yayınlanan|Sadakatsiz dizisi hangi yıl final yapmıştır?
+1|2023||tr:Camdaki Kız (dizi)|tarihinde,yayımlanan|Camdaki Kız dizisi hangi yıl final yapmıştır?
+1|2023||tr:Yasak Elma (dizi, 2018)|tarihinde,yayımlanan|Yasak Elma dizisi hangi yıl final yapmıştır?
+1|2024||tr:Yargı (dizi)|tarihinde,yayımlanan|Yargı dizisi hangi yıl final yapmıştır?
+# tv_episodes_tr|sanat
+2|28|bölüm|tr:Suskunlar (dizi)|bölüm|Suskunlar dizisi toplam kaç bölüm sürmüştür?
+2|35|bölüm|tr:Kardeş Payı|bölüm|Kardeş Payı dizisi toplam kaç bölüm sürmüştür?
+2|39|bölüm|tr:Güneşin Kızları|bölüm|Güneşin Kızları dizisi toplam kaç bölüm sürmüştür?
+2|39|bölüm|tr:İçerde|bölüm|İçerde dizisi toplam kaç bölüm sürmüştür?
+2|51|bölüm|tr:Erkenci Kuş|bölüm|Erkenci Kuş dizisi toplam kaç bölüm sürmüştür?
+2|52|bölüm|tr:Sen Çal Kapımı|bölüm|Sen Çal Kapımı dizisi toplam kaç bölüm sürmüştür?
+2|60|bölüm|tr:Sadakatsiz|bölüm|Sadakatsiz dizisi toplam kaç bölüm sürmüştür?
+2|61|bölüm|tr:Kırmızı Oda|bölüm|Kırmızı Oda dizisi toplam kaç bölüm sürmüştür?
+2|64|bölüm|tr:Mucize Doktor|bölüm|Mucize Doktor dizisi toplam kaç bölüm sürmüştür?
+2|64|bölüm|tr:Sen Anlat Karadeniz|bölüm|Sen Anlat Karadeniz dizisi toplam kaç bölüm sürmüştür?
+2|69|bölüm|tr:Kiralık Aşk|bölüm|Kiralık Aşk dizisi toplam kaç bölüm sürmüştür?
+2|71|bölüm|tr:Ezel (dizi)|bölüm|Ezel dizisi toplam kaç bölüm sürmüştür?
+2|71|bölüm|tr:Masumlar Apartmanı|bölüm|Masumlar Apartmanı dizisi toplam kaç bölüm sürmüştür?
+2|77|bölüm|tr:Medcezir (dizi)|bölüm|Medcezir dizisi toplam kaç bölüm sürmüştür?
+2|79|bölüm|tr:Aşk-ı Memnu (dizi, 2008)|bölüm|Aşk-ı Memnu dizisi toplam kaç bölüm sürmüştür?
+2|80|bölüm|tr:Fatmagül'ün Suçu ne? (dizi)|bölüm|Fatmagül'ün Suçu Ne? dizisi toplam kaç bölüm sürmüştür?
+2|80|bölüm|tr:Kuzey Güney|bölüm|Kuzey Güney dizisi toplam kaç bölüm sürmüştür?
+2|82|bölüm|tr:Camdaki Kız (dizi)|bölüm|Camdaki Kız dizisi toplam kaç bölüm sürmüştür?
+2|82|bölüm|tr:Poyraz Karayel|bölüm|Poyraz Karayel dizisi toplam kaç bölüm sürmüştür?
+2|95|bölüm|tr:Yargı (dizi)|bölüm|Yargı dizisi toplam kaç bölüm sürmüştür?
+2|97|bölüm|tr:Kurtlar Vadisi (dizi)|toplam,bölümden|İlk Kurtlar Vadisi dizisi toplam kaç bölüm sürmüştür?
+2|113|bölüm|tr:Kırgın Çiçekler|bölüm|Kırgın Çiçekler dizisi toplam kaç bölüm sürmüştür?
+2|115|bölüm|tr:Karadayı (dizi)|bölüm|Karadayı dizisi toplam kaç bölüm sürmüştür?
+2|120|bölüm|tr:Öyle Bir Geçer Zaman ki|bölüm|Öyle Bir Geçer Zaman ki dizisi toplam kaç bölüm sürmüştür?
+2|131|bölüm|tr:Çukur (dizi)|bölüm|Çukur dizisi toplam kaç bölüm sürmüştür?
+2|139|bölüm|tr:Muhteşem Yüzyıl|bölüm|Muhteşem Yüzyıl dizisi toplam kaç bölüm sürmüştür?
+2|141|bölüm|tr:Bir Zamanlar Çukurova|bölüm|Bir Zamanlar Çukurova dizisi toplam kaç bölüm sürmüştür?
+2|174|bölüm|tr:Yaprak Dökümü (dizi, 2006)|bölüm|2006 yapımı Yaprak Dökümü dizisi toplam kaç bölüm sürmüştür?
+# literature_works|sanat
+1|1943||tr:Kürk Mantolu Madonna|roman|Sabahattin Ali'nin Kürk Mantolu Madonna romanı hangi yıl yayımlanmıştır?
+1|1955||tr:İnce Memed|roman|Yaşar Kemal'in İnce Memed romanı hangi yıl yayımlanmıştır?
+1|1922||tr:Çalıkuşu|roman|Reşat Nuri Güntekin'in Çalıkuşu romanı hangi yıl yayımlanmıştır?
+1|1930||tr:Yaprak Dökümü|roman|Reşat Nuri Güntekin'in Yaprak Dökümü romanı hangi yıl yayımlanmıştır?
+1|1930||tr:Dokuzuncu Hariciye Koğuşu|roman|Peyami Safa'nın Dokuzuncu Hariciye Koğuşu romanı hangi yıl yayımlanmıştır?
+1|1932||tr:Yaban (roman)|roman|Yakup Kadri Karaosmanoğlu'nun Yaban romanı hangi yıl yayımlanmıştır?
+1|1922||tr:Ateşten Gömlek|roman|Halide Edib Adıvar'ın Ateşten Gömlek romanı hangi yıl yayımlanmıştır?
+1|1937||tr:Kuyucaklı Yusuf|roman|Sabahattin Ali'nin Kuyucaklı Yusuf romanı hangi yıl yayımlanmıştır?
+1|1990||tr:Kara Kitap|roman|Orhan Pamuk'un Kara Kitap romanı hangi yıl yayımlanmıştır?
+1|1998||tr:Benim Adım Kırmızı|roman|Orhan Pamuk'un Benim Adım Kırmızı romanı hangi yıl yayımlanmıştır?
+1|2002||tr:Kar (roman)|roman|Orhan Pamuk'un Kar romanı hangi yıl yayımlanmıştır?
+1|2008||tr:Masumiyet Müzesi|roman|Orhan Pamuk'un Masumiyet Müzesi romanı hangi yıl yayımlanmıştır?
+1|1866||tr:Suç ve Ceza|roman|Fyodor Dostoyevski'nin Suç ve Ceza romanı hangi yıl yayımlanmıştır?
+1|1862||tr:Sefiller|roman|Victor Hugo'nun Sefiller romanı hangi yıl yayımlanmıştır?
+1|1943||tr:Küçük Prens|yayımlanan|Antoine de Saint-Exupéry'nin Küçük Prens eseri hangi yıl yayımlanmıştır?
+1|1949||tr:Bin Dokuz Yüz Seksen Dört|roman|George Orwell'in Bin Dokuz Yüz Seksen Dört (1984) romanı hangi yıl yayımlanmıştır?
+1|1945||tr:Hayvan Çiftliği|roman|George Orwell'in Hayvan Çiftliği romanı hangi yıl yayımlanmıştır?
+1|1988||tr:Simyacı (roman)|roman|Paulo Coelho'nun Simyacı romanı hangi yıl yayımlanmıştır?
+1|1968||tr:Şeker Portakalı|roman|José Mauro de Vasconcelos'un Şeker Portakalı romanı hangi yıl yayımlanmıştır?
+1|1960||tr:Bülbülü Öldürmek|roman|Harper Lee'nin Bülbülü Öldürmek romanı hangi yıl yayımlanmıştır?
+1|1937||tr:Hobbit|roman|J. R. R. Tolkien'in Hobbit romanı hangi yıl yayımlanmıştır?
+1|1997||tr:Harry Potter ve Felsefe Taşı|roman|J. K. Rowling'in Harry Potter ve Felsefe Taşı romanı hangi yıl yayımlanmıştır?
+1|2003||tr:Uçurtma Avcısı|roman|Khaled Hosseini'nin Uçurtma Avcısı romanı hangi yıl yayımlanmıştır?
+1|2003||tr:Da Vinci Şifresi|roman|Dan Brown'ın Da Vinci Şifresi romanı hangi yıl yayımlanmıştır?
+1|2006||tr:Orhan Pamuk|nobel|Orhan Pamuk Nobel Edebiyat Ödülü'nü hangi yıl kazanmıştır?
+1|1921||tr:İstiklâl Marşı|kabul|İstiklâl Marşı hangi yıl Türkiye Büyük Millet Meclisi tarafından kabul edilmiştir?
+1|1991||tr:Show TV|televizyon|Show TV hangi yıl kurulmuştur?
+1|1993||tr:Kanal D|televizyon|Kanal D hangi yıl kurulmuştur?
+1|1993||tr:ATV (Türkiye)|televizyon|ATV hangi yıl yayın hayatına başlamıştır?
+2|1931||tr:Fatih-Harbiye|roman|Peyami Safa'nın Fatih-Harbiye romanı hangi yıl yayımlanmıştır?
+2|1922||tr:Kiralık Konak|roman|Yakup Kadri Karaosmanoğlu'nun Kiralık Konak romanı hangi yıl yayımlanmıştır?
+2|1940||tr:İçimizdeki Şeytan|roman|Sabahattin Ali'nin İçimizdeki Şeytan romanı hangi yıl yayımlanmıştır?
+2|1876||tr:İntibah|roman|Namık Kemal'in İntibah romanı hangi yıl yayımlanmıştır?
+2|1973||tr:Anayurt Oteli|roman|Yusuf Atılgan'ın Anayurt Oteli romanı hangi yıl yayımlanmıştır?
+2|1959||tr:Aylak Adam|roman|Yusuf Atılgan'ın Aylak Adam romanı hangi yıl yayımlanmıştır?
+2|1954||tr:Bereketli Topraklar Üzerinde|roman|Orhan Kemal'in Bereketli Topraklar Üzerinde romanı hangi yıl yayımlanmıştır?
+2|1967||tr:Devlet Ana|roman|Kemal Tahir'in Devlet Ana romanı hangi yıl yayımlanmıştır?
+2|1956||tr:Esir Şehrin İnsanları|roman|Kemal Tahir'in Esir Şehrin İnsanları romanı hangi yıl yayımlanmıştır?
+2|1985||tr:Beyaz Kale|roman|Orhan Pamuk'un Beyaz Kale romanı hangi yıl yayımlanmıştır?
+2|2014||tr:Kafamda Bir Tuhaflık|roman|Orhan Pamuk'un Kafamda Bir Tuhaflık romanı hangi yıl yayımlanmıştır?
+2|2006||tr:Baba ve Piç|roman|Elif Şafak'ın Baba ve Piç romanı hangi yıl yayımlanmıştır?
+2|1995||tr:Puslu Kıtalar Atlası|roman|İhsan Oktay Anar'ın Puslu Kıtalar Atlası romanı hangi yıl yayımlanmıştır?
+2|1983||tr:Sevgili Arsız Ölüm|roman|Latife Tekin'in Sevgili Arsız Ölüm romanı hangi yıl yayımlanmıştır?
+2|1942||tr:Yabancı (roman)|roman|Albert Camus'nün Yabancı romanı hangi yıl yayımlanmıştır?
+2|1967||tr:Yüzyıllık Yalnızlık|roman|Gabriel García Márquez'in Yüzyıllık Yalnızlık romanı hangi yıl yayımlanmıştır?
+2|1937||tr:Fareler ve İnsanlar|roman|John Steinbeck'in Fareler ve İnsanlar romanı hangi yıl yayımlanmıştır?
+2|1869||tr:Savaş ve Barış|roman|Lev Tolstoy'un Savaş ve Barış romanı hangi yıl yayımlanmıştır?
+# media_tr|türkiye
+1|1932||tr:Türk Dil Kurumu|kurul|Türk Dil Kurumu hangi yıl kurulmuştur?
+1|1931||tr:Türk Tarih Kurumu|kurul|Türk Tarih Kurumu hangi yıl kurulmuştur?
+1|1920||tr:Anadolu Ajansı|kurul|Anadolu Ajansı hangi yıl kurulmuştur?
+1|1924||tr:Cumhuriyet (gazete)|gazete|Cumhuriyet gazetesi hangi yıl yayımlanmaya başlamıştır?
+1|1948||tr:Hürriyet (gazete)|gazete|Hürriyet gazetesi hangi yıl yayımlanmaya başlamıştır?
+1|1950||tr:Milliyet (gazete)|gazete|Milliyet gazetesi hangi yıl yayımlanmaya başlamıştır?
+2|1985||tr:Sabah (gazete)|gazete|Sabah gazetesi hangi yıl yayımlanmaya başlamıştır?
+2|2007||tr:Sözcü (gazete)|gazete|Sözcü gazetesi hangi yıl yayımlanmaya başlamıştır?
+2|1860||tr:Tercüman-ı Ahvâl|gazete|İlk özel Türk gazetesi Tercüman-ı Ahvâl hangi yıl yayımlanmaya başlamıştır?
+# film_works|sanat
+1|1973||tr:Canım Kardeşim|yapımı,film|Canım Kardeşim filmi hangi yıl vizyona girmiştir?
+1|1974||tr:Köyden İndim Şehire|yapımı,film|Köyden İndim Şehire filmi hangi yıl vizyona girmiştir?
+1|1974||tr:Mavi Boncuk|yapımı,film|Mavi Boncuk filmi hangi yıl vizyona girmiştir?
+1|1974||tr:Salak Milyoner|yapımı,film|Salak Milyoner filmi hangi yıl vizyona girmiştir?
+1|1975||tr:Bizim Aile|yapımı,film|Bizim Aile filmi hangi yıl vizyona girmiştir?
+1|1975||tr:Hababam Sınıfı (film)|vizyona|Ertem Eğilmez'in yönettiği Hababam Sınıfı filmi hangi yıl vizyona girmiştir?
+1|1976||tr:Aile Şerefi|yapımı,film|Aile Şerefi filmi hangi yıl vizyona girmiştir?
+1|1976||tr:Kapıcılar Kralı|yapımı,film|Kapıcılar Kralı filmi hangi yıl vizyona girmiştir?
+1|1976||tr:Süt Kardeşler|yapımı,film|Süt Kardeşler filmi hangi yıl vizyona girmiştir?
+1|1976||tr:Tosun Paşa|yapımı,film|Tosun Paşa filmi hangi yıl vizyona girmiştir?
+1|1977||tr:Çöpçüler Kralı|yapımı,film|Çöpçüler Kralı filmi hangi yıl vizyona girmiştir?
+1|1977||tr:Gülen Gözler|yapımı,film|Gülen Gözler filmi hangi yıl vizyona girmiştir?
+1|1977||tr:Şabanoğlu Şaban|yapımı,film|Şabanoğlu Şaban filmi hangi yıl vizyona girmiştir?
+1|1978||tr:Kibar Feyzo|yapımı,film|Kibar Feyzo filmi hangi yıl vizyona girmiştir?
+1|1978||tr:Neşeli Günler|yapımı,film|Neşeli Günler filmi hangi yıl vizyona girmiştir?
+2|1980||tr:Banker Bilo|film|Banker Bilo filmi hangi yıl vizyona girmiştir?
+2|1981||tr:Davaro|yapımı,film|Davaro filmi hangi yıl vizyona girmiştir?
+2|1982||tr:Çiçek Abbas|yapımı,film|Çiçek Abbas filmi hangi yıl vizyona girmiştir?
+2|1984||tr:Namuslu|yapımı,film|Namuslu filmi hangi yıl vizyona girmiştir?
+1|1985||tr:Züğürt Ağa|yapımı,film|Züğürt Ağa filmi hangi yıl vizyona girmiştir?
+2|1987||tr:Muhsin Bey|yapımı,film|Muhsin Bey filmi hangi yıl vizyona girmiştir?
+1|1996||tr:Eşkıya (film)|yapımı|Eşkıya filmi hangi yıl vizyona girmiştir?
+1|1998||tr:Her Şey Çok Güzel Olacak|yapımı|Her Şey Çok Güzel Olacak filmi hangi yıl vizyona girmiştir?
+1|2001||tr:Vizontele|vizyona|Vizontele filmi hangi yıl vizyona girmiştir?
+1|2004||tr:G.O.R.A.|gösterime|G.O.R.A. filmi hangi yıl vizyona girmiştir?
+1|2004||tr:Vizontele Tuuba|vizyona|Vizontele Tuuba filmi hangi yıl vizyona girmiştir?
+1|2005||tr:Babam ve Oğlum|vizyona|Babam ve Oğlum filmi hangi yıl vizyona girmiştir?
+2|2005||tr:Gönül Yarası|vizyona|Gönül Yarası filmi hangi yıl vizyona girmiştir?
+1|2005||tr:Organize İşler|film|Organize İşler filmi hangi yıl vizyona girmiştir?
+2|2006||tr:Hokkabaz|vizyona|Hokkabaz filmi hangi yıl vizyona girmiştir?
+2|2006||tr:İklimler|yapımı|İklimler filmi hangi yıl vizyona girmiştir?
+1|2006||tr:Kurtlar Vadisi Irak|yapımı|Kurtlar Vadisi Irak filmi hangi yıl vizyona girmiştir?
+2|2007||tr:Beyaz Melek|yapımı|Beyaz Melek filmi hangi yıl vizyona girmiştir?
+2|2007||tr:Kabadayı (film)|yapımı|Ömer Vargı'nın yönettiği Kabadayı filmi hangi yıl vizyona girmiştir?
+1|2008||tr:Issız Adam|yapımı|Issız Adam filmi hangi yıl vizyona girmiştir?
+2|2008||tr:Üç Maymun|yapımı|Üç Maymun filmi hangi yıl vizyona girmiştir?
+2|2009||tr:Güneşi Gördüm|vizyona|Güneşi Gördüm filmi hangi yıl vizyona girmiştir?
+1|2009||tr:Nefes: Vatan Sağolsun|gösterime|Nefes: Vatan Sağolsun filmi hangi yıl vizyona girmiştir?
+1|2009||tr:Recep İvedik 2|vizyona|Recep İvedik 2 filmi hangi yıl vizyona girmiştir?
+2|2010||tr:Av Mevsimi|vizyona|Av Mevsimi filmi hangi yıl vizyona girmiştir?
+1|2010||tr:Eyyvah Eyvah|vizyona|Eyyvah Eyvah filmi hangi yıl vizyona girmiştir?
+2|2010||tr:New York'ta Beş Minare|yapımı|New York'ta Beş Minare filmi hangi yıl vizyona girmiştir?
+1|2010||tr:Recep İvedik 3|vizyona|Recep İvedik 3 filmi hangi yıl vizyona girmiştir?
+1|2010||tr:Yahşi Batı|vizyona|Yahşi Batı filmi hangi yıl vizyona girmiştir?
+2|2011||tr:Aşk Tesadüfleri Sever|vizyona|Aşk Tesadüfleri Sever filmi hangi yıl vizyona girmiştir?
+2|2011||tr:Bir Zamanlar Anadolu'da|yapımı|Bir Zamanlar Anadolu'da filmi hangi yıl vizyona girmiştir?
+2|2011||tr:Çalgı Çengi|vizyona|Çalgı Çengi filmi hangi yıl vizyona girmiştir?
+2|2011||tr:Dedemin İnsanları|yapımı|Dedemin İnsanları filmi hangi yıl vizyona girmiştir?
+1|2011||tr:Eyyvah Eyvah 2|gösterime|Eyyvah Eyvah 2 filmi hangi yıl vizyona girmiştir?
+2|2011||tr:İncir Reçeli|vizyona|İncir Reçeli filmi hangi yıl vizyona girmiştir?
+2|2012||tr:Berlin Kaplanı|vizyona|Berlin Kaplanı filmi hangi yıl vizyona girmiştir?
+2|2012||tr:Dağ (film)|yapımı|Alper Çağlar'ın yönettiği Dağ filmi hangi yıl vizyona girmiştir?
+1|2012||tr:Fetih 1453|vizyona|Fetih 1453 filmi hangi yıl vizyona girmiştir?
+1|2013||tr:Düğün Dernek|yapımı|Düğün Dernek filmi hangi yıl vizyona girmiştir?
+1|2013||tr:Kelebeğin Rüyası|yapımı|Kelebeğin Rüyası filmi hangi yıl vizyona girmiştir?
+2|2014||tr:Deliha|vizyona|Deliha filmi hangi yıl vizyona girmiştir?
+2|2014||tr:Eyyvah Eyvah 3|vizyona|Eyyvah Eyvah 3 filmi hangi yıl vizyona girmiştir?
+1|2014||tr:Kış Uykusu|vizyona|Kış Uykusu filmi hangi yıl vizyona girmiştir?
+2|2014||tr:Pek Yakında|yapımı|Pek Yakında filmi hangi yıl vizyona girmiştir?
+1|2014||tr:Recep İvedik 4|vizyona|Recep İvedik 4 filmi hangi yıl vizyona girmiştir?
+2|2014||tr:Unutursam Fısılda|yapımı|Unutursam Fısılda filmi hangi yıl vizyona girmiştir?
+1|2015||tr:Düğün Dernek 2: Sünnet|yapımı|Düğün Dernek 2: Sünnet filmi hangi yıl vizyona girmiştir?
+1|2015||tr:Mucize (film)|gösterime|Mahsun Kırmızıgül'ün yönettiği Mucize filmi hangi yıl vizyona girmiştir?
+1|2016||tr:Dağ II|yapımı|Dağ II filmi hangi yıl vizyona girmiştir?
+2|2016||tr:Ekşi Elmalar|yapımı|Ekşi Elmalar filmi hangi yıl vizyona girmiştir?
+2|2016||tr:Görümce|yapımı|Görümce filmi hangi yıl vizyona girmiştir?
+1|2017||tr:Ayla (film)|vizyona|Can Ulkay'ın yönettiği Ayla filmi hangi yıl vizyona girmiştir?
+1|2017||tr:Recep İvedik 5|vizyona|Recep İvedik 5 filmi hangi yıl vizyona girmiştir?
+2|2018||tr:Ahlat Ağacı|vizyona|Ahlat Ağacı filmi hangi yıl vizyona girmiştir?
+2|2018||tr:Ailecek Şaşkınız|yapımı|Ailecek Şaşkınız filmi hangi yıl vizyona girmiştir?
+1|2018||tr:Arif V 216|vizyona|Arif V 216 filmi hangi yıl vizyona girmiştir?
+1|2018||tr:Müslüm (film)|vizyona|Müslüm filmi hangi yıl vizyona girmiştir?
+1|2019||tr:7. Koğuştaki Mucize|film|7. Koğuştaki Mucize filmi hangi yıl vizyona girmiştir?
+1|2019||tr:Cep Herkülü: Naim Süleymanoğlu|gösterime|Cep Herkülü: Naim Süleymanoğlu filmi hangi yıl vizyona girmiştir?
+2|2019||tr:Karakomik Filmler|vizyona|Karakomik Filmler hangi yıl vizyona girmiştir?
+1|2019||tr:Organize İşler Sazan Sarmalı|vizyona|Organize İşler Sazan Sarmalı filmi hangi yıl vizyona girmiştir?
+1|2019||tr:Recep İvedik 6|vizyona|Recep İvedik 6 filmi hangi yıl vizyona girmiştir?
+1|2020||tr:Eltilerin Savaşı|film|Eltilerin Savaşı filmi hangi yıl vizyona girmiştir?
+1|2022||tr:Bergen (film)|vizyona|Bergen filmi hangi yıl vizyona girmiştir?
+1|2023||tr:Kuru Otlar Üstüne|vizyona|Kuru Otlar Üstüne filmi hangi yıl vizyona girmiştir?
+1|2024||tr:Lohusa|vizyona|Lohusa filmi hangi yıl vizyona girmiştir?
+# film_admissions_tr|sanat
+2|7437050|seyirci|tr:Recep İvedik 5|izle|Recep İvedik 5 filmini sinemada kaç kişi izlemiştir?
+2|7369098|seyirci|tr:Recep İvedik 4|seyirci|Recep İvedik 4 filmini sinemada kaç kişi izlemiştir?
+2|6980070|seyirci|tr:Düğün Dernek|izle|Düğün Dernek filmini sinemada kaç kişi izlemiştir?
+2|6572618|seyirci|tr:Fetih 1453|seyirci|Fetih 1453 filmini sinemada kaç kişi izlemiştir?
+2|6480563|seyirci|tr:Müslüm (film)|seyirci|Müslüm filmini sinemada kaç kişi izlemiştir?
+2|6073364|seyirci|tr:Düğün Dernek 2: Sünnet|seyirci|Düğün Dernek 2: Sünnet filmini sinemada kaç kişi izlemiştir?
+2|5589872|seyirci|tr:Ayla (film)|seyirci|Can Ulkay'ın yönettiği Ayla filmini sinemada kaç kişi izlemiştir?
+2|5484798|seyirci|tr:Bergen (film)|seyirci|Bergen filmini sinemada kaç kişi izlemiştir?
+2|5365522|seyirci|tr:7. Koğuştaki Mucize|seyirci|7. Koğuştaki Mucize filmini sinemada kaç kişi izlemiştir?
+2|4968462|seyirci|tr:Arif V 216|seyirci|Arif V 216 filmini sinemada kaç kişi izlemiştir?
+2|4921081|seyirci|tr:Cep Herkülü: Naim Süleymanoğlu|seyirci|Cep Herkülü: Naim Süleymanoğlu filmini sinemada kaç kişi izlemiştir?
+2|4333144|seyirci|tr:Recep İvedik 2|seyirci|Recep İvedik 2 filmini sinemada kaç kişi izlemiştir?
+2|4256567|seyirci|tr:Kurtlar Vadisi Irak|seyirci|Kurtlar Vadisi Irak filmini sinemada kaç kişi izlemiştir?
+2|4034858|seyirci|tr:Ailecek Şaşkınız|seyirci|Ailecek Şaşkınız filmini sinemada kaç kişi izlemiştir?
+2|4001711|seyirci|tr:G.O.R.A.|seyirci|G.O.R.A. filmini sinemada kaç kişi izlemiştir?
+# music_works|sanat
+1|1981||tr:Sözüm Meclisten Dışarı|çıkan|Barış Manço'nun Sözüm Meclisten Dışarı albümü hangi yıl yayımlanmıştır?
+1|1981||tr:Dönence (şarkı)|tarihli,şarkısı|Barış Manço'nun Dönence şarkısı hangi yıl yayımlanmıştır?
+2|1982||tr:Firuze (albüm)|çıkışlı,albümüdür|Sezen Aksu'nun Firuze albümü hangi yıl yayımlanmıştır?
+2|1983||tr:Müzik Ziyafeti|sunulan,albümüdür|Müslüm Gürses'in Müzik Ziyafeti albümü hangi yıl yayımlanmıştır?
+1|1984||tr:Ele Güne Karşı Yapayalnız|yayımlanma|MFÖ'nün Ele Güne Karşı Yapayalnız albümü hangi yıl yayımlanmıştır?
+1|1984||tr:Sen Ağlama (albüm)|yayımlandı|Sezen Aksu'nun Sen Ağlama albümü hangi yıl yayımlanmıştır?
+1|1985||tr:Sen Ağlama (şarkı)|yayımlanma|Sezen Aksu'nun Sen Ağlama şarkısının video klibi hangi yıl yayımlanmıştır?
+1|1991||tr:Gülümse|yayınladı|Sezen Aksu'nun Gülümse albümü hangi yıl yayımlanmıştır?
+2|1991||tr:Gülümse (şarkı)|yayımlanma|Sezen Aksu'nun Gülümse şarkısının video klibi hangi yıl yayımlanmıştır?
+1|1991||tr:Abone (albüm)|çıkardığı,albümüdür|Yonca Evcimik'in Abone albümü hangi yıl yayımlanmıştır?
+1|1992||tr:Sakin Ol!|yayımlandı|Sertab Erener'in Sakin Ol! albümü hangi yıl yayımlanmıştır?
+1|1993||tr:Med Cezir (Levent Yüksel albümü)|yayınlanan,albümüdür|Levent Yüksel'in Med Cezir albümü hangi yıl yayımlanmıştır?
+2|1993||tr:Tutku (albüm)|yayınlanan,albüm|İbrahim Erkal'ın Tutku albümü kaset olarak hangi yıl yayımlanmıştır?
+2|1993||tr:Dağlarda Kar Olsaydım (albüm)|yayımlanan,albümü|Müslüm Gürses'in Dağlarda Kar Olsaydım albümü hangi yıl yayımlanmıştır?
+1|1993||tr:Yaparım Bilirsin|yayımlanma|Kenan Doğulu'nun Yaparım Bilirsin albümü hangi yıl yayımlanmıştır?
+1|1994||tr:Aacayipsin|yayınlanan,albümüdür|Tarkan'ın Aacayipsin albümü hangi yıl yayımlanmıştır?
+1|1994||tr:Delikanlım|çıkardığı,albümüdür|Yıldız Tilbe'nin Delikanlım albümü hangi yıl yayımlanmıştır?
+2|1994||tr:Yonca Evcimik '94|çıkardığı,albümüdür|Yonca Evcimik'in Yonca Evcimik '94 albümü hangi yıl yayımlanmıştır?
+1|1994||tr:Suç Bende|yayımlanma|Mustafa Sandal'ın Suç Bende albümü hangi yıl yayımlanmıştır?
+2|1995||tr:Işık Doğudan Yükselir|yayımlanma|Sezen Aksu'nun Işık Doğudan Yükselir albümü hangi yıl yayımlanmıştır?
+2|1995||tr:Dillere Destan|piyasaya,sürülmüştür|Yıldız Tilbe'nin Dillere Destan albümü hangi yıl yayımlanmıştır?
+2|1995||tr:Vazgeçtim|yayımlanma|Yıldız Tilbe'nin Dillere Destan albümündeki Vazgeçtim şarkısı hangi yıl yayımlanmıştır?
+2|1995||tr:Sımsıkı Sıkı Sıkı|çıkardığı,albümüdür|Kenan Doğulu'nun Sımsıkı Sıkı Sıkı albümü hangi yıl yayımlanmıştır?
+2|1995||tr:Şeytan Azapta (şarkı)|yayımlanma|Tarkan'ın Şeytan Azapta şarkısının video klibi hangi yıl yayımlanmıştır?
+1|1996||tr:Gölgede Aynı|piyasaya,çıkardı|Mustafa Sandal'ın Gölgede Aynı albümü hangi yıl yayımlanmıştır?
+1|1996||tr:Kadın (albüm)|yayımlanan,albümüdür|Şebnem Ferah'ın Kadın albümü hangi yıl yayımlanmıştır?
+1|1997||tr:Ölürüm Sana|piyasaya,sürüldü|Tarkan'ın Ölürüm Sana albümü hangi yıl yayımlanmıştır?
+1|1997||tr:Şımarık|yayımlanma|Tarkan'ın Şımarık şarkısının video klibi hangi yıl yayımlanmıştır?
+2|1998||tr:Ölürüm Sana (şarkı)|yayımlanma|Tarkan'ın Ölürüm Sana şarkısının video klibi hangi yıl yayımlanmıştır?
+2|1999||tr:Artık Kısa Cümleler Kuruyorum|tarafından,albümüdür|Şebnem Ferah'ın Artık Kısa Cümleler Kuruyorum albümü hangi yıl yayımlanmıştır?
+1|1999||tr:Eski Köprünün Altında|çıkan,albümü|Duman'ın Eski Köprünün Altında albümü hangi yıl yayımlanmıştır?
+2|2000||tr:Araba (albüm)|çıkardığı,albümdür|Mustafa Sandal'ın Araba albümü hangi yıl yayımlanmıştır?
+1|2000||tr:Onyedi|yayınlanan,albümü|Teoman'ın Onyedi albümü hangi yıl yayımlanmıştır?
+2|2000||tr:Tam Zamanı Şimdi|çıkarttığı,albümü|Athena'nın Tam Zamanı Şimdi albümü hangi yıl yayımlanmıştır?
+1|2001||tr:Karma (albüm)|yayımlanma|Tarkan'ın Karma albümü hangi yıl yayımlanmıştır?
+1|2001||tr:Kuzu Kuzu|yayımlanan,parça|Tarkan'ın Kuzu Kuzu teklisi hangi yıl yayımlanmıştır?
+1|2002||tr:Belki Alışman Lazım|yayımlanma|Duman'ın Belki Alışman Lazım albümü hangi yıl yayımlanmıştır?
+1|2003||tr:Dudu (şarkı)|yayınlanan,albümde|Tarkan'ın Dudu şarkısı hangi yıl yayımlanmıştır?
+2|2004||tr:Yürekten Olsun|çıkan,albümüdür|Orhan Gencebay'ın Yürekten Olsun albümü hangi yıl yayımlanmıştır?
+1|2004||tr:Dünya Yalan Söylüyor|çıkartmış,albüm|Mor ve Ötesi'nin Dünya Yalan Söylüyor albümü hangi yıl yayımlanmıştır?
+2|2004||tr:Bir Derdim Var|yayımlanma|Mor ve Ötesi'nin Bir Derdim Var şarkısı hangi yıl yayımlanmıştır?
+2|2004||tr:For Real|eurovision,şarkısı|Athena'nın Eurovision'da seslendirdiği For Real şarkısı hangi yıl yarışmıştır?
+2|2004||tr:maNga (albüm)|yapımı,albümü|maNga grubunun ilk stüdyo albümü hangi yıl yayımlanmıştır?
+2|2006||tr:Festival (Kenan Doğulu albümü)|piyasaya,sürdüğü|Kenan Doğulu'nun Festival albümü hangi yıl yayımlanmıştır?
+1|2006||tr:Çakkıdı|yayımlanma|Kenan Doğulu'nun Çakkıdı teklisi hangi yıl yayımlanmıştır?
+1|2008||tr:Deli (şarkı)|eurovision,şarkısı|Mor ve Ötesi'nin Eurovision'da seslendirdiği Deli şarkısı hangi yıl yarışmıştır?
+1|2009||tr:Düm Tek Tek|eurovision,şarkı|Hadise'nin Eurovision'da seslendirdiği Düm Tek Tek şarkısı hangi yıl yarışmıştır?
+1|2010||tr:We Could Be the Same|eurovision,şarkısı|maNga'nın Eurovision'da ikinci olduğu We Could Be the Same şarkısı hangi yıl yarışmıştır?
+2|2015||tr:Nefes, Vol. 1|yayımlanma|İbrahim Erkal'ın Nefes, Vol. 1 albümü hangi yıl yayımlanmıştır?
+# sports_curated|spor
+1|1903||tr:Beşiktaş (futbol takımı)|kurulan|Beşiktaş Jimnastik Kulübü hangi yıl kurulmuştur?
+1|1907||tr:Fenerbahçe (futbol takımı)|kuruldu|Fenerbahçe Spor Kulübü hangi yıl kurulmuştur?
+1|1967||tr:Trabzonspor (futbol takımı)|oluşturulan|Trabzonspor hangi yıl kurulmuştur?
+1|1963||tr:Bursaspor|kurulan|Bursaspor hangi yıl kurulmuştur?
+1|1923||tr:Gençlerbirliği SK|kurulan|Gençlerbirliği Spor Kulübü hangi yıl kurulmuştur?
+1|1910||tr:MKE Ankaragücü (futbol takımı)|kurulan|MKE Ankaragücü hangi yıl kurulmuştur?
+1|1925||tr:Göztepe (futbol takımı)|göztepe|Göztepe Spor Kulübü hangi yıl kurulmuştur?
+1|1912||tr:Türkiye'de futbol|karşıyaka|Anadolu'da kurulan ilk Türk futbol kulübü olan Karşıyaka hangi yıl kurulmuştur?
+1|1914||tr:Altay SK|kurulan|İzmir temsilcisi Altay Spor Kulübü hangi yıl kurulmuştur?
+2|1965||tr:Eskişehirspor|kuruldu|Eskişehirspor hangi yıl kurulmuştur?
+2|1967||tr:Sivasspor|kurulan|Sivasspor hangi yıl kurulmuştur?
+2|1966||tr:Antalyaspor|kuruldu|Antalyaspor hangi yıl kurulmuştur?
+2|1966||tr:Kocaelispor|kurulan|Kocaelispor hangi yıl kurulmuştur?
+2|1965||tr:Sakaryaspor|kurulmuştur|Sakaryaspor hangi yıl kurulmuştur?
+2|1940||tr:Adana Demirspor|kurulmuş|Adana Demirspor hangi yıl kurulmuştur?
+2|1965||tr:Samsunspor (futbol takımı)|profesyonel|Samsunspor hangi yıl profesyonel bir kulüp olarak kurulmuştur?
+2|1922||tr:Konyaspor|kurulan|Konyaspor hangi yıl kurulmuştur?
+2|1953||tr:Çaykur Rizespor|kurulan|Çaykur Rizespor hangi yıl kurulmuştur?
+2|1926||tr:İstanbulspor|kurulmuştur|İstanbulspor hangi yıl kurulmuştur?
+2|1976||tr:Anadolu Efes SK|kurulmuş|Anadolu Efes Spor Kulübü hangi yıl kurulmuştur?
+2|1966||tr:Eczacıbaşı SK|kurulmuş|Eczacıbaşı Spor Kulübü hangi yıl kurulmuştur?
+2|1990||tr:İstanbul Başakşehir FK|kurulmuş|İstanbul Başakşehir FK'nin temeli olan İstanbul Büyükşehir Belediyespor hangi yıl kurulmuştur?
+2|1921||tr:Kuruluş tarihlerine göre Türk spor kulüpleri listesi|kasımpaşa|Kasımpaşa Spor Kulübü hangi yıl kurulmuştur?
+2|1965||tr:Boluspor|kurulan|Boluspor hangi yıl kurulmuştur?
+2|1966||tr:Denizlispor|profesyonel|Denizlispor hangi yıl profesyonel liglerde mücadele etmek üzere kurulmuştur?
+2|1969||tr:Gaziantepspor|kurulan|Gaziantepspor hangi yıl kurulmuştur?
+2|1967||tr:Orduspor|kurulan|Orduspor hangi yıl kurulmuştur?
+1|1923||tr:Türkiye Futbol Federasyonu|kurulan|Türkiye Futbol Federasyonu hangi yıl kurulmuştur?
+2|1908||tr:Türkiye Millî Olimpiyat Komitesi|kurulan|Türkiye Millî Olimpiyat Komitesi hangi yıl kurulmuştur?
+1|1959||tr:Türk futbolunda lig sistemi|kurulmuştur|Günümüzde Süper Lig adıyla bilinen Millî Lig hangi yıl kurulmuştur?
+1|1962||tr:Türkiye Kupası|düzenlenen|Türkiye Kupası hangi yıldan beri düzenlenmektedir?
+1|2000||tr:2000 UEFA Süper Kupası|oynanmıştır|Galatasaray'ın Real Madrid'i yenerek UEFA Süper Kupası'nı kazandığı maç hangi yıl oynanmıştır?
+1|2008||tr:Türkiye millî futbol takımı|yarı|Türkiye millî futbol takımı tarihinde ilk kez Avrupa Futbol Şampiyonası'nda hangi yıl yarı final oynamıştır?
+1|2010||tr:2010 FIBA Dünya Basketbol Şampiyonası|gerçekleştirilmiştir|Türkiye'nin ev sahipliğinde düzenlenen ve 12 Dev Adam'ın gümüş madalya kazandığı FIBA Dünya Basketbol Şampiyonası hangi yıl yapılmıştır?
+1|1936||tr:Yaşar Erkan|şampiyonu|Güreşçi Yaşar Erkan Türkiye'ye olimpiyat tarihindeki ilk altın madalyayı hangi yılın Yaz Olimpiyatları'nda kazandırmıştır?
+1|1996||tr:Hamza Yerlikaya|olimpiyatları|Milli güreşçi Hamza Yerlikaya ilk olimpiyat altın madalyasını hangi yılın Yaz Olimpiyatları'nda kazanmıştır?
+1|2021||tr:Toprak Razgatlıoğlu|şampiyon|Motosiklet yarışçısı Toprak Razgatlıoğlu ilk Superbike Dünya Şampiyonluğu'nu hangi yıl kazanmıştır?
+1|2023||tr:Eczacıbaşı (kadın voleybol takımı)|vakıfbank'ı|Eczacıbaşı kadın voleybol takımı finalde VakıfBank'ı yenerek üçüncü Dünya Kulüpler Şampiyonluğu'nu hangi yıl kazanmıştır?
+1|2026||tr:VakıfBank SK|yedinci|VakıfBank kadın voleybol takımı CEV Kadınlar Şampiyonlar Ligi'nde yedinci şampiyonluğunu hangi yıl kazanmıştır?
+1|39|gol|tr:Süper Lig gol kralları listesi|golle|Tanju Çolak 1987-88 Süper Lig sezonunda kaç gol atarak bir sezonda en çok gol rekorunu kırmıştır?
+2|38|gol|tr:Metin Oktay|golle|Metin Oktay 1962-63 lig sezonunda kaç gol atarak o dönemin gol rekorunu kırmıştır?
+2|335|gol|tr:Tanju Çolak|gol|Tanju Çolak kariyeri boyunca liglerde toplam kaç gol atarak Türk futbol tarihinin en golcü oyuncusu olmuştur?
+1|51|gol|tr:Türkiye millî futbol takımı futbolcuları listesi|golle|Hakan Şükür Türkiye A millî futbol takımı formasıyla toplam kaç gol atmıştır?
+1|120|maç|tr:Rüştü Reçber|millî|Kaleci Rüştü Reçber Türkiye A millî futbol takımında toplam kaç kez forma giymiştir?
+2|423|gol|tr:Fenerbahçe SK|gol|Fenerbahçe efsanesi Lefter Küçükandonyadis sarı-lacivertli formayla toplam kaç gol atmıştır?
+2|76|puan|tr:1991-92 Türkiye 1. Futbol Ligi|namağlup|Beşiktaş, Süper Lig tarihinde namağlup şampiyon olduğu 1991-92 sezonunu kaç puanla tamamlamıştır?
+2|43|puan|tr:1975-76 Türkiye 1. Futbol Ligi|puanla|Trabzonspor, İstanbul dışından şampiyon olan ilk takım unvanını kazandığı 1975-76 sezonunu kaç puanla tamamlamıştır?
+1|190|kg|tr:Naim Süleymanoğlu|silkmede|Naim Süleymanoğlu 1988 Seul Olimpiyatları'nda silkmede kaç kilogram kaldırarak dünya rekoru kırmıştır?
+2|305|kg|tr:Halterde Türkiye rekorları listesi|halil|Halil Mutlu 2000 Sidney Olimpiyatları'nda toplamda kaç kilogram kaldırarak rekor kırmıştır?
+2|73|maç|tr:VakıfBank SK|guinness|VakıfBank kadın voleybol takımı 2012-2014 yılları arasında üst üste kaç resmî maç kazanarak Guinness Dünya Rekorları'na girmiştir?
