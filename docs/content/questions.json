@@ -52521,5 +52521,1228 @@
   "scale": {
    "factor": 3
   }
+ },
+ {
+  "id": "q3589",
+  "text": "Aşk-ı Memnu dizisi toplam kaç bölüm sürmüştür?",
+  "answer": 79,
+  "unit": "bölüm",
+  "kind": "magnitude",
+  "category": "sanat",
+  "source": "https://tr.wikipedia.org/wiki/A%C5%9Fk-%C4%B1_Memnu_(dizi,_2008)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "tv_episodes_tr",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3590",
+  "text": "Payitaht: Abdülhamid dizisi hangi yıl final yapmıştır?",
+  "answer": 2021,
+  "unit": "",
+  "kind": "year",
+  "category": "sanat",
+  "source": "https://tr.wikipedia.org/wiki/Payitaht_Abd%C3%BClhamid",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "tv_finale_tr"
+ },
+ {
+  "id": "q3591",
+  "text": "Yargı dizisi hangi yıl final yapmıştır?",
+  "answer": 2024,
+  "unit": "",
+  "kind": "year",
+  "category": "sanat",
+  "source": "https://tr.wikipedia.org/wiki/Yarg%C4%B1_(dizi)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "tv_finale_tr"
+ },
+ {
+  "id": "q3592",
+  "text": "Sıla dizisi toplam kaç bölüm sürmüştür?",
+  "answer": 79,
+  "unit": "bölüm",
+  "kind": "magnitude",
+  "category": "sanat",
+  "source": "https://tr.wikipedia.org/wiki/S%C4%B1la_(dizi)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "tv_episodes_tr",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3593",
+  "text": "Ihlamurlar Altında dizisi toplam kaç bölüm sürmüştür?",
+  "answer": 80,
+  "unit": "bölüm",
+  "kind": "magnitude",
+  "category": "sanat",
+  "source": "https://tr.wikipedia.org/wiki/Ihlamurlar_Alt%C4%B1nda",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "tv_episodes_tr",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3594",
+  "text": "Hayat Bilgisi dizisi toplam kaç bölüm sürmüştür?",
+  "answer": 137,
+  "unit": "bölüm",
+  "kind": "magnitude",
+  "category": "sanat",
+  "source": "https://tr.wikipedia.org/wiki/Hayat_Bilgisi",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "tv_episodes_tr",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3595",
+  "text": "Sen Çal Kapımı dizisi hangi yıl final yapmıştır?",
+  "answer": 2021,
+  "unit": "",
+  "kind": "year",
+  "category": "sanat",
+  "source": "https://tr.wikipedia.org/wiki/Sen_%C3%87al_Kap%C4%B1m%C4%B1",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "tv_finale_tr"
+ },
+ {
+  "id": "q3596",
+  "text": "Poyraz Karayel dizisi hangi yıl final yapmıştır?",
+  "answer": 2017,
+  "unit": "",
+  "kind": "year",
+  "category": "sanat",
+  "source": "https://tr.wikipedia.org/wiki/Poyraz_Karayel",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "tv_finale_tr"
+ },
+ {
+  "id": "q3597",
+  "text": "Ezel dizisi toplam kaç bölüm sürmüştür?",
+  "answer": 71,
+  "unit": "bölüm",
+  "kind": "magnitude",
+  "category": "sanat",
+  "source": "https://tr.wikipedia.org/wiki/Ezel_(dizi)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "tv_episodes_tr",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3598",
+  "text": "Ezel dizisi hangi yıl final yapmıştır?",
+  "answer": 2011,
+  "unit": "",
+  "kind": "year",
+  "category": "sanat",
+  "source": "https://tr.wikipedia.org/wiki/Ezel_(dizi)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "tv_finale_tr"
+ },
+ {
+  "id": "q3599",
+  "text": "Bez Bebek dizisi toplam kaç bölüm sürmüştür?",
+  "answer": 101,
+  "unit": "bölüm",
+  "kind": "magnitude",
+  "category": "sanat",
+  "source": "https://tr.wikipedia.org/wiki/Bez_Bebek_(dizi)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "tv_episodes_tr",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3600",
+  "text": "Tatlı Hayat dizisi toplam kaç bölüm sürmüştür?",
+  "answer": 104,
+  "unit": "bölüm",
+  "kind": "magnitude",
+  "category": "sanat",
+  "source": "https://tr.wikipedia.org/wiki/Tatl%C4%B1_Hayat_(dizi)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "tv_episodes_tr",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3601",
+  "text": "Yalı Çapkını dizisi hangi yıl final yapmıştır?",
+  "answer": 2025,
+  "unit": "",
+  "kind": "year",
+  "category": "sanat",
+  "source": "https://tr.wikipedia.org/wiki/Yal%C4%B1_%C3%87apk%C4%B1n%C4%B1",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "tv_finale_tr"
+ },
+ {
+  "id": "q3602",
+  "text": "Kurtlar Vadisi dizisi toplam kaç bölüm sürmüştür?",
+  "answer": 97,
+  "unit": "bölüm",
+  "kind": "magnitude",
+  "category": "sanat",
+  "source": "https://tr.wikipedia.org/wiki/Kurtlar_Vadisi_(dizi)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "tv_episodes_tr",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3603",
+  "text": "Hercai dizisi toplam kaç bölüm sürmüştür?",
+  "answer": 69,
+  "unit": "bölüm",
+  "kind": "magnitude",
+  "category": "sanat",
+  "source": "https://tr.wikipedia.org/wiki/Hercai",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "tv_episodes_tr",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3604",
+  "text": "Öyle Bir Geçer Zaman ki dizisi hangi yıl final yapmıştır?",
+  "answer": 2013,
+  "unit": "",
+  "kind": "year",
+  "category": "sanat",
+  "source": "https://tr.wikipedia.org/wiki/%C3%96yle_Bir_Ge%C3%A7er_Zaman_ki",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "tv_finale_tr"
+ },
+ {
+  "id": "q3605",
+  "text": "Bizimkiler dizisi toplam kaç bölüm sürmüştür?",
+  "answer": 460,
+  "unit": "bölüm",
+  "kind": "magnitude",
+  "category": "sanat",
+  "source": "https://tr.wikipedia.org/wiki/Bizimkiler_(dizi)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "tv_episodes_tr",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3606",
+  "text": "Aşk-ı Memnu dizisi hangi yıl final yapmıştır?",
+  "answer": 2010,
+  "unit": "",
+  "kind": "year",
+  "category": "sanat",
+  "source": "https://tr.wikipedia.org/wiki/A%C5%9Fk-%C4%B1_Memnu_(dizi,_2008)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "tv_finale_tr"
+ },
+ {
+  "id": "q3607",
+  "text": "Cennet Mahallesi dizisi toplam kaç bölüm sürmüştür?",
+  "answer": 119,
+  "unit": "bölüm",
+  "kind": "magnitude",
+  "category": "sanat",
+  "source": "https://tr.wikipedia.org/wiki/Cennet_Mahallesi",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "tv_episodes_tr",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3608",
+  "text": "Asmalı Konak dizisi toplam kaç bölüm sürmüştür?",
+  "answer": 54,
+  "unit": "bölüm",
+  "kind": "magnitude",
+  "category": "sanat",
+  "source": "https://tr.wikipedia.org/wiki/Asmal%C4%B1_Konak",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "tv_episodes_tr",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3609",
+  "text": "Karadayı dizisi toplam kaç bölüm sürmüştür?",
+  "answer": 115,
+  "unit": "bölüm",
+  "kind": "magnitude",
+  "category": "sanat",
+  "source": "https://tr.wikipedia.org/wiki/Karaday%C4%B1_(dizi)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "tv_episodes_tr",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3610",
+  "text": "Yalı Çapkını dizisi toplam kaç bölüm sürmüştür?",
+  "answer": 101,
+  "unit": "bölüm",
+  "kind": "magnitude",
+  "category": "sanat",
+  "source": "https://tr.wikipedia.org/wiki/Yal%C4%B1_%C3%87apk%C4%B1n%C4%B1",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "tv_episodes_tr",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3611",
+  "text": "Ekmek Teknesi dizisi toplam kaç bölüm sürmüştür?",
+  "answer": 106,
+  "unit": "bölüm",
+  "kind": "magnitude",
+  "category": "sanat",
+  "source": "https://tr.wikipedia.org/wiki/Ekmek_Teknesi",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "tv_episodes_tr",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3612",
+  "text": "Söz dizisi toplam kaç bölüm sürmüştür?",
+  "answer": 84,
+  "unit": "bölüm",
+  "kind": "magnitude",
+  "category": "sanat",
+  "source": "https://tr.wikipedia.org/wiki/S%C3%B6z_(dizi)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "tv_episodes_tr",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3613",
+  "text": "Kiralık Aşk dizisi toplam kaç bölüm sürmüştür?",
+  "answer": 69,
+  "unit": "bölüm",
+  "kind": "magnitude",
+  "category": "sanat",
+  "source": "https://tr.wikipedia.org/wiki/Kiral%C4%B1k_A%C5%9Fk",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "tv_episodes_tr",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3614",
+  "text": "Dudaktan Kalbe dizisi toplam kaç bölüm sürmüştür?",
+  "answer": 75,
+  "unit": "bölüm",
+  "kind": "magnitude",
+  "category": "sanat",
+  "source": "https://tr.wikipedia.org/wiki/Dudaktan_Kalbe_(dizi,_2007)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "tv_episodes_tr",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3615",
+  "text": "Payitaht: Abdülhamid dizisi toplam kaç bölüm sürmüştür?",
+  "answer": 154,
+  "unit": "bölüm",
+  "kind": "magnitude",
+  "category": "sanat",
+  "source": "https://tr.wikipedia.org/wiki/Payitaht_Abd%C3%BClhamid",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "tv_episodes_tr",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3616",
+  "text": "Kuzey Güney dizisi toplam kaç bölüm sürmüştür?",
+  "answer": 80,
+  "unit": "bölüm",
+  "kind": "magnitude",
+  "category": "sanat",
+  "source": "https://tr.wikipedia.org/wiki/Kuzey_G%C3%BCney",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "tv_episodes_tr",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3617",
+  "text": "Kardeşlerim dizisi hangi yıl final yapmıştır?",
+  "answer": 2024,
+  "unit": "",
+  "kind": "year",
+  "category": "sanat",
+  "source": "https://tr.wikipedia.org/wiki/Karde%C5%9Flerim",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "tv_finale_tr"
+ },
+ {
+  "id": "q3618",
+  "text": "Sihirli Annem dizisi toplam kaç bölüm sürmüştür?",
+  "answer": 240,
+  "unit": "bölüm",
+  "kind": "magnitude",
+  "category": "sanat",
+  "source": "https://tr.wikipedia.org/wiki/Sihirli_Annem",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "tv_episodes_tr",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3619",
+  "text": "İçerde dizisi toplam kaç bölüm sürmüştür?",
+  "answer": 39,
+  "unit": "bölüm",
+  "kind": "magnitude",
+  "category": "sanat",
+  "source": "https://tr.wikipedia.org/wiki/%C4%B0%C3%A7erde",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "tv_episodes_tr",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3620",
+  "text": "Poyraz Karayel dizisi toplam kaç bölüm sürmüştür?",
+  "answer": 82,
+  "unit": "bölüm",
+  "kind": "magnitude",
+  "category": "sanat",
+  "source": "https://tr.wikipedia.org/wiki/Poyraz_Karayel",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "tv_episodes_tr",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3621",
+  "text": "Bir Zamanlar Çukurova dizisi hangi yıl final yapmıştır?",
+  "answer": 2022,
+  "unit": "",
+  "kind": "year",
+  "category": "sanat",
+  "source": "https://tr.wikipedia.org/wiki/Bir_Zamanlar_%C3%87ukurova",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "tv_finale_tr"
+ },
+ {
+  "id": "q3622",
+  "text": "Ekmek Teknesi dizisi hangi yıl final yapmıştır?",
+  "answer": 2005,
+  "unit": "",
+  "kind": "year",
+  "category": "sanat",
+  "source": "https://tr.wikipedia.org/wiki/Ekmek_Teknesi",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "tv_finale_tr"
+ },
+ {
+  "id": "q3623",
+  "text": "Kiralık Aşk dizisi hangi yıl final yapmıştır?",
+  "answer": 2017,
+  "unit": "",
+  "kind": "year",
+  "category": "sanat",
+  "source": "https://tr.wikipedia.org/wiki/Kiral%C4%B1k_A%C5%9Fk",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "tv_finale_tr"
+ },
+ {
+  "id": "q3624",
+  "text": "Kara Sevda dizisi toplam kaç bölüm sürmüştür?",
+  "answer": 74,
+  "unit": "bölüm",
+  "kind": "magnitude",
+  "category": "sanat",
+  "source": "https://tr.wikipedia.org/wiki/Kara_Sevda_(dizi)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "tv_episodes_tr",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3625",
+  "text": "İçerde dizisi hangi yıl final yapmıştır?",
+  "answer": 2017,
+  "unit": "",
+  "kind": "year",
+  "category": "sanat",
+  "source": "https://tr.wikipedia.org/wiki/%C4%B0%C3%A7erde",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "tv_finale_tr"
+ },
+ {
+  "id": "q3626",
+  "text": "Diriliş: Ertuğrul dizisi hangi yıl final yapmıştır?",
+  "answer": 2019,
+  "unit": "",
+  "kind": "year",
+  "category": "sanat",
+  "source": "https://tr.wikipedia.org/wiki/Dirili%C5%9F_Ertu%C4%9Frul",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "tv_finale_tr"
+ },
+ {
+  "id": "q3627",
+  "text": "Akasya Durağı dizisi toplam kaç bölüm sürmüştür?",
+  "answer": 174,
+  "unit": "bölüm",
+  "kind": "magnitude",
+  "category": "sanat",
+  "source": "https://tr.wikipedia.org/wiki/Akasya_Dura%C4%9F%C4%B1",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "tv_episodes_tr",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3628",
+  "text": "Mucize Doktor dizisi toplam kaç bölüm sürmüştür?",
+  "answer": 64,
+  "unit": "bölüm",
+  "kind": "magnitude",
+  "category": "sanat",
+  "source": "https://tr.wikipedia.org/wiki/Mucize_Doktor",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "tv_episodes_tr",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3629",
+  "text": "Yaprak Dökümü dizisi hangi yıl final yapmıştır?",
+  "answer": 2010,
+  "unit": "",
+  "kind": "year",
+  "category": "sanat",
+  "source": "https://tr.wikipedia.org/wiki/Yaprak_D%C3%B6k%C3%BCm%C3%BC_(dizi,_2006)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "tv_finale_tr"
+ },
+ {
+  "id": "q3630",
+  "text": "Masumlar Apartmanı dizisi toplam kaç bölüm sürmüştür?",
+  "answer": 71,
+  "unit": "bölüm",
+  "kind": "magnitude",
+  "category": "sanat",
+  "source": "https://tr.wikipedia.org/wiki/Masumlar_Apartman%C4%B1",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "tv_episodes_tr",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3631",
+  "text": "Seksenler dizisi toplam kaç bölüm sürmüştür?",
+  "answer": 655,
+  "unit": "bölüm",
+  "kind": "magnitude",
+  "category": "sanat",
+  "source": "https://tr.wikipedia.org/wiki/Seksenler",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "tv_episodes_tr",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3632",
+  "text": "Kurtlar Vadisi Pusu dizisi toplam kaç bölüm sürmüştür?",
+  "answer": 300,
+  "unit": "bölüm",
+  "kind": "magnitude",
+  "category": "sanat",
+  "source": "https://tr.wikipedia.org/wiki/Kurtlar_Vadisi_Pusu",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "tv_episodes_tr",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3633",
+  "text": "Medcezir dizisi hangi yıl final yapmıştır?",
+  "answer": 2015,
+  "unit": "",
+  "kind": "year",
+  "category": "sanat",
+  "source": "https://tr.wikipedia.org/wiki/Medcezir_(dizi)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "tv_finale_tr"
+ },
+ {
+  "id": "q3634",
+  "text": "Muhteşem Yüzyıl dizisi hangi yıl final yapmıştır?",
+  "answer": 2014,
+  "unit": "",
+  "kind": "year",
+  "category": "sanat",
+  "source": "https://tr.wikipedia.org/wiki/Muhte%C5%9Fem_Y%C3%BCzy%C4%B1l",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "tv_finale_tr"
+ },
+ {
+  "id": "q3635",
+  "text": "Erkenci Kuş dizisi hangi yıl final yapmıştır?",
+  "answer": 2019,
+  "unit": "",
+  "kind": "year",
+  "category": "sanat",
+  "source": "https://tr.wikipedia.org/wiki/Erkenci_Ku%C5%9F",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "tv_finale_tr"
+ },
+ {
+  "id": "q3636",
+  "text": "Avrupa Yakası dizisi hangi yıl final yapmıştır?",
+  "answer": 2009,
+  "unit": "",
+  "kind": "year",
+  "category": "sanat",
+  "source": "https://tr.wikipedia.org/wiki/Avrupa_Yakas%C4%B1_(dizi)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "tv_finale_tr"
+ },
+ {
+  "id": "q3637",
+  "text": "Kurtlar Vadisi dizisi hangi yıl final yapmıştır?",
+  "answer": 2005,
+  "unit": "",
+  "kind": "year",
+  "category": "sanat",
+  "source": "https://tr.wikipedia.org/wiki/Kurtlar_Vadisi_(dizi)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "tv_finale_tr"
+ },
+ {
+  "id": "q3638",
+  "text": "Erkenci Kuş dizisi toplam kaç bölüm sürmüştür?",
+  "answer": 51,
+  "unit": "bölüm",
+  "kind": "magnitude",
+  "category": "sanat",
+  "source": "https://tr.wikipedia.org/wiki/Erkenci_Ku%C5%9F",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "tv_episodes_tr",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3639",
+  "text": "Adını Feriha Koydum dizisi toplam kaç bölüm sürmüştür?",
+  "answer": 67,
+  "unit": "bölüm",
+  "kind": "magnitude",
+  "category": "sanat",
+  "source": "https://tr.wikipedia.org/wiki/Ad%C4%B1n%C4%B1_Feriha_Koydum",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "tv_episodes_tr",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3640",
+  "text": "Süper Baba dizisi toplam kaç bölüm sürmüştür?",
+  "answer": 137,
+  "unit": "bölüm",
+  "kind": "magnitude",
+  "category": "sanat",
+  "source": "https://tr.wikipedia.org/wiki/S%C3%BCper_Baba_(dizi)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "tv_episodes_tr",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3641",
+  "text": "Gümüş dizisi toplam kaç bölüm sürmüştür?",
+  "answer": 100,
+  "unit": "bölüm",
+  "kind": "magnitude",
+  "category": "sanat",
+  "source": "https://tr.wikipedia.org/wiki/G%C3%BCm%C3%BC%C5%9F_(dizi)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "tv_episodes_tr",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3642",
+  "text": "Kırgın Çiçekler dizisi hangi yıl final yapmıştır?",
+  "answer": 2018,
+  "unit": "",
+  "kind": "year",
+  "category": "sanat",
+  "source": "https://tr.wikipedia.org/wiki/K%C4%B1rg%C4%B1n_%C3%87i%C3%A7ekler",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "tv_finale_tr"
+ },
+ {
+  "id": "q3643",
+  "text": "Muhteşem Yüzyıl dizisi toplam kaç bölüm sürmüştür?",
+  "answer": 139,
+  "unit": "bölüm",
+  "kind": "magnitude",
+  "category": "sanat",
+  "source": "https://tr.wikipedia.org/wiki/Muhte%C5%9Fem_Y%C3%BCzy%C4%B1l",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "tv_episodes_tr",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3644",
+  "text": "Hayat Bilgisi dizisi hangi yıl final yapmıştır?",
+  "answer": 2006,
+  "unit": "",
+  "kind": "year",
+  "category": "sanat",
+  "source": "https://tr.wikipedia.org/wiki/Hayat_Bilgisi",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "tv_finale_tr"
+ },
+ {
+  "id": "q3645",
+  "text": "Adını Feriha Koydum dizisi hangi yıl final yapmıştır?",
+  "answer": 2012,
+  "unit": "",
+  "kind": "year",
+  "category": "sanat",
+  "source": "https://tr.wikipedia.org/wiki/Ad%C4%B1n%C4%B1_Feriha_Koydum",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "tv_finale_tr"
+ },
+ {
+  "id": "q3646",
+  "text": "Süper Baba dizisi hangi yıl final yapmıştır?",
+  "answer": 1997,
+  "unit": "",
+  "kind": "year",
+  "category": "sanat",
+  "source": "https://tr.wikipedia.org/wiki/S%C3%BCper_Baba_(dizi)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "tv_finale_tr"
+ },
+ {
+  "id": "q3647",
+  "text": "Diriliş: Ertuğrul dizisi toplam kaç bölüm sürmüştür?",
+  "answer": 150,
+  "unit": "bölüm",
+  "kind": "magnitude",
+  "category": "sanat",
+  "source": "https://tr.wikipedia.org/wiki/Dirili%C5%9F_Ertu%C4%9Frul",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "tv_episodes_tr",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3648",
+  "text": "Kara Sevda dizisi hangi yıl final yapmıştır?",
+  "answer": 2017,
+  "unit": "",
+  "kind": "year",
+  "category": "sanat",
+  "source": "https://tr.wikipedia.org/wiki/Kara_Sevda_(dizi)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "tv_finale_tr"
+ },
+ {
+  "id": "q3649",
+  "text": "Medcezir dizisi toplam kaç bölüm sürmüştür?",
+  "answer": 77,
+  "unit": "bölüm",
+  "kind": "magnitude",
+  "category": "sanat",
+  "source": "https://tr.wikipedia.org/wiki/Medcezir_(dizi)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "tv_episodes_tr",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3650",
+  "text": "Söz dizisi hangi yıl final yapmıştır?",
+  "answer": 2019,
+  "unit": "",
+  "kind": "year",
+  "category": "sanat",
+  "source": "https://tr.wikipedia.org/wiki/S%C3%B6z_(dizi)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "tv_finale_tr"
+ },
+ {
+  "id": "q3651",
+  "text": "Öyle Bir Geçer Zaman ki dizisi toplam kaç bölüm sürmüştür?",
+  "answer": 120,
+  "unit": "bölüm",
+  "kind": "magnitude",
+  "category": "sanat",
+  "source": "https://tr.wikipedia.org/wiki/%C3%96yle_Bir_Ge%C3%A7er_Zaman_ki",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "tv_episodes_tr",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3652",
+  "text": "Arka Sokaklar dizisi toplam kaç bölüm sürmüştür?",
+  "answer": 751,
+  "unit": "bölüm",
+  "kind": "magnitude",
+  "category": "sanat",
+  "source": "https://tr.wikipedia.org/wiki/Arka_Sokaklar_(dizi)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "tv_episodes_tr",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3653",
+  "text": "Bez Bebek dizisi hangi yıl final yapmıştır?",
+  "answer": 2010,
+  "unit": "",
+  "kind": "year",
+  "category": "sanat",
+  "source": "https://tr.wikipedia.org/wiki/Bez_Bebek_(dizi)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "tv_finale_tr"
+ },
+ {
+  "id": "q3654",
+  "text": "Bizimkiler dizisi hangi yıl final yapmıştır?",
+  "answer": 2002,
+  "unit": "",
+  "kind": "year",
+  "category": "sanat",
+  "source": "https://tr.wikipedia.org/wiki/Bizimkiler_(dizi)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "tv_finale_tr"
+ },
+ {
+  "id": "q3655",
+  "text": "Kırgın Çiçekler dizisi toplam kaç bölüm sürmüştür?",
+  "answer": 113,
+  "unit": "bölüm",
+  "kind": "magnitude",
+  "category": "sanat",
+  "source": "https://tr.wikipedia.org/wiki/K%C4%B1rg%C4%B1n_%C3%87i%C3%A7ekler",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "tv_episodes_tr",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3656",
+  "text": "Çukur dizisi hangi yıl final yapmıştır?",
+  "answer": 2021,
+  "unit": "",
+  "kind": "year",
+  "category": "sanat",
+  "source": "https://tr.wikipedia.org/wiki/%C3%87ukur_(dizi)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "tv_finale_tr"
+ },
+ {
+  "id": "q3657",
+  "text": "Leyla ile Mecnun dizisi toplam kaç bölüm sürmüştür?",
+  "answer": 144,
+  "unit": "bölüm",
+  "kind": "magnitude",
+  "category": "sanat",
+  "source": "https://tr.wikipedia.org/wiki/Leyla_ile_Mecnun_(dizi)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "tv_episodes_tr",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3658",
+  "text": "Yargı dizisi toplam kaç bölüm sürmüştür?",
+  "answer": 95,
+  "unit": "bölüm",
+  "kind": "magnitude",
+  "category": "sanat",
+  "source": "https://tr.wikipedia.org/wiki/Yarg%C4%B1_(dizi)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "tv_episodes_tr",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3659",
+  "text": "Kardeşlerim dizisi toplam kaç bölüm sürmüştür?",
+  "answer": 132,
+  "unit": "bölüm",
+  "kind": "magnitude",
+  "category": "sanat",
+  "source": "https://tr.wikipedia.org/wiki/Karde%C5%9Flerim",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "tv_episodes_tr",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3660",
+  "text": "Sen Çal Kapımı dizisi toplam kaç bölüm sürmüştür?",
+  "answer": 52,
+  "unit": "bölüm",
+  "kind": "magnitude",
+  "category": "sanat",
+  "source": "https://tr.wikipedia.org/wiki/Sen_%C3%87al_Kap%C4%B1m%C4%B1",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "tv_episodes_tr",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3661",
+  "text": "Bir Zamanlar Çukurova dizisi toplam kaç bölüm sürmüştür?",
+  "answer": 141,
+  "unit": "bölüm",
+  "kind": "magnitude",
+  "category": "sanat",
+  "source": "https://tr.wikipedia.org/wiki/Bir_Zamanlar_%C3%87ukurova",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "tv_episodes_tr",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3662",
+  "text": "Bir İstanbul Masalı dizisi toplam kaç bölüm sürmüştür?",
+  "answer": 71,
+  "unit": "bölüm",
+  "kind": "magnitude",
+  "category": "sanat",
+  "source": "https://tr.wikipedia.org/wiki/Bir_%C4%B0stanbul_Masal%C4%B1",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "tv_episodes_tr",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3663",
+  "text": "Yaprak Dökümü dizisi toplam kaç bölüm sürmüştür?",
+  "answer": 174,
+  "unit": "bölüm",
+  "kind": "magnitude",
+  "category": "sanat",
+  "source": "https://tr.wikipedia.org/wiki/Yaprak_D%C3%B6k%C3%BCm%C3%BC_(dizi,_2006)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "tv_episodes_tr",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3664",
+  "text": "Masumlar Apartmanı dizisi hangi yıl final yapmıştır?",
+  "answer": 2022,
+  "unit": "",
+  "kind": "year",
+  "category": "sanat",
+  "source": "https://tr.wikipedia.org/wiki/Masumlar_Apartman%C4%B1",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "tv_finale_tr"
+ },
+ {
+  "id": "q3665",
+  "text": "Gümüş dizisi hangi yıl final yapmıştır?",
+  "answer": 2007,
+  "unit": "",
+  "kind": "year",
+  "category": "sanat",
+  "source": "https://tr.wikipedia.org/wiki/G%C3%BCm%C3%BC%C5%9F_(dizi)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "tv_finale_tr"
+ },
+ {
+  "id": "q3666",
+  "text": "Hercai dizisi hangi yıl final yapmıştır?",
+  "answer": 2021,
+  "unit": "",
+  "kind": "year",
+  "category": "sanat",
+  "source": "https://tr.wikipedia.org/wiki/Hercai",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "tv_finale_tr"
+ },
+ {
+  "id": "q3667",
+  "text": "Mucize Doktor dizisi hangi yıl final yapmıştır?",
+  "answer": 2021,
+  "unit": "",
+  "kind": "year",
+  "category": "sanat",
+  "source": "https://tr.wikipedia.org/wiki/Mucize_Doktor",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "tv_finale_tr"
+ },
+ {
+  "id": "q3668",
+  "text": "Kuzey Güney dizisi hangi yıl final yapmıştır?",
+  "answer": 2013,
+  "unit": "",
+  "kind": "year",
+  "category": "sanat",
+  "source": "https://tr.wikipedia.org/wiki/Kuzey_G%C3%BCney",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "tv_finale_tr"
+ },
+ {
+  "id": "q3669",
+  "text": "Karadayı dizisi hangi yıl final yapmıştır?",
+  "answer": 2015,
+  "unit": "",
+  "kind": "year",
+  "category": "sanat",
+  "source": "https://tr.wikipedia.org/wiki/Karaday%C4%B1_(dizi)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "tv_finale_tr"
+ },
+ {
+  "id": "q3670",
+  "text": "Avrupa Yakası dizisi toplam kaç bölüm sürmüştür?",
+  "answer": 190,
+  "unit": "bölüm",
+  "kind": "magnitude",
+  "category": "sanat",
+  "source": "https://tr.wikipedia.org/wiki/Avrupa_Yakas%C4%B1_(dizi)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "tv_episodes_tr",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3671",
+  "text": "Çukur dizisi toplam kaç bölüm sürmüştür?",
+  "answer": 131,
+  "unit": "bölüm",
+  "kind": "magnitude",
+  "category": "sanat",
+  "source": "https://tr.wikipedia.org/wiki/%C3%87ukur_(dizi)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "tv_episodes_tr",
+  "scale": {
+   "factor": 3
+  }
  }
 ]

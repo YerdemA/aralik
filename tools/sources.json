@@ -217,7 +217,8 @@
     "literature_works", "music_works", "film_works",
     "brands_world", "brands_tr", "sports_curated",
     "architecture_tr", "inventions_everyday",
-    "body_curated", "food_curated", "transport_curated", "space_curated"
+    "body_curated", "food_curated", "transport_curated", "space_curated",
+    "tv_finale_tr", "tv_episodes_tr"
    ]
   },
   {

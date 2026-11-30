@@ -1106,3 +1106,91 @@
 2|2.5|milyon ışık yılı|en:Andromeda Galaxy|million light-years|Andromeda Galaksisi bize kaç milyon ışık yılı uzaklıktadır?
 1|88|takımyıldız|en:Constellation|88|Gökyüzü resmî olarak kaç takımyıldıza bölünmüştür?
 2|6.5|m|en:James Webb Space Telescope|mirror|James Webb Uzay Teleskobu'nun ana aynasının çapı kaç metredir?
+
+# --- 2026-11-30, kolay soru partisi: Türk dizileri (final yılı, toplam bölüm) ---
+# tv_finale_tr|sanat
+1|2010||tr:Yaprak Dökümü (dizi, 2006)|final|Yaprak Dökümü dizisi hangi yıl final yapmıştır?
+1|2010||tr:Aşk-ı Memnu (dizi, 2008)|final|Aşk-ı Memnu dizisi hangi yıl final yapmıştır?
+1|2011||tr:Ezel (dizi)|final|Ezel dizisi hangi yıl final yapmıştır?
+1|2014||tr:Muhteşem Yüzyıl|final|Muhteşem Yüzyıl dizisi hangi yıl final yapmıştır?
+1|2005||tr:Kurtlar Vadisi (dizi)|final|Kurtlar Vadisi dizisi hangi yıl final yapmıştır?
+1|2021||tr:Çukur (dizi)|final|Çukur dizisi hangi yıl final yapmıştır?
+1|2021||tr:Sen Çal Kapımı|oluşan dizi|Sen Çal Kapımı dizisi hangi yıl final yapmıştır?
+1|2024||tr:Yargı (dizi)|final|Yargı dizisi hangi yıl final yapmıştır?
+1|2025||tr:Yalı Çapkını|final|Yalı Çapkını dizisi hangi yıl final yapmıştır?
+1|2017||tr:Kara Sevda (dizi)|final|Kara Sevda dizisi hangi yıl final yapmıştır?
+1|2009||tr:Avrupa Yakası (dizi)|final|Avrupa Yakası dizisi hangi yıl final yapmıştır?
+1|2002||tr:Bizimkiler (dizi)|kesintisiz|Bizimkiler dizisi hangi yıl final yapmıştır?
+1|1997||tr:Süper Baba (dizi)|sona erdi|Süper Baba dizisi hangi yıl final yapmıştır?
+1|2015||tr:Medcezir (dizi)|final|Medcezir dizisi hangi yıl final yapmıştır?
+1|2017||tr:İçerde|final|İçerde dizisi hangi yıl final yapmıştır?
+1|2019||tr:Söz (dizi)|final|Söz dizisi hangi yıl final yapmıştır?
+1|2022||tr:Masumlar Apartmanı|final|Masumlar Apartmanı dizisi hangi yıl final yapmıştır?
+1|2019||tr:Erkenci Kuş|final|Erkenci Kuş dizisi hangi yıl final yapmıştır?
+1|2021||tr:Hercai|oluşan dizi|Hercai dizisi hangi yıl final yapmıştır?
+1|2007||tr:Gümüş (dizi)|veda|Gümüş dizisi hangi yıl final yapmıştır?
+1|2005||tr:Ekmek Teknesi|veda|Ekmek Teknesi dizisi hangi yıl final yapmıştır?
+1|2021||tr:Payitaht Abdülhamid|final|Payitaht: Abdülhamid dizisi hangi yıl final yapmıştır?
+1|2013||tr:Kuzey Güney|final|Kuzey Güney dizisi hangi yıl final yapmıştır?
+1|2012||tr:Adını Feriha Koydum|sona erdi|Adını Feriha Koydum dizisi hangi yıl final yapmıştır?
+1|2017||tr:Kiralık Aşk|final|Kiralık Aşk dizisi hangi yıl final yapmıştır?
+1|2010||tr:Bez Bebek (dizi)|final|Bez Bebek dizisi hangi yıl final yapmıştır?
+1|2013||tr:Öyle Bir Geçer Zaman ki|final|Öyle Bir Geçer Zaman ki dizisi hangi yıl final yapmıştır?
+1|2015||tr:Karadayı (dizi)|final|Karadayı dizisi hangi yıl final yapmıştır?
+1|2017||tr:Poyraz Karayel|final|Poyraz Karayel dizisi hangi yıl final yapmıştır?
+1|2021||tr:Mucize Doktor|64. bölüm|Mucize Doktor dizisi hangi yıl final yapmıştır?
+1|2024||tr:Kardeşlerim|final|Kardeşlerim dizisi hangi yıl final yapmıştır?
+1|2018||tr:Kırgın Çiçekler|final|Kırgın Çiçekler dizisi hangi yıl final yapmıştır?
+1|2006||tr:Hayat Bilgisi|137|Hayat Bilgisi dizisi hangi yıl final yapmıştır?
+1|2019||tr:Diriliş Ertuğrul|150|Diriliş: Ertuğrul dizisi hangi yıl final yapmıştır?
+1|2022||tr:Bir Zamanlar Çukurova|final|Bir Zamanlar Çukurova dizisi hangi yıl final yapmıştır?
+
+# tv_episodes_tr|sanat
+2|174|bölüm|tr:Yaprak Dökümü (dizi, 2006)|final|Yaprak Dökümü dizisi toplam kaç bölüm sürmüştür?
+2|79|bölüm|tr:Aşk-ı Memnu (dizi, 2008)|final|Aşk-ı Memnu dizisi toplam kaç bölüm sürmüştür?
+2|71|bölüm|tr:Ezel (dizi)|final|Ezel dizisi toplam kaç bölüm sürmüştür?
+2|139|bölüm|tr:Muhteşem Yüzyıl|final|Muhteşem Yüzyıl dizisi toplam kaç bölüm sürmüştür?
+2|97|bölüm|tr:Kurtlar Vadisi (dizi)|final|Kurtlar Vadisi dizisi toplam kaç bölüm sürmüştür?
+2|300|bölüm|tr:Kurtlar Vadisi Pusu|10 sezondan|Kurtlar Vadisi Pusu dizisi toplam kaç bölüm sürmüştür?
+2|131|bölüm|tr:Çukur (dizi)|final|Çukur dizisi toplam kaç bölüm sürmüştür?
+2|52|bölüm|tr:Sen Çal Kapımı|oluşan dizi|Sen Çal Kapımı dizisi toplam kaç bölüm sürmüştür?
+2|95|bölüm|tr:Yargı (dizi)|final|Yargı dizisi toplam kaç bölüm sürmüştür?
+2|101|bölüm|tr:Yalı Çapkını|final|Yalı Çapkını dizisi toplam kaç bölüm sürmüştür?
+2|74|bölüm|tr:Kara Sevda (dizi)|final|Kara Sevda dizisi toplam kaç bölüm sürmüştür?
+2|190|bölüm|tr:Avrupa Yakası (dizi)|final|Avrupa Yakası dizisi toplam kaç bölüm sürmüştür?
+2|144|bölüm|tr:Leyla ile Mecnun (dizi)|7 sezondan|Leyla ile Mecnun dizisi toplam kaç bölüm sürmüştür?
+2|460|bölüm|tr:Bizimkiler (dizi)|15 sezondan|Bizimkiler dizisi toplam kaç bölüm sürmüştür?
+2|137|bölüm|tr:Süper Baba (dizi)|sona erdi|Süper Baba dizisi toplam kaç bölüm sürmüştür?
+2|77|bölüm|tr:Medcezir (dizi)|final|Medcezir dizisi toplam kaç bölüm sürmüştür?
+2|39|bölüm|tr:İçerde|final|İçerde dizisi toplam kaç bölüm sürmüştür?
+2|84|bölüm|tr:Söz (dizi)|final|Söz dizisi toplam kaç bölüm sürmüştür?
+2|71|bölüm|tr:Masumlar Apartmanı|final|Masumlar Apartmanı dizisi toplam kaç bölüm sürmüştür?
+2|51|bölüm|tr:Erkenci Kuş|6 ağustos|Erkenci Kuş dizisi toplam kaç bölüm sürmüştür?
+2|69|bölüm|tr:Hercai|oluşan dizi|Hercai dizisi toplam kaç bölüm sürmüştür?
+2|80|bölüm|tr:Ihlamurlar Altında|final|Ihlamurlar Altında dizisi toplam kaç bölüm sürmüştür?
+2|100|bölüm|tr:Gümüş (dizi)|veda|Gümüş dizisi toplam kaç bölüm sürmüştür?
+2|54|bölüm|tr:Asmalı Konak|sona erdi|Asmalı Konak dizisi toplam kaç bölüm sürmüştür?
+2|106|bölüm|tr:Ekmek Teknesi|veda|Ekmek Teknesi dizisi toplam kaç bölüm sürmüştür?
+2|240|bölüm|tr:Sihirli Annem|final|Sihirli Annem dizisi toplam kaç bölüm sürmüştür?
+2|119|bölüm|tr:Cennet Mahallesi|veda|Cennet Mahallesi dizisi toplam kaç bölüm sürmüştür?
+2|655|bölüm|tr:Seksenler|10 sezondan|Seksenler dizisi toplam kaç bölüm sürmüştür?
+2|154|bölüm|tr:Payitaht Abdülhamid|final|Payitaht: Abdülhamid dizisi toplam kaç bölüm sürmüştür?
+2|80|bölüm|tr:Kuzey Güney|final|Kuzey Güney dizisi toplam kaç bölüm sürmüştür?
+2|67|bölüm|tr:Adını Feriha Koydum|sona erdi|Adını Feriha Koydum dizisi toplam kaç bölüm sürmüştür?
+2|69|bölüm|tr:Kiralık Aşk|final|Kiralık Aşk dizisi toplam kaç bölüm sürmüştür?
+2|174|bölüm|tr:Akasya Durağı|final|Akasya Durağı dizisi toplam kaç bölüm sürmüştür?
+2|101|bölüm|tr:Bez Bebek (dizi)|final|Bez Bebek dizisi toplam kaç bölüm sürmüştür?
+2|120|bölüm|tr:Öyle Bir Geçer Zaman ki|final|Öyle Bir Geçer Zaman ki dizisi toplam kaç bölüm sürmüştür?
+2|115|bölüm|tr:Karadayı (dizi)|final|Karadayı dizisi toplam kaç bölüm sürmüştür?
+2|82|bölüm|tr:Poyraz Karayel|final|Poyraz Karayel dizisi toplam kaç bölüm sürmüştür?
+2|64|bölüm|tr:Mucize Doktor|final|Mucize Doktor dizisi toplam kaç bölüm sürmüştür?
+2|132|bölüm|tr:Kardeşlerim|final|Kardeşlerim dizisi toplam kaç bölüm sürmüştür?
+2|113|bölüm|tr:Kırgın Çiçekler|final|Kırgın Çiçekler dizisi toplam kaç bölüm sürmüştür?
+2|104|bölüm|tr:Tatlı Hayat (dizi)|sona erdi|Tatlı Hayat dizisi toplam kaç bölüm sürmüştür?
+2|71|bölüm|tr:Bir İstanbul Masalı|sona erdi|Bir İstanbul Masalı dizisi toplam kaç bölüm sürmüştür?
+2|137|bölüm|tr:Hayat Bilgisi|2006|Hayat Bilgisi dizisi toplam kaç bölüm sürmüştür?
+2|150|bölüm|tr:Diriliş Ertuğrul|2019|Diriliş: Ertuğrul dizisi toplam kaç bölüm sürmüştür?
+2|141|bölüm|tr:Bir Zamanlar Çukurova|final|Bir Zamanlar Çukurova dizisi toplam kaç bölüm sürmüştür?
+2|75|bölüm|tr:Dudaktan Kalbe (dizi, 2007)|final|Dudaktan Kalbe dizisi toplam kaç bölüm sürmüştür?
+2|79|bölüm|tr:Sıla (dizi)|final|Sıla dizisi toplam kaç bölüm sürmüştür?
+2|751|bölüm|tr:Arka Sokaklar (dizi)|bittiğini|Arka Sokaklar dizisi toplam kaç bölüm sürmüştür?
