@@ -18,6 +18,7 @@ export async function openRoom(
   rooms = env.DUEL_ROOMS,
   mode = 'bank',
   ranked = false,
+  bot = null,
 ) {
   for (let attempt = 0; attempt < 5; attempt++) {
     const code = newRoomCode(random);
@@ -25,9 +26,12 @@ export async function openRoom(
     // A random opponent's room: its first round may count for the
     // monthly table (ranked.js).
     if (ranked) query += '&ranked=1';
+    // A bot (bot.js) takes seat 0 at once: {id, nickname, look, persona}.
     const response = await roomStub(env, code, rooms).fetch(
       `https://room/create?${query}`,
-      { method: 'POST' },
+      bot
+        ? { method: 'POST', body: JSON.stringify(bot) }
+        : { method: 'POST' },
     );
     if (response.status === 201) return code;
   }

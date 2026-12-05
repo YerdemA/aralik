@@ -84,3 +84,14 @@ CREATE TABLE IF NOT EXISTS duel_ratings (
 CREATE INDEX IF NOT EXISTS duel_ratings_rank
   ON duel_ratings (month, mode, rating DESC, updated_at, player_id);
 CREATE INDEX IF NOT EXISTS duel_ratings_player ON duel_ratings (player_id);
+
+-- Duel bots (src/bot.js): an opponent for a player who waits alone. Each
+-- also has a players row (unique name, monthly table).
+CREATE TABLE IF NOT EXISTS bots (
+  id TEXT PRIMARY KEY,           -- also its players.id
+  nickname TEXT NOT NULL,
+  look TEXT NOT NULL,            -- mascot code
+  persona TEXT NOT NULL,         -- JSON: hit rate, reactions, rematches
+  busy_until INTEGER NOT NULL,   -- ms; in a room until then (0: free)
+  created_at INTEGER NOT NULL
+);

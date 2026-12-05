@@ -502,7 +502,10 @@ async function dropCachedBoard(day) {
  */
 async function topOfBoard(env, day, viewerId) {
   const db = env.DB;
-  const total = await db.prepare('SELECT COUNT(*) AS n FROM players').first();
+  // Duel bots (bot.js) have players rows but never play the daily set.
+  const total = await db
+    .prepare('SELECT COUNT(*) AS n FROM players WHERE id NOT IN (SELECT id FROM bots)')
+    .first();
   const limit =
     total.n >= setting(env, 'FULL_BOARD_AT')
       ? setting(env, 'FULL_BOARD')

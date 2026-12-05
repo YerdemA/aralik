@@ -8,8 +8,13 @@
 // costs nothing; each socket remembers its player and when it came.
 // A searcher whose connection went silent (no network; liveness.js) is
 // passed over and closed instead of being matched with someone.
+//
+// Someone who waits alone gets a bot (bot.js) now and then: after
+// BOT_AFTER_MS the alarm rolls once a second (botChance), and a roll that
+// comes up opens a room with a bot in it and sends the usual 'matched'.
 
 import { DurableObject } from 'cloudflare:workers';
+import * as bots from './bot.js';
 import { playerFrom } from './duel.js';
 import { isStale, PING, PONG, pings } from './liveness.js';
 import { openRoom } from './rooms.js';
@@ -21,6 +26,17 @@ export function duelMode(params) {
 
 /** Waiting longer than this closes the socket (the app may search again). */
 export const SEARCH_TIMEOUT_MS = 2 * 60_000;
+
+/** Bots roll this often once a player has waited BOT_AFTER_MS. */
+export const BOT_ROLL_MS = 1_000;
+
+/** When a searcher who came at [since] is next looked at, after [now]. */
+export function nextLook(since, now) {
+  const timeout = since + SEARCH_TIMEOUT_MS;
+  const firstRoll = since + bots.BOT_AFTER_MS + BOT_ROLL_MS;
+  const roll = now < firstRoll ? firstRoll : now + BOT_ROLL_MS;
+  return Math.min(timeout, roll);
+}
 
 export class DuelLobby extends DurableObject {
   constructor(ctx, env) {
@@ -82,9 +98,44 @@ export class DuelLobby extends DurableObject {
       this.drop(socket, 'matched');
       return;
     }
-    socket.serializeAttachment({ since: now, hb });
+    socket.serializeAttachment({ since: now, hb, mode });
     socket.send(JSON.stringify({ t: 'searching' }));
-    await this.ctx.storage.setAlarm(now + SEARCH_TIMEOUT_MS);
+    await this.setNextAlarm(now);
+  }
+
+  /** The alarm for the soonest searcher to look at, or none. */
+  async setNextAlarm(now) {
+    let next = null;
+    for (const s of this.ctx.getWebSockets()) {
+      const since = s.deserializeAttachment()?.since;
+      if (!since) continue;
+      next = Math.min(next ?? Infinity, nextLook(since, now));
+    }
+    if (next === null) await this.ctx.storage.deleteAlarm();
+    else await this.ctx.storage.setAlarm(next);
+  }
+
+  /** Pairs [socket] with a bot; false when none could be had. */
+  async matchBot(socket, mode, now) {
+    let bot = null;
+    try {
+      bot = await bots.claim(this.env.DB, now);
+    } catch (e) {
+      console.error(e);
+    }
+    if (!bot) return false;
+    const code = await openRoom(this.env, undefined, undefined, mode, true, bot);
+    if (!code) {
+      await bots.release(this.env.DB, bot.id).catch(() => {});
+      return false;
+    }
+    try {
+      socket.send(JSON.stringify({ t: 'matched', code }));
+    } catch {
+      // Gone meanwhile: the room times out and frees the bot.
+    }
+    this.drop(socket, 'matched');
+    return true;
   }
 
   drop(socket, reason) {
@@ -108,24 +159,30 @@ export class DuelLobby extends DurableObject {
     socket.serializeAttachment({});
   }
 
-  /** Closes searches that waited too long. */
+  /** Closes searches that waited too long; rolls for bots. */
   async alarm() {
     const now = Date.now();
-    let next = null;
     for (const s of this.ctx.getWebSockets()) {
-      const since = s.deserializeAttachment()?.since;
-      if (!since) continue;
-      if (now - since >= SEARCH_TIMEOUT_MS) {
+      const a = s.deserializeAttachment();
+      if (!a?.since) continue;
+      if (now - a.since >= SEARCH_TIMEOUT_MS) {
         try {
           s.send(JSON.stringify({ t: 'error', code: 'no_opponent' }));
         } catch {
           // gone
         }
         this.drop(s, 'timeout');
-      } else {
-        next = Math.min(next ?? Infinity, since + SEARCH_TIMEOUT_MS);
+        continue;
       }
+      const odds = bots.botChance(now - a.since);
+      if (odds <= 0 || Math.random() >= odds) continue;
+      const pong = this.ctx.getWebSocketAutoResponseTimestamp(s);
+      if (a.hb && isStale(a.since, pong?.getTime() ?? null, now)) {
+        this.drop(s, 'gone'); // no network any more
+        continue;
+      }
+      await this.matchBot(s, a.mode ?? 'bank', now);
     }
-    if (next !== null) await this.ctx.storage.setAlarm(next);
+    await this.setNextAlarm(now);
   }
 }

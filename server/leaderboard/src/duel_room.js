@@ -4,16 +4,22 @@
 // costs nothing: the state lives in storage, each socket remembers its seat,
 // and the alarm drives the clock. The rules are in duel.js.
 //
-// The alarm does two jobs: the rules' own times (stored as 'due') and, while
+// The alarm does three jobs: the rules' own times (stored as 'due'), while
 // someone may be gone, a check for connections that went silent
-// (liveness.js); whichever comes first.
+// (liveness.js), and a bot's next step (bot.js, state.bot.queue);
+// whichever comes first.
+//
+// A bot (from the random lobby) sits in seat 0 without a socket: messages
+// to it go nowhere, and bot.plan turns what the room sent into its next
+// steps (lock, next, react, rematch), which the alarm carries out.
 
 import { allowReaction } from './reactions.js';
 import { DurableObject } from 'cloudflare:workers';
-import { loadContent } from './content.js';
+import * as bots from './bot.js';
+import { loadContent, scaleOn } from './content.js';
 import { turkeyDayIndex } from './days.js';
 import * as duel from './duel.js';
-import { pickMathQuestions } from './math.js';
+import { mathScale, pickMathQuestions } from './math.js';
 import * as ranked from './ranked.js';
 import {
   CHECK_MS,
@@ -54,15 +60,38 @@ export class DuelRoom extends DurableObject {
         const state = await this.ctx.storage.get('state');
         if (!duel.isFree(state, now)) return new Response(null, { status: 409 });
         const code = url.searchParams.get('code');
+        let bot = null;
+        try {
+          const text = await request.text();
+          bot = text ? JSON.parse(text) : null;
+        } catch {
+          return new Response(null, { status: 400 });
+        }
         await this.ctx.storage.deleteAll();
-        await this.apply(
-          duel.createRoom(
-            code,
-            now,
-            url.searchParams.get('mode') ?? 'bank',
-            url.searchParams.get('ranked') === '1',
-          ),
+        const created = duel.createRoom(
+          code,
+          now,
+          url.searchParams.get('mode') ?? 'bank',
+          url.searchParams.get('ranked') === '1',
         );
+        if (!bot?.id || !bot.persona) {
+          await this.apply(created);
+          return new Response(null, { status: 201 });
+        }
+        const seated = duel.join(
+          created.state,
+          bots.botPlayer(bot, duel.secret()),
+          now,
+          () => null, // one player: no questions yet
+        );
+        await this.apply({
+          state: {
+            ...seated.state,
+            bot: { seat: seated.seat, id: bot.id, persona: bot.persona, queue: [] },
+          },
+          out: [],
+          alarm: created.alarm,
+        });
         return new Response(null, { status: 201 });
       });
     }
@@ -158,23 +187,90 @@ export class DuelRoom extends DurableObject {
       } catch {
         return;
       }
-      const today = turkeyDayIndex(now);
-      const pick = state.mode === 'math'
-        ? () => pickMathQuestions(duel.randomInt)
-        : (limit, exclude) =>
-        duel.pickDuelQuestions(
-          content,
-          limit,
-          today,
-          duel.randomInt,
-          duel.DUEL_LEVELS,
-          exclude,
-        );
-      await this.apply(duel.rematch(state, seat, now, pick, duel.secret));
+      await this.apply(
+        duel.rematch(state, seat, now, this.rematchPick(state, content, now), duel.secret),
+      );
     } else if (msg?.t === 'rematch_no') {
       await this.apply(duel.declineRematch(state, seat));
     } else if (msg?.t === 'react') {
       this.react(socket, seat, msg.r, now);
+    }
+  }
+
+  /** How a rematch in [state]'s room picks its questions. */
+  rematchPick(state, content, now) {
+    const today = turkeyDayIndex(now);
+    return state.mode === 'math'
+      ? () => pickMathQuestions(duel.randomInt)
+      : (limit, exclude) =>
+          duel.pickDuelQuestions(
+            content,
+            limit,
+            today,
+            duel.randomInt,
+            duel.DUEL_LEVELS,
+            exclude,
+          );
+  }
+
+  /** Carries out the bot's steps that are due (bot.js). */
+  async runBot(now) {
+    for (let n = 0; n < 8; n++) {
+      const state = await this.ctx.storage.get('state');
+      const bot = state?.bot;
+      if (!bot?.queue?.length || bot.queue[0].at > now) return;
+      const [step, ...rest] = bot.queue;
+      const after = { ...state, bot: { ...bot, queue: rest } };
+      let result;
+      try {
+        result = await this.botStep(after, step, now);
+      } catch (e) {
+        console.error(e);
+        result = { state: after, out: [] };
+      }
+      await this.apply(result);
+    }
+  }
+
+  /** One bot step on [state] (its queue already without it). */
+  async botStep(state, step, now) {
+    const seat = state.bot.seat;
+    const none = { state, out: [] };
+    switch (step.do) {
+      case 'lock': {
+        if (state.phase !== 'question' || state.index !== step.i) return none;
+        if (state.locks[seat]) return none;
+        const content = await this.content(now);
+        const q = duel.questionOf(content, state.questions[step.i]);
+        const scale = q.math
+          ? mathScale(q.unit)
+          : scaleOn(content, q, turkeyDayIndex(now));
+        const hit = Math.random() < state.bot.persona.hit;
+        const { low, high } = bots.botInterval(q, scale, hit);
+        return duel.lock(state, seat, { i: step.i, low, high }, now, content);
+      }
+      case 'next':
+        return duel.next(state, seat, { i: step.i }, now);
+      case 'react':
+        return {
+          state,
+          out: [{ to: 1 - seat, msg: { t: 'react', seat, r: step.r } }],
+        };
+      case 'rematch': {
+        if (state.phase !== 'over' || !state.rematch) return none;
+        const content = await this.content(now);
+        return duel.rematch(
+          state,
+          seat,
+          now,
+          this.rematchPick(state, content, now),
+          duel.secret,
+        );
+      }
+      case 'rematch_no':
+        return duel.declineRematch(state, seat);
+      default:
+        return none;
     }
   }
 
@@ -242,6 +338,7 @@ export class DuelRoom extends DurableObject {
   async alarm() {
     const now = Date.now();
     await this.checkLiveness(now);
+    await this.runBot(now);
     const state = await this.ctx.storage.get('state');
     const due = await this.ctx.storage.get('due');
     // undefined: a room from before 'due' was kept; its alarm was the rules'.
@@ -254,6 +351,13 @@ export class DuelRoom extends DurableObject {
       this.send(result.out);
       for (const s of this.ctx.getWebSockets()) s.close(1000, 'closed');
       await this.ctx.storage.deleteAll();
+      if (state?.bot) {
+        try {
+          await bots.release(this.env.DB, state.bot.id);
+        } catch (e) {
+          console.error(e); // held until BOT_HOLD_MS runs out
+        }
+      }
       return;
     }
     await this.apply(result);
@@ -261,6 +365,8 @@ export class DuelRoom extends DurableObject {
 
   /** Stores the new state, sends its messages and sets the alarm. */
   async apply({ state, out, alarm }) {
+    // A bot plans its next steps from what the room just said.
+    if (state?.bot) state = { ...state, bot: bots.plan(state.bot, out, Date.now()) };
     if (state) await this.ctx.storage.put('state', state);
     this.send(out);
     if (alarm !== undefined) await this.ctx.storage.put('due', alarm);
@@ -293,7 +399,9 @@ export class DuelRoom extends DurableObject {
     const every = watched
       ? duel.watchEvery(state, { play: CHECK_MS, idle: IDLE_CHECK_MS })
       : null;
-    const at = nextAlarm(due, every, now);
+    let at = nextAlarm(due, every, now);
+    const botAt = bots.nextDue(state?.bot);
+    if (botAt !== null) at = at === null ? botAt : Math.min(at, botAt);
     if (at === null) await this.ctx.storage.deleteAlarm();
     else await this.ctx.storage.setAlarm(at);
   }
