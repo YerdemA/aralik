@@ -178,15 +178,18 @@ void main() {
   });
 
   test('an honest 90% interval is the best strategy', () {
-    // Uncertainty from ±20% to about ×2,8 (log2 sigma 0,3 … 1,5).
-    for (final sigma in [0.3, 0.6, 1.0]) {
+    // Uncertainty from ±20% to about ×2,8 (log2 sigma 0,3 … 1,5). With the
+    // −20 floor (2026-12-06) the best play drifts narrower as uncertainty
+    // grows: ~92%, 89%, 84%, 79% (−50 kept 86%+ up to sigma 1).
+    for (final sigma in [0.3, 0.6]) {
       expect(
         bestCoverage(sigma),
         inInclusiveRange(0.86, 0.93),
         reason: '$sigma',
       );
     }
-    expect(bestCoverage(1.5), inInclusiveRange(0.82, 0.93));
+    expect(bestCoverage(1.0), inInclusiveRange(0.82, 0.93));
+    expect(bestCoverage(1.5), inInclusiveRange(0.76, 0.93));
   });
 
   test('five perfect answers make the daily maximum', () {

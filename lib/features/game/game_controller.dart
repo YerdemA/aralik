@@ -63,7 +63,7 @@ class GameController extends ChangeNotifier {
   /// Each question's scale by another rule than its own (math mode).
   final AnswerScale Function(Question)? scale;
 
-  /// The lowest a question scores (also an empty timeout): −50, or 0 in
+  /// The lowest a question scores (also an empty timeout): −20, or 0 in
   /// math mode.
   final int minPoints;
 

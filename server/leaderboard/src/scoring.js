@@ -3,7 +3,7 @@
 // test/core/scoring_vectors_test.dart in the app.
 
 export const MAX_POINTS = 100;
-export const MIN_POINTS = -50;
+export const MIN_POINTS = -20;
 const MISS_PENALTY = 20; // 2 / α with α = 0,1
 const POINTS_PER_LOG2 = 10;
 const POINTS_PER_YEAR = 1;

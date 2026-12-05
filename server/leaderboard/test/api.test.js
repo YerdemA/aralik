@@ -145,7 +145,7 @@ test('submit computes the score on the server', async () => {
   assert.equal(r.status, 200, JSON.stringify(r.body));
   assert.deepEqual(r.body, {
     day: DAY,
-    points: 4 * 100 - 50,
+    points: 4 * 100 - 20,
     hits: 4,
     rank: 1,
     players: 1,
@@ -170,7 +170,7 @@ test('a second submission keeps the first score', async () => {
   const base = { id: p.id, token: p.token, day: DAY };
   await call('POST', '/v1/submit', { ...base, answers: answers(1) });
   const r = await call('POST', '/v1/submit', { ...base, answers: answers(5) });
-  assert.equal(r.body.points, 100 - 4 * 50);
+  assert.equal(r.body.points, 100 - 4 * 20);
 });
 
 test('submit checks the token, day, questions and bounds', async () => {
@@ -246,10 +246,10 @@ test('board ranks by points, then by who sent first', async () => {
     r.body.top.map((e) => [e.rank, e.nickname, e.points, e.me]),
     [
       [1, 'İki', 500, false],
-      [2, 'Üçüncü', 200, false],
+      [2, 'Üçüncü', 260, false],
     ],
   );
-  assert.deepEqual(r.body.me, { rank: 3, points: 200, hits: 3 });
+  assert.deepEqual(r.body.me, { rank: 3, points: 260, hits: 3 });
 
   const own = await call('GET', `/v1/day/${DAY}?player=${players[1].id}`);
   assert.equal(own.body.top[0].me, true);

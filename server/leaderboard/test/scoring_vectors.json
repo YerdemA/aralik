@@ -18,7 +18,7 @@
     "low": 1,
     "high": 10,
     "answer": 5137,
-    "points": -50
+    "points": -20
   },
   {
     "kind": "magnitude",
@@ -39,7 +39,7 @@
     "low": 1000000,
     "high": 2000000,
     "answer": 85000000,
-    "points": -50
+    "points": -20
   },
   {
     "kind": "magnitude",
@@ -81,7 +81,7 @@
     "low": 2,
     "high": 1000000000000,
     "answer": 3,
-    "points": -50
+    "points": -20
   },
   {
     "kind": "magnitude",
@@ -116,14 +116,14 @@
     "low": 1900,
     "high": 1910,
     "answer": 1923,
-    "points": -50
+    "points": -20
   },
   {
     "kind": "year",
     "low": 1930,
     "high": 1940,
     "answer": 1923,
-    "points": -50
+    "points": -20
   },
   {
     "kind": "year",
@@ -144,7 +144,7 @@
     "low": 1000,
     "high": 1100,
     "answer": 1923,
-    "points": -50
+    "points": -20
   },
   {
     "kind": "year",
@@ -250,7 +250,7 @@
     "scaled": true,
     "maxFactor": 0,
     "maxYearHalf": 160,
-    "points": -50
+    "points": -20
   },
   {
     "kind": "year",
@@ -283,7 +283,7 @@
     "scaled": true,
     "maxFactor": 0,
     "maxYearHalf": 250,
-    "points": -50
+    "points": -20
   },
   {
     "kind": "year",
@@ -349,7 +349,7 @@
     "scaled": true,
     "maxFactor": 10,
     "maxYearHalf": 0,
-    "points": -50
+    "points": -20
   },
   {
     "kind": "magnitude",
@@ -426,7 +426,7 @@
     "scaled": true,
     "maxFactor": 10,
     "maxYearHalf": 0,
-    "points": -50
+    "points": -20
   },
   {
     "kind": "magnitude",
@@ -517,7 +517,7 @@
     "maxFactor": 0,
     "maxYearHalf": 0,
     "linearHalf": 20,
-    "points": -50
+    "points": -20
   },
   {
     "kind": "magnitude",
@@ -603,7 +603,7 @@
     "maxFactor": 0,
     "maxYearHalf": 0,
     "linearHalf": 6,
-    "points": -28
+    "points": -20
   },
   {
     "kind": "magnitude",
@@ -651,7 +651,7 @@
     "maxFactor": 0,
     "maxYearHalf": 0,
     "linearHalf": 1,
-    "points": -40
+    "points": -20
   },
   {
     "kind": "magnitude",
@@ -699,7 +699,7 @@
     "maxFactor": 3,
     "maxYearHalf": 0,
     "linearHalf": 0,
-    "points": -50
+    "points": -20
   },
   {
     "kind": "magnitude",

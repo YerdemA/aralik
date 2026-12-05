@@ -24,6 +24,7 @@ import 'package:flutter/foundation.dart';
 
 import 'mascot_look.dart';
 import 'ranked.dart';
+import 'scoring.dart';
 
 /// Must match DUEL_VERSION in duel.js; the server refuses other versions.
 const int duelProtocolVersion = 1;
@@ -420,8 +421,10 @@ enum DuelOutcome { win, loss, draw }
 /// with their points; misses get a deeper grey the further they missed
 /// (the fewer points).
 double duelTintStrength({required int points, required bool hit}) {
-  final p = points.clamp(-50, 100);
-  return hit ? (p + 50) / 150 : (100 - p) / 150;
+  const floor = minPointsPerQuestion;
+  const span = maxPointsPerQuestion - floor;
+  final p = points.clamp(floor, maxPointsPerQuestion);
+  return hit ? (p - floor) / span : (maxPointsPerQuestion - p) / span;
 }
 
 /// The state of one duel as seen by this player, built from the room's

@@ -8,13 +8,14 @@ import 'answer_scale.dart';
 const int maxPointsPerQuestion = 100;
 const int maxDailyPoints = 500;
 
-/// A far miss costs points, at most 50. The floor must stay below 0: a
-/// floor at 0 would make far misses free and reward deliberately narrow
-/// intervals again (at ×2 uncertainty the best play would cover only
-/// ~74%). −50 was chosen over −100 so that rounds end negative less
-/// often; it keeps the best play at ~87% cover for ×2 uncertainty and
-/// ~82% for ×2,8 (−100: 89% and 86%).
-const int minPointsPerQuestion = -50;
+/// A far miss costs points, at most 20 (also an empty timeout). The floor
+/// must stay below 0: a floor at 0 would make far misses free and reward
+/// deliberately narrow intervals again. It was −100, then −50 so rounds
+/// end negative less often, and −20 since 2026-12-06 (the developer's
+/// call; at once everywhere, no switch day). Under the scaled rule the
+/// best play then covers ~88% when the player's 90% interval is a third
+/// of the widest (−50: 89%) and ~84% when it is half of it (−50: 87%).
+const int minPointsPerQuestion = -20;
 
 /// Target hit rate for a "%90 sure" interval.
 const double calibrationTarget = 0.9;
@@ -31,7 +32,7 @@ const double intervalAlpha = 1 - calibrationTarget;
 const double missPenalty = 20; // 2 / α
 
 /// Points lost per unit of S: per doubling (log2) for magnitudes, per year
-/// for years. With the −50 floor this keeps an honest 90% interval the
+/// for years. With a −50 floor this kept an honest 90% interval the
 /// best strategy up to ~×2 (magnitude) or ~±15 years of uncertainty, and
 /// close to it up to ~×2,8 or ~±25 years.
 const double magnitudePointsPerLog2 = 10;
@@ -86,7 +87,7 @@ double intervalScore({
   return (h - l) + missPenalty * outside;
 }
 
-/// Points for one locked interval: `100 − k·S`, clamped to −50…100.
+/// Points for one locked interval: `100 − k·S`, clamped to −20…100.
 ///
 /// With a [scale] (the current rule), k comes from the question's scale
 /// ([pointsPerUnit]): the widest slider hit scores 30 on every question.
