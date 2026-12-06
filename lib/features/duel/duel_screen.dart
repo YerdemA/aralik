@@ -25,6 +25,7 @@ import '../../data/question.dart';
 import '../../data/question_repository.dart';
 import '../../data/sound.dart';
 import '../../data/stats_store.dart';
+import '../../widgets/fun_fact.dart';
 import '../../widgets/player_actions.dart';
 import '../../widgets/reactions.dart';
 import '../../widgets/duelist.dart';
@@ -962,7 +963,7 @@ class _QuestionView extends StatelessWidget {
       builder: (context, _) => Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          QuestionCard(question: game.question),
+          QuestionCard(question: game.question, compact: true),
           Expanded(
             child: game.isLocked
                 ? _withAbove(
@@ -1069,7 +1070,7 @@ class _RevealView extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                QuestionCard(question: question),
+                QuestionCard(question: question, bounded: false),
                 const SizedBox(height: 16),
                 Text(
                   AppStrings.duelAnswer,
@@ -1080,6 +1081,12 @@ class _RevealView extends StatelessWidget {
                   fit: BoxFit.scaleDown,
                   child: Text(answer, style: theme.textTheme.displayMedium),
                 ),
+                // Math: how the answer comes out, as in free play.
+                if (question.category == QuestionCategory.math &&
+                    question.funFact != null) ...[
+                  const SizedBox(height: 8),
+                  FunFactBox(text: question.funFact!),
+                ],
                 const SizedBox(height: 12),
                 _PlayerResult(
                   name: AppStrings.duelYou,

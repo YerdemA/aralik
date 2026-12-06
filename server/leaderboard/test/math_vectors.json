@@ -9000,6 +9000,2406 @@
   "unit": "km"
  },
  {
+  "id": "math:hareket:1:12345",
+  "answer": 99.1,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:hareket:1:2654448106",
+  "answer": 47.3,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:hareket:1:1013916571",
+  "answer": 195.0,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:hareket:1:3668352332",
+  "answer": 225.0,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:hareket:1:2027820797",
+  "answer": 316.4,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:hareket:1:387289262",
+  "answer": 134.1,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:hareket:1:3041725023",
+  "answer": 201.4,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:hareket:1:1401193488",
+  "answer": 113.1,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:hareket:1:4055629249",
+  "answer": 116.8,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:hareket:1:2415097714",
+  "answer": 150.8,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:hareket:1:774566179",
+  "answer": 165.9,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:hareket:1:3429001940",
+  "answer": 151.0,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:hareket:1:1788470405",
+  "answer": 181.6,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:hareket:1:147938870",
+  "answer": 174.9,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:hareket:1:2802374631",
+  "answer": 244.3,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:hareket:1:1161843096",
+  "answer": 56.3,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:hareket:1:3816278857",
+  "answer": 57.1,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:hareket:1:2175747322",
+  "answer": 66.7,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:hareket:1:535215787",
+  "answer": 30.0,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:hareket:1:3189651548",
+  "answer": 165.0,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:hareket:1:1549120013",
+  "answer": 129.2,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:hareket:1:4203555774",
+  "answer": 128.0,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:hareket:1:2563024239",
+  "answer": 95.3,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:hareket:1:922492704",
+  "answer": 30.8,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:hareket:1:3576928465",
+  "answer": 178.3,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:hareket:1:1936396930",
+  "answer": 210.0,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:hareket:1:295865395",
+  "answer": 66.2,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:hareket:1:2950301156",
+  "answer": 47.4,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:hareket:1:1309769621",
+  "answer": 177.9,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:hareket:1:3964205382",
+  "answer": 29.3,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:hareket:1:2323673847",
+  "answer": 140.5,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:hareket:1:683142312",
+  "answer": 98.2,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:hareket:1:3337578073",
+  "answer": 55.1,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:hareket:1:1697046538",
+  "answer": 188.1,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:hareket:1:56515003",
+  "answer": 226.7,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:hareket:1:2710950764",
+  "answer": 247.1,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:hareket:1:1070419229",
+  "answer": 146.3,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:hareket:1:3724854990",
+  "answer": 69.2,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:hareket:1:2084323455",
+  "answer": 225.6,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:hareket:1:443791920",
+  "answer": 146.7,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:hareket:2:12345",
+  "answer": 260.0,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:hareket:2:2654448106",
+  "answer": 74.4,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:hareket:2:1013916571",
+  "answer": 270.0,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:hareket:2:3668352332",
+  "answer": 106.7,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:hareket:2:2027820797",
+  "answer": 58.3,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:hareket:2:387289262",
+  "answer": 170.0,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:hareket:2:3041725023",
+  "answer": 16.3,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:hareket:2:1401193488",
+  "answer": 143.0,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:hareket:2:4055629249",
+  "answer": 116.7,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:hareket:2:2415097714",
+  "answer": 173.3,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:hareket:2:774566179",
+  "answer": 89.4,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:hareket:2:3429001940",
+  "answer": 94.3,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:hareket:2:1788470405",
+  "answer": 130.0,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:hareket:2:147938870",
+  "answer": 255.0,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:hareket:2:2802374631",
+  "answer": 165.0,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:hareket:2:1161843096",
+  "answer": 266.7,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:hareket:2:3816278857",
+  "answer": 192.5,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:hareket:2:2175747322",
+  "answer": 550.0,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:hareket:2:535215787",
+  "answer": 145.7,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:hareket:2:3189651548",
+  "answer": 32.5,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:hareket:2:1549120013",
+  "answer": 225.0,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:hareket:2:4203555774",
+  "answer": 260.0,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:hareket:2:2563024239",
+  "answer": 45.0,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:hareket:2:922492704",
+  "answer": 595.0,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:hareket:2:3576928465",
+  "answer": 315.0,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:hareket:2:1936396930",
+  "answer": 45.0,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:hareket:2:295865395",
+  "answer": 103.1,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:hareket:2:2950301156",
+  "answer": 150.0,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:hareket:2:1309769621",
+  "answer": 72.0,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:hareket:2:3964205382",
+  "answer": 96.4,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:hareket:2:2323673847",
+  "answer": 520.0,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:hareket:2:683142312",
+  "answer": 120.0,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:hareket:2:3337578073",
+  "answer": 159.4,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:hareket:2:1697046538",
+  "answer": 94.3,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:hareket:2:56515003",
+  "answer": 45.0,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:hareket:2:2710950764",
+  "answer": 26.0,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:hareket:2:1070419229",
+  "answer": 770.0,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:hareket:2:3724854990",
+  "answer": 23.3,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:hareket:2:2084323455",
+  "answer": 81.3,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:hareket:2:443791920",
+  "answer": 315.0,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:hareket:3:12345",
+  "answer": 96.9,
+  "unit": "km/sa"
+ },
+ {
+  "id": "math:hareket:3:2654448106",
+  "answer": 77.2,
+  "unit": "km/sa"
+ },
+ {
+  "id": "math:hareket:3:1013916571",
+  "answer": 102.4,
+  "unit": "km/sa"
+ },
+ {
+  "id": "math:hareket:3:3668352332",
+  "answer": 80.0,
+  "unit": "km/sa"
+ },
+ {
+  "id": "math:hareket:3:2027820797",
+  "answer": 61.1,
+  "unit": "km/sa"
+ },
+ {
+  "id": "math:hareket:3:387289262",
+  "answer": 75.0,
+  "unit": "km/sa"
+ },
+ {
+  "id": "math:hareket:3:3041725023",
+  "answer": 51.9,
+  "unit": "km/sa"
+ },
+ {
+  "id": "math:hareket:3:1401193488",
+  "answer": 87.0,
+  "unit": "km/sa"
+ },
+ {
+  "id": "math:hareket:3:4055629249",
+  "answer": 45.0,
+  "unit": "km/sa"
+ },
+ {
+  "id": "math:hareket:3:2415097714",
+  "answer": 51.4,
+  "unit": "km/sa"
+ },
+ {
+  "id": "math:hareket:3:774566179",
+  "answer": 109.8,
+  "unit": "km/sa"
+ },
+ {
+  "id": "math:hareket:3:3429001940",
+  "answer": 97.8,
+  "unit": "km/sa"
+ },
+ {
+  "id": "math:hareket:3:1788470405",
+  "answer": 57.6,
+  "unit": "km/sa"
+ },
+ {
+  "id": "math:hareket:3:147938870",
+  "answer": 53.7,
+  "unit": "km/sa"
+ },
+ {
+  "id": "math:hareket:3:2802374631",
+  "answer": 52.4,
+  "unit": "km/sa"
+ },
+ {
+  "id": "math:hareket:3:1161843096",
+  "answer": 106.0,
+  "unit": "km/sa"
+ },
+ {
+  "id": "math:hareket:3:3816278857",
+  "answer": 80.6,
+  "unit": "km/sa"
+ },
+ {
+  "id": "math:hareket:3:2175747322",
+  "answer": 52.5,
+  "unit": "km/sa"
+ },
+ {
+  "id": "math:hareket:3:535215787",
+  "answer": 63.5,
+  "unit": "km/sa"
+ },
+ {
+  "id": "math:hareket:3:3189651548",
+  "answer": 42.0,
+  "unit": "km/sa"
+ },
+ {
+  "id": "math:hareket:3:1549120013",
+  "answer": 63.0,
+  "unit": "km/sa"
+ },
+ {
+  "id": "math:hareket:3:4203555774",
+  "answer": 75.4,
+  "unit": "km/sa"
+ },
+ {
+  "id": "math:hareket:3:2563024239",
+  "answer": 78.9,
+  "unit": "km/sa"
+ },
+ {
+  "id": "math:hareket:3:922492704",
+  "answer": 92.4,
+  "unit": "km/sa"
+ },
+ {
+  "id": "math:hareket:3:3576928465",
+  "answer": 77.4,
+  "unit": "km/sa"
+ },
+ {
+  "id": "math:hareket:3:1936396930",
+  "answer": 112.4,
+  "unit": "km/sa"
+ },
+ {
+  "id": "math:hareket:3:295865395",
+  "answer": 66.7,
+  "unit": "km/sa"
+ },
+ {
+  "id": "math:hareket:3:2950301156",
+  "answer": 73.7,
+  "unit": "km/sa"
+ },
+ {
+  "id": "math:hareket:3:1309769621",
+  "answer": 63.0,
+  "unit": "km/sa"
+ },
+ {
+  "id": "math:hareket:3:3964205382",
+  "answer": 94.7,
+  "unit": "km/sa"
+ },
+ {
+  "id": "math:hareket:3:2323673847",
+  "answer": 63.0,
+  "unit": "km/sa"
+ },
+ {
+  "id": "math:hareket:3:683142312",
+  "answer": 61.5,
+  "unit": "km/sa"
+ },
+ {
+  "id": "math:hareket:3:3337578073",
+  "answer": 99.8,
+  "unit": "km/sa"
+ },
+ {
+  "id": "math:hareket:3:1697046538",
+  "answer": 62.4,
+  "unit": "km/sa"
+ },
+ {
+  "id": "math:hareket:3:56515003",
+  "answer": 39.4,
+  "unit": "km/sa"
+ },
+ {
+  "id": "math:hareket:3:2710950764",
+  "answer": 95.9,
+  "unit": "km/sa"
+ },
+ {
+  "id": "math:hareket:3:1070419229",
+  "answer": 46.7,
+  "unit": "km/sa"
+ },
+ {
+  "id": "math:hareket:3:3724854990",
+  "answer": 84.0,
+  "unit": "km/sa"
+ },
+ {
+  "id": "math:hareket:3:2084323455",
+  "answer": 72.2,
+  "unit": "km/sa"
+ },
+ {
+  "id": "math:hareket:3:443791920",
+  "answer": 69.7,
+  "unit": "km/sa"
+ },
+ {
+  "id": "math:havuz:1:12345",
+  "answer": 6.5,
+  "unit": "gün"
+ },
+ {
+  "id": "math:havuz:1:2654448106",
+  "answer": 5.5,
+  "unit": "gün"
+ },
+ {
+  "id": "math:havuz:1:1013916571",
+  "answer": 12.5,
+  "unit": "gün"
+ },
+ {
+  "id": "math:havuz:1:3668352332",
+  "answer": 2.9,
+  "unit": "gün"
+ },
+ {
+  "id": "math:havuz:1:2027820797",
+  "answer": 7.5,
+  "unit": "gün"
+ },
+ {
+  "id": "math:havuz:1:387289262",
+  "answer": 3.8,
+  "unit": "gün"
+ },
+ {
+  "id": "math:havuz:1:3041725023",
+  "answer": 16.8,
+  "unit": "gün"
+ },
+ {
+  "id": "math:havuz:1:1401193488",
+  "answer": 8.6,
+  "unit": "gün"
+ },
+ {
+  "id": "math:havuz:1:4055629249",
+  "answer": 8.3,
+  "unit": "gün"
+ },
+ {
+  "id": "math:havuz:1:2415097714",
+  "answer": 2.0,
+  "unit": "gün"
+ },
+ {
+  "id": "math:havuz:1:774566179",
+  "answer": 5.1,
+  "unit": "gün"
+ },
+ {
+  "id": "math:havuz:1:3429001940",
+  "answer": 10.5,
+  "unit": "gün"
+ },
+ {
+  "id": "math:havuz:1:1788470405",
+  "answer": 1.8,
+  "unit": "gün"
+ },
+ {
+  "id": "math:havuz:1:147938870",
+  "answer": 6.9,
+  "unit": "gün"
+ },
+ {
+  "id": "math:havuz:1:2802374631",
+  "answer": 5.2,
+  "unit": "gün"
+ },
+ {
+  "id": "math:havuz:1:1161843096",
+  "answer": 2.2,
+  "unit": "gün"
+ },
+ {
+  "id": "math:havuz:1:3816278857",
+  "answer": 5.6,
+  "unit": "gün"
+ },
+ {
+  "id": "math:havuz:1:2175747322",
+  "answer": 8.0,
+  "unit": "gün"
+ },
+ {
+  "id": "math:havuz:1:535215787",
+  "answer": 5.0,
+  "unit": "gün"
+ },
+ {
+  "id": "math:havuz:1:3189651548",
+  "answer": 12.5,
+  "unit": "gün"
+ },
+ {
+  "id": "math:havuz:1:1549120013",
+  "answer": 18.0,
+  "unit": "gün"
+ },
+ {
+  "id": "math:havuz:1:4203555774",
+  "answer": 19.5,
+  "unit": "gün"
+ },
+ {
+  "id": "math:havuz:1:2563024239",
+  "answer": 5.2,
+  "unit": "gün"
+ },
+ {
+  "id": "math:havuz:1:922492704",
+  "answer": 13.8,
+  "unit": "gün"
+ },
+ {
+  "id": "math:havuz:1:3576928465",
+  "answer": 13.5,
+  "unit": "gün"
+ },
+ {
+  "id": "math:havuz:1:1936396930",
+  "answer": 6.4,
+  "unit": "gün"
+ },
+ {
+  "id": "math:havuz:1:295865395",
+  "answer": 8.6,
+  "unit": "gün"
+ },
+ {
+  "id": "math:havuz:1:2950301156",
+  "answer": 6.0,
+  "unit": "gün"
+ },
+ {
+  "id": "math:havuz:1:1309769621",
+  "answer": 6.3,
+  "unit": "gün"
+ },
+ {
+  "id": "math:havuz:1:3964205382",
+  "answer": 2.6,
+  "unit": "gün"
+ },
+ {
+  "id": "math:havuz:1:2323673847",
+  "answer": 5.7,
+  "unit": "gün"
+ },
+ {
+  "id": "math:havuz:1:683142312",
+  "answer": 6.9,
+  "unit": "gün"
+ },
+ {
+  "id": "math:havuz:1:3337578073",
+  "answer": 2.6,
+  "unit": "gün"
+ },
+ {
+  "id": "math:havuz:1:1697046538",
+  "answer": 9.5,
+  "unit": "gün"
+ },
+ {
+  "id": "math:havuz:1:56515003",
+  "answer": 10.0,
+  "unit": "gün"
+ },
+ {
+  "id": "math:havuz:1:2710950764",
+  "answer": 7.7,
+  "unit": "gün"
+ },
+ {
+  "id": "math:havuz:1:1070419229",
+  "answer": 11.4,
+  "unit": "gün"
+ },
+ {
+  "id": "math:havuz:1:3724854990",
+  "answer": 4.3,
+  "unit": "gün"
+ },
+ {
+  "id": "math:havuz:1:2084323455",
+  "answer": 7.1,
+  "unit": "gün"
+ },
+ {
+  "id": "math:havuz:1:443791920",
+  "answer": 9.2,
+  "unit": "gün"
+ },
+ {
+  "id": "math:havuz:2:12345",
+  "answer": 98.2,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:havuz:2:2654448106",
+  "answer": 135.0,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:havuz:2:1013916571",
+  "answer": 184.6,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:havuz:2:3668352332",
+  "answer": 308.6,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:havuz:2:2027820797",
+  "answer": 232.9,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:havuz:2:387289262",
+  "answer": 138.5,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:havuz:2:3041725023",
+  "answer": 284.2,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:havuz:2:1401193488",
+  "answer": 93.3,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:havuz:2:4055629249",
+  "answer": 300.0,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:havuz:2:2415097714",
+  "answer": 284.2,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:havuz:2:774566179",
+  "answer": 265.3,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:havuz:2:3429001940",
+  "answer": 126.0,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:havuz:2:1788470405",
+  "answer": 144.0,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:havuz:2:147938870",
+  "answer": 112.5,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:havuz:2:2802374631",
+  "answer": 150.0,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:havuz:2:1161843096",
+  "answer": 232.9,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:havuz:2:3816278857",
+  "answer": 126.0,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:havuz:2:2175747322",
+  "answer": 232.9,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:havuz:2:535215787",
+  "answer": 160.0,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:havuz:2:3189651548",
+  "answer": 192.9,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:havuz:2:1549120013",
+  "answer": 176.0,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:havuz:2:4203555774",
+  "answer": 144.0,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:havuz:2:2563024239",
+  "answer": 176.0,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:havuz:2:922492704",
+  "answer": 72.0,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:havuz:2:3576928465",
+  "answer": 120.0,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:havuz:2:1936396930",
+  "answer": 133.3,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:havuz:2:295865395",
+  "answer": 247.1,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:havuz:2:2950301156",
+  "answer": 344.3,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:havuz:2:1309769621",
+  "answer": 277.9,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:havuz:2:3964205382",
+  "answer": 175.0,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:havuz:2:2323673847",
+  "answer": 211.8,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:havuz:2:683142312",
+  "answer": 98.2,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:havuz:2:3337578073",
+  "answer": 176.0,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:havuz:2:1697046538",
+  "answer": 265.3,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:havuz:2:56515003",
+  "answer": 176.0,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:havuz:2:2710950764",
+  "answer": 308.6,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:havuz:2:1070419229",
+  "answer": 284.2,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:havuz:2:3724854990",
+  "answer": 138.5,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:havuz:2:2084323455",
+  "answer": 98.2,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:havuz:2:443791920",
+  "answer": 300.0,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:havuz:3:12345",
+  "answer": 42.0,
+  "unit": "saat"
+ },
+ {
+  "id": "math:havuz:3:2654448106",
+  "answer": 6.0,
+  "unit": "saat"
+ },
+ {
+  "id": "math:havuz:3:1013916571",
+  "answer": 10.0,
+  "unit": "saat"
+ },
+ {
+  "id": "math:havuz:3:3668352332",
+  "answer": 6.7,
+  "unit": "saat"
+ },
+ {
+  "id": "math:havuz:3:2027820797",
+  "answer": 7.5,
+  "unit": "saat"
+ },
+ {
+  "id": "math:havuz:3:387289262",
+  "answer": 5.3,
+  "unit": "saat"
+ },
+ {
+  "id": "math:havuz:3:3041725023",
+  "answer": 8.6,
+  "unit": "saat"
+ },
+ {
+  "id": "math:havuz:3:1401193488",
+  "answer": 10.8,
+  "unit": "saat"
+ },
+ {
+  "id": "math:havuz:3:4055629249",
+  "answer": 9.0,
+  "unit": "saat"
+ },
+ {
+  "id": "math:havuz:3:2415097714",
+  "answer": 15.2,
+  "unit": "saat"
+ },
+ {
+  "id": "math:havuz:3:774566179",
+  "answer": 24.0,
+  "unit": "saat"
+ },
+ {
+  "id": "math:havuz:3:3429001940",
+  "answer": 6.3,
+  "unit": "saat"
+ },
+ {
+  "id": "math:havuz:3:1788470405",
+  "answer": 7.3,
+  "unit": "saat"
+ },
+ {
+  "id": "math:havuz:3:147938870",
+  "answer": 2.4,
+  "unit": "saat"
+ },
+ {
+  "id": "math:havuz:3:2802374631",
+  "answer": 17.1,
+  "unit": "saat"
+ },
+ {
+  "id": "math:havuz:3:1161843096",
+  "answer": 9.3,
+  "unit": "saat"
+ },
+ {
+  "id": "math:havuz:3:3816278857",
+  "answer": 40.0,
+  "unit": "saat"
+ },
+ {
+  "id": "math:havuz:3:2175747322",
+  "answer": 2.2,
+  "unit": "saat"
+ },
+ {
+  "id": "math:havuz:3:535215787",
+  "answer": 2.4,
+  "unit": "saat"
+ },
+ {
+  "id": "math:havuz:3:3189651548",
+  "answer": 9.0,
+  "unit": "saat"
+ },
+ {
+  "id": "math:havuz:3:1549120013",
+  "answer": 2.3,
+  "unit": "saat"
+ },
+ {
+  "id": "math:havuz:3:4203555774",
+  "answer": 5.3,
+  "unit": "saat"
+ },
+ {
+  "id": "math:havuz:3:2563024239",
+  "answer": 13.1,
+  "unit": "saat"
+ },
+ {
+  "id": "math:havuz:3:922492704",
+  "answer": 42.0,
+  "unit": "saat"
+ },
+ {
+  "id": "math:havuz:3:3576928465",
+  "answer": 56.0,
+  "unit": "saat"
+ },
+ {
+  "id": "math:havuz:3:1936396930",
+  "answer": 12.0,
+  "unit": "saat"
+ },
+ {
+  "id": "math:havuz:3:295865395",
+  "answer": 7.8,
+  "unit": "saat"
+ },
+ {
+  "id": "math:havuz:3:2950301156",
+  "answer": 3.7,
+  "unit": "saat"
+ },
+ {
+  "id": "math:havuz:3:1309769621",
+  "answer": 2.3,
+  "unit": "saat"
+ },
+ {
+  "id": "math:havuz:3:3964205382",
+  "answer": 9.3,
+  "unit": "saat"
+ },
+ {
+  "id": "math:havuz:3:2323673847",
+  "answer": 8.6,
+  "unit": "saat"
+ },
+ {
+  "id": "math:havuz:3:683142312",
+  "answer": 7.3,
+  "unit": "saat"
+ },
+ {
+  "id": "math:havuz:3:3337578073",
+  "answer": 4.0,
+  "unit": "saat"
+ },
+ {
+  "id": "math:havuz:3:1697046538",
+  "answer": 2.2,
+  "unit": "saat"
+ },
+ {
+  "id": "math:havuz:3:56515003",
+  "answer": 2.3,
+  "unit": "saat"
+ },
+ {
+  "id": "math:havuz:3:2710950764",
+  "answer": 6.7,
+  "unit": "saat"
+ },
+ {
+  "id": "math:havuz:3:1070419229",
+  "answer": 15.2,
+  "unit": "saat"
+ },
+ {
+  "id": "math:havuz:3:3724854990",
+  "answer": 6.7,
+  "unit": "saat"
+ },
+ {
+  "id": "math:havuz:3:2084323455",
+  "answer": 11.3,
+  "unit": "saat"
+ },
+ {
+  "id": "math:havuz:3:443791920",
+  "answer": 2.3,
+  "unit": "saat"
+ },
+ {
+  "id": "math:saat:1:12345",
+  "answer": 60.0,
+  "unit": "°"
+ },
+ {
+  "id": "math:saat:1:2654448106",
+  "answer": 177.5,
+  "unit": "°"
+ },
+ {
+  "id": "math:saat:1:1013916571",
+  "answer": 177.5,
+  "unit": "°"
+ },
+ {
+  "id": "math:saat:1:3668352332",
+  "answer": 132.5,
+  "unit": "°"
+ },
+ {
+  "id": "math:saat:1:2027820797",
+  "answer": 37.5,
+  "unit": "°"
+ },
+ {
+  "id": "math:saat:1:387289262",
+  "answer": 85.0,
+  "unit": "°"
+ },
+ {
+  "id": "math:saat:1:3041725023",
+  "answer": 47.5,
+  "unit": "°"
+ },
+ {
+  "id": "math:saat:1:1401193488",
+  "answer": 90.0,
+  "unit": "°"
+ },
+ {
+  "id": "math:saat:1:4055629249",
+  "answer": 42.5,
+  "unit": "°"
+ },
+ {
+  "id": "math:saat:1:2415097714",
+  "answer": 142.5,
+  "unit": "°"
+ },
+ {
+  "id": "math:saat:1:774566179",
+  "answer": 22.5,
+  "unit": "°"
+ },
+ {
+  "id": "math:saat:1:3429001940",
+  "answer": 55.0,
+  "unit": "°"
+ },
+ {
+  "id": "math:saat:1:1788470405",
+  "answer": 42.5,
+  "unit": "°"
+ },
+ {
+  "id": "math:saat:1:147938870",
+  "answer": 55.0,
+  "unit": "°"
+ },
+ {
+  "id": "math:saat:1:2802374631",
+  "answer": 75.0,
+  "unit": "°"
+ },
+ {
+  "id": "math:saat:1:1161843096",
+  "answer": 95.0,
+  "unit": "°"
+ },
+ {
+  "id": "math:saat:1:3816278857",
+  "answer": 177.5,
+  "unit": "°"
+ },
+ {
+  "id": "math:saat:1:2175747322",
+  "answer": 140.0,
+  "unit": "°"
+ },
+ {
+  "id": "math:saat:1:535215787",
+  "answer": 5.0,
+  "unit": "°"
+ },
+ {
+  "id": "math:saat:1:3189651548",
+  "answer": 27.5,
+  "unit": "°"
+ },
+ {
+  "id": "math:saat:1:1549120013",
+  "answer": 97.5,
+  "unit": "°"
+ },
+ {
+  "id": "math:saat:1:4203555774",
+  "answer": 137.5,
+  "unit": "°"
+ },
+ {
+  "id": "math:saat:1:2563024239",
+  "answer": 57.5,
+  "unit": "°"
+ },
+ {
+  "id": "math:saat:1:922492704",
+  "answer": 80.0,
+  "unit": "°"
+ },
+ {
+  "id": "math:saat:1:3576928465",
+  "answer": 80.0,
+  "unit": "°"
+ },
+ {
+  "id": "math:saat:1:1936396930",
+  "answer": 17.5,
+  "unit": "°"
+ },
+ {
+  "id": "math:saat:1:295865395",
+  "answer": 92.5,
+  "unit": "°"
+ },
+ {
+  "id": "math:saat:1:2950301156",
+  "answer": 62.5,
+  "unit": "°"
+ },
+ {
+  "id": "math:saat:1:1309769621",
+  "answer": 60.0,
+  "unit": "°"
+ },
+ {
+  "id": "math:saat:1:3964205382",
+  "answer": 135.0,
+  "unit": "°"
+ },
+ {
+  "id": "math:saat:1:2323673847",
+  "answer": 67.5,
+  "unit": "°"
+ },
+ {
+  "id": "math:saat:1:683142312",
+  "answer": 95.0,
+  "unit": "°"
+ },
+ {
+  "id": "math:saat:1:3337578073",
+  "answer": 132.5,
+  "unit": "°"
+ },
+ {
+  "id": "math:saat:1:1697046538",
+  "answer": 115.0,
+  "unit": "°"
+ },
+ {
+  "id": "math:saat:1:56515003",
+  "answer": 82.5,
+  "unit": "°"
+ },
+ {
+  "id": "math:saat:1:2710950764",
+  "answer": 70.0,
+  "unit": "°"
+ },
+ {
+  "id": "math:saat:1:1070419229",
+  "answer": 130.0,
+  "unit": "°"
+ },
+ {
+  "id": "math:saat:1:3724854990",
+  "answer": 67.5,
+  "unit": "°"
+ },
+ {
+  "id": "math:saat:1:2084323455",
+  "answer": 112.5,
+  "unit": "°"
+ },
+ {
+  "id": "math:saat:1:443791920",
+  "answer": 27.5,
+  "unit": "°"
+ },
+ {
+  "id": "math:saat:2:12345",
+  "answer": 43.6,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:saat:2:2654448106",
+  "answer": 10.9,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:saat:2:1013916571",
+  "answer": 38.2,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:saat:2:3668352332",
+  "answer": 60.0,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:saat:2:2027820797",
+  "answer": 27.3,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:saat:2:387289262",
+  "answer": 49.1,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:saat:2:3041725023",
+  "answer": 43.6,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:saat:2:1401193488",
+  "answer": 32.7,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:saat:2:4055629249",
+  "answer": 49.1,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:saat:2:2415097714",
+  "answer": 43.6,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:saat:2:774566179",
+  "answer": 32.7,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:saat:2:3429001940",
+  "answer": 32.7,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:saat:2:1788470405",
+  "answer": 60.0,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:saat:2:147938870",
+  "answer": 21.8,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:saat:2:2802374631",
+  "answer": 21.8,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:saat:2:1161843096",
+  "answer": 27.3,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:saat:2:3816278857",
+  "answer": 32.7,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:saat:2:2175747322",
+  "answer": 27.3,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:saat:2:535215787",
+  "answer": 38.2,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:saat:2:3189651548",
+  "answer": 43.6,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:saat:2:1549120013",
+  "answer": 54.5,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:saat:2:4203555774",
+  "answer": 60.0,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:saat:2:2563024239",
+  "answer": 16.4,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:saat:2:922492704",
+  "answer": 10.9,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:saat:2:3576928465",
+  "answer": 10.9,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:saat:2:1936396930",
+  "answer": 21.8,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:saat:2:295865395",
+  "answer": 32.7,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:saat:2:2950301156",
+  "answer": 54.5,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:saat:2:1309769621",
+  "answer": 38.2,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:saat:2:3964205382",
+  "answer": 21.8,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:saat:2:2323673847",
+  "answer": 60.0,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:saat:2:683142312",
+  "answer": 5.5,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:saat:2:3337578073",
+  "answer": 54.5,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:saat:2:1697046538",
+  "answer": 32.7,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:saat:2:56515003",
+  "answer": 16.4,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:saat:2:2710950764",
+  "answer": 43.6,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:saat:2:1070419229",
+  "answer": 49.1,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:saat:2:3724854990",
+  "answer": 49.1,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:saat:2:2084323455",
+  "answer": 43.6,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:saat:2:443791920",
+  "answer": 49.1,
+  "unit": "dakika"
+ },
+ {
+  "id": "math:saat:3:12345",
+  "answer": 72.0,
+  "unit": "gün"
+ },
+ {
+  "id": "math:saat:3:2654448106",
+  "answer": 720.0,
+  "unit": "gün"
+ },
+ {
+  "id": "math:saat:3:1013916571",
+  "answer": 180.0,
+  "unit": "gün"
+ },
+ {
+  "id": "math:saat:3:3668352332",
+  "answer": 240.0,
+  "unit": "gün"
+ },
+ {
+  "id": "math:saat:3:2027820797",
+  "answer": 720.0,
+  "unit": "gün"
+ },
+ {
+  "id": "math:saat:3:387289262",
+  "answer": 51.4,
+  "unit": "gün"
+ },
+ {
+  "id": "math:saat:3:3041725023",
+  "answer": 51.4,
+  "unit": "gün"
+ },
+ {
+  "id": "math:saat:3:1401193488",
+  "answer": 240.0,
+  "unit": "gün"
+ },
+ {
+  "id": "math:saat:3:4055629249",
+  "answer": 120.0,
+  "unit": "gün"
+ },
+ {
+  "id": "math:saat:3:2415097714",
+  "answer": 72.0,
+  "unit": "gün"
+ },
+ {
+  "id": "math:saat:3:774566179",
+  "answer": 144.0,
+  "unit": "gün"
+ },
+ {
+  "id": "math:saat:3:3429001940",
+  "answer": 120.0,
+  "unit": "gün"
+ },
+ {
+  "id": "math:saat:3:1788470405",
+  "answer": 90.0,
+  "unit": "gün"
+ },
+ {
+  "id": "math:saat:3:147938870",
+  "answer": 80.0,
+  "unit": "gün"
+ },
+ {
+  "id": "math:saat:3:2802374631",
+  "answer": 80.0,
+  "unit": "gün"
+ },
+ {
+  "id": "math:saat:3:1161843096",
+  "answer": 120.0,
+  "unit": "gün"
+ },
+ {
+  "id": "math:saat:3:3816278857",
+  "answer": 720.0,
+  "unit": "gün"
+ },
+ {
+  "id": "math:saat:3:2175747322",
+  "answer": 144.0,
+  "unit": "gün"
+ },
+ {
+  "id": "math:saat:3:535215787",
+  "answer": 144.0,
+  "unit": "gün"
+ },
+ {
+  "id": "math:saat:3:3189651548",
+  "answer": 51.4,
+  "unit": "gün"
+ },
+ {
+  "id": "math:saat:3:1549120013",
+  "answer": 60.0,
+  "unit": "gün"
+ },
+ {
+  "id": "math:saat:3:4203555774",
+  "answer": 144.0,
+  "unit": "gün"
+ },
+ {
+  "id": "math:saat:3:2563024239",
+  "answer": 240.0,
+  "unit": "gün"
+ },
+ {
+  "id": "math:saat:3:922492704",
+  "answer": 180.0,
+  "unit": "gün"
+ },
+ {
+  "id": "math:saat:3:3576928465",
+  "answer": 55.4,
+  "unit": "gün"
+ },
+ {
+  "id": "math:saat:3:1936396930",
+  "answer": 72.0,
+  "unit": "gün"
+ },
+ {
+  "id": "math:saat:3:295865395",
+  "answer": 55.4,
+  "unit": "gün"
+ },
+ {
+  "id": "math:saat:3:2950301156",
+  "answer": 48.0,
+  "unit": "gün"
+ },
+ {
+  "id": "math:saat:3:1309769621",
+  "answer": 72.0,
+  "unit": "gün"
+ },
+ {
+  "id": "math:saat:3:3964205382",
+  "answer": 720.0,
+  "unit": "gün"
+ },
+ {
+  "id": "math:saat:3:2323673847",
+  "answer": 48.0,
+  "unit": "gün"
+ },
+ {
+  "id": "math:saat:3:683142312",
+  "answer": 48.0,
+  "unit": "gün"
+ },
+ {
+  "id": "math:saat:3:3337578073",
+  "answer": 51.4,
+  "unit": "gün"
+ },
+ {
+  "id": "math:saat:3:1697046538",
+  "answer": 72.0,
+  "unit": "gün"
+ },
+ {
+  "id": "math:saat:3:56515003",
+  "answer": 80.0,
+  "unit": "gün"
+ },
+ {
+  "id": "math:saat:3:2710950764",
+  "answer": 90.0,
+  "unit": "gün"
+ },
+ {
+  "id": "math:saat:3:1070419229",
+  "answer": 80.0,
+  "unit": "gün"
+ },
+ {
+  "id": "math:saat:3:3724854990",
+  "answer": 240.0,
+  "unit": "gün"
+ },
+ {
+  "id": "math:saat:3:2084323455",
+  "answer": 144.0,
+  "unit": "gün"
+ },
+ {
+  "id": "math:saat:3:443791920",
+  "answer": 360.0,
+  "unit": "gün"
+ },
+ {
+  "id": "math:dizilim:1:12345",
+  "answer": 192,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:1:2654448106",
+  "answer": 64,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:1:1013916571",
+  "answer": 264,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:1:3668352332",
+  "answer": 80,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:1:2027820797",
+  "answer": 30,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:1:387289262",
+  "answer": 176,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:1:3041725023",
+  "answer": 378,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:1:1401193488",
+  "answer": 200,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:1:4055629249",
+  "answer": 240,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:1:2415097714",
+  "answer": 448,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:1:774566179",
+  "answer": 48,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:1:3429001940",
+  "answer": 96,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:1:1788470405",
+  "answer": 30,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:1:147938870",
+  "answer": 360,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:1:2802374631",
+  "answer": 154,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:1:1161843096",
+  "answer": 168,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:1:3816278857",
+  "answer": 135,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:1:2175747322",
+  "answer": 315,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:1:535215787",
+  "answer": 240,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:1:3189651548",
+  "answer": 330,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:1:1549120013",
+  "answer": 128,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:1:4203555774",
+  "answer": 252,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:1:2563024239",
+  "answer": 600,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:1:922492704",
+  "answer": 420,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:1:3576928465",
+  "answer": 240,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:1:1936396930",
+  "answer": 600,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:1:295865395",
+  "answer": 100,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:1:2950301156",
+  "answer": 294,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:1:1309769621",
+  "answer": 420,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:1:3964205382",
+  "answer": 48,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:1:2323673847",
+  "answer": 420,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:1:683142312",
+  "answer": 648,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:1:3337578073",
+  "answer": 72,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:1:1697046538",
+  "answer": 441,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:1:56515003",
+  "answer": 96,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:1:2710950764",
+  "answer": 105,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:1:1070419229",
+  "answer": 220,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:1:3724854990",
+  "answer": 160,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:1:2084323455",
+  "answer": 392,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:1:443791920",
+  "answer": 180,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:2:12345",
+  "answer": 120,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:2:2654448106",
+  "answer": 330,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:2:1013916571",
+  "answer": 462,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:2:3668352332",
+  "answer": 1287,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:2:2027820797",
+  "answer": 330,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:2:387289262",
+  "answer": 210,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:2:3041725023",
+  "answer": 11440,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:2:1401193488",
+  "answer": 3003,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:2:4055629249",
+  "answer": 3432,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:2:2415097714",
+  "answer": 6435,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:2:774566179",
+  "answer": 220,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:2:3429001940",
+  "answer": 2002,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:2:1788470405",
+  "answer": 210,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:2:147938870",
+  "answer": 84,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:2:2802374631",
+  "answer": 11440,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:2:1161843096",
+  "answer": 252,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:2:3816278857",
+  "answer": 715,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:2:2175747322",
+  "answer": 56,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:2:535215787",
+  "answer": 220,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:2:3189651548",
+  "answer": 3432,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:2:1549120013",
+  "answer": 35,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:2:4203555774",
+  "answer": 210,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:2:2563024239",
+  "answer": 165,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:2:922492704",
+  "answer": 120,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:2:3576928465",
+  "answer": 1287,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:2:1936396930",
+  "answer": 715,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:2:295865395",
+  "answer": 1716,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:2:2950301156",
+  "answer": 330,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:2:1309769621",
+  "answer": 165,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:2:3964205382",
+  "answer": 1716,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:2:2323673847",
+  "answer": 5005,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:2:683142312",
+  "answer": 1716,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:2:3337578073",
+  "answer": 84,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:2:1697046538",
+  "answer": 120,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:2:56515003",
+  "answer": 35,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:2:2710950764",
+  "answer": 3003,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:2:1070419229",
+  "answer": 1287,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:2:3724854990",
+  "answer": 792,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:2:2084323455",
+  "answer": 84,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:2:443791920",
+  "answer": 56,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:3:12345",
+  "answer": 83160,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:3:2654448106",
+  "answer": 420,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:3:1013916571",
+  "answer": 181440,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:3:3668352332",
+  "answer": 840,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:3:2027820797",
+  "answer": 120,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:3:387289262",
+  "answer": 181440,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:3:3041725023",
+  "answer": 1260,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:3:1401193488",
+  "answer": 840,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:3:4055629249",
+  "answer": 420,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:3:2415097714",
+  "answer": 60,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:3:774566179",
+  "answer": 83160,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:3:3429001940",
+  "answer": 420,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:3:1788470405",
+  "answer": 840,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:3:147938870",
+  "answer": 1260,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:3:2802374631",
+  "answer": 181440,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:3:1161843096",
+  "answer": 420,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:3:3816278857",
+  "answer": 120,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:3:2175747322",
+  "answer": 60,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:3:535215787",
+  "answer": 83160,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:3:3189651548",
+  "answer": 181440,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:3:1549120013",
+  "answer": 120,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:3:4203555774",
+  "answer": 60,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:3:2563024239",
+  "answer": 45360,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:3:922492704",
+  "answer": 1260,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:3:3576928465",
+  "answer": 840,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:3:1936396930",
+  "answer": 83160,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:3:295865395",
+  "answer": 840,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:3:2950301156",
+  "answer": 60,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:3:1309769621",
+  "answer": 83160,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:3:3964205382",
+  "answer": 120,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:3:2323673847",
+  "answer": 83160,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:3:683142312",
+  "answer": 83160,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:3:3337578073",
+  "answer": 1260,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:3:1697046538",
+  "answer": 60,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:3:56515003",
+  "answer": 1260,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:3:2710950764",
+  "answer": 840,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:3:1070419229",
+  "answer": 181440,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:3:3724854990",
+  "answer": 45360,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:3:2084323455",
+  "answer": 60,
+  "unit": ""
+ },
+ {
+  "id": "math:dizilim:3:443791920",
+  "answer": 420,
+  "unit": ""
+ },
+ {
   "id": "math:trigonometri:1:12345",
   "answer": 600,
   "unit": "cm"
@@ -16197,6 +18597,1206 @@
  {
   "id": "math:sayilar:3:443791920",
   "answer": 8836,
+  "unit": ""
+ },
+ {
+  "id": "math:fizik:1:12345",
+  "answer": 6.4,
+  "unit": "saniye"
+ },
+ {
+  "id": "math:fizik:1:2654448106",
+  "answer": 3.5,
+  "unit": "saniye"
+ },
+ {
+  "id": "math:fizik:1:1013916571",
+  "answer": 10.0,
+  "unit": "saniye"
+ },
+ {
+  "id": "math:fizik:1:3668352332",
+  "answer": 6.8,
+  "unit": "saniye"
+ },
+ {
+  "id": "math:fizik:1:2027820797",
+  "answer": 9.1,
+  "unit": "saniye"
+ },
+ {
+  "id": "math:fizik:1:387289262",
+  "answer": 10.0,
+  "unit": "saniye"
+ },
+ {
+  "id": "math:fizik:1:3041725023",
+  "answer": 5.3,
+  "unit": "saniye"
+ },
+ {
+  "id": "math:fizik:1:1401193488",
+  "answer": 9.4,
+  "unit": "saniye"
+ },
+ {
+  "id": "math:fizik:1:4055629249",
+  "answer": 5.7,
+  "unit": "saniye"
+ },
+ {
+  "id": "math:fizik:1:2415097714",
+  "answer": 9.6,
+  "unit": "saniye"
+ },
+ {
+  "id": "math:fizik:1:774566179",
+  "answer": 4.5,
+  "unit": "saniye"
+ },
+ {
+  "id": "math:fizik:1:3429001940",
+  "answer": 3.5,
+  "unit": "saniye"
+ },
+ {
+  "id": "math:fizik:1:1788470405",
+  "answer": 9.4,
+  "unit": "saniye"
+ },
+ {
+  "id": "math:fizik:1:147938870",
+  "answer": 8.3,
+  "unit": "saniye"
+ },
+ {
+  "id": "math:fizik:1:2802374631",
+  "answer": 10.0,
+  "unit": "saniye"
+ },
+ {
+  "id": "math:fizik:1:1161843096",
+  "answer": 7.3,
+  "unit": "saniye"
+ },
+ {
+  "id": "math:fizik:1:3816278857",
+  "answer": 9.1,
+  "unit": "saniye"
+ },
+ {
+  "id": "math:fizik:1:2175747322",
+  "answer": 7.1,
+  "unit": "saniye"
+ },
+ {
+  "id": "math:fizik:1:535215787",
+  "answer": 4.5,
+  "unit": "saniye"
+ },
+ {
+  "id": "math:fizik:1:3189651548",
+  "answer": 6.2,
+  "unit": "saniye"
+ },
+ {
+  "id": "math:fizik:1:1549120013",
+  "answer": 6.7,
+  "unit": "saniye"
+ },
+ {
+  "id": "math:fizik:1:4203555774",
+  "answer": 8.4,
+  "unit": "saniye"
+ },
+ {
+  "id": "math:fizik:1:2563024239",
+  "answer": 4.0,
+  "unit": "saniye"
+ },
+ {
+  "id": "math:fizik:1:922492704",
+  "answer": 8.3,
+  "unit": "saniye"
+ },
+ {
+  "id": "math:fizik:1:3576928465",
+  "answer": 2.5,
+  "unit": "saniye"
+ },
+ {
+  "id": "math:fizik:1:1936396930",
+  "answer": 9.0,
+  "unit": "saniye"
+ },
+ {
+  "id": "math:fizik:1:295865395",
+  "answer": 5.1,
+  "unit": "saniye"
+ },
+ {
+  "id": "math:fizik:1:2950301156",
+  "answer": 9.6,
+  "unit": "saniye"
+ },
+ {
+  "id": "math:fizik:1:1309769621",
+  "answer": 10.1,
+  "unit": "saniye"
+ },
+ {
+  "id": "math:fizik:1:3964205382",
+  "answer": 1.4,
+  "unit": "saniye"
+ },
+ {
+  "id": "math:fizik:1:2323673847",
+  "answer": 4.5,
+  "unit": "saniye"
+ },
+ {
+  "id": "math:fizik:1:683142312",
+  "answer": 7.8,
+  "unit": "saniye"
+ },
+ {
+  "id": "math:fizik:1:3337578073",
+  "answer": 8.3,
+  "unit": "saniye"
+ },
+ {
+  "id": "math:fizik:1:1697046538",
+  "answer": 9.6,
+  "unit": "saniye"
+ },
+ {
+  "id": "math:fizik:1:56515003",
+  "answer": 5.3,
+  "unit": "saniye"
+ },
+ {
+  "id": "math:fizik:1:2710950764",
+  "answer": 2.5,
+  "unit": "saniye"
+ },
+ {
+  "id": "math:fizik:1:1070419229",
+  "answer": 8.9,
+  "unit": "saniye"
+ },
+ {
+  "id": "math:fizik:1:3724854990",
+  "answer": 7.6,
+  "unit": "saniye"
+ },
+ {
+  "id": "math:fizik:1:2084323455",
+  "answer": 8.4,
+  "unit": "saniye"
+ },
+ {
+  "id": "math:fizik:1:443791920",
+  "answer": 5.9,
+  "unit": "saniye"
+ },
+ {
+  "id": "math:fizik:2:12345",
+  "answer": 236.1,
+  "unit": "kJ"
+ },
+ {
+  "id": "math:fizik:2:2654448106",
+  "answer": 944.4,
+  "unit": "kJ"
+ },
+ {
+  "id": "math:fizik:2:1013916571",
+  "answer": 1058.6,
+  "unit": "kJ"
+ },
+ {
+  "id": "math:fizik:2:3668352332",
+  "answer": 98.8,
+  "unit": "kJ"
+ },
+ {
+  "id": "math:fizik:2:2027820797",
+  "answer": 27.8,
+  "unit": "kJ"
+ },
+ {
+  "id": "math:fizik:2:387289262",
+  "answer": 226.9,
+  "unit": "kJ"
+ },
+ {
+  "id": "math:fizik:2:3041725023",
+  "answer": 144.7,
+  "unit": "kJ"
+ },
+ {
+  "id": "math:fizik:2:1401193488",
+  "answer": 868.1,
+  "unit": "kJ"
+ },
+ {
+  "id": "math:fizik:2:4055629249",
+  "answer": 80.2,
+  "unit": "kJ"
+ },
+ {
+  "id": "math:fizik:2:2415097714",
+  "answer": 197.5,
+  "unit": "kJ"
+ },
+ {
+  "id": "math:fizik:2:774566179",
+  "answer": 92.6,
+  "unit": "kJ"
+ },
+ {
+  "id": "math:fizik:2:3429001940",
+  "answer": 1649.3,
+  "unit": "kJ"
+ },
+ {
+  "id": "math:fizik:2:1788470405",
+  "answer": 1562.5,
+  "unit": "kJ"
+ },
+ {
+  "id": "math:fizik:2:147938870",
+  "answer": 1167.1,
+  "unit": "kJ"
+ },
+ {
+  "id": "math:fizik:2:2802374631",
+  "answer": 746.9,
+  "unit": "kJ"
+ },
+ {
+  "id": "math:fizik:2:1161843096",
+  "answer": 241.1,
+  "unit": "kJ"
+ },
+ {
+  "id": "math:fizik:2:3816278857",
+  "answer": 250.0,
+  "unit": "kJ"
+ },
+ {
+  "id": "math:fizik:2:2175747322",
+  "answer": 333.3,
+  "unit": "kJ"
+ },
+ {
+  "id": "math:fizik:2:535215787",
+  "answer": 129.6,
+  "unit": "kJ"
+ },
+ {
+  "id": "math:fizik:2:3189651548",
+  "answer": 1173.6,
+  "unit": "kJ"
+ },
+ {
+  "id": "math:fizik:2:1549120013",
+  "answer": 733.0,
+  "unit": "kJ"
+ },
+ {
+  "id": "math:fizik:2:4203555774",
+  "answer": 375.0,
+  "unit": "kJ"
+ },
+ {
+  "id": "math:fizik:2:2563024239",
+  "answer": 964.5,
+  "unit": "kJ"
+ },
+ {
+  "id": "math:fizik:2:922492704",
+  "answer": 104.9,
+  "unit": "kJ"
+ },
+ {
+  "id": "math:fizik:2:3576928465",
+  "answer": 48.6,
+  "unit": "kJ"
+ },
+ {
+  "id": "math:fizik:2:1936396930",
+  "answer": 954.9,
+  "unit": "kJ"
+ },
+ {
+  "id": "math:fizik:2:295865395",
+  "answer": 521.6,
+  "unit": "kJ"
+ },
+ {
+  "id": "math:fizik:2:2950301156",
+  "answer": 1043.2,
+  "unit": "kJ"
+ },
+ {
+  "id": "math:fizik:2:1309769621",
+  "answer": 106.1,
+  "unit": "kJ"
+ },
+ {
+  "id": "math:fizik:2:3964205382",
+  "answer": 1111.1,
+  "unit": "kJ"
+ },
+ {
+  "id": "math:fizik:2:2323673847",
+  "answer": 86.8,
+  "unit": "kJ"
+ },
+ {
+  "id": "math:fizik:2:683142312",
+  "answer": 1436.7,
+  "unit": "kJ"
+ },
+ {
+  "id": "math:fizik:2:3337578073",
+  "answer": 1822.9,
+  "unit": "kJ"
+ },
+ {
+  "id": "math:fizik:2:1697046538",
+  "answer": 77.2,
+  "unit": "kJ"
+ },
+ {
+  "id": "math:fizik:2:56515003",
+  "answer": 117.3,
+  "unit": "kJ"
+ },
+ {
+  "id": "math:fizik:2:2710950764",
+  "answer": 115.7,
+  "unit": "kJ"
+ },
+ {
+  "id": "math:fizik:2:1070419229",
+  "answer": 395.1,
+  "unit": "kJ"
+ },
+ {
+  "id": "math:fizik:2:3724854990",
+  "answer": 347.2,
+  "unit": "kJ"
+ },
+ {
+  "id": "math:fizik:2:2084323455",
+  "answer": 111.1,
+  "unit": "kJ"
+ },
+ {
+  "id": "math:fizik:2:443791920",
+  "answer": 2083.3,
+  "unit": "kJ"
+ },
+ {
+  "id": "math:fizik:3:12345",
+  "answer": 6.3,
+  "unit": "saniye"
+ },
+ {
+  "id": "math:fizik:3:2654448106",
+  "answer": 8.0,
+  "unit": "saniye"
+ },
+ {
+  "id": "math:fizik:3:1013916571",
+  "answer": 8.7,
+  "unit": "saniye"
+ },
+ {
+  "id": "math:fizik:3:3668352332",
+  "answer": 3.5,
+  "unit": "saniye"
+ },
+ {
+  "id": "math:fizik:3:2027820797",
+  "answer": 2.0,
+  "unit": "saniye"
+ },
+ {
+  "id": "math:fizik:3:387289262",
+  "answer": 10.8,
+  "unit": "saniye"
+ },
+ {
+  "id": "math:fizik:3:3041725023",
+  "answer": 7.5,
+  "unit": "saniye"
+ },
+ {
+  "id": "math:fizik:3:1401193488",
+  "answer": 3.5,
+  "unit": "saniye"
+ },
+ {
+  "id": "math:fizik:3:4055629249",
+  "answer": 4.9,
+  "unit": "saniye"
+ },
+ {
+  "id": "math:fizik:3:2415097714",
+  "answer": 10.0,
+  "unit": "saniye"
+ },
+ {
+  "id": "math:fizik:3:774566179",
+  "answer": 9.0,
+  "unit": "saniye"
+ },
+ {
+  "id": "math:fizik:3:3429001940",
+  "answer": 4.9,
+  "unit": "saniye"
+ },
+ {
+  "id": "math:fizik:3:1788470405",
+  "answer": 9.6,
+  "unit": "saniye"
+ },
+ {
+  "id": "math:fizik:3:147938870",
+  "answer": 9.8,
+  "unit": "saniye"
+ },
+ {
+  "id": "math:fizik:3:2802374631",
+  "answer": 6.0,
+  "unit": "saniye"
+ },
+ {
+  "id": "math:fizik:3:1161843096",
+  "answer": 4.9,
+  "unit": "saniye"
+ },
+ {
+  "id": "math:fizik:3:3816278857",
+  "answer": 2.0,
+  "unit": "saniye"
+ },
+ {
+  "id": "math:fizik:3:2175747322",
+  "answer": 4.5,
+  "unit": "saniye"
+ },
+ {
+  "id": "math:fizik:3:535215787",
+  "answer": 9.0,
+  "unit": "saniye"
+ },
+ {
+  "id": "math:fizik:3:3189651548",
+  "answer": 10.8,
+  "unit": "saniye"
+ },
+ {
+  "id": "math:fizik:3:1549120013",
+  "answer": 6.9,
+  "unit": "saniye"
+ },
+ {
+  "id": "math:fizik:3:4203555774",
+  "answer": 4.5,
+  "unit": "saniye"
+ },
+ {
+  "id": "math:fizik:3:2563024239",
+  "answer": 8.5,
+  "unit": "saniye"
+ },
+ {
+  "id": "math:fizik:3:922492704",
+  "answer": 4.0,
+  "unit": "saniye"
+ },
+ {
+  "id": "math:fizik:3:3576928465",
+  "answer": 7.2,
+  "unit": "saniye"
+ },
+ {
+  "id": "math:fizik:3:1936396930",
+  "answer": 6.3,
+  "unit": "saniye"
+ },
+ {
+  "id": "math:fizik:3:295865395",
+  "answer": 7.2,
+  "unit": "saniye"
+ },
+ {
+  "id": "math:fizik:3:2950301156",
+  "answer": 7.8,
+  "unit": "saniye"
+ },
+ {
+  "id": "math:fizik:3:1309769621",
+  "answer": 6.3,
+  "unit": "saniye"
+ },
+ {
+  "id": "math:fizik:3:3964205382",
+  "answer": 2.0,
+  "unit": "saniye"
+ },
+ {
+  "id": "math:fizik:3:2323673847",
+  "answer": 11.0,
+  "unit": "saniye"
+ },
+ {
+  "id": "math:fizik:3:683142312",
+  "answer": 11.0,
+  "unit": "saniye"
+ },
+ {
+  "id": "math:fizik:3:3337578073",
+  "answer": 7.5,
+  "unit": "saniye"
+ },
+ {
+  "id": "math:fizik:3:1697046538",
+  "answer": 10.0,
+  "unit": "saniye"
+ },
+ {
+  "id": "math:fizik:3:56515003",
+  "answer": 9.8,
+  "unit": "saniye"
+ },
+ {
+  "id": "math:fizik:3:2710950764",
+  "answer": 9.6,
+  "unit": "saniye"
+ },
+ {
+  "id": "math:fizik:3:1070419229",
+  "answer": 6.0,
+  "unit": "saniye"
+ },
+ {
+  "id": "math:fizik:3:3724854990",
+  "answer": 8.5,
+  "unit": "saniye"
+ },
+ {
+  "id": "math:fizik:3:2084323455",
+  "answer": 4.5,
+  "unit": "saniye"
+ },
+ {
+  "id": "math:fizik:3:443791920",
+  "answer": 8.3,
+  "unit": "saniye"
+ },
+ {
+  "id": "math:beklenen:1:12345",
+  "answer": 11.1,
+  "unit": "%"
+ },
+ {
+  "id": "math:beklenen:1:2654448106",
+  "answer": 5.6,
+  "unit": "%"
+ },
+ {
+  "id": "math:beklenen:1:1013916571",
+  "answer": 13.9,
+  "unit": "%"
+ },
+ {
+  "id": "math:beklenen:1:3668352332",
+  "answer": 2.8,
+  "unit": "%"
+ },
+ {
+  "id": "math:beklenen:1:2027820797",
+  "answer": 13.9,
+  "unit": "%"
+ },
+ {
+  "id": "math:beklenen:1:387289262",
+  "answer": 8.3,
+  "unit": "%"
+ },
+ {
+  "id": "math:beklenen:1:3041725023",
+  "answer": 11.1,
+  "unit": "%"
+ },
+ {
+  "id": "math:beklenen:1:1401193488",
+  "answer": 16.7,
+  "unit": "%"
+ },
+ {
+  "id": "math:beklenen:1:4055629249",
+  "answer": 8.3,
+  "unit": "%"
+ },
+ {
+  "id": "math:beklenen:1:2415097714",
+  "answer": 11.1,
+  "unit": "%"
+ },
+ {
+  "id": "math:beklenen:1:774566179",
+  "answer": 16.7,
+  "unit": "%"
+ },
+ {
+  "id": "math:beklenen:1:3429001940",
+  "answer": 16.7,
+  "unit": "%"
+ },
+ {
+  "id": "math:beklenen:1:1788470405",
+  "answer": 2.8,
+  "unit": "%"
+ },
+ {
+  "id": "math:beklenen:1:147938870",
+  "answer": 11.1,
+  "unit": "%"
+ },
+ {
+  "id": "math:beklenen:1:2802374631",
+  "answer": 11.1,
+  "unit": "%"
+ },
+ {
+  "id": "math:beklenen:1:1161843096",
+  "answer": 13.9,
+  "unit": "%"
+ },
+ {
+  "id": "math:beklenen:1:3816278857",
+  "answer": 16.7,
+  "unit": "%"
+ },
+ {
+  "id": "math:beklenen:1:2175747322",
+  "answer": 13.9,
+  "unit": "%"
+ },
+ {
+  "id": "math:beklenen:1:535215787",
+  "answer": 13.9,
+  "unit": "%"
+ },
+ {
+  "id": "math:beklenen:1:3189651548",
+  "answer": 11.1,
+  "unit": "%"
+ },
+ {
+  "id": "math:beklenen:1:1549120013",
+  "answer": 5.6,
+  "unit": "%"
+ },
+ {
+  "id": "math:beklenen:1:4203555774",
+  "answer": 2.8,
+  "unit": "%"
+ },
+ {
+  "id": "math:beklenen:1:2563024239",
+  "answer": 8.3,
+  "unit": "%"
+ },
+ {
+  "id": "math:beklenen:1:922492704",
+  "answer": 5.6,
+  "unit": "%"
+ },
+ {
+  "id": "math:beklenen:1:3576928465",
+  "answer": 5.6,
+  "unit": "%"
+ },
+ {
+  "id": "math:beklenen:1:1936396930",
+  "answer": 11.1,
+  "unit": "%"
+ },
+ {
+  "id": "math:beklenen:1:295865395",
+  "answer": 16.7,
+  "unit": "%"
+ },
+ {
+  "id": "math:beklenen:1:2950301156",
+  "answer": 5.6,
+  "unit": "%"
+ },
+ {
+  "id": "math:beklenen:1:1309769621",
+  "answer": 13.9,
+  "unit": "%"
+ },
+ {
+  "id": "math:beklenen:1:3964205382",
+  "answer": 11.1,
+  "unit": "%"
+ },
+ {
+  "id": "math:beklenen:1:2323673847",
+  "answer": 2.8,
+  "unit": "%"
+ },
+ {
+  "id": "math:beklenen:1:683142312",
+  "answer": 2.8,
+  "unit": "%"
+ },
+ {
+  "id": "math:beklenen:1:3337578073",
+  "answer": 5.6,
+  "unit": "%"
+ },
+ {
+  "id": "math:beklenen:1:1697046538",
+  "answer": 16.7,
+  "unit": "%"
+ },
+ {
+  "id": "math:beklenen:1:56515003",
+  "answer": 8.3,
+  "unit": "%"
+ },
+ {
+  "id": "math:beklenen:1:2710950764",
+  "answer": 11.1,
+  "unit": "%"
+ },
+ {
+  "id": "math:beklenen:1:1070419229",
+  "answer": 8.3,
+  "unit": "%"
+ },
+ {
+  "id": "math:beklenen:1:3724854990",
+  "answer": 8.3,
+  "unit": "%"
+ },
+ {
+  "id": "math:beklenen:1:2084323455",
+  "answer": 11.1,
+  "unit": "%"
+ },
+ {
+  "id": "math:beklenen:1:443791920",
+  "answer": 8.3,
+  "unit": "%"
+ },
+ {
+  "id": "math:beklenen:2:12345",
+  "answer": 25.0,
+  "unit": "%"
+ },
+ {
+  "id": "math:beklenen:2:2654448106",
+  "answer": 25.0,
+  "unit": "%"
+ },
+ {
+  "id": "math:beklenen:2:1013916571",
+  "answer": 24.6,
+  "unit": "%"
+ },
+ {
+  "id": "math:beklenen:2:3668352332",
+  "answer": 12.1,
+  "unit": "%"
+ },
+ {
+  "id": "math:beklenen:2:2027820797",
+  "answer": 25.0,
+  "unit": "%"
+ },
+ {
+  "id": "math:beklenen:2:387289262",
+  "answer": 27.3,
+  "unit": "%"
+ },
+ {
+  "id": "math:beklenen:2:3041725023",
+  "answer": 8.1,
+  "unit": "%"
+ },
+ {
+  "id": "math:beklenen:2:1401193488",
+  "answer": 23.4,
+  "unit": "%"
+ },
+ {
+  "id": "math:beklenen:2:4055629249",
+  "answer": 16.4,
+  "unit": "%"
+ },
+ {
+  "id": "math:beklenen:2:2415097714",
+  "answer": 25.0,
+  "unit": "%"
+ },
+ {
+  "id": "math:beklenen:2:774566179",
+  "answer": 16.1,
+  "unit": "%"
+ },
+ {
+  "id": "math:beklenen:2:3429001940",
+  "answer": 23.4,
+  "unit": "%"
+ },
+ {
+  "id": "math:beklenen:2:1788470405",
+  "answer": 15.6,
+  "unit": "%"
+ },
+ {
+  "id": "math:beklenen:2:147938870",
+  "answer": 1.6,
+  "unit": "%"
+ },
+ {
+  "id": "math:beklenen:2:2802374631",
+  "answer": 12.1,
+  "unit": "%"
+ },
+ {
+  "id": "math:beklenen:2:1161843096",
+  "answer": 1.6,
+  "unit": "%"
+ },
+ {
+  "id": "math:beklenen:2:3816278857",
+  "answer": 37.5,
+  "unit": "%"
+ },
+ {
+  "id": "math:beklenen:2:2175747322",
+  "answer": 8.1,
+  "unit": "%"
+ },
+ {
+  "id": "math:beklenen:2:535215787",
+  "answer": 3.1,
+  "unit": "%"
+ },
+ {
+  "id": "math:beklenen:2:3189651548",
+  "answer": 15.6,
+  "unit": "%"
+ },
+ {
+  "id": "math:beklenen:2:1549120013",
+  "answer": 23.4,
+  "unit": "%"
+ },
+ {
+  "id": "math:beklenen:2:4203555774",
+  "answer": 27.3,
+  "unit": "%"
+ },
+ {
+  "id": "math:beklenen:2:2563024239",
+  "answer": 1.6,
+  "unit": "%"
+ },
+ {
+  "id": "math:beklenen:2:922492704",
+  "answer": 25.0,
+  "unit": "%"
+ },
+ {
+  "id": "math:beklenen:2:3576928465",
+  "answer": 24.6,
+  "unit": "%"
+ },
+ {
+  "id": "math:beklenen:2:1936396930",
+  "answer": 5.5,
+  "unit": "%"
+ },
+ {
+  "id": "math:beklenen:2:295865395",
+  "answer": 25.0,
+  "unit": "%"
+ },
+ {
+  "id": "math:beklenen:2:2950301156",
+  "answer": 8.1,
+  "unit": "%"
+ },
+ {
+  "id": "math:beklenen:2:1309769621",
+  "answer": 5.5,
+  "unit": "%"
+ },
+ {
+  "id": "math:beklenen:2:3964205382",
+  "answer": 5.5,
+  "unit": "%"
+ },
+ {
+  "id": "math:beklenen:2:2323673847",
+  "answer": 12.1,
+  "unit": "%"
+ },
+ {
+  "id": "math:beklenen:2:683142312",
+  "answer": 9.4,
+  "unit": "%"
+ },
+ {
+  "id": "math:beklenen:2:3337578073",
+  "answer": 27.3,
+  "unit": "%"
+ },
+ {
+  "id": "math:beklenen:2:1697046538",
+  "answer": 37.5,
+  "unit": "%"
+ },
+ {
+  "id": "math:beklenen:2:56515003",
+  "answer": 9.4,
+  "unit": "%"
+ },
+ {
+  "id": "math:beklenen:2:2710950764",
+  "answer": 10.9,
+  "unit": "%"
+ },
+ {
+  "id": "math:beklenen:2:1070419229",
+  "answer": 12.1,
+  "unit": "%"
+ },
+ {
+  "id": "math:beklenen:2:3724854990",
+  "answer": 1.6,
+  "unit": "%"
+ },
+ {
+  "id": "math:beklenen:2:2084323455",
+  "answer": 15.6,
+  "unit": "%"
+ },
+ {
+  "id": "math:beklenen:2:443791920",
+  "answer": 8.1,
+  "unit": "%"
+ },
+ {
+  "id": "math:beklenen:3:12345",
+  "answer": 41.3,
+  "unit": ""
+ },
+ {
+  "id": "math:beklenen:3:2654448106",
+  "answer": 41.3,
+  "unit": ""
+ },
+ {
+  "id": "math:beklenen:3:1013916571",
+  "answer": 67.4,
+  "unit": ""
+ },
+ {
+  "id": "math:beklenen:3:3668352332",
+  "answer": 76.6,
+  "unit": ""
+ },
+ {
+  "id": "math:beklenen:3:2027820797",
+  "answer": 8.3,
+  "unit": ""
+ },
+ {
+  "id": "math:beklenen:3:387289262",
+  "answer": 21.7,
+  "unit": ""
+ },
+ {
+  "id": "math:beklenen:3:3041725023",
+  "answer": 33.2,
+  "unit": ""
+ },
+ {
+  "id": "math:beklenen:3:1401193488",
+  "answer": 14.7,
+  "unit": ""
+ },
+ {
+  "id": "math:beklenen:3:4055629249",
+  "answer": 62.9,
+  "unit": ""
+ },
+ {
+  "id": "math:beklenen:3:2415097714",
+  "answer": 8.3,
+  "unit": ""
+ },
+ {
+  "id": "math:beklenen:3:774566179",
+  "answer": 114.9,
+  "unit": ""
+ },
+ {
+  "id": "math:beklenen:3:3429001940",
+  "answer": 90.6,
+  "unit": ""
+ },
+ {
+  "id": "math:beklenen:3:1788470405",
+  "answer": 11.4,
+  "unit": ""
+ },
+ {
+  "id": "math:beklenen:3:147938870",
+  "answer": 119.8,
+  "unit": ""
+ },
+ {
+  "id": "math:beklenen:3:2802374631",
+  "answer": 119.8,
+  "unit": ""
+ },
+ {
+  "id": "math:beklenen:3:1161843096",
+  "answer": 119.8,
+  "unit": ""
+ },
+ {
+  "id": "math:beklenen:3:3816278857",
+  "answer": 41.3,
+  "unit": ""
+ },
+ {
+  "id": "math:beklenen:3:2175747322",
+  "answer": 114.9,
+  "unit": ""
+ },
+ {
+  "id": "math:beklenen:3:535215787",
+  "answer": 21.7,
+  "unit": ""
+ },
+ {
+  "id": "math:beklenen:3:3189651548",
+  "answer": 85.9,
+  "unit": ""
+ },
+ {
+  "id": "math:beklenen:3:1549120013",
+  "answer": 49.8,
+  "unit": ""
+ },
+ {
+  "id": "math:beklenen:3:4203555774",
+  "answer": 58.5,
+  "unit": ""
+ },
+ {
+  "id": "math:beklenen:3:2563024239",
+  "answer": 37.2,
+  "unit": ""
+ },
+ {
+  "id": "math:beklenen:3:922492704",
+  "answer": 81.2,
+  "unit": ""
+ },
+ {
+  "id": "math:beklenen:3:3576928465",
+  "answer": 67.4,
+  "unit": ""
+ },
+ {
+  "id": "math:beklenen:3:1936396930",
+  "answer": 95.4,
+  "unit": ""
+ },
+ {
+  "id": "math:beklenen:3:295865395",
+  "answer": 41.3,
+  "unit": ""
+ },
+ {
+  "id": "math:beklenen:3:2950301156",
+  "answer": 119.8,
+  "unit": ""
+ },
+ {
+  "id": "math:beklenen:3:1309769621",
+  "answer": 95.4,
+  "unit": ""
+ },
+ {
+  "id": "math:beklenen:3:3964205382",
+  "answer": 95.4,
+  "unit": ""
+ },
+ {
+  "id": "math:beklenen:3:2323673847",
+  "answer": 119.8,
+  "unit": ""
+ },
+ {
+  "id": "math:beklenen:3:683142312",
+  "answer": 90.6,
+  "unit": ""
+ },
+ {
+  "id": "math:beklenen:3:3337578073",
+  "answer": 21.7,
+  "unit": ""
+ },
+ {
+  "id": "math:beklenen:3:1697046538",
+  "answer": 8.3,
+  "unit": ""
+ },
+ {
+  "id": "math:beklenen:3:56515003",
+  "answer": 49.8,
+  "unit": ""
+ },
+ {
+  "id": "math:beklenen:3:2710950764",
+  "answer": 21.7,
+  "unit": ""
+ },
+ {
+  "id": "math:beklenen:3:1070419229",
+  "answer": 37.2,
+  "unit": ""
+ },
+ {
+  "id": "math:beklenen:3:3724854990",
+  "answer": 37.2,
+  "unit": ""
+ },
+ {
+  "id": "math:beklenen:3:2084323455",
+  "answer": 45.5,
+  "unit": ""
+ },
+ {
+  "id": "math:beklenen:3:443791920",
+  "answer": 114.9,
   "unit": ""
  }
 ]

@@ -8,6 +8,7 @@ import '../../core/scoring.dart';
 import '../../core/strings.dart';
 import '../../core/theme.dart';
 import '../../data/question.dart';
+import '../../widgets/fun_fact.dart';
 import '../../widgets/count_up.dart';
 import '../../widgets/interval_bar.dart';
 import '../game/game_controller.dart';
@@ -143,7 +144,7 @@ class ResultScreen extends StatelessWidget {
                             ),
                             if (q.funFact != null) ...[
                               const SizedBox(height: 12),
-                              _FunFact(text: q.funFact!),
+                              FunFactBox(text: q.funFact!),
                             ],
                             if (q.source.isNotEmpty) ...[
                               const SizedBox(height: 12),
@@ -278,40 +279,6 @@ class _BurstPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_BurstPainter old) => old.t != t;
-}
-
-class _FunFact extends StatelessWidget {
-  const _FunFact({required this.text});
-
-  final String text;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final scheme = theme.colorScheme;
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: scheme.tertiaryContainer.withValues(alpha: .7),
-        borderRadius: BorderRadius.circular(20),
-      ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Icon(Icons.lightbulb_rounded, color: scheme.tertiary),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Text(
-              text,
-              style: theme.textTheme.bodyMedium?.copyWith(
-                color: scheme.onTertiaryContainer,
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
 }
 
 class _Row extends StatelessWidget {

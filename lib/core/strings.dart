@@ -536,11 +536,261 @@ abstract final class AppStrings {
       '$n asal çarpanlarına ayrılır, üslerin birer fazlası çarpılır: $count';
   static String mathTotient(String n) =>
       '1 ile $n arasında, $n ile aralarında asal kaç sayı vardır?';
+  // Math mode, word problems (lib/core/math/applied.dart).
+  static String mathMeeting(int d, int v1, int v2) =>
+      'Aralarında $d km olan iki şehirden iki araç aynı anda birbirine '
+      'doğru yola çıkıyor: biri saatte $v1 km, öbürü saatte $v2 km hızla. '
+      'Kaç dakika sonra karşılaşırlar?';
+  static String mathCatchUp(int v1, int head, int v2) =>
+      'Bir araç saatte $v1 km hızla yola çıkıyor. $head dakika sonra aynı '
+      'yerden ikinci bir araç saatte $v2 km hızla peşinden çıkıyor. İkinci '
+      'araç kaç dakikada yetişir?';
+  static String mathRoundTrip(int v1, int v2) =>
+      'Bir sürücü bir yolu saatte $v1 km hızla gidip saatte $v2 km hızla '
+      'dönüyor. Gidiş-dönüşteki ortalama hızı saatte kaç km?';
+  static String mathWorkers(int w1, int days, int w2) =>
+      '$w1 işçi bir duvarı $days günde örüyor. Aynı hızda çalışan $w2 işçi '
+      'aynı duvarı kaç günde örer?';
+  static String mathTwoTaps(int a, int b) =>
+      'Bir havuzu A musluğu tek başına $a saatte, B musluğu $b saatte '
+      'dolduruyor. İkisi birlikte boş havuzu kaç dakikada doldurur?';
+  static String mathTapAndDrain(int a, int c) =>
+      'Bir musluk boş havuzu $a saatte dolduruyor, dipteki delik dolu '
+      'havuzu $c saatte boşaltıyor. Delik açıkken boş havuz kaç saatte '
+      'dolar?';
+  static String mathClockAngle(String time) =>
+      'Saat $time iken akrep ile yelkovan arasındaki küçük açı kaç '
+      'derecedir?';
+  static String mathHandsMeet(String time) =>
+      'Saat tam $time. Akrep ile yelkovan kaç dakika sonra ilk kez üst '
+      'üste gelir?';
+  static String mathSlowClock(int late) =>
+      'Doğru ayarlanmış bir duvar saati her gün $late dakika geri kalıyor. '
+      'Kaç gün sonra yeniden doğru saati gösterir? (12 saatlik kadran)';
+  static String mathOutfits(int shirts, int trousers, int shoes) =>
+      'Dolabında $shirts gömlek, $trousers pantolon ve $shoes çift '
+      'ayakkabı var. Birer tane seçerek kaç farklı kombin yapabilirsin?';
+  static String mathGridPaths(int east, int north) =>
+      'Sokakları kareli bir şehirde $east blok doğuya ve $north blok '
+      'kuzeye gideceksin. Yalnızca doğuya ya da kuzeye yürüyerek kaç '
+      'farklı yoldan gidebilirsin?';
+  static String mathAnagrams(String word) =>
+      '$word kelimesinin bütün harfleri kullanılarak kaç farklı dizilim '
+      'yazılabilir? (Anlamlı olması gerekmez.)';
+  static String mathAnagramsWorking(int length, String answer) =>
+      '$length! ÷ (tekrar eden her harfin sayısının faktöriyeli) = $answer';
+  static String mathFreeFall(int h) =>
+      '$h m yükseklikten bırakılan bir taş kaç saniyede yere düşer? '
+      '(g = 9,81 m/sn², hava direnci yok)';
+  static String mathKineticEnergy(String mass, int kmh) =>
+      'Kütlesi $mass kg olan bir araba saatte $kmh km hızla gidiyor. '
+      'Kinetik enerjisi kaç kJ?';
+  static String mathPendulum(int length) =>
+      'İp boyu $length m olan basit bir sarkacın bir tam salınımı kaç '
+      'saniye sürer? (g = 9,81 m/sn², küçük açılarla)';
+  static String mathDiceSum(int sum) =>
+      'İki hilesiz zar birlikte atılıyor. Üst yüzlerin toplamının $sum '
+      'olma olasılığı yüzde kaç?';
+  static String mathCoinHeads(int n, int k) =>
+      'Hilesiz bir para $n kez atılıyor. Tam $k kez yazı gelme olasılığı '
+      'yüzde kaç?';
+  static String mathAllFaces(int faces) =>
+      '$faces yüzlü hilesiz bir zarın bütün yüzlerini en az birer kez '
+      'görmek için zarı ortalama kaç kez atmak gerekir?';
+
+  /// Terms explained under a math question (lib/core/math/math_terms.dart):
+  /// what to look for in the text (a regular expression, case ignored) and
+  /// the explanation. Short: they sit under the question while time runs.
+  static const List<(String, ({String term, String meaning}))> mathTerms = [
+    (
+      'bileşik faiz',
+      (
+        term: 'Bileşik faiz',
+        meaning:
+            'Her yılın faizi ana paraya eklenir; ertesi yıl faiz bu '
+            'büyümüş tutar üzerinden işler.',
+      ),
+    ),
+    (
+      'yarı ömrü',
+      (
+        term: 'Yarı ömür',
+        meaning:
+            'Maddenin yarısının bozunması için geçen süre. Her yarı ömürde '
+            'kalan miktar yarıya iner.',
+      ),
+    ),
+    (
+      'aralarında asal',
+      (
+        term: 'Aralarında asal',
+        meaning: '1’den başka ortak böleni olmayan sayılar (8 ile 15 gibi).',
+      ),
+    ),
+    (
+      'asal sayı',
+      (
+        term: 'Asal sayı',
+        meaning:
+            '1’den büyük, yalnızca 1’e ve kendisine bölünen sayı (2, 3, 5, '
+            '7, 11…).',
+      ),
+    ),
+    (
+      'EKOK',
+      (
+        term: 'EKOK',
+        meaning:
+            'En küçük ortak kat: sayıların hepsine tam bölünen en küçük '
+            'pozitif sayı.',
+      ),
+    ),
+    (
+      'standart sapma',
+      (
+        term: 'Standart sapma',
+        meaning:
+            'Sayıların ortalamadan ne kadar uzaklaştığı: farkların '
+            'karelerinin ortalamasının karekökü.',
+      ),
+    ),
+    (
+      'normal dağılım',
+      (
+        term: 'Normal dağılım',
+        meaning:
+            'Ortalama çevresinde simetrik çan eğrisi; değerlerin yaklaşık '
+            '%68’i ortalamaya bir standart sapmadan yakındır.',
+      ),
+    ),
+    (
+      'determinant',
+      (
+        term: 'Determinant',
+        meaning:
+            'Kare matristen hesaplanan tek sayı. [a b ; c d] için a × d − '
+            'b × c.',
+      ),
+    ),
+    (
+      r'\|[^|]*i[^|]*\|',
+      (
+        term: '|z|',
+        meaning:
+            'Karmaşık sayının mutlak değeri: sayı düzleminde 0’a olan '
+            'uzaklığı. i, karesi −1 olan sayıdır.',
+      ),
+    ),
+    (
+      'argümanı',
+      (
+        term: 'Argüman',
+        meaning:
+            'Karmaşık sayının, sayı düzleminde pozitif gerçek eksenle '
+            'yaptığı açı. i, karesi −1 olan sayıdır.',
+      ),
+    ),
+    (
+      'vektör',
+      (
+        term: 'Vektör',
+        meaning:
+            'Yönü ve boyu olan ok. (3, 4) başlangıçtan 3 birim x, 4 birim y '
+            'yönünde gider.',
+      ),
+    ),
+    (
+      r'lim \(',
+      (
+        term: 'Limit',
+        meaning:
+            'Değişken ok yönündeki değere yaklaştıkça ifadenin yaklaştığı '
+            'sayı.',
+      ),
+    ),
+    (
+      'f′',
+      (
+        term: 'Türev',
+        meaning:
+            'f′(a): f fonksiyonunun a noktasındaki anlık değişim hızı, '
+            'yani grafiğin oradaki eğimi.',
+      ),
+    ),
+    (
+      '∫',
+      (
+        term: 'İntegral',
+        meaning:
+            '∫ₐᵇ f(x) dx: f’nin grafiği ile x ekseni arasında, a’dan b’ye '
+            'kalan alan.',
+      ),
+    ),
+    (
+      'log₂',
+      (
+        term: 'log₂',
+        meaning: 'log₂ n: 2’nin kaçıncı kuvvetinin n ettiği (log₂ 8 = 3).',
+      ),
+    ),
+    (
+      'eˣ',
+      (term: 'e', meaning: 'Yaklaşık 2,718 olan sabit sayı (Euler sayısı).'),
+    ),
+    (
+      'radyan',
+      (term: 'Radyan', meaning: 'Açı birimi: 180° = π ≈ 3,14 radyan.'),
+    ),
+    (
+      'sonsuz toplam',
+      (
+        term: 'Sonsuz toplam',
+        meaning: 'Terimler sonsuza dek eklendiğinde toplamın yaklaştığı sayı.',
+      ),
+    ),
+    (
+      'kinetik enerji',
+      (
+        term: 'Kinetik enerji',
+        meaning:
+            'Hareket enerjisi: ½ × kütle × hız². Hız m/sn, kütle kg ise '
+            'sonuç joule (J); 1 kJ = 1.000 J.',
+      ),
+    ),
+    (
+      'sarka',
+      (
+        term: 'Sarkaç',
+        meaning:
+            'İpin ucuna asılı, ileri geri sallanan ağırlık. Bir tam salınım: '
+            'gidip aynı yere geri gelmesi.',
+      ),
+    ),
+    (
+      'g = 9,81',
+      (
+        term: 'g',
+        meaning:
+            'Yer çekimi ivmesi: düşen bir cismin hızı her saniye 9,81 m/sn '
+            'artar.',
+      ),
+    ),
+    (
+      'ortalama kaç',
+      (
+        term: 'Ortalama (beklenen değer)',
+        meaning: 'Deney çok kez tekrarlansa sonuçların ortalaması.',
+      ),
+    ),
+  ];
+
   static const mathByDefinition = 'türevin tanımı';
   static const mathSarrus = 'Sarrus kuralı';
   static const mathTimes = 'kat';
   static const mathYears = 'yıl';
   static const mathMinutes = 'dakika';
+  static const mathHours = 'saat';
+  static const mathDays = 'gün';
   static const mathSeconds = 'saniye';
   static const mathBillionKm = 'milyar km';
 

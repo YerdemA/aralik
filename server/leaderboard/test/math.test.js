@@ -3,7 +3,10 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
   isMathId,
+  MATH_TOPICS,
+  MATH_TOPICS_V2,
   mathAnswer,
+  mathTopicsFor,
   pickMathQuestions,
   PRIME_COUNTS,
   SeededRandom,
@@ -61,4 +64,15 @@ test('a math duel: five different topics, easy to hard, valid ids', () => {
   assert.equal(isMathId('q0001'), false);
   assert.equal(isMathId('math:yok:1:5'), false);
   assert.equal(mathAnswer('math:carpma:4:5'), null);
+});
+
+test('apps before the word problems never get one', () => {
+  assert.equal(mathTopicsFor(1).length, 27);
+  assert.equal(mathTopicsFor(2).length, MATH_TOPICS.length);
+  for (const t of MATH_TOPICS_V2) assert.ok(MATH_TOPICS.includes(t), t);
+  for (let seed = 0; seed < 200; seed++) {
+    let k = seed;
+    const ids = pickMathQuestions((n) => (k = (k * 31 + 7) % 1000) % n, undefined, 1);
+    for (const id of ids) assert.ok(!MATH_TOPICS_V2.includes(id.split(':')[1]), id);
+  }
 });

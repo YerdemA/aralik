@@ -113,7 +113,7 @@ export class DuelRoom extends DurableObject {
     };
     const player = duel.playerFrom(params);
     if (player.error) return refuse(player.error);
-    const { name, bank, look, rematch, math } = player;
+    const { name, bank, look, rematch, math, mathVersion } = player;
     const seat = (n) =>
       socket.serializeAttachment({ seat: n, hb: pings(params), at: now });
 
@@ -149,10 +149,11 @@ export class DuelRoom extends DurableObject {
       : null;
     const result = duel.join(
       state,
-      { name, bank, look, pid, token: duel.secret(), rematch, math },
+      { name, bank, look, pid, token: duel.secret(), rematch, math, mathVersion },
       now,
       state?.mode === 'math'
-        ? () => pickMathQuestions(duel.randomInt)
+        ? (_limit, _exclude, version) =>
+          pickMathQuestions(duel.randomInt, undefined, version)
         : (limit) => duel.pickDuelQuestions(content, limit, today, duel.randomInt),
     );
     if (result.error) return refuse(result.error);
@@ -201,7 +202,8 @@ export class DuelRoom extends DurableObject {
   rematchPick(state, content, now) {
     const today = turkeyDayIndex(now);
     return state.mode === 'math'
-      ? () => pickMathQuestions(duel.randomInt)
+      ? (_limit, _exclude, version) =>
+          pickMathQuestions(duel.randomInt, undefined, version)
       : (limit, exclude) =>
           duel.pickDuelQuestions(
             content,

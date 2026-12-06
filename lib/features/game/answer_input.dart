@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/math/math_terms.dart';
 import '../../core/number_format.dart';
 import '../../core/question_timer.dart';
 import '../../core/scoring.dart';
@@ -69,30 +70,143 @@ class Countdown extends StatelessWidget {
 }
 
 class QuestionCard extends StatelessWidget {
-  const QuestionCard({super.key, required this.question});
+  const QuestionCard({
+    super.key,
+    required this.question,
+    this.compact = false,
+    this.bounded = true,
+  });
 
   final Question question;
 
+  /// In duels and tournaments: the input below is laid out for that.
+  final bool compact;
+
+  /// False where the whole page scrolls (a revealed answer): the card
+  /// grows to its text.
+  final bool bounded;
+
+  /// What the rest of the screen needs at the least (the bar, the padding
+  /// and the input with the smallest keys), in dp: a taller card scrolls.
+  static const double _inputReserve = 500;
+  static const double _compactInputReserve = 540;
+
+  /// Never shorter than this, on the smallest screens too.
+  static const double _minHeight = 180;
+
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final math = question.category == QuestionCategory.math;
+    final terms = math ? mathTermsOf(question.text) : const <MathTerm>[];
+    final maxHeight = math && bounded
+        ? (MediaQuery.sizeOf(context).height -
+                  MediaQuery.paddingOf(context).vertical -
+                  (compact ? _compactInputReserve : _inputReserve))
+              .clamp(_minHeight, double.infinity)
+        : double.infinity;
+    final content = Padding(
+      padding: const EdgeInsets.fromLTRB(20, 16, 20, 20),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          CategoryChip(category: question.category),
+          const SizedBox(height: 12),
+          AnimatedSwitcher(
+            duration: const Duration(milliseconds: 250),
+            child: Text(
+              question.text,
+              key: ValueKey(question.id),
+              // Explained terms take room: the question a size smaller.
+              style: terms.isEmpty
+                  ? theme.textTheme.headlineSmall
+                  : theme.textTheme.titleLarge,
+            ),
+          ),
+          if (terms.isNotEmpty)
+            _MathTerms(key: ValueKey('terms:${question.id}'), terms),
+        ],
+      ),
+    );
     return Card(
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(20, 16, 20, 20),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            CategoryChip(category: question.category),
-            const SizedBox(height: 12),
-            AnimatedSwitcher(
-              duration: const Duration(milliseconds: 250),
-              child: Text(
-                question.text,
-                key: ValueKey(question.id),
-                style: Theme.of(context).textTheme.headlineSmall,
+      child: maxHeight.isFinite
+          ? ConstrainedBox(
+              constraints: BoxConstraints(maxHeight: maxHeight),
+              child: _Scrolling(child: content),
+            )
+          : content,
+    );
+  }
+}
+
+/// [child] scrolling, with its scrollbar always shown: the end of a long
+/// question is down there.
+class _Scrolling extends StatefulWidget {
+  const _Scrolling({required this.child});
+
+  final Widget child;
+
+  @override
+  State<_Scrolling> createState() => _ScrollingState();
+}
+
+class _ScrollingState extends State<_Scrolling> {
+  final _controller = ScrollController();
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => Scrollbar(
+    controller: _controller,
+    thumbVisibility: true,
+    child: SingleChildScrollView(
+      controller: _controller,
+      primary: false,
+      child: widget.child,
+    ),
+  );
+}
+
+/// What the terms of a math question mean ("Yarı ömür: …"), small, under
+/// the text.
+class _MathTerms extends StatelessWidget {
+  const _MathTerms(this.terms, {super.key});
+
+  final List<MathTerm> terms;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final style = theme.textTheme.bodySmall?.copyWith(
+      color: theme.colorScheme.onSurfaceVariant,
+      height: 1.3,
+    );
+    return Padding(
+      padding: const EdgeInsets.only(top: 10),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          for (final t in terms)
+            Padding(
+              padding: const EdgeInsets.only(top: 2),
+              child: Text.rich(
+                TextSpan(
+                  children: [
+                    TextSpan(
+                      text: '${t.term}: ',
+                      style: const TextStyle(fontWeight: FontWeight.w700),
+                    ),
+                    TextSpan(text: t.meaning),
+                  ],
+                ),
+                style: style,
               ),
             ),
-          ],
-        ),
+        ],
       ),
     );
   }

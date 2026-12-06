@@ -94,7 +94,7 @@ void main() {
       'bank': '1001',
       'hb': '1',
       'rm': '1',
-      'math': '1',
+      'math': '2',
     });
 
     channel.incoming.add(jsonEncode({'t': 'waiting', 'code': 'K7M2P'}));

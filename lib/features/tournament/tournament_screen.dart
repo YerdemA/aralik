@@ -849,7 +849,7 @@ class _QuestionView extends StatelessWidget {
       builder: (context, _) => Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          QuestionCard(question: game.question),
+          QuestionCard(question: game.question, compact: true),
           Expanded(
             child: game.isLocked
                 ? _withAbove(
@@ -918,7 +918,7 @@ class _RevealView extends StatelessWidget {
         Expanded(
           child: ListView(
             children: [
-              QuestionCard(question: question),
+              QuestionCard(question: question, bounded: false),
               const SizedBox(height: 12),
               Text(
                 AppStrings.duelAnswer,

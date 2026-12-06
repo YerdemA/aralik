@@ -197,6 +197,45 @@ function angleBetween(u, v) {
 }
 
 const PERCENT = '%';
+// The app's unit words (AppStrings.mathMinutes, …): compared in the vectors.
+const MINUTES = 'dakika';
+const HOURS = 'saat';
+const DAYS = 'gün';
+const SECONDS = 'saniye';
+const G = 9.81;
+
+/** applied.dart's arrangementWords, in the same order. */
+const ARRANGEMENT_WORDS = [
+  'KABACA',
+  'ANKARA',
+  'BAKLAVA',
+  'KARAKOL',
+  'ANANAS',
+  'PAPATYA',
+  'KELEBEK',
+  'MATEMATİK',
+  'KARADENİZ',
+  'ABRAKADABRA',
+];
+
+function arrangements(word) {
+  const counts = new Map();
+  for (const c of word) counts.set(c, (counts.get(c) ?? 0) + 1);
+  let result = factorial(word.length);
+  for (const k of counts.values()) result = Math.trunc(result / factorial(k));
+  return result;
+}
+
+function harmonic(n) {
+  let h = 0;
+  for (let k = 1; k <= n; k++) h += 1 / k;
+  return h;
+}
+
+function clockAngle(hour, minute) {
+  const a = Math.abs(30 * hour - 5.5 * minute) % 360;
+  return Math.min(a, 360 - a);
+}
 const plain = (answer) => ({ answer, unit: '' });
 const percent = (answer) => ({ answer, unit: PERCENT });
 
@@ -362,6 +401,75 @@ const GENERATORS = {
           ? [r.between(15, 25), 'm', 0.0001]
           : [r.between(30, 42), 'km', 0.0000001];
     return { answer: roundTo(perUnit * Math.pow(2, folds), 1), unit };
+  },
+
+  // Word problems (applied.dart, 2026-12-06; MATH_TOPICS_V2).
+  hareket(r, level) {
+    if (level === 1) {
+      const d = r.stepped(100, 600, 10);
+      const v1 = r.stepped(40, 120, 5);
+      const v2 = r.stepped(40, 120, 5);
+      return { answer: roundTo((d / (v1 + v2)) * 60, 1), unit: MINUTES };
+    }
+    if (level === 2) {
+      const v1 = r.stepped(30, 80, 5);
+      const v2 = v1 + r.stepped(5, 40, 5);
+      const head = r.stepped(10, 90, 5);
+      return { answer: roundTo((v1 * head) / (v2 - v1), 1), unit: MINUTES };
+    }
+    const v1 = r.stepped(30, 120, 5);
+    let v2;
+    do {
+      v2 = r.stepped(30, 120, 5);
+    } while (v2 === v1);
+    return { answer: roundTo((2 * v1 * v2) / (v1 + v2), 1), unit: 'km/sa' };
+  },
+  havuz(r, level) {
+    if (level === 1) {
+      const w1 = r.between(2, 8);
+      const days = r.between(6, 30);
+      const w2 = r.between(w1 + 1, w1 * 4);
+      return { answer: roundTo((w1 * days) / w2, 1), unit: DAYS };
+    }
+    if (level === 2) {
+      const a = r.between(2, 12);
+      const b = r.between(2, 12);
+      return { answer: roundTo((60 * a * b) / (a + b), 1), unit: MINUTES };
+    }
+    const a = r.between(2, 8);
+    const c = r.between(a + 1, 20);
+    return { answer: roundTo((a * c) / (c - a), 1), unit: HOURS };
+  },
+  saat(r, level) {
+    if (level === 1) {
+      let angle;
+      do {
+        const hour = r.between(1, 12);
+        const minute = r.stepped(0, 55, 5);
+        angle = clockAngle(hour, minute);
+      } while (angle < 1);
+      return { answer: angle, unit: '°' };
+    }
+    if (level === 2) {
+      const hour = r.between(1, 11);
+      return { answer: roundTo((60 * hour) / 11, 1), unit: MINUTES };
+    }
+    const late = r.between(1, 15);
+    return { answer: roundTo(720 / late, 1), unit: DAYS };
+  },
+  dizilim(r, level) {
+    if (level === 1) {
+      const shirts = r.between(3, 12);
+      const trousers = r.between(2, 10);
+      const shoes = r.between(2, 8);
+      return plain(shirts * trousers * shoes);
+    }
+    if (level === 2) {
+      const east = r.between(3, 9);
+      const north = r.between(3, 9);
+      return plain(choose(east + north, east));
+    }
+    return plain(arrangements(r.pick(ARRANGEMENT_WORDS)));
   },
 
   // Further on (advanced.dart).
@@ -590,9 +698,58 @@ const GENERATORS = {
     }
     return plain(totient(r.between(1000, 100000)));
   },
+  fizik(r, level) {
+    if (level === 1) {
+      const h = r.stepped(10, 500, 10);
+      return { answer: roundTo(Math.sqrt((2 * h) / G), 1), unit: SECONDS };
+    }
+    if (level === 2) {
+      const mass = r.stepped(800, 2500, 100);
+      const kmh = r.stepped(30, 150, 10);
+      const ms = kmh / 3.6;
+      return { answer: roundTo((mass * ms * ms) / 2 / 1000, 1), unit: 'kJ' };
+    }
+    const length = r.between(1, 30);
+    return {
+      answer: roundTo(2 * Math.PI * Math.sqrt(length / G), 1),
+      unit: SECONDS,
+    };
+  },
+  beklenen(r, level) {
+    if (level === 1) {
+      const sum = r.between(2, 12);
+      const ways = 6 - Math.abs(sum - 7);
+      return percent(roundTo((ways / 36) * 100, 1));
+    }
+    if (level === 2) {
+      let p;
+      do {
+        const n = r.between(4, 12);
+        const k = r.between(1, n - 1);
+        p = (choose(n, k) / Math.pow(2, n)) * 100;
+      } while (p < 1);
+      return percent(roundTo(p, 1));
+    }
+    const faces = r.between(4, 30);
+    return plain(roundTo(faces * harmonic(faces), 1));
+  },
 };
 
 export const MATH_TOPICS = Object.keys(GENERATORS);
+
+/**
+ * The topics an app knows by the ?math=N it sent (the app's
+ * mathTopicsVersion): 1 the first 27, 2 the word problems too
+ * (2026-12-06). A duel picks only from what both players know.
+ */
+export const MATH_TOPICS_V2 = ['hareket', 'havuz', 'saat', 'dizilim', 'fizik', 'beklenen'];
+export const MATH_VERSION = 2;
+
+export function mathTopicsFor(version) {
+  return version >= 2
+    ? MATH_TOPICS
+    : MATH_TOPICS.filter((t) => !MATH_TOPICS_V2.includes(t));
+}
 
 /** A math question id's parts, or null when it is not one. */
 export function parseMathId(id) {
@@ -614,9 +771,16 @@ export function mathAnswer(id) {
   return GENERATORS[p.topic](new SeededRandom(p.seed), p.level);
 }
 
-/** A math duel's ids: five topics, easy to hard ([levels]). */
-export function pickMathQuestions(randomInt, levels = [1, 1, 2, 2, 3]) {
-  const topics = [...MATH_TOPICS];
+/**
+ * A math duel's ids: five topics, easy to hard ([levels]), from the
+ * topics of [version] (see mathTopicsFor).
+ */
+export function pickMathQuestions(
+  randomInt,
+  levels = [1, 1, 2, 2, 3],
+  version = MATH_VERSION,
+) {
+  const topics = [...mathTopicsFor(version)];
   const ids = [];
   for (const level of levels) {
     const [topic] = topics.splice(randomInt(topics.length), 1);

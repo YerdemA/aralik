@@ -707,5 +707,18 @@ void main() {
     expect(lock['t'], 'lock');
     expect((stats.mathAnswered, stats.answered), (1, 0));
     expect(stats.seenIds, isEmpty);
+    // The answer opens with its working, as in free play.
+    say({
+      't': 'reveal',
+      'i': 0,
+      'results': [
+        {'low': null, 'high': null, 'points': 0, 'hit': false},
+        {'low': null, 'high': null, 'points': 0, 'hit': false},
+      ],
+      'totals': [0, 0],
+      'ms': 12000,
+    });
+    await settle();
+    expect(find.text(AppStrings.mathWorking(problem.working)), findsOneWidget);
   });
 }

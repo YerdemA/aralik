@@ -17,6 +17,7 @@ import 'dart:math' as math;
 import '../number_format.dart';
 import '../strings.dart';
 import 'advanced.dart';
+import 'applied.dart';
 import 'seeded_random.dart';
 
 /// The kinds of math questions. [key] goes into the id; never rename one.
@@ -37,6 +38,13 @@ enum MathTopic {
   fibonacci('fibonacci'),
   folding('katlama'),
 
+  // Word problems (2026-12-06, lib/core/math/applied.dart). Duel apps
+  // before this date know none of them: see mathTopicsVersion.
+  motion('hareket'),
+  work('havuz'),
+  clock('saat'),
+  arrangement('dizilim'),
+
   // Further on: high school and first-year university (lib/core/math/
   // advanced.dart).
   trigonometry('trigonometri', MathTier.advanced),
@@ -50,7 +58,9 @@ enum MathTopic {
   matrix('matris', MathTier.advanced),
   complex('karmasik', MathTier.advanced),
   vector('vektor', MathTier.advanced),
-  numberTheory('sayilar', MathTier.advanced);
+  numberTheory('sayilar', MathTier.advanced),
+  physics('fizik', MathTier.advanced),
+  expected('beklenen', MathTier.advanced);
 
   const MathTopic(this.key, [this.tier = MathTier.basic]);
   final String key;
@@ -63,6 +73,11 @@ enum MathTopic {
     return null;
   }
 }
+
+/// The math topics this app can make, told to the duel server (?math=N):
+/// 1 the first 27, 2 with the word problems (2026-12-06). A duel picks
+/// only from what both players know.
+const mathTopicsVersion = 2;
 
 /// Basic arithmetic and counting, or further on (trigonometry, calculus,
 /// linear algebra, …).
@@ -133,6 +148,12 @@ MathProblem generateMath(MathTopic topic, int difficulty, int seed) {
     MathTopic.digits => _digits(r, level),
     MathTopic.fibonacci => _fibonacci(r, level),
     MathTopic.folding => _folding(r, level),
+    MathTopic.motion => mathMotion(r, level),
+    MathTopic.work => mathWork(r, level),
+    MathTopic.clock => mathClock(r, level),
+    MathTopic.arrangement => mathArrangement(r, level),
+    MathTopic.physics => mathPhysics(r, level),
+    MathTopic.expected => mathExpected(r, level),
     MathTopic.trigonometry => mathTrigonometry(r, level),
     MathTopic.limit => mathLimit(r, level),
     MathTopic.derivative => mathDerivative(r, level),

@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import '../core/duel.dart';
+import '../core/math/math_problem.dart';
 import '../core/reaction.dart';
 import 'leaderboard.dart';
 import 'net.dart';
@@ -127,8 +128,8 @@ class DuelService {
         'hb': '1',
         // This app knows rematches.
         'rm': '1',
-        // This app can play math duels.
-        'math': '1',
+        // This app can play math duels, with the topics of this version.
+        'math': '$mathTopicsVersion',
         'mode': ?mode,
         // A random opponent's room: the account, for the monthly table.
         'pid': ?who?.id,

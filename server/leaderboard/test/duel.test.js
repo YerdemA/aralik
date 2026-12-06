@@ -68,6 +68,7 @@ test('checks the player of a connection', () => {
     look: null,
     rematch: false,
     math: false,
+    mathVersion: 0,
   });
   assert.equal(
     duel.playerFrom(q('v=1&name=Ayse&bank=12&look=011100000')).look,
@@ -75,6 +76,10 @@ test('checks the player of a connection', () => {
   );
   assert.equal(duel.playerFrom(q('v=1&name=Ayse&bank=12&look=299999999')).look, null);
   assert.equal(duel.playerFrom(q('v=1&name=Ayse&bank=12&math=1')).math, true);
+  assert.equal(duel.playerFrom(q('v=1&name=Ayse&bank=12&math=1')).mathVersion, 1);
+  assert.equal(duel.playerFrom(q('v=1&name=Ayse&bank=12&math=2')).mathVersion, 2);
+  // A later app plays the topics this server knows.
+  assert.equal(duel.playerFrom(q('v=1&name=Ayse&bank=12&math=9')).mathVersion, 2);
   assert.equal(duel.playerFrom(q('v=1&name=Ayse&bank=12&rm=1')).rematch, true);
   assert.equal(duel.playerFrom(q('v=2&name=Ayse&bank=12')).error, 'version');
   assert.equal(duel.playerFrom(q('v=1&name=A&bank=12')).error, 'invalid_name');
@@ -716,6 +721,22 @@ test('a math duel: computed questions, 60 s each, ÷2 … ×2 and no minus', () 
     r.out.at(-1).msg.results.map((x) => x.points),
     [0, 0],
   );
+});
+
+test('a math duel picks only the topics both apps know', () => {
+  const asked = [];
+  const pick = (_limit, _exclude, version) => {
+    asked.push(version);
+    return ['math:carpma:1:1', 'math:us:1:1', 'math:kok:2:1', 'math:faiz:2:1', 'math:asal:3:1'];
+  };
+  let r = duel.createRoom('ABCDE', T0, 'math');
+  r = duel.join(r.state, { name: 'Yeni', bank: 99, math: true, mathVersion: 2 }, T0, pick);
+  r = duel.join(r.state, { name: 'Eski', bank: 99, math: true }, T0, pick);
+  assert.deepEqual(asked, [1]);
+  r = duel.createRoom('ABCDF', T0, 'math');
+  r = duel.join(r.state, { name: 'Yeni', bank: 99, math: true, mathVersion: 2 }, T0, pick);
+  r = duel.join(r.state, { name: 'Bora', bank: 99, math: true, mathVersion: 2 }, T0, pick);
+  assert.deepEqual(asked, [1, 2]);
 });
 
 test('a math id is scored with math rules, a bank id as before', () => {

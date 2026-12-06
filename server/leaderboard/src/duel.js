@@ -81,7 +81,7 @@ import { turkeyDayIndex } from './days.js';
 import { isHit, MIN_POINTS, scoreFor, validBound } from './scoring.js';
 import { cleanLook } from './look.js';
 import { cleanNickname, isBlocked, nicknameKey } from './nickname.js';
-import { MATH_MIN_POINTS, mathAnswer, mathScale } from './math.js';
+import { MATH_MIN_POINTS, MATH_VERSION, mathAnswer, mathScale } from './math.js';
 
 export const DUEL_VERSION = 1;
 export const QUESTION_MS = 15_000;
@@ -133,16 +133,29 @@ export function playerFrom(params) {
   const bank = Number(params.get('bank'));
   if (!Number.isSafeInteger(bank) || bank < 1) return { error: 'bad_request' };
   // Apps that know rematches say so (?rm=1); older ones never get one.
-  // Apps that can play math duels say ?math=1; others are turned away
-  // from a math room.
+  // Apps that can play math duels say ?math=N (N ≥ 1, the topics they
+  // know); others are turned away from a math room.
   return {
     name,
     bank,
     // The mascot code (?look=…), passed on to the opponent; null without.
     look: cleanLook(params.get('look')),
     rematch: params.get('rm') === '1',
-    math: params.get('math') === '1',
+    // ?math=N: N the app's mathTopicsVersion (1 before 2026-12-06).
+    math: mathVersionFrom(params.get('math')) > 0,
+    mathVersion: mathVersionFrom(params.get('math')),
   };
+}
+
+/** The math topics' version an app sent (0: it plays no math duels). */
+function mathVersionFrom(raw) {
+  const v = Number(raw);
+  return Number.isSafeInteger(v) && v > 0 ? Math.min(v, MATH_VERSION) : 0;
+}
+
+/** The math topics both players know (see math.js, mathTopicsFor). */
+export function mathVersionOf(players) {
+  return Math.min(...players.map((p) => p.mathVersion ?? 1));
 }
 
 /** A random room code; [randomInt](n) gives 0 ≤ k < n. */
@@ -311,6 +324,7 @@ export function join(
     token = null,
     rematch = false,
     math = false,
+    mathVersion = math ? 1 : 0,
   },
   now,
   pick,
@@ -322,7 +336,7 @@ export function join(
   const seat = state.players.length;
   const players = [
     ...state.players,
-    { name, bank, look, pid, token, rematch },
+    { name, bank, look, pid, token, rematch, mathVersion },
   ];
   if (players.length < 2) {
     return {
@@ -332,7 +346,11 @@ export function join(
       ], state.createdAt + JOIN_TIMEOUT_MS),
     };
   }
-  const questions = pick(Math.min(players[0].bank, players[1].bank));
+  const questions = pick(
+    Math.min(players[0].bank, players[1].bank),
+    undefined,
+    mathVersionOf(players),
+  );
   if (!questions) return error('no_questions');
   const started = { ...state, players, questions };
   const first = askQuestion(started, 0, now);
@@ -546,6 +564,7 @@ export function rematch(state, seat, now, pick, newToken) {
   const questions = pick(
     Math.min(state.players[0].bank, state.players[1].bank),
     new Set(played),
+    mathVersionOf(state.players),
   );
   if (!questions) {
     const none = noRematch(state, null, 'no_questions');
