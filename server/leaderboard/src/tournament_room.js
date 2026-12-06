@@ -79,7 +79,7 @@ export class TournamentRoom extends DurableObject {
     const token = params.get('rejoin');
     if (token) {
       // Back after a dropped connection.
-      const back = tournament.rejoin(state, token, now);
+      const back = tournament.rejoin(state, token, now, player.review);
       if (back.error) return refuse(back.error);
       this.drop(back.id);
       socket.serializeAttachment({ id: back.id, hb: pings(params), at: now });
@@ -113,6 +113,8 @@ export class TournamentRoom extends DurableObject {
         return this.apply(tournament.setCount(state, id, msg, now));
       case 'kick':
         return this.apply(tournament.kick(state, id, msg, now));
+      case 'back':
+        return this.apply(tournament.back(state, id, now));
       case 'start': {
         const content = await this.content(now);
         const today = turkeyDayIndex(now);

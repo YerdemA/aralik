@@ -34,12 +34,17 @@
 //                {t: 'start'}                  host, three or more players
 //                {t: 'lock', i, low, high}     low/high null: nothing typed
 //                {t: 'next', i}                ready for the next question
+//                {t: 'back'}                   left the standings for the
+//                    room's lobby (apps that say ?rv=1)
 //                {"t":"ping"}                  every few seconds with ?hb=1;
 //                    the runtime answers {"t":"pong"} (liveness.js). A
 //                    silent connection is closed and counts as dropped.
 //   room → app   {t: 'welcome', you, rejoin}   your player id and secret
-//                {t: 'room', code, host, count, players: [{id, name, away?}], min, max}
-//                    away: true while the player's connection is down
+//                {t: 'room', code, host, count, players: [{id, name, away?, results?}], min, max}
+//                    away: true while the player's connection is down;
+//                    results: true while they still look at the last
+//                    match's standings (2026-12-06): the host cannot
+//                    start until everyone is back ('reviewing')
 //                {t: 'start', questions, questionMs, players: [{id, name}]}
 //                {t: 'question', i, ms}
 //                {t: 'locked', i, id}
@@ -96,7 +101,15 @@ export function playerFrom(params) {
   const bank = Number(params.get('bank'));
   if (!Number.isSafeInteger(bank) || bank < 1) return { error: 'bad_request' };
   // The mascot code (?look=…), shown to the others; null without.
-  return { name, key, bank, look: cleanLook(params.get('look')) };
+  // ?rv=1 (2026-12-06): the app says when it leaves the standings
+  // ({t: 'back'}), so the room may wait for it; older apps never do.
+  return {
+    name,
+    key,
+    bank,
+    look: cleanLook(params.get('look')),
+    review: params.get('rv') === '1',
+  };
 }
 
 function step(state, out = [], alarm = undefined, extra = {}) {
@@ -154,9 +167,10 @@ function roomMessage(state) {
       code: state.code,
       host: state.host,
       count: state.count,
-      players: state.players.map((p) =>
-        p.away != null ? { ...shown(p), away: true } : shown(p),
-      ),
+      players: state.players.map((p) => {
+        if (p.away != null) return { ...shown(p), away: true };
+        return p.results ? { ...shown(p), results: true } : shown(p);
+      }),
       min: MIN_PLAYERS,
       max: MAX_PLAYERS,
     },
@@ -198,7 +212,11 @@ export function isFree(state, now) {
 }
 
 /** Seats a player in the lobby. Returns {id, ...step} or {error}. */
-export function join(state, { name, key, bank, look = null, token = null }, now) {
+export function join(
+  state,
+  { name, key, bank, look = null, token = null, review = false },
+  now,
+) {
   if (!state) return { error: 'no_room' };
   if (state.phase !== 'lobby') return { error: 'in_progress' };
   if (state.banned.includes(key)) return { error: 'kicked' };
@@ -207,7 +225,9 @@ export function join(state, { name, key, bank, look = null, token = null }, now)
     // The same name back without its secret (the app gave up or is an
     // older one): the seat is theirs again.
     const players = state.players.map((p) =>
-      p.id === seat.id ? { ...p, name, bank, look, token, away: null } : p,
+      p.id === seat.id
+        ? { ...p, name, bank, look, token, review, away: null, results: false }
+        : p,
     );
     return {
       id: seat.id,
@@ -219,7 +239,10 @@ export function join(state, { name, key, bank, look = null, token = null }, now)
   if (seat) return { error: 'name_taken' };
   if (state.players.length >= MAX_PLAYERS) return { error: 'room_full' };
   const id = state.nextId;
-  const players = [...state.players, { id, name, key, bank, look, token }];
+  const players = [
+    ...state.players,
+    { id, name, key, bank, look, token, review },
+  ];
   const joined = {
     ...state,
     nextId: id + 1,
@@ -270,6 +293,12 @@ export function start(state, id, now, pick) {
   // end their session): they enter the match as left and may come back.
   if (state.players.length < MIN_PLAYERS) {
     return step(state, [{ to: id, msg: { t: 'error', code: 'too_few' } }]);
+  }
+  // Someone connected still looks at the last standings. Only a host whose
+  // app knows this waits (an older one would not say why).
+  const host = state.players.find((p) => p.id === id);
+  if (host?.review && state.players.some((p) => p.results && !isAway(p))) {
+    return step(state, [{ to: id, msg: { t: 'error', code: 'reviewing' } }]);
   }
   const bankLimit = Math.min(...state.players.map((p) => p.bank));
   const questions = pick(bankLimit, LEVELS[state.count]);
@@ -414,11 +443,32 @@ function finish(state, now, out = []) {
     standings: standingsOf(match.players),
     questions: match.questions.length,
   };
-  const lobby = prune({ ...state, phase: 'lobby', match: null }, now);
+  // Who played and is still here now looks at the standings, until their
+  // app says it is back in the lobby ({t: 'back'}; apps with ?rv=1).
+  const played = new Set(match.players.map((p) => p.id));
+  const pruned = prune({ ...state, phase: 'lobby', match: null }, now);
+  const lobby = {
+    ...pruned,
+    players: pruned.players.map((p) => ({
+      ...p,
+      results: Boolean(p.review && played.has(p.id) && !isAway(p)),
+    })),
+  };
   if (lobby.players.length === 0) {
     return { wipe: true, ...step(lobby, [...out, { to: 'all', msg: end }]) };
   }
   return lobbyStep(lobby, now, [...out, { to: 'all', msg: end }]);
+}
+
+/** A player left the standings for the lobby. */
+export function back(state, id, now) {
+  if (state.phase !== 'lobby') return step(state);
+  const player = state.players.find((p) => p.id === id);
+  if (!player?.results) return step(state);
+  const players = state.players.map((p) =>
+    p.id === id ? { ...p, results: false } : p,
+  );
+  return lobbyStep({ ...state, players }, now);
 }
 
 /** A player is ready for the question after [i]. */
@@ -512,7 +562,7 @@ function resumeMessage(state, id, now) {
  * lobby to their seat. Returns {id, ...step} or {error}; 'rejoin_over'
  * when the seat is gone (the code works as usual instead).
  */
-export function rejoin(state, token, now) {
+export function rejoin(state, token, now, review = false) {
   if (!state || typeof token !== 'string' || token.length === 0) {
     return { error: 'no_room' };
   }
@@ -520,7 +570,7 @@ export function rejoin(state, token, now) {
     const seat = state.players.find((p) => p.token === token);
     if (!seat) return { error: 'rejoin_over' };
     const players = state.players.map((p) =>
-      p.id === seat.id ? { ...p, away: null } : p,
+      p.id === seat.id ? { ...p, away: null, review } : p,
     );
     return {
       id: seat.id,
@@ -539,7 +589,7 @@ export function rejoin(state, token, now) {
     ),
   };
   const players = state.players.some((p) => p.id === id)
-    ? state.players.map((p) => (p.id === id ? { ...p, away: null } : p))
+    ? state.players.map((p) => (p.id === id ? { ...p, away: null, review } : p))
     : [
         ...state.players,
         {
@@ -548,6 +598,7 @@ export function rejoin(state, token, now) {
           key: player.key,
           bank: player.bank,
           token,
+          review,
         },
       ];
   const back = {

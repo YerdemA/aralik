@@ -891,6 +891,13 @@ abstract final class AppStrings {
 
   /// Under a lobby player whose app went to the background.
   static const tournamentAway = 'Uygulamadan çıktı, dönmesi bekleniyor';
+
+  /// Under a lobby player who has not left the last standings yet.
+  static const tournamentReviewing = 'Sonuç ekranında';
+
+  /// To the host while someone still looks at the standings.
+  static const tournamentWaitReviewing =
+      'Herkes odaya dönünce başlatabilirsin.';
   static const tournamentQuestions = 'Soru sayısı';
   static String tournamentQuestionCount(int n) => '$n soru';
   static const tournamentStart = 'Başlat';
@@ -924,6 +931,7 @@ abstract final class AppStrings {
     'kicked' => 'Kurucu seni bu odadan çıkardığı için tekrar katılamazsın.',
     'rejoin_over' => 'Turnuva bitti; sonuçlar odadakilerde.',
     'too_few' => tournamentNeedPlayers(3),
+    'reviewing' => tournamentWaitReviewing,
     _ => duelErrorText(code),
   };
 

@@ -226,6 +226,25 @@ void main() {
     expect(room.isAway(3), isFalse);
   });
 
+  test('players still on the standings hold the start back', () {
+    final msg = roomMsg(names: ['Ayşe', 'Bora', 'Cem']);
+    final players = msg['players']! as List;
+    players[1] = {'id': 2, 'name': 'Bora', 'results': true};
+    // Away wins over results: an away player does not hold the room.
+    players[2] = {'id': 3, 'name': 'Cem', 'results': true, 'away': true};
+    final room = TournamentRoom()
+      ..handle(ev({'t': 'welcome', 'you': 1}))
+      ..handle(ev(msg));
+    expect(room.isReviewing(2), isTrue);
+    expect(room.isReviewing(3), isFalse);
+    expect(room.enoughPlayers, isTrue);
+    expect(room.canStart, isFalse);
+    room.handle(ev(roomMsg(names: ['Ayşe', 'Bora', 'Cem'])));
+    expect(room.isReviewing(2), isFalse);
+    expect(room.canStart, isTrue);
+    expect(jsonDecode(TournamentMessages.back()), {'t': 'back'});
+  });
+
   test('a refusal stays the reason when the connection then closes', () {
     final room = TournamentRoom()
       ..handle(ev({'t': 'error', 'code': 'kicked'}))

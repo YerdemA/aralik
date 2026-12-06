@@ -104,6 +104,28 @@ void main() {
     expect(sent().last, {'t': 'start'});
   });
 
+  testWidgets('the host waits for players on the standings', (tester) async {
+    final say = await open(tester);
+    say({'t': 'welcome', 'you': 1});
+    final waiting = room();
+    (waiting['players']! as List)[2] = {
+      'id': 3,
+      'name': 'Cem',
+      'results': true,
+    };
+    say(waiting);
+    await settle(tester);
+    expect(find.text(AppStrings.tournamentReviewing), findsOneWidget);
+    expect(find.text(AppStrings.tournamentWaitReviewing), findsOneWidget);
+    final start = find.widgetWithText(FilledButton, AppStrings.tournamentStart);
+    expect(tester.widget<FilledButton>(start).onPressed, isNull);
+
+    say(room());
+    await settle(tester);
+    expect(find.text(AppStrings.tournamentReviewing), findsNothing);
+    expect(tester.widget<FilledButton>(start).onPressed, isNotNull);
+  });
+
   testWidgets('a guest plays a round and sees the standings', (tester) async {
     final played = Sounds.played = [];
     addTearDown(() => Sounds.played = null);
@@ -186,6 +208,8 @@ void main() {
     await tester.tap(find.text(AppStrings.tournamentBackToRoom));
     await settle(tester);
     expect(find.text(AppStrings.tournamentWaitHost), findsOneWidget);
+    // The room learns it, so the host need not wait for this player.
+    expect(sent().last, {'t': 'back'});
   });
 
   testWidgets('a kicked player is told so', (tester) async {

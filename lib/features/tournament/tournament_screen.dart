@@ -473,7 +473,13 @@ class _TournamentScreenState extends State<TournamentScreen> {
         onStart: () => _session?.start(),
       );
     } else if (room.phase == TournamentPhase.standings) {
-      body = _StandingsView(room: room, onBack: room.backToRoom);
+      body = _StandingsView(
+        room: room,
+        onBack: () {
+          room.backToRoom();
+          _session?.back();
+        },
+      );
     } else if (game == null) {
       body = const _Message(
         icon: Icons.sync_rounded,
@@ -731,6 +737,8 @@ class _LobbyView extends StatelessWidget {
                   child: ListTile(
                     subtitle: room.isAway(p.id)
                         ? const Text(AppStrings.tournamentAway)
+                        : room.isReviewing(p.id)
+                        ? const Text(AppStrings.tournamentReviewing)
                         : null,
                     leading: _Face(
                       look: room.lookOf(p.id),
@@ -792,7 +800,9 @@ class _LobbyView extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.only(bottom: 8),
               child: Text(
-                AppStrings.tournamentNeedPlayers(room.minPlayers),
+                room.enoughPlayers
+                    ? AppStrings.tournamentWaitReviewing
+                    : AppStrings.tournamentNeedPlayers(room.minPlayers),
                 style: theme.textTheme.bodyMedium,
                 textAlign: TextAlign.center,
               ),

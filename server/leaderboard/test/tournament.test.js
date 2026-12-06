@@ -413,3 +413,58 @@ test('shows each mascot that was sent in the room, start and resume', () => {
   const start = sent(r).find((m) => m.t === 'start');
   assert.deepEqual(start.players[0], { id: 1, name: 'Ayşe', look: '120131212' });
 });
+
+test('after a match the host waits until everyone left the standings', () => {
+  // Apps that say ?rv=1; Cem's is an older one.
+  const rv = (name) =>
+    t.playerFrom(new URLSearchParams({ v: `${t.TOURNAMENT_VERSION}`, name, bank: '99', rv: '1' }));
+  let r = t.createRoom('ABCDE', T0);
+  r = t.join(r.state, rv('Ayşe'), T0);
+  r = t.join(r.state, rv('Bora'), T0);
+  r = t.join(r.state, player('Cem'), T0);
+  r = t.start(r.state, 1, T0, pick);
+  for (let i = 0; i < 5; i++) {
+    for (const id of [1, 2, 3]) {
+      r = t.lock(r.state, id, { i, low: 50, high: 200 }, T0 + i, content);
+    }
+    if (i < 4) for (const id of [1, 2, 3]) r = t.next(r.state, id, { i }, T0 + i);
+  }
+  assert.equal(r.state.phase, 'lobby');
+  const room = sent(r).find((m) => m.t === 'room');
+  assert.deepEqual(
+    room.players.map((p) => [p.name, p.results ?? false]),
+    [['Ayşe', true], ['Bora', true], ['Cem', false]],
+  );
+  // Bora still looks at the standings: no start.
+  r = t.back(r.state, 1, T0 + 10);
+  const refused = t.start(r.state, 1, T0 + 11, pick);
+  assert.equal(refused.state.phase, 'lobby');
+  assert.deepEqual(sent(refused, 1), [{ t: 'error', code: 'reviewing' }]);
+  // Back in the lobby: everyone sees it, and the host may start.
+  r = t.back(r.state, 2, T0 + 12);
+  assert.ok(sent(r).find((m) => m.t === 'room').players.every((p) => !p.results));
+  assert.equal(t.start(r.state, 1, T0 + 13, pick).state.phase, 'question');
+});
+
+test('a player who dropped off the standings does not hold the room', () => {
+  const rv = (name) =>
+    t.playerFrom(new URLSearchParams({ v: `${t.TOURNAMENT_VERSION}`, name, bank: '99', rv: '1' }));
+  let r = t.createRoom('ABCDE', T0);
+  for (const name of ['Ayşe', 'Bora', 'Cem']) {
+    r = t.join(r.state, { ...rv(name), token: `s-${name}` }, T0);
+  }
+  r = t.start(r.state, 1, T0, pick);
+  for (let i = 0; i < 5; i++) {
+    for (const id of [1, 2, 3]) r = t.lock(r.state, id, { i, low: 50, high: 200 }, T0, content);
+    if (i < 4) for (const id of [1, 2, 3]) r = t.next(r.state, id, { i }, T0);
+  }
+  r = t.back(r.state, 1, T0);
+  r = t.back(r.state, 2, T0);
+  // Cem's app went to the background on the standings: away, not waited for.
+  r = t.leave(r.state, 3, T0 + 1, content);
+  assert.equal(t.start(r.state, 1, T0 + 2, pick).state.phase, 'question');
+  // An older host's app is never refused for it.
+  let old = t.createRoom('ABCDE', T0);
+  old = t.join(old.state, player('Deniz'), T0);
+  assert.equal(t.back(old.state, 1, T0).state, old.state);
+});

@@ -72,6 +72,10 @@ sealed class TournamentEvent {
           for (final p in (m['players'] as List).cast<Map<String, dynamic>>())
             if (p['away'] == true) p['id'] as int,
         },
+        reviewing: {
+          for (final p in (m['players'] as List).cast<Map<String, dynamic>>())
+            if (p['results'] == true) p['id'] as int,
+        },
         min: m['min'] as int,
         max: m['max'] as int,
       );
@@ -187,6 +191,7 @@ class TournamentRoomState extends TournamentEvent {
     required this.count,
     required this.players,
     this.away = const {},
+    this.reviewing = const {},
     required this.min,
     required this.max,
   });
@@ -197,6 +202,10 @@ class TournamentRoomState extends TournamentEvent {
 
   /// Players whose connection is down; the room keeps their seat a while.
   final Set<int> away;
+
+  /// Players still looking at the last match's standings (2026-12-06):
+  /// the host cannot start until they are back in the lobby.
+  final Set<int> reviewing;
   final int min;
   final int max;
 }
@@ -255,6 +264,9 @@ abstract final class TournamentMessages {
   static String count(int n) => jsonEncode({'t': 'count', 'n': n});
   static String kick(int id) => jsonEncode({'t': 'kick', 'id': id});
   static String start() => jsonEncode({'t': 'start'});
+
+  /// Left the standings for the room's lobby.
+  static String back() => jsonEncode({'t': 'back'});
   static String lock(int index, {int? low, int? high}) =>
       DuelMessages.lock(index, low: low, high: high);
   static String next(int index) => DuelMessages.next(index);
@@ -292,6 +304,7 @@ class TournamentRoom extends ChangeNotifier {
   int _count = 5;
   List<TournamentPlayer> _players = const [];
   Set<int> _away = const {};
+  Set<int> _reviewing = const {};
   int _min = 3;
   int _max = 8;
 
@@ -353,11 +366,22 @@ class TournamentRoom extends ChangeNotifier {
   /// Whether player [id] is in the room but their connection is down
   /// (their app went to the background, say).
   bool isAway(int id) => _away.contains(id);
+
+  /// Whether player [id] still looks at the last match's standings.
+  bool isReviewing(int id) => _reviewing.contains(id) && !isAway(id);
+
+  /// Whether someone (connected) still looks at the last standings.
+  bool get anyReviewing => _players.any((p) => isReviewing(p.id));
   int get minPlayers => _min;
   int get maxPlayers => _max;
 
-  /// Away players count: the room starts with them, as left until back.
-  bool get canStart => isHost && _players.length >= _min;
+  /// Enough players in the lobby. Away players count: the room starts
+  /// with them, as left until back.
+  bool get enoughPlayers => _players.length >= _min;
+
+  /// The host may start: enough players, and nobody still on the
+  /// standings (the room refuses with 'reviewing').
+  bool get canStart => isHost && enoughPlayers && !anyReviewing;
 
   List<String> get questionIds => _questionIds;
   Duration get questionTime => _questionTime;
@@ -472,6 +496,7 @@ class TournamentRoom extends ChangeNotifier {
     _count = event.count;
     _players = event.players;
     _away = event.away;
+    _reviewing = event.reviewing;
     _min = event.min;
     _max = event.max;
     if (_phase == TournamentPhase.connecting) {

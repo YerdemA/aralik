@@ -69,6 +69,9 @@ class TournamentService {
           'bank': '$bankSize',
           'look': ?look?.call(),
           'rejoin': ?rejoin,
+          // Says when it leaves the standings ({"t":"back"}), so the
+          // host waits for it.
+          'rv': '1',
           // This app pings (see webSocketChannel).
           'hb': '1',
         },
@@ -212,6 +215,9 @@ class TournamentSession {
   void setCount(int n) => _send(TournamentMessages.count(n));
   void kick(int id) => _send(TournamentMessages.kick(id));
   void start() => _send(TournamentMessages.start());
+
+  /// Left the standings for the lobby.
+  void back() => _send(TournamentMessages.back());
 
   void lock(int index, {int? low, int? high}) {
     _lastLock = (index: index, low: low, high: high);
