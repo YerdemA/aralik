@@ -17,6 +17,9 @@
 //             reactions' weights ([[id, weight], …], reactions.js ids)
 //   rematch   after a win / a loss (a draw counts as a loss): the chance to
 //             ask for a rematch and to accept one
+//   v         3 since the hit rates were cut to five sixths of the first
+//             ones (2026-12-06; two thirds for a moment, v 2, too few;
+//             migrations/0008_bot_hit.sql cuts the bots made before)
 // No chance is 0 or above 0.9.
 //
 // Pure functions first (tested), then the D1 queries.
@@ -24,6 +27,7 @@
 import { cleanNickname, isBlocked, nicknameKey } from './nickname.js';
 import { cleanLook } from './look.js';
 import { isHit, scaleOf } from './scoring.js';
+import { MATH_VERSION } from './math.js';
 
 /** No bot before a player has waited this long. */
 export const BOT_AFTER_MS = 5_000;
@@ -58,7 +62,8 @@ export const SEED_BOTS = [
     look: '003310041',
     persona: {
       type: 'cirkef',
-      hit: 0.3,
+      v: 3,
+      hit: 0.25,
       react: {
         hit: { p: 0.5, pick: [['laugh', 1], ['easy', 1]] },
         miss: { p: 0, pick: [] },
@@ -79,7 +84,8 @@ export const SEED_BOTS = [
     look: '012101152',
     persona: {
       type: 'efendi',
-      hit: 0.45,
+      v: 3,
+      hit: 0.38,
       react: {
         hit: { p: 0.35, pick: [['wow', 1], ['close', 1]] },
         miss: {
@@ -101,7 +107,8 @@ export const SEED_BOTS = [
     look: '110020012',
     persona: {
       type: 'klasik',
-      hit: 0.7,
+      v: 3,
+      hit: 0.58,
       react: {
         hit: { p: 0.2, pick: [['laugh', 4], ['easy', 3], ['wow', 3]] },
         miss: {
@@ -140,11 +147,15 @@ function randomPick(list, rng) {
     .map((id) => [id, 1 + Math.floor(rng() * 4)]);
 }
 
-/** A new bot's character: every chance between 5 % and 85 %. */
+/**
+ * A new bot's character: every chance between 5 % and 85 %; the hit rate
+ * 21–67 % (five sixths of the first 25–80 %: the bots won too often).
+ */
 export function randomPersona(rng = Math.random) {
   return {
     type: 'random',
-    hit: chance(rng, 0.25, 0.8),
+    v: 3,
+    hit: chance(rng, 0.21, 0.67),
     react: {
       hit: { p: chance(rng, 0.05, 0.6), pick: randomPick(AFTER_HIT, rng) },
       miss: { p: chance(rng, 0.05, 0.6), pick: randomPick(AFTER_MISS, rng) },
@@ -407,6 +418,7 @@ export function botPlayer(row, token) {
     token,
     rematch: true,
     math: true,
+    mathVersion: MATH_VERSION,
   };
 }
 

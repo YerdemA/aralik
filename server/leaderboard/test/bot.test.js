@@ -21,6 +21,7 @@ import { cleanNickname } from '../src/nickname.js';
 import { REACTIONS } from '../src/reactions.js';
 import { isHit, scaleOf } from '../src/scoring.js';
 import { mathScale } from '../src/math.js';
+import { readFileSync } from 'node:fs';
 import { createD1 } from './d1.js';
 
 /** A repeatable random source (mulberry32). */
@@ -56,9 +57,10 @@ test('the hand-made bots have valid names, mascots and reactions', () => {
     }
   }
   const [cirkef, efendi, klasik] = SEED_BOTS.map((b) => b.persona);
-  assert.equal(cirkef.hit, 0.3);
-  assert.equal(efendi.hit, 0.45);
-  assert.equal(klasik.hit, 0.7);
+  assert.equal(cirkef.hit, 0.25);
+  assert.equal(efendi.hit, 0.38);
+  assert.equal(klasik.hit, 0.58);
+  for (const p of [cirkef, efendi, klasik]) assert.equal(p.v, 3);
   assert.equal(cirkef.react.miss.p, 0);
   assert.deepEqual(efendi.rematch.won, { ask: 0.2, accept: 0.75 });
   assert.equal(isWomanLook(SEED_BOTS[2].look), true);
@@ -78,6 +80,8 @@ test('random personas keep every chance between 5 % and 85 %', () => {
       p.rematch.lost.accept,
     ];
     for (const c of chances) assert.ok(c >= 0.05 && c <= 0.85, String(c));
+    assert.ok(p.hit >= 0.21 && p.hit <= 0.67, String(p.hit));
+    assert.equal(p.v, 3);
     for (const [id, w] of [...p.react.hit.pick, ...p.react.miss.pick]) {
       assert.ok(REACTIONS.has(id));
       assert.ok(w >= 1);
@@ -260,4 +264,28 @@ test('create avoids banned names', async () => {
   const db = createD1();
   const bot1 = await create(db, 0, seeded(4));
   assert.ok(bot1);
+});
+
+test('migration 0008 cuts the hit rate of bots made before, once', () => {
+  const db = createD1();
+  const old = JSON.stringify({ type: 'random', hit: 0.72 });
+  const draft = JSON.stringify({ type: 'random', v: 2, hit: 0.48 });
+  const cut = JSON.stringify({ type: 'random', v: 3, hit: 0.4 });
+  db.raw.exec(
+    `INSERT INTO bots VALUES ('a', 'A', '011100000', '${old}', 0, 0);
+     INSERT INTO bots VALUES ('b', 'B', '011100000', '${cut}', 0, 0);
+     INSERT INTO bots VALUES ('c', 'C', '011100000', '${draft}', 0, 0);`,
+  );
+  const sql = readFileSync(
+    new URL('../migrations/0008_bot_hit.sql', import.meta.url),
+    'utf8',
+  );
+  db.raw.exec(sql);
+  db.raw.exec(sql); // twice: no harm
+  const hit = (id) =>
+    JSON.parse(db.raw.prepare('SELECT persona FROM bots WHERE id = ?').get(id).persona);
+  assert.deepEqual(hit('a'), { type: 'random', hit: 0.6, v: 3 });
+  assert.deepEqual(hit('b'), { type: 'random', v: 3, hit: 0.4 });
+  // The two-thirds draft: up to five sixths of the first 0.72.
+  assert.deepEqual(hit('c'), { type: 'random', v: 3, hit: 0.6 });
 });
