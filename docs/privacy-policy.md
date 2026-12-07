@@ -2,14 +2,15 @@
 layout: page
 title: Gizlilik Politikası
 lead: Kabaca hangi verileri nasıl kullanır? Kısa cevap, neredeyse hiçbirini.
-description: Kabaca kişisel veri toplamaz. Oyun verileri cihazda kalır; istisnalar isteğe bağlı liderlik tablosu, düello ve turnuvadır.
-updated: 20 Kasım 2026
+description: Kabaca kişisel veri toplamaz. Oyun verileri cihazda kalır; istisnalar isteğe bağlı liderlik tablosu, düello ve turnuva ile Android'deki Google AdMob reklamlarıdır.
+updated: 7 Aralık 2026
 ---
 
 Kabaca, Yusuf Erdem Aykaç tarafından geliştirilen bir tahmin oyunudur. Bu politika uygulamanın hangi verileri nasıl kullandığını açıklar.
 
 ## Kısaca
-- **Kişisel veri toplamayız.** Hesap, giriş, reklam, analiz ya da takip aracı yoktur.
+- **Kişisel veri toplamayız.** Hesap, giriş, analiz ya da takip aracı yoktur.
+- **Android'de reklam var, Google AdMob ile.** Reklamları Google gösterir ve bunun için cihazından bazı bilgileri (reklam kimliği gibi) kendisi toplar. Biz bu bilgileri görmeyiz. iPhone sürümünde reklam yoktur. Ayrıntılar aşağıda.
 - **Oyun verilerin cihazında kalır.** Skorların, serin, kalibrasyonun ve cevapladığın soruların listesi yalnızca telefonunda saklanır.
 - **İstisnalar isteğe bağlı: liderlik tablosu, aylık düello sıralaması, düello ve turnuva.** Yalnızca sen katılırsan, seçtiğin ad, maskotun ve cevapların gönderilir. Katılmazsan hiçbir şey gönderilmez.
 - **İnternet yalnızca gerektiğinde.** Uygulama yeni soruları indirmek ve (katıldıysan) liderlik tablosu, düello ya da turnuva için bağlanır.
@@ -75,8 +76,19 @@ Tabloda, düelloda ya da turnuvada gördüğün başka bir oyuncunun adına doku
 - **Bildir:** Sunucuya yalnızca bildirilen ad ve nerede görüldüğü (tablo, düello, turnuva) gider. Aynı kişinin aynı adı iki kez saymaması için IP adresinin tek yönlü özeti en fazla 7 gün saklanır; IP adresinin kendisi saklanmaz, senin adın gönderilmez. Birkaç farklı kişinin bildirdiği bir ad, geliştirici inceleyene kadar tabloda gizlenir. Uygunsuz bulunan ad kaldırılır ve tabloda, düelloda ve turnuvada bir daha kullanılamaz.
 - **Engelle:** Yalnızca telefonunda tutulur; engellediğin ad sana "Engellenen oyuncu" olarak gösterilir. Ayarlar → Engellenen oyuncular'dan engeli kaldırabilirsin.
 
+## Reklamlar (yalnızca Android)
+Android sürümünde reklam vardır. Reklamları **Google AdMob** gösterir. Reklamlar günün setinde, düelloda ve turnuvada hiç çıkmaz:
+- "Bir tur at" ya da matematik turları arasında, yeni bir tura geçerken ara sıra tam ekran bir reklam çıkar. Bu reklam en fazla 3 turda bir, en az 5 dakika arayla ve günde en fazla 6 kez gösterilir. Uygulamayı ilk açtığın gün hiç gösterilmez.
+- Gün ve tur özeti ekranlarının altında küçük bir reklam şeridi (banner) bulunur.
+
+Reklam gösterebilmek için Google'ın uygulamaya eklenmiş yazılımı, cihazından şu bilgileri doğrudan Google'a gönderir: **reklam kimliği** (Android'in reklamlar için verdiği, Android ayarlarından sıfırlayabileceğin ya da silebileceğin kimlik), **IP adresi**, cihaz ve uygulama bilgileri (model, işletim sistemi sürümü, dil) ve reklamlarla etkileşimin (reklamın gösterilmesi, reklama dokunma). Google bu bilgileri reklam göstermek, reklamları ölçmek ve kötüye kullanımı önlemek için kullanır. Bu bilgiler bize gelmez. Biz AdMob'dan yalnızca kimseyle ilişkilendirilemeyen toplam sayıları (kaç reklam gösterildi, ne kadar gelir oluştu) görürüz.
+
+**İzin:** Avrupa Ekonomik Alanı'nda, İngiltere'de ve İsviçre'de Google'ın izin penceresi uygulamayı ilk açtığında bir kez çıkar. Burada kişiselleştirilmiş reklama izin verebilir ya da reddedebilirsin. Kararını sonradan Ayarlar → Reklam gizlilik seçenekleri'nden değiştirebilirsin. Bu ülkelerin dışında Google, reklamları cihazındaki reklam ayarlarına göre kişiselleştirebilir. Kişiselleştirilmiş reklamı Android ayarlarında Gizlilik → Reklamlar bölümünden kapatabilir ya da reklam kimliğini silebilirsin. Uygulama, reklamların içeriğini genel izleyiciye uygun reklamlarla (en fazla "ebeveyn rehberliği" düzeyi) sınırlar.
+
+Google'ın bu verileri nasıl kullandığını [Google'ın iş ortaklarının sitelerini ya da uygulamalarını kullandığınızda Google'ın verileri nasıl kullandığı](https://policies.google.com/technologies/partner-sites) ve [Google Gizlilik Politikası](https://policies.google.com/privacy) sayfalarında okuyabilirsin.
+
 ## Telefonunda kalanlar
-Matematik modundaki cevapların ayrı bir kalibrasyon olarak, tanıtımı görüp görmediğin bilgisi, engellediğin adlar ve ayarların yalnızca telefonunda saklanır.
+Matematik modundaki cevapların ayrı bir kalibrasyon olarak, tanıtımı görüp görmediğin bilgisi, engellediğin adlar, ayarların ve tam ekran reklamların ne zaman gösterildiği (sıklık sınırı için) yalnızca telefonunda saklanır.
 
 ## Web sitesi
 [kabaca.app](https://kabaca.app) oyunu tanıtan statik bir sayfadır: çerez, analiz ya da takip aracı kullanmaz, form içermez. Seçtiğin dil (TR / EN) yalnızca tarayıcında hatırlanır. Sayfayı Cloudflare sunar; bağlantı bilgileri için yukarıdaki Cloudflare politikası geçerlidir.
@@ -88,7 +100,7 @@ Matematik modundaki cevapların ayrı bir kalibrasyon olarak, tanıtımı görü
 Cihazındaki tüm oyun verilerini (kullanıcı adın dahil) silmek için uygulamayı kaldırman ya da Android ayarlarından uygulamanın verilerini temizlemen yeterlidir. iPhone'da cihaz özetinin kaynağı olan rastgele kimlik, uygulama kaldırılsa da anahtar zincirinde kalır; yalnızca o cihazda tabloya katıldığında kullanılır, tek başına seninle ilişkilendirilemez. Liderlik tablosuna katıldıysan, önce Ayarlar → Liderlik tablosu → Tablodan ayrıl ile sunucudaki verini sil.
 
 ## Çocuklar
-Uygulama hiçbir yaş grubundan kişisel veri istemez. Kullanıcı adı seçerken gerçek adını kullanmamanı öneririz.
+Uygulama hiçbir yaş grubundan kişisel veri istemez ve çocuklara yönelik değildir. Kullanıcı adı seçerken gerçek adını kullanmamanı öneririz. Android'deki reklamlar yukarıda anlatıldığı gibi Google tarafından gösterilir.
 
 ## Veri kaynakları
 Soruların cevapları açık lisanslı kaynaklardan gelir. Kaynakların ve lisanslarının listesi:

@@ -931,6 +931,29 @@ abstract final class AppStrings {
       'her cevabın görüldüğü sayfa ayrıca gösterilir.';
   static const openSourceLicenses = 'Açık kaynak lisansları';
   static const privacyPolicy = 'Gizlilik politikası';
+  static const adPrivacy = 'Reklam gizlilik seçenekleri';
+  static const adPrivacyHint = 'Kişiselleştirilmiş reklam iznini değiştir';
+
+  // Rewarded ads (Android only).
+  static const rewardNone =
+      'Şu an izlenecek reklam yok, birazdan yeniden dene.';
+  static const rewardClosed = 'Ödül için reklamı sonuna kadar izlemelisin.';
+  static const waitSkip = 'Reklam izle, beklemeden değiştir';
+  static const mascotWaitGone = 'Bekleme kalktı, maskotunu değiştirebilirsin.';
+  static const nameWaitPending =
+      'Reklam onayı henüz gelmedi. Birkaç saniye sonra yeniden kaydet.';
+  static String streakSaveTitle(int days) =>
+      '$days günlük serin bozulmak üzere';
+  static const streakSaveBody =
+      'Dün oynamadın. Kısa bir reklam izle, serin devam etsin. Ayda en fazla iki kez.';
+  static const streakSaveButton = 'Reklam izle, seriyi koru';
+  static const streakSaved = 'Serin korundu. Bugünün setini oynamayı unutma!';
+  static const hintGet = 'Reklam izle, 1 ipucu hakkı al';
+  static const hintReady =
+      'İpucu hakkın hazır: setteki bir soruda kullanabilirsin.';
+  static const hintGranted = 'İpucu hakkın hazır. Bir soruda "İpucu"ya dokun.';
+  static const hintButton = 'İpucu';
+  static const hintNote = 'İpucu alınan soru kalibrasyona sayılmaz.';
   static const license = 'Lisans';
   static const copyLink = 'Bağlantıyı kopyala';
   static const linkCopied = 'Bağlantı kopyalandı';

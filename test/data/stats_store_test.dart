@@ -190,4 +190,41 @@ void main() {
     final again = await StatsStore.open();
     expect((again.mathHits, again.mathAnswered), (1, 2));
   });
+
+  test('a hinted daily answer scores but is not calibrated', () async {
+    final stats = await StatsStore.open();
+    expect(stats.hintAvailable(40), isFalse);
+    await stats.grantHint(40);
+    expect(stats.hintAvailable(40), isTrue);
+    expect(stats.hintAvailable(41), isFalse);
+    await stats.useHint(40, 'q0001');
+    expect(stats.hintAvailable(40), isFalse);
+    expect(stats.hintedQuestion(40), 'q0001');
+    await stats.recordAnswer(
+      questionId: 'q0001',
+      category: _geo,
+      outcome: Outcome.hit,
+      dailyDay: 40,
+      points: 80,
+      calibrated: false,
+    );
+    expect(stats.answered, 0);
+    expect(stats.answerLog, isEmpty);
+    expect(stats.dailyResults(40), [(points: 80, hit: true)]);
+    expect(stats.seenIds, {'q0001'});
+  });
+
+  test('a saved day keeps the streak', () async {
+    SharedPreferences.setMockInitialValues({
+      'completed_days': ['40', '41', '42'],
+    });
+    final stats = await StatsStore.open();
+    expect(stats.streak(44), 0);
+    expect(stats.streakSaveDay(44), 43);
+    await stats.saveStreakDay(43);
+    expect(stats.streak(44), 4);
+    expect(stats.streakSaveDay(44), isNull);
+    expect(stats.completedDays, {40, 41, 42});
+    expect((await StatsStore.open()).savedDays, {43});
+  });
 }

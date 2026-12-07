@@ -4,6 +4,7 @@ import '../../core/mascot_look.dart';
 import '../../core/strings.dart';
 import '../../data/settings_store.dart';
 import '../../widgets/mascot_portrait.dart';
+import '../../widgets/reward_button.dart';
 
 /// Ayarlar → Maskotun: the player dresses up their philosopher. One
 /// action, "Kaydet"; the first choice is free, then it waits three days
@@ -201,6 +202,22 @@ class _MascotScreenState extends State<MascotScreen> {
                       color: theme.colorScheme.onSurfaceVariant,
                     ),
                   ),
+                  if (next != null) ...[
+                    const SizedBox(height: 12),
+                    RewardButton(
+                      label: AppStrings.waitSkip,
+                      onEarned: () async {
+                        final messenger = ScaffoldMessenger.of(context);
+                        await settings.freeMascotChange();
+                        if (mounted) setState(() {});
+                        messenger.showSnackBar(
+                          const SnackBar(
+                            content: Text(AppStrings.mascotWaitGone),
+                          ),
+                        );
+                      },
+                    ),
+                  ],
                   const SizedBox(height: 12),
                   SizedBox(
                     width: double.infinity,

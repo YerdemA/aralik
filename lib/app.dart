@@ -13,6 +13,7 @@ import 'data/stats_store.dart';
 import 'data/store_link.dart';
 import 'features/home/home_screen.dart';
 import 'features/intro/intro_screen.dart';
+import 'widgets/ad_banner.dart';
 import 'widgets/tap_sounds.dart';
 
 class KabacaApp extends StatelessWidget {
@@ -76,7 +77,7 @@ class KabacaApp extends StatelessWidget {
           splashFactory: TapSoundSplash.splashFactory,
         ),
         themeMode: settings.themeMode,
-        navigatorObservers: [_pageSounds],
+        navigatorObservers: [_pageSounds, adRouteObserver],
         // Status bar icons follow the theme (dark icons on the light
         // theme); the intro sets its own light icons on navy.
         builder: (context, child) => AnnotatedRegion<SystemUiOverlayStyle>(

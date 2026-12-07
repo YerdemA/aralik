@@ -5,6 +5,7 @@ import '../../core/strings.dart';
 import '../../core/theme.dart';
 import '../../data/leaderboard.dart';
 import '../../data/settings_store.dart';
+import '../../widgets/reward_button.dart';
 import '../leaderboard/join_sheet.dart';
 
 /// The player's one name, used on the leaderboard, in duels and in
@@ -57,6 +58,10 @@ class _UserNameSheetState extends State<_UserNameSheet> {
   String? _error;
   bool _busy = false;
 
+  /// When a rewarded ad lifted the wait. While joined, the server learns
+  /// of it from AdMob's callback a few seconds later.
+  DateTime? _rewardedAt;
+
   @override
   void dispose() {
     _controller.dispose();
@@ -88,10 +93,22 @@ class _UserNameSheetState extends State<_UserNameSheet> {
       _error = null;
     });
     try {
-      await leaderboard.rename(name);
+      await _renameOnServer(leaderboard, name);
       await settings.setUserName(leaderboard.account?.nickname ?? name);
       if (mounted) Navigator.of(context).pop();
     } on LeaderboardException catch (e) {
+      final rewarded = _rewardedAt;
+      if (e.failure == LeaderboardFailure.renameWait &&
+          rewarded != null &&
+          DateTime.now().difference(rewarded) < const Duration(minutes: 10)) {
+        // The ad was watched; AdMob's callback has not reached the server.
+        if (!mounted) return;
+        setState(() {
+          _busy = false;
+          _error = AppStrings.nameWaitPending;
+        });
+        return;
+      }
       final retryAt = e.retryAt;
       if (e.failure == LeaderboardFailure.renameWait && retryAt != null) {
         await settings.markNameChanged(retryAt.subtract(nameChangeEvery));
@@ -107,6 +124,39 @@ class _UserNameSheetState extends State<_UserNameSheet> {
         }
       });
     }
+  }
+
+  /// Renames on the server. Right after a rewarded ad the server may not
+  /// have AdMob's callback yet: a refusal for the wait is tried again a few
+  /// times.
+  Future<void> _renameOnServer(
+    LeaderboardStore leaderboard,
+    String name,
+  ) async {
+    for (var attempt = 0; ; attempt++) {
+      try {
+        await leaderboard.rename(name);
+        return;
+      } on LeaderboardException catch (e) {
+        final rewarded = _rewardedAt;
+        final waiting =
+            e.failure == LeaderboardFailure.renameWait &&
+            rewarded != null &&
+            DateTime.now().difference(rewarded) < const Duration(minutes: 2);
+        if (!waiting || attempt >= 4) rethrow;
+        await Future<void>.delayed(const Duration(seconds: 2));
+      }
+    }
+  }
+
+  Future<void> _rewardEarned() async {
+    await widget.settings.freeNameChange();
+    if (!mounted) return;
+    setState(() {
+      _rewardedAt = DateTime.now();
+      _waitUntil = null;
+      _error = null;
+    });
   }
 
   @override
@@ -158,6 +208,15 @@ class _UserNameSheetState extends State<_UserNameSheet> {
                   )
                 : const Text(AppStrings.save),
           ),
+          if (locked) ...[
+            const SizedBox(height: 8),
+            RewardButton(
+              label: AppStrings.waitSkip,
+              userId: widget.leaderboard?.account?.id,
+              customData: widget.leaderboard?.joined == true ? 'rename' : null,
+              onEarned: _rewardEarned,
+            ),
+          ],
         ],
       ),
     );

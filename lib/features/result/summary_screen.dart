@@ -10,6 +10,7 @@ import '../../core/match_share.dart';
 import '../../core/share_text.dart';
 import '../../core/strings.dart';
 import '../../core/theme.dart';
+import '../../widgets/ad_banner.dart';
 import '../../widgets/calibration_text.dart';
 import '../../widgets/count_up.dart';
 import '../../widgets/share_origin.dart';
@@ -99,119 +100,128 @@ class SummaryScreen extends StatelessWidget {
 
     return Scaffold(
       body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(20),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
+        child: Column(
+          children: [
+            Expanded(child: _content(context, theme, total, max)),
+            const AdBannerSpace(),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _content(BuildContext context, ThemeData theme, int total, int max) {
+    return Padding(
+      padding: const EdgeInsets.all(20),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          const Spacer(),
+          Text(
+            _isDaily ? AppStrings.daySummary : AppStrings.roundSummary,
+            style: theme.textTheme.titleLarge,
+            textAlign: TextAlign.center,
+          ),
+          const SizedBox(height: 8),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.baseline,
+            textBaseline: TextBaseline.alphabetic,
             children: [
-              const Spacer(),
-              Text(
-                _isDaily ? AppStrings.daySummary : AppStrings.roundSummary,
-                style: theme.textTheme.titleLarge,
-                textAlign: TextAlign.center,
+              CountUp(
+                value: total,
+                duration: const Duration(milliseconds: 1000),
+                style: theme.textTheme.displayLarge?.copyWith(
+                  color: theme.colorScheme.primary,
+                ),
               ),
-              const SizedBox(height: 8),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.baseline,
-                textBaseline: TextBaseline.alphabetic,
+              Text(
+                ' / $max',
+                style: theme.textTheme.headlineSmall?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 24),
+          _TierRow(results: results),
+          const SizedBox(height: 28),
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Row(
                 children: [
-                  CountUp(
-                    value: total,
-                    duration: const Duration(milliseconds: 1000),
-                    style: theme.textTheme.displayLarge?.copyWith(
-                      color: theme.colorScheme.primary,
-                    ),
+                  Icon(
+                    Icons.track_changes_rounded,
+                    color: _calibrationColor(theme),
                   ),
-                  Text(
-                    ' / $max',
-                    style: theme.textTheme.headlineSmall?.copyWith(
-                      color: theme.colorScheme.onSurfaceVariant,
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        if (calibrationTitle != null)
+                          Text(
+                            calibrationTitle!,
+                            style: theme.textTheme.labelLarge?.copyWith(
+                              color: theme.colorScheme.onSurfaceVariant,
+                            ),
+                          ),
+                        Text(
+                          calibrationSummary(hits, answered),
+                          style: theme.textTheme.titleMedium,
+                        ),
+                      ],
                     ),
                   ),
                 ],
               ),
-              const SizedBox(height: 24),
-              _TierRow(results: results),
-              const SizedBox(height: 28),
-              Card(
-                child: Padding(
-                  padding: const EdgeInsets.all(16),
-                  child: Row(
-                    children: [
-                      Icon(
-                        Icons.track_changes_rounded,
-                        color: _calibrationColor(theme),
-                      ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            if (calibrationTitle != null)
-                              Text(
-                                calibrationTitle!,
-                                style: theme.textTheme.labelLarge?.copyWith(
-                                  color: theme.colorScheme.onSurfaceVariant,
-                                ),
-                              ),
-                            Text(
-                              calibrationSummary(hits, answered),
-                              style: theme.textTheme.titleMedium,
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-              if (_isDaily) ...[
-                const SizedBox(height: 8),
-                Text(
-                  AppStrings.comeBackTomorrow,
-                  style: theme.textTheme.bodyMedium,
-                  textAlign: TextAlign.center,
-                ),
-              ],
-              const Spacer(),
-              if (_isDaily)
-                FilledButton.icon(
-                  onPressed: () => _openShare(context),
-                  icon: const Icon(Icons.share_outlined),
-                  label: const Text(AppStrings.share),
-                )
-              else ...[
-                FilledButton.icon(
-                  onPressed: () =>
-                      Navigator.of(context).pop(SummaryAction.newRound),
-                  icon: const Icon(Icons.refresh_rounded),
-                  label: const Text(AppStrings.newRound),
-                ),
-                const SizedBox(height: 8),
-                OutlinedButton.icon(
-                  onPressed: () => _openShare(context),
-                  icon: const Icon(Icons.share_outlined),
-                  label: const Text(AppStrings.share),
-                ),
-              ],
-              if (_isDaily && onLeaderboard != null) ...[
-                const SizedBox(height: 8),
-                OutlinedButton.icon(
-                  onPressed: onLeaderboard,
-                  icon: const Icon(Icons.emoji_events_rounded),
-                  label: const Text(AppStrings.leaderboard),
-                ),
-              ],
-              const SizedBox(height: 8),
-              TextButton.icon(
-                icon: const Icon(Icons.home_rounded),
-                label: const Text(AppStrings.backHome),
-                onPressed: () => Navigator.of(context).pop(SummaryAction.home),
-              ),
-            ],
+            ),
           ),
-        ),
+          if (_isDaily) ...[
+            const SizedBox(height: 8),
+            Text(
+              AppStrings.comeBackTomorrow,
+              style: theme.textTheme.bodyMedium,
+              textAlign: TextAlign.center,
+            ),
+          ],
+          const Spacer(),
+          if (_isDaily)
+            FilledButton.icon(
+              onPressed: () => _openShare(context),
+              icon: const Icon(Icons.share_outlined),
+              label: const Text(AppStrings.share),
+            )
+          else ...[
+            FilledButton.icon(
+              onPressed: () =>
+                  Navigator.of(context).pop(SummaryAction.newRound),
+              icon: const Icon(Icons.refresh_rounded),
+              label: const Text(AppStrings.newRound),
+            ),
+            const SizedBox(height: 8),
+            OutlinedButton.icon(
+              onPressed: () => _openShare(context),
+              icon: const Icon(Icons.share_outlined),
+              label: const Text(AppStrings.share),
+            ),
+          ],
+          if (_isDaily && onLeaderboard != null) ...[
+            const SizedBox(height: 8),
+            OutlinedButton.icon(
+              onPressed: onLeaderboard,
+              icon: const Icon(Icons.emoji_events_rounded),
+              label: const Text(AppStrings.leaderboard),
+            ),
+          ],
+          const SizedBox(height: 8),
+          TextButton.icon(
+            icon: const Icon(Icons.home_rounded),
+            label: const Text(AppStrings.backHome),
+            onPressed: () => Navigator.of(context).pop(SummaryAction.home),
+          ),
+        ],
       ),
     );
   }

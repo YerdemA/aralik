@@ -5,6 +5,50 @@ import { scaleOf, scoreFor } from '../src/scoring.js';
 import { resetContentCache, isDailySet } from '../src/content.js';
 import { turkeyDayIndex } from '../src/days.js';
 import { createD1 } from './d1.js';
+import { resetRewardKeys, VERIFIER_KEYS_URL } from '../src/reward.js';
+
+// A key pair standing in for Google's reward verifier key.
+const rewardKey = await crypto.subtle.generateKey(
+  { name: 'ECDSA', namedCurve: 'P-256' },
+  true,
+  ['sign', 'verify'],
+);
+const rewardKeys = {
+  keys: [
+    {
+      keyId: 1234,
+      base64: Buffer.from(
+        await crypto.subtle.exportKey('spki', rewardKey.publicKey),
+      ).toString('base64'),
+    },
+  ],
+};
+
+/** Raw r ‖ s as DER, the way Google sends signatures. */
+function rawToDer(raw) {
+  const int = (bytes) => {
+    let b = [...bytes];
+    while (b.length > 1 && b[0] === 0) b.shift();
+    if (b[0] & 0x80) b = [0, ...b];
+    return [0x02, b.length, ...b];
+  };
+  const body = [...int(raw.slice(0, 32)), ...int(raw.slice(32))];
+  return Uint8Array.from([0x30, body.length, ...body]);
+}
+
+/** A reward callback query signed like AdMob's. */
+async function signedReward(params, key = rewardKey.privateKey) {
+  const message = new URLSearchParams(params).toString();
+  const raw = new Uint8Array(
+    await crypto.subtle.sign(
+      { name: 'ECDSA', hash: 'SHA-256' },
+      key,
+      new TextEncoder().encode(message),
+    ),
+  );
+  const signature = Buffer.from(rawToDer(raw)).toString('base64url');
+  return `${message}&signature=${signature}&key_id=1234`;
+}
 
 // Day 3 = 2026-11-04, noon in Turkey.
 const NOW = Date.UTC(2026, 10, 4, 9);
@@ -30,6 +74,7 @@ let env;
 let content;
 
 function fakeFetch(url) {
+  if (url === VERIFIER_KEYS_URL) return Promise.resolve(Response.json(rewardKeys));
   const name = new URL(url).pathname.split('/').pop();
   const body = {
     'manifest.json': {
@@ -77,6 +122,7 @@ function answers(exactCount = 5, day = DAY) {
 }
 
 beforeEach(() => {
+  resetRewardKeys();
   env = {
     DB: createD1(),
     FULL_BOARD_AT: '5',
@@ -568,6 +614,61 @@ test('a nickname can change once every three days', async () => {
   assert.deepEqual(later.body, { nickname: 'Vaşak' });
 });
 
+test('a verified rewarded ad lifts the rename wait', async () => {
+  const p = await join('Kaplan');
+  const auth = { id: p.id, token: p.token };
+  await call('POST', '/v1/rename', { ...auth, nickname: 'Pars' });
+  const waiting = await call('POST', '/v1/rename', { ...auth, nickname: 'Vaşak' });
+  assert.equal(waiting.status, 429);
+
+  const params = {
+    ad_network: '5450213213286189855',
+    ad_unit: '4892835538',
+    custom_data: 'rename',
+    reward_amount: '1',
+    reward_item: 'Reward',
+    timestamp: String(NOW - 5000),
+    transaction_id: 'abc123',
+    user_id: p.id,
+  };
+  // A forged signature changes nothing.
+  const other = await crypto.subtle.generateKey(
+    { name: 'ECDSA', namedCurve: 'P-256' },
+    true,
+    ['sign'],
+  );
+  const forged = await call(
+    'GET',
+    `/v1/reward?${await signedReward(params, other.privateKey)}`,
+  );
+  assert.equal(forged.status, 403);
+  // Neither does an old callback.
+  const stale = await call(
+    'GET',
+    `/v1/reward?${await signedReward({ ...params, timestamp: String(NOW - 2 * 86400000) })}`,
+  );
+  assert.equal(stale.status, 403);
+  assert.equal(
+    (await call('POST', '/v1/rename', { ...auth, nickname: 'Vaşak' })).status,
+    429,
+  );
+
+  const ok = await call('GET', `/v1/reward?${await signedReward(params)}`);
+  assert.equal(ok.status, 200);
+  const renamed = await call('POST', '/v1/rename', { ...auth, nickname: 'Vaşak' });
+  assert.deepEqual(renamed.body, { nickname: 'Vaşak' });
+  // The next change waits again.
+  const again = await call('POST', '/v1/rename', { ...auth, nickname: 'Aslan' });
+  assert.equal(again.status, 429);
+  // AdMob's "verify URL" check (no user) is answered too.
+  const { user_id: _, custom_data: __, ...check } = params;
+  assert.equal(
+    (await call('GET', `/v1/reward?${await signedReward(check)}`)).status,
+    200,
+  );
+  assert.equal((await call('GET', '/v1/reward?x=1')).status, 403);
+});
+
 test('very high scores are marked suspect', async () => {
   const perfect = await join('Kaplan');
   const honest = await join('Aslan', 'x');
@@ -837,6 +938,16 @@ test('kabaca.app proves it belongs to the app (Digital Asset Links)', async () =
   for (const f of link.target.sha256_cert_fingerprints) {
     assert.match(f, /^([0-9A-F]{2}:){31}[0-9A-F]{2}$/);
   }
+});
+
+test('kabaca.app names the AdMob publisher (app-ads.txt)', async () => {
+  const r = await handle(new Request('https://kabaca.app/app-ads.txt'), env);
+  assert.equal(r.status, 200);
+  assert.match(r.headers.get('content-type'), /^text\/plain/);
+  assert.equal(
+    await r.text(),
+    'google.com, pub-9558348411314966, DIRECT, f08c47fec0942fa0\n',
+  );
 });
 
 test('kabaca.app opens the iOS app for invites once the Team ID is set', async () => {

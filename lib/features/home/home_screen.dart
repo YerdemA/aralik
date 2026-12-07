@@ -11,6 +11,7 @@ import '../../core/daily.dart';
 import '../../core/question_timer.dart';
 import '../../core/free_play.dart';
 import '../../core/invite_link.dart';
+import '../../data/ads.dart';
 import '../../data/invite_links.dart';
 import '../../core/scoring.dart';
 import '../../core/strings.dart';
@@ -28,6 +29,7 @@ import '../../data/sound.dart';
 import '../../data/stats_store.dart';
 import '../../data/tournament_client.dart';
 import '../../widgets/mascot.dart';
+import '../../widgets/reward_button.dart';
 import '../game/game_controller.dart';
 import '../game/game_screen.dart';
 import '../duel/duel_lobby_screen.dart';
@@ -325,6 +327,11 @@ class _HomeScreenState extends State<HomeScreen> {
           alreadyAnswered: done,
           startQuestion: (position) =>
               _stats.startDailyQuestion(day, position, DateTime.now()),
+          hint: DailyHint(
+            available: () => _stats.hintAvailable(day),
+            usedOn: () => _stats.hintedQuestion(day),
+            use: (q) => _stats.useHint(day, q.id).ignore(),
+          ),
           onLocked: (a) {
             _stats.recordAnswer(
               questionId: a.question.id,
@@ -332,6 +339,7 @@ class _HomeScreenState extends State<HomeScreen> {
               outcome: a.outcome,
               dailyDay: day,
               points: a.points,
+              calibrated: _stats.hintedQuestion(day) != a.question.id,
             );
             // Kept on the device; sent only after joining the leaderboard.
             _leaderboard?.recordDailyInterval(day, (
@@ -422,6 +430,8 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
       );
       if (action != SummaryAction.newRound) return;
+      // Now and then an interstitial between two rounds (ad_policy.dart).
+      await Ads.instance.betweenRounds();
     }
   });
 
@@ -468,6 +478,8 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
       );
       if (action != SummaryAction.newRound) return;
+      // Now and then an interstitial between two rounds (ad_policy.dart).
+      await Ads.instance.betweenRounds();
     }
   });
 
@@ -542,7 +554,15 @@ class _HomeScreenState extends State<HomeScreen> {
   /// The first launch shows the home screen around, once. Players from
   /// before the tour (they have answers) are not shown it.
   Future<void> _firstLaunchTour() async {
+    await _maybeTour();
+    // Ads ask for consent (a form in the EEA and the UK) only after the
+    // tour, so the two never cover each other.
+    if (mounted) Ads.instance.start().ignore();
+  }
+
+  Future<void> _maybeTour() async {
     final settings = widget.settings;
+    Ads.instance.noteFirstSeen().ignore();
     if (settings.tourSeen(TourPart.home)) return;
     if (_stats.answered > 0 || _stats.mathAnswered > 0) {
       await settings.markAllToursSeen();
@@ -724,6 +744,21 @@ class _HomeScreenState extends State<HomeScreen> {
                               ),
                               const SizedBox(height: 12),
                             ],
+                            if (_stats.streakSaveDay(today) case final saveDay?)
+                              _StreakSaveCard(
+                                days: _stats.streak(saveDay),
+                                onEarned: () async {
+                                  final messenger = ScaffoldMessenger.of(
+                                    context,
+                                  );
+                                  await _stats.saveStreakDay(saveDay);
+                                  messenger.showSnackBar(
+                                    const SnackBar(
+                                      content: Text(AppStrings.streakSaved),
+                                    ),
+                                  );
+                                },
+                              ),
                             if (finished) ...[
                               _TodayDoneStrip(
                                 results: results,
@@ -766,6 +801,21 @@ class _HomeScreenState extends State<HomeScreen> {
                                       : _playDaily,
                                 ),
                               ),
+                              if (!playedBefore && results.isEmpty)
+                                _HintOffer(
+                                  ready: _stats.hintAvailable(today),
+                                  onEarned: () async {
+                                    final messenger = ScaffoldMessenger.of(
+                                      context,
+                                    );
+                                    await _stats.grantHint(today);
+                                    messenger.showSnackBar(
+                                      const SnackBar(
+                                        content: Text(AppStrings.hintGranted),
+                                      ),
+                                    );
+                                  },
+                                ),
                               const SizedBox(height: 12),
                               SizedBox(
                                 height: _ModeTile.height,
@@ -1655,6 +1705,105 @@ class _SoonTile extends StatelessWidget {
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// A missed yesterday that a rewarded ad can save (core/rewards.dart).
+/// Shows nothing where there are no ads.
+class _StreakSaveCard extends StatelessWidget {
+  const _StreakSaveCard({required this.days, required this.onEarned});
+
+  /// The streak that ended the day before yesterday.
+  final int days;
+  final Future<void> Function() onEarned;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return FutureBuilder<bool>(
+      future: Ads.instance.offersRewards
+          ? Ads.instance.started
+          : Future.value(false),
+      builder: (context, snapshot) {
+        if (snapshot.data != true) return const SizedBox.shrink();
+        return Padding(
+          padding: const EdgeInsets.only(bottom: 12),
+          child: Card(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Row(
+                    children: [
+                      Icon(
+                        Icons.local_fire_department_rounded,
+                        color: theme.colorScheme.error,
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          AppStrings.streakSaveTitle(days),
+                          style: theme.textTheme.titleMedium,
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    AppStrings.streakSaveBody,
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: theme.colorScheme.onSurfaceVariant,
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  RewardButton(
+                    label: AppStrings.streakSaveButton,
+                    filled: true,
+                    onEarned: onEarned,
+                  ),
+                ],
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+}
+
+/// Before the daily set: a rewarded ad for one hint, or that it is ready.
+/// Shows nothing where there are no ads.
+class _HintOffer extends StatelessWidget {
+  const _HintOffer({required this.ready, required this.onEarned});
+
+  final bool ready;
+  final Future<void> Function() onEarned;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    if (!ready) {
+      return Padding(
+        padding: const EdgeInsets.only(top: 12),
+        child: RewardButton(label: AppStrings.hintGet, onEarned: onEarned),
+      );
+    }
+    return Padding(
+      padding: const EdgeInsets.only(top: 12),
+      child: Row(
+        children: [
+          Icon(Icons.lightbulb_rounded, color: theme.colorScheme.tertiary),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Text(
+              AppStrings.hintReady,
+              style: theme.textTheme.bodyMedium,
+            ),
+          ),
+        ],
       ),
     );
   }

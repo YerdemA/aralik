@@ -7,6 +7,7 @@ import '../../widgets/coach_tour.dart';
 import '../../data/settings_store.dart';
 import '../../core/answer_scale.dart';
 import '../../core/question_timer.dart';
+import '../../core/rewards.dart';
 import '../../core/scoring.dart';
 import '../../core/strings.dart';
 import '../../data/question.dart';
@@ -17,6 +18,21 @@ import 'game_controller.dart';
 
 /// Plays [questions] in order: guess → width → lock → result, per question.
 /// Pops with the list of [RoundAnswer]s when the round is finished.
+/// The daily set's hint, earned with a rewarded ad before the set
+/// (core/rewards.dart): offered while [available], shown on the question it
+/// was [usedOn].
+class DailyHint {
+  const DailyHint({
+    required this.available,
+    required this.usedOn,
+    required this.use,
+  });
+
+  final bool Function() available;
+  final String? Function() usedOn;
+  final void Function(Question question) use;
+}
+
 class GameScreen extends StatefulWidget {
   const GameScreen({
     super.key,
@@ -30,7 +46,11 @@ class GameScreen extends StatefulWidget {
     this.scale,
     this.minPoints = minPointsPerQuestion,
     this.settings,
+    this.hint,
   });
+
+  /// The daily set's hint; null offers none.
+  final DailyHint? hint;
 
   /// For the first-question tour (shown once); null shows none.
   final SettingsStore? settings;
@@ -238,6 +258,16 @@ class _GameScreenState extends State<GameScreen> {
 
   Future<void> _lock() => _finish(timedOut: false);
 
+  bool get _hinted => widget.hint?.usedOn() == _game.question.id;
+
+  bool get _canHint =>
+      !_hinted && !_game.isLocked && (widget.hint?.available() ?? false);
+
+  void _useHint() {
+    widget.hint?.use(_game.question);
+    setState(() {});
+  }
+
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
@@ -256,6 +286,12 @@ class _GameScreenState extends State<GameScreen> {
             onPressed: () => Navigator.of(context).pop(),
           ),
           actions: [
+            if (_canHint)
+              TextButton.icon(
+                onPressed: _useHint,
+                icon: const Icon(Icons.lightbulb_rounded),
+                label: const Text(AppStrings.hintButton),
+              ),
             KeyedSubtree(
               key: _clockKey,
               child: ValueListenableBuilder(
@@ -285,6 +321,7 @@ class _GameScreenState extends State<GameScreen> {
                   key: _questionKey,
                   child: QuestionCard(question: _game.question),
                 ),
+                if (_hinted) _HintLine(question: _game.question),
                 Expanded(
                   child: AnimatedSwitcher(
                     duration: const Duration(milliseconds: 200),
@@ -307,6 +344,47 @@ class _GameScreenState extends State<GameScreen> {
             ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// The hint under the question card, and that it leaves calibration.
+class _HintLine extends StatelessWidget {
+  const _HintLine({required this.question});
+
+  final Question question;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Padding(
+      padding: const EdgeInsets.only(top: 8),
+      child: Row(
+        children: [
+          Icon(
+            Icons.lightbulb_rounded,
+            size: 20,
+            color: theme.colorScheme.tertiary,
+          ),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Text.rich(
+              TextSpan(
+                text: answerHint(question),
+                style: theme.textTheme.titleSmall,
+                children: [
+                  TextSpan(
+                    text: ' ${AppStrings.hintNote}',
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: theme.colorScheme.onSurfaceVariant,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }

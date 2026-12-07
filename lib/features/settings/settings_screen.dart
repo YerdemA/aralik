@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../data/ads.dart';
 import '../../core/strings.dart';
 import '../../data/moderation.dart';
 import '../../data/leaderboard.dart';
@@ -209,6 +210,27 @@ class SettingsScreen extends StatelessWidget {
                   const Padding(
                     padding: EdgeInsets.fromLTRB(72, 0, 8, 8),
                     child: LinkText(url: AppStrings.privacyPolicyUrl),
+                  ),
+                  // Players in the EEA and the UK may change their ad
+                  // consent (Google's form).
+                  ValueListenableBuilder(
+                    valueListenable: Ads.instance.privacyOptions,
+                    builder: (context, shown, _) => !shown
+                        ? const SizedBox.shrink()
+                        : Column(
+                            children: [
+                              const Divider(height: 1),
+                              ListTile(
+                                leading: const Icon(Icons.ads_click_rounded),
+                                title: const Text(AppStrings.adPrivacy),
+                                subtitle: const Text(AppStrings.adPrivacyHint),
+                                trailing: const Icon(
+                                  Icons.chevron_right_rounded,
+                                ),
+                                onTap: Ads.instance.showPrivacyOptions,
+                              ),
+                            ],
+                          ),
                   ),
                   const Divider(height: 1),
                   ListenableBuilder(

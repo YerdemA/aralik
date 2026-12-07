@@ -37,6 +37,10 @@ android {
         // flag during build.
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+        // AdMob app id (Ads.kt; the units are in lib/data/ads.dart). The SDK
+        // stops the app at launch without one. Debug builds show Google's
+        // test ads under it.
+        manifestPlaceholders["admobAppId"] = "ca-app-pub-9558348411314966~7814512343"
     }
 
     signingConfigs {
@@ -71,4 +75,10 @@ kotlin {
 
 flutter {
     source = "../.."
+}
+
+// Ads (Ads.kt): Android only, so the iOS build has none of it.
+dependencies {
+    implementation("com.google.android.gms:play-services-ads:25.5.0")
+    implementation("com.google.android.ump:user-messaging-platform:4.0.0")
 }

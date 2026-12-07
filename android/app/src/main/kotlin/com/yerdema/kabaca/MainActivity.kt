@@ -35,9 +35,14 @@ class MainActivity : FlutterActivity() {
     private var links: MethodChannel? = null
     private var initialLink: String? = null
 
+    // Ads (Ads.kt, lib/data/ads.dart).
+    private var ads: Ads? = null
+
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         initialLink = linkOf(intent)
+        ads?.dispose()
+        ads = Ads(this, flutterEngine.dartExecutor.binaryMessenger)
         links = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "com.yerdema.kabaca/links")
             .apply {
                 setMethodCallHandler { call, result ->
@@ -142,7 +147,19 @@ class MainActivity : FlutterActivity() {
     private fun linkOf(intent: Intent?): String? =
         if (intent?.action == Intent.ACTION_VIEW) intent.dataString else null
 
+    override fun onPause() {
+        ads?.onPause()
+        super.onPause()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        ads?.onResume()
+    }
+
     override fun onDestroy() {
+        ads?.dispose()
+        ads = null
         soundPool?.release()
         soundPool = null
         soundIds.clear()

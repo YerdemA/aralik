@@ -47,6 +47,10 @@
                 <data android:pathPrefix="/t/"/>
             </intent-filter>
         </activity>
+        <!-- AdMob app id (Ads.kt), set in build.gradle.kts. -->
+        <meta-data
+            android:name="com.google.android.gms.ads.APPLICATION_ID"
+            android:value="${admobAppId}" />
         <!-- Don't delete the meta-data below.
              This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
         <meta-data

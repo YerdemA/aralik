@@ -67,6 +67,9 @@ export function isInvitePath(path) {
   return /^\/[dt]\/[A-HJKMNP-Z2-9]{5}\/?$/i.test(path);
 }
 
+/** AdMob publisher (lib/data/ads.dart in the app). */
+export const APP_ADS_TXT = 'google.com, pub-9558348411314966, DIRECT, f08c47fec0942fa0\n';
+
 /** The answer for a request to one of LANDING_HOSTS. */
 export async function landing(request, env) {
   const url = new URL(request.url);
@@ -91,6 +94,15 @@ export async function landing(request, env) {
       headers: {
         'content-type': 'application/json',
         'cache-control': 'public, max-age=300',
+      },
+    });
+  }
+  // AdMob's check that the ads in the Android app are Kabaca's own.
+  if (url.pathname === '/app-ads.txt') {
+    return new Response(APP_ADS_TXT, {
+      headers: {
+        'content-type': 'text/plain; charset=utf-8',
+        'cache-control': 'public, max-age=3600',
       },
     });
   }

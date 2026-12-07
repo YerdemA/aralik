@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../core/daily.dart';
+import '../core/rewards.dart' as rewards;
 import '../core/scoring.dart';
 import '../core/stats.dart';
 import 'question.dart';
@@ -33,6 +34,9 @@ class StatsStore extends ChangeNotifier {
   static const _logKey = 'answer_log';
   static const _mathAnsweredKey = 'math_answered';
   static const _mathHitsKey = 'math_hits';
+  static const _savedKey = 'saved_days';
+  static const _hintDayKey = 'hint_day';
+  static const _hintQuestionKey = 'hint_question';
   static String _dailyKey(int day) => 'daily_results_$day';
   static String _startedKey(int day) => 'daily_started_$day';
 
@@ -83,7 +87,55 @@ class StatsStore extends ChangeNotifier {
 
   bool isDayComplete(int day) => _completedDays.contains(day);
 
-  int streak(int today) => currentStreak(_completedDays, today);
+  int streak(int today) => currentStreak(streakDays, today);
+
+  /// Missed days a rewarded ad saved (core/rewards.dart).
+  Set<int> get savedDays => {
+    for (final d in _prefs.getStringList(_savedKey) ?? const []) int.parse(d),
+  };
+
+  /// Days that keep a streak going: finished sets and saved days.
+  Set<int> get streakDays => {..._completedDays, ...savedDays};
+
+  /// The missed day an ad may save now, or null.
+  int? streakSaveDay(int today) => rewards.streakSaveDay(
+    completed: _completedDays,
+    saved: savedDays,
+    today: today,
+  );
+
+  /// A rewarded ad was watched: [day] keeps the streak.
+  Future<void> saveStreakDay(int day) async {
+    await _prefs.setStringList(_savedKey, [
+      for (final d in {...savedDays, day}) '$d',
+    ]);
+    notifyListeners();
+  }
+
+  /// Whether [day]'s set has an unused hint (one per day, from an ad).
+  bool hintAvailable(int day) =>
+      _prefs.getInt(_hintDayKey) == day &&
+      (_prefs.getString(_hintQuestionKey) ?? '').isEmpty;
+
+  /// The question of [day]'s set the hint was used on, or null.
+  String? hintedQuestion(int day) {
+    if (_prefs.getInt(_hintDayKey) != day) return null;
+    final id = _prefs.getString(_hintQuestionKey) ?? '';
+    return id.isEmpty ? null : id;
+  }
+
+  /// A rewarded ad was watched before [day]'s set: one hint.
+  Future<void> grantHint(int day) async {
+    await _prefs.setInt(_hintDayKey, day);
+    await _prefs.setString(_hintQuestionKey, '');
+    notifyListeners();
+  }
+
+  /// Spends [day]'s hint on [questionId].
+  Future<void> useHint(int day, String questionId) async {
+    await _prefs.setString(_hintQuestionKey, questionId);
+    notifyListeners();
+  }
 
   /// The most recent finished day before or on [today], or null.
   int? lastCompletedDay(int today) {
@@ -111,6 +163,9 @@ class StatsStore extends ChangeNotifier {
   /// Records a locked interval. Pass [dailyDay] for daily-set questions so
   /// the set can be resumed and the streak counted.
   ///
+  /// [calibrated] false (a question answered with a hint) keeps it out of
+  /// calibration and the answer log.
+  ///
   /// A null [outcome] is a daily question whose time ran out before a guess
   /// was typed: it counts in the daily score, but not in calibration (there
   /// was no interval to be calibrated).
@@ -120,13 +175,15 @@ class StatsStore extends ChangeNotifier {
     required Outcome? outcome,
     int? dailyDay,
     int points = 0,
+    bool calibrated = true,
   }) async {
     final hit = outcome == Outcome.hit;
     _seenIds.add(questionId);
     final writes = <Future<bool>>[
       _prefs.setStringList(_seenKey, _seenIds.toList()),
     ];
-    if (outcome != null) {
+    // A hinted daily answer (core/rewards.dart) counts in the score only.
+    if (outcome != null && calibrated) {
       _answered++;
       if (hit) _hits++;
       _log.add((category: category, points: points, outcome: outcome));

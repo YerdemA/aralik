@@ -135,7 +135,7 @@ class _DailySection extends StatelessWidget {
               icon: Icons.whatshot_rounded,
               color: colors.streak,
               label: AppStrings.longestStreak,
-              value: AppStrings.streakDays(longestStreak(days)),
+              value: AppStrings.streakDays(longestStreak(stats.streakDays)),
             ),
           ],
         ),

@@ -65,6 +65,7 @@ import * as admin from './admin.js';
 import * as ranked from './ranked.js';
 import { archive } from './archive.js';
 import { cleanLook } from './look.js';
+import { REWARD_MAX_AGE_MS, verifyCallback } from './reward.js';
 
 const DEFAULTS = {
   CONTENT_BASE: 'https://yerdema.github.io/aralik/content/',
@@ -804,6 +805,27 @@ async function adminApi(request, env, path, url, now) {
   throw new HttpError(404, 'not_found');
 }
 
+/**
+ * GET /v1/reward: AdMob's server-side verification callback for a watched
+ * rewarded ad (src/reward.js). "rename" lifts the player's rename wait.
+ * Answers 200 to any genuine callback, so AdMob does not retry it.
+ */
+async function reward(url, env, now, fetchFn) {
+  const params = await verifyCallback(url.search.slice(1), fetchFn, now);
+  if (!params) throw new HttpError(403, 'bad_signature');
+  const at = Number(params.get('timestamp'));
+  if (!Number.isFinite(at) || Math.abs(now - at) > REWARD_MAX_AGE_MS) {
+    throw new HttpError(403, 'stale');
+  }
+  const player = params.get('user_id');
+  if (params.get('custom_data') === 'rename' && player) {
+    await env.DB.prepare('UPDATE players SET renamed_at = NULL WHERE id = ?')
+      .bind(player)
+      .run();
+  }
+  return json(200, { ok: true });
+}
+
 /** Routes one request. [now] and [fetchFn] are replaceable in tests. */
 export async function handle(request, env, now = Date.now(), fetchFn = fetch) {
   const url = new URL(request.url);
@@ -826,6 +848,7 @@ export async function handle(request, env, now = Date.now(), fetchFn = fetch) {
       if (cup) return await connectTournament(request, env, cup[1]);
       if (path === '' || path === '/v1') return json(200, { ok: true });
       if (path === '/v1/echo') return await echo(request, env);
+      if (path === '/v1/reward') return await reward(url, env, now, fetchFn);
       throw new HttpError(404, 'not_found');
     }
     if (request.method === 'POST') {

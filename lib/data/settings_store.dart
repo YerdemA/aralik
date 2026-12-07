@@ -120,6 +120,12 @@ class SettingsStore extends ChangeNotifier {
   DateTime? nextMascotChange([DateTime? now]) =>
       nextMascotChangeAfter(mascotChangedAt, now ?? DateTime.now());
 
+  /// A rewarded ad was watched: the mascot may change right away.
+  Future<void> freeMascotChange() async {
+    await _prefs.remove(_mascotChangedKey);
+    notifyListeners();
+  }
+
   /// Saves the mascot. A change (not the first choice) starts the wait of
   /// [mascotChangeEvery]; callers check [nextMascotChange].
   Future<void> setMascot(MascotLook look, {DateTime? now}) async {

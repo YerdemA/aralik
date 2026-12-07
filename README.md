@@ -37,7 +37,7 @@ başıma geliştirdiğim, Google Play üzerinden dağıtılan bir uygulama.
 - **Çevrimdışı öncelikli.** Oyun internetsiz eksiksiz çalışır. Yeni sorular uygulama güncellemesi olmadan GitHub Pages'ten iner ve yalnızca gömülü verinin birebir devamıysa kabul edilir.
 - **Kaynaklı veri hattı.** Python betikleri 15 açık veri kaynağından (Wikidata, Dünya Bankası, Eurostat, NASA, USGS, FAO, İBB…) 3.400'den fazla soru üretir. Her cevabın kaynak bağlantısı vardır, sayılar elle yazılmaz. Zorluk, Türkçe Vikipedi okunma sayılarından tahmin edilir; lisans ve atıflar otomatik derlenir.
 - **Neredeyse sıfır bağımlılık.** Yalnızca iki paket (`shared_preferences`, `share_plus`). HTTP ve WebSocket `dart:io` ile; uygulama ikonu, maskot ve paylaşım kartları `CustomPaint` ile çizilir; ses efektleri bir Python betiğiyle sentezlenir (birkaçı CC0 kayıttır). Yerel işler küçük Kotlin ve Swift kanallarıyla yapılır (ses, galeri, vekil sunucu, cihaz anahtarı).
-- **Gizlilik.** Üyelik, reklam ve analitik yok. Tabloya katılmayan oyuncunun verisi cihazdan çıkmaz; katılanlar için hile önlemi, cihaz kimliğinin tek yönlü özetiyle cihaz başına tek hesaptır.
+- **Gizlilik.** Üyelik ve analitik yok; Android sürümünde yalnızca serbest turların arasında az sayıda Google AdMob reklamı var (günün seti, düello ve turnuva reklamsız). Tabloya katılmayan oyuncunun verisi cihazdan çıkmaz; katılanlar için hile önlemi, cihaz kimliğinin tek yönlü özetiyle cihaz başına tek hesaptır.
 - **Kalite.** 417 Flutter ve 125 sunucu testi; `flutter analyze` sıfır uyarı. iOS sürümü GitHub Actions'ta derlenir.
 
 ## Teknolojiler
