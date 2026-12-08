@@ -1595,3 +1595,143 @@
 2|79|numara|tr:Kilis (il)|plaka|Kilis'in plaka kodu kaçtır?
 2|80|numara|tr:Osmaniye (il)|plaka|Osmaniye'nin plaka kodu kaçtır?
 2|81|numara|tr:Düzce (il)|plaka|Düzce'nin plaka kodu kaçtır?
+
+# --- 2026-12-08, gündelik sabitler (6 paket, Claude yazdı, kanıtlar okundu) ---
+# rules_sports|spor
+1|90|dakika|tr:Futbol|dakika|Bir futbol maçının normal süresi kaç dakikadır?
+1|5|oyuncu|tr:Basketbol|oyuncu|Basketbolda bir takımın sahada kaç oyuncusu bulunur?
+1|10|dakika|en:Basketball|quarters|FIBA kurallarına göre basketbolda bir periyot kaç dakikadır?
+1|24|saniye|en:Shot clock|fiba,switched|FIBA kurallarına göre basketbolda şut saati kaç saniyedir?
+2|28|m|en:Basketball court|fiba|FIBA kurallarına göre bir basketbol sahası kaç metre uzunluğundadır?
+1|25|sayı|en:Volleyball|points|Voleybolda bir set (beşinci set hariç) kaç sayıda biter?
+2|2.24|m|en:Volleyball|women|Kadınlar voleybolunda file kaç metre yüksekliktedir?
+1|7|oyuncu|tr:Hentbol|oyuncu|Hentbolda bir takımın sahada kaç oyuncusu bulunur?
+1|30|dakika|en:Handball|minutes|Hentbolda bir devre kaç dakikadır?
+2|40|m|en:Handball court|court|Bir hentbol sahası kaç metre uzunluğundadır?
+1|11|sayı|en:Table tennis|points|Masa tenisinde bir oyun (set) kaç sayıda biter?
+2|2.74|m|en:Table tennis table|long|Bir masa tenisi masası kaç metre uzunluğundadır?
+2|76|cm|en:Table tennis table|high|Bir masa tenisi masası kaç santimetre yüksekliğindedir?
+2|40|mm|en:Table tennis ball|diameter|Bir masa tenisi topunun çapı kaç milimetredir?
+1|21|sayı|en:Badminton|points|Badmintonda bir oyun kaç sayıda biter?
+1|15|oyuncu|en:Rugby union|players|Rugby union'da bir takımın sahada kaç oyuncusu bulunur?
+1|20|dakika|en:Ice hockey|periods|Buz hokeyinde bir periyot kaç dakikadır?
+1|7|oyuncu|tr:Su topu|oyuncu|Su topunda bir takımın havuzda (kaleci dahil) kaç oyuncusu bulunur?
+1|18|delik|en:Golf course|holes|Standart bir golf sahasında kaç delik vardır?
+1|10|lobut|tr:Bowling|pin,bulunmaktadır|Bowlingde kaç lobut dizilir?
+1|180|sayı|en:Darts|highest|Dartta üç okla en fazla kaç sayı yapılabilir?
+2|147|sayı|en:Maximum break|147|Snookerda tek seferde yapılabilecek en yüksek sayı (maksimum break) kaçtır?
+2|7.26|kg|en:Shot put|men|Erkekler gülle atmada kullanılan gülle kaç kilogramdır?
+2|400|m|en:Running track|lane|Standart bir atletizm pistinin iç kulvarında bir tur kaç metredir?
+2|2.44|m|en:Association football pitch|high|Bir futbol kalesi kaç metre yüksekliğindedir?
+2|9.15|m|en:Direct free kick|opponents|Futbolda serbest vuruşta rakip oyuncular toptan en az kaç metre uzakta durmalıdır?
+2|16.5|m|en:Penalty area|front|Futbolda ceza sahası kale çizgisinden sahanın içine doğru kaç metre uzanır?
+2|70|m|en:Archery at the Summer Olympics|distance|Olimpiyatlarda okçuluk yarışmaları hedefe kaç metre uzaklıktan atılır?
+1|10|branş|tr:Dekatlon|dekatlon|Dekatlon kaç atletizm branşından oluşur?
+2|40|m|en:Futsal|international|Uluslararası bir futsal maçının oynandığı saha kaç metre uzunluğundadır?
+1|2|oyuncu|tr:Plaj voleybolu|plaj,kişilik|Plaj voleybolunda bir takım kaç oyuncudan oluşur?
+2|80|dakika|en:Rugby union|minutes|Rugby union'da bir maç kaç dakika sürer?
+2|8|dakika|tr:Su topu|dakika|Su topunda bir periyot kaç dakikadır?
+1|60|dakika|en:American football|minutes|Amerikan futbolunda bir maçın oyun süresi kaç dakikadır?
+1|11|oyuncu|en:American football|players|Amerikan futbolunda bir takımın sahada kaç oyuncusu bulunur?
+1|20|bölge|en:Darts|numbered,sections|Dart tahtası kaç sayı bölgesine (dilime) ayrılmıştır?
+2|2.37|m|en:Darts|throw|Dartta atış çizgisi tahtadan kaç metre uzaktadır?
+1|10|frame|tr:Bowling|frame|Bir bowling oyunu kaç frame'den (çerçeveden) oluşur?
+1|300|sayı|en:Perfect game (bowling)|300|Bowlingde bir oyunda alınabilecek en yüksek sayı kaçtır?
+# games_everyday|gündelik
+1|16|taş|en:Chess|pieces|Satrançta her oyuncu oyuna kaç taşla başlar?
+1|1500|dolar|en:Monopoly (game)|begins|Klasik Monopoly'de her oyuncu oyuna kaç dolarla başlar?
+1|108|kart|en:Uno (card game)|cards|Bir UNO destesinde kaç kart vardır?
+1|100|taş|en:Scrabble letter distributions|tiles|İngilizce Scrabble setinde kaç harf taşı vardır?
+1|24|üçgen|en:Backgammon|move|Tavla tahtasında kaç üçgen (hane) vardır?
+1|54|blok|en:Jenga|blocks|Bir Jenga setinde kaç tahta blok vardır?
+1|18|kat|en:Jenga|levels|Jenga kulesi oyunun başında kaç kat olarak kurulur?
+1|12|kuyu|tr:Mangala|kuyu|Mangala tahtasında (hazineler hariç) kaç kuyu vardır?
+1|4|piyon|tr:Kızma Birader|piyon|Kızma Birader'de her oyuncunun kaç piyonu vardır?
+1|16|taş|en:Turkish draughts|men|Türk damasında her oyuncu oyuna kaç taşla başlar?
+1|13|kart|en:Suit (cards)|cards|İskambil destesinde her renkte (maça, kupa, karo, sinek) kaç kart vardır?
+1|32|ev|en:Monopoly (game)|houses|Klasik Monopoly setinde kaç ev bulunur?
+2|256|seviye|en:Pac-Man|level|Pac-Man'de oyunun çöktüğü ünlü son seviye kaçıncı seviyedir?
+1|90|numara|tr:Tombala|90|Tombalada torbada kaç numaralı pul vardır?
+1|19|çizgi|en:Go (game)|19|Standart bir Go tahtası kaça kaç çizgiden oluşur?
+2|75|top|en:Bingo (American version)|75|Amerikan tombalasında (bingo) kaç numaralı top vardır?
+1|52|beyaz tuş|en:Piano|white|Standart bir piyanoda kaç beyaz tuş vardır?
+1|36|siyah tuş|en:Piano|black|Standart 88 tuşlu bir piyanoda kaç siyah tuş vardır?
+# standards_everyday|gündelik
+1|25.4|mm|en:Inch|exactly|Bir inç kaç milimetredir?
+1|1609.344|m|en:Mile|mile|Bir kara mili kaç metredir?
+1|1852|m|en:Nautical mile|nautical|Bir deniz mili kaç metredir?
+1|3.785411784|litre|en:Gallon|litres|Bir ABD galonu kaç litredir?
+1|28.349523125|g|en:Ounce|ounce|Bir ons kaç gramdır?
+1|210|mm|en:ISO 216|a4|A4 kâğıdının kısa kenarı kaç milimetredir?
+1|11|hane|tr:T.C. kimlik numarası|numara|T.C. kimlik numarası kaç hanelidir?
+1|26|karakter|tr:IBAN|türkiye|Türkiye'de IBAN kaç karakterdir?
+1|13|hane|en:International Article Number|digit|Yaygın EAN barkodu kaç haneden oluşur?
+1|50|hertz|en:Utility frequency|europe|Türkiye ve Avrupa'da şebeke elektriğinin frekansı kaç hertzdir?
+1|9|volt|en:Nine-volt battery|volt|Dikdörtgen "9 voltluk" pilin gerilimi kaç volttur?
+1|1920|piksel|en:1080p|pixels|Full HD (1080p) bir ekranın yatayda kaç pikseli vardır?
+1|3840|piksel|en:4K resolution|pixels|4K (UHD) bir ekranın yatayda kaç pikseli vardır?
+1|24|kare|en:Frame rate|became,standard|Sinema filmleri geleneksel olarak saniyede kaç kare çekilir?
+1|1024|bayt|en:Kilobyte|bytes|İkili sistemde bir kilobayt kaç bayttır?
+1|44.1|kHz|en:Compact Disc Digital Audio|sampl|Müzik CD'lerinde ses saniyede kaç bin kez (kHz) örneklenir?
+1|120|mm|en:Compact disc|diameter|Standart bir CD'nin çapı kaç milimetredir?
+1|8.5|inç|en:Letter (paper size)|inches|ABD'de kullanılan "Letter" kâğıdının kısa kenarı kaç inçtir?
+1|1000|kg|en:Tonne|kilograms|Bir ton kaç kilogramdır?
+1|4046.8564224|m²|en:Acre|square|Bir akre (acre) kaç metrekaredir?
+1|10000|m²|en:Hectare|square|Bir hektar kaç metrekaredir?
+1|1000|m²|tr:Dönüm|metrekare|Bir dönüm kaç metrekaredir?
+1|200|mg|en:Carat (mass)|mg|Bir karat kaç miligramdır?
+1|24|ayar|en:Fineness|karat|Saf altın kaç ayardır?
+1|299792458|m/s|en:Speed of light|metres|Işık boşlukta saniyede kaç metre yol alır?
+1|343|m/s|en:Speed of sound|air|Ses havada (20 °C'de) saniyede kaç metre yol alır?
+1|101325|Pa|en:Standard atmosphere (unit)|pa|Bir standart atmosfer kaç paskaldır?
+1|9.80665|m/s²|en:Standard gravity|m/s|Yerçekimi ivmesinin standart değeri saniye karede kaç metredir?
+# everyday_tr|türkiye
+1|600|milletvekili|tr:Türkiye Büyük Millet Meclisi|milletvekili|TBMM'de kaç milletvekili vardır?
+1|10|kıta|tr:İstiklal Marşı|kıta|İstiklal Marşı kaç kıtadır?
+1|12|yıl|tr:4+4+4|zorunlu|Türkiye'de zorunlu eğitim kaç yıldır?
+1|100|kuruş|tr:Kuruş|kuruş|Bir Türk lirası kaç kuruştur?
+1|90|numara|tr:Türkiye'deki telefon numaraları|ülke|Türkiye'nin uluslararası telefon ülke kodu kaçtır?
+1|3|saat|tr:Türkiye saati|utc|Türkiye saati, UTC'nin kaç saat ilerisindedir?
+2|177|madde|tr:Türkiye Cumhuriyeti Anayasası|madde,geçici|1982 Anayasası (geçici maddeler hariç) kaç maddeden oluşur?
+1|8|ünlü|tr:Türk alfabesi|ünlü,ünsüz|Türkçede kaç ünlü (sesli) harf vardır?
+1|21|ünsüz|tr:Türk alfabesi|ünsüz|Türk alfabesinde kaç ünsüz (sessiz) harf vardır?
+1|7|bölge|tr:Türkiye'nin coğrafi bölgeleri|bölge|Türkiye kaç coğrafi bölgeye ayrılır?
+1|39|ilçe|tr:İstanbul|ilçe|İstanbul'da kaç ilçe vardır?
+1|25|ilçe|tr:Ankara (il)|ilçe|Ankara ilinde kaç ilçe vardır?
+1|30|ilçe|tr:İzmir (il)|ilçe|İzmir ilinde kaç ilçe vardır?
+1|18|yaş|tr:Seçmen|yaş|Türkiye'de oy kullanabilmek için en az kaç yaşında olmak gerekir?
+2|5|yıl|tr:Türkiye Cumhurbaşkanı|yıl|Türkiye'de cumhurbaşkanı kaç yıllığına seçilir?
+# calendar_everyday|gündelik
+1|365|gün|en:Year|days|Bir yıl (artık yıl değilse) kaç gündür?
+1|366|gün|en:Leap year|days|Artık yıl kaç gündür?
+1|52|hafta|en:Week|year|Bir yılda yaklaşık kaç hafta vardır?
+1|86400|saniye|en:Day|seconds|Bir gün kaç saniyedir?
+1|3600|saniye|en:Hour|seconds|Bir saat kaç saniyedir?
+1|354|gün|en:Islamic calendar|days|Hicri (ay) takviminde bir yıl yaklaşık kaç gündür?
+1|29.53|gün|en:Lunar month|days|Ayın evreleri (bir kameri ay) yaklaşık kaç gün sürer?
+1|28|gün|en:February|days|Şubat ayı (artık yıl değilse) kaç gündür?
+1|24|saat dilimi|en:Time zone|zones|Dünya teorik olarak kaç saat dilimine ayrılır?
+1|15|derece|en:Time zone|degrees|Her saat dilimi boylamda kaç derecelik bir dilimdir?
+1|12|burç|en:Zodiac|signs|Batı astrolojisinde kaç burç vardır?
+1|12|hayvan|en:Chinese zodiac|animals|Çin takviminde kaç hayvan burcu vardır?
+1|7|gün|en:Week|seven|Bir hafta kaç gündür?
+1|23.44|derece|en:Axial tilt|earth|Dünya'nın eksen eğikliği kaç derecedir?
+# body_curated|vücut
+1|206|kemik|en:Human skeleton|bones|Yetişkin bir insanın iskeletinde kaç kemik vardır?
+1|32|diş|en:Human tooth|teeth|Yetişkin bir insanın ağzında (yirmilik dişler dahil) kaç diş vardır?
+1|46|kromozom|en:Karyotype|chromosomes|İnsan hücrelerinde kaç kromozom bulunur?
+1|5|litre|en:Blood volume|litres|Yetişkin bir insanın vücudunda yaklaşık kaç litre kan vardır?
+1|24|kaburga|en:Rib cage|ribs|İnsanda toplam kaç kaburga kemiği vardır?
+1|33|omur|en:Vertebral column|vertebrae|İnsan omurgası (kuyruk sokumu dahil) yaklaşık kaç omurdan oluşur?
+1|4|odacık|tr:Kalp|odacık|İnsan kalbi kaç odacıktan oluşur?
+1|27|kemik|en:Hand|bones|Bir insan elinde (bilek dahil) kaç kemik vardır?
+1|26|kemik|en:Foot|bones|Bir insan ayağında kaç kemik vardır?
+# space_curated|uzay
+1|8|gezegen|tr:Güneş Sistemi|gezegen,uydusu|Güneş Sistemi'nde kaç gezegen vardır?
+1|88|takımyıldız|en:Constellation|iau,constellations|Uluslararası Astronomi Birliği gökyüzünü kaç takımyıldıza ayırır?
+1|8.3|dakika|en:Sunlight|minutes|Güneş ışığı Dünya'ya yaklaşık kaç dakikada ulaşır?
+1|384400|km|en:Lunar distance|km|Ay'ın Dünya'ya ortalama uzaklığı kaç kilometredir?
+1|1.3|saniye|en:Lunar distance|light|Ay'dan yansıyan ışık Dünya'ya yaklaşık kaç saniyede ulaşır?
+# transport_curated|ulaşım
+1|1435|mm|en:Standard-gauge railway|mm|Standart demiryolu ray açıklığı kaç milimetredir?
+1|853|yolcu|en:Airbus A380|passengers|Airbus A380 en fazla kaç yolcu taşıyabilir?

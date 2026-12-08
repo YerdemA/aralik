@@ -57164,5 +57164,1797 @@
   "scale": {
    "half": 27
   }
+ },
+ {
+  "id": "q3915",
+  "text": "Müzik CD'lerinde ses saniyede kaç bin kez (kHz) örneklenir?",
+  "answer": 44.1,
+  "unit": "kHz",
+  "kind": "magnitude",
+  "category": "gündelik",
+  "source": "https://en.wikipedia.org/wiki/Compact_Disc_Digital_Audio",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "standards_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3916",
+  "text": "İkili sistemde bir kilobayt kaç bayttır?",
+  "answer": 1024,
+  "unit": "bayt",
+  "kind": "magnitude",
+  "category": "gündelik",
+  "source": "https://en.wikipedia.org/wiki/Kilobyte",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "standards_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3917",
+  "text": "Klasik Monopoly setinde kaç ev bulunur?",
+  "answer": 32,
+  "unit": "ev",
+  "kind": "magnitude",
+  "category": "gündelik",
+  "source": "https://en.wikipedia.org/wiki/Monopoly_(game)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "games_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3918",
+  "text": "Mangala tahtasında (hazineler hariç) kaç kuyu vardır?",
+  "answer": 12,
+  "unit": "kuyu",
+  "kind": "magnitude",
+  "category": "gündelik",
+  "source": "https://tr.wikipedia.org/wiki/Mangala",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "games_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3919",
+  "text": "Bir Jenga setinde kaç tahta blok vardır?",
+  "answer": 54,
+  "unit": "blok",
+  "kind": "magnitude",
+  "category": "gündelik",
+  "source": "https://en.wikipedia.org/wiki/Jenga",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "games_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3920",
+  "text": "Standart 88 tuşlu bir piyanoda kaç siyah tuş vardır?",
+  "answer": 36,
+  "unit": "siyah tuş",
+  "kind": "magnitude",
+  "category": "gündelik",
+  "source": "https://en.wikipedia.org/wiki/Piano",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "games_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3921",
+  "text": "Bir saat kaç saniyedir?",
+  "answer": 3600,
+  "unit": "saniye",
+  "kind": "magnitude",
+  "category": "gündelik",
+  "source": "https://en.wikipedia.org/wiki/Hour",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "calendar_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3922",
+  "text": "İzmir ilinde kaç ilçe vardır?",
+  "answer": 30,
+  "unit": "ilçe",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://tr.wikipedia.org/wiki/%C4%B0zmir_(il)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "everyday_tr",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3923",
+  "text": "Jenga kulesi oyunun başında kaç kat olarak kurulur?",
+  "answer": 18,
+  "unit": "kat",
+  "kind": "magnitude",
+  "category": "gündelik",
+  "source": "https://en.wikipedia.org/wiki/Jenga",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "games_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3924",
+  "text": "Dikdörtgen \"9 voltluk\" pilin gerilimi kaç volttur?",
+  "answer": 9,
+  "unit": "volt",
+  "kind": "magnitude",
+  "category": "gündelik",
+  "source": "https://en.wikipedia.org/wiki/Nine-volt_battery",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "standards_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3925",
+  "text": "Satrançta her oyuncu oyuna kaç taşla başlar?",
+  "answer": 16,
+  "unit": "taş",
+  "kind": "magnitude",
+  "category": "gündelik",
+  "source": "https://en.wikipedia.org/wiki/Chess",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "games_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3926",
+  "text": "İngilizce Scrabble setinde kaç harf taşı vardır?",
+  "answer": 100,
+  "unit": "taş",
+  "kind": "magnitude",
+  "category": "gündelik",
+  "source": "https://en.wikipedia.org/wiki/Scrabble_letter_distributions",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "games_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3927",
+  "text": "İstanbul'da kaç ilçe vardır?",
+  "answer": 39,
+  "unit": "ilçe",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://tr.wikipedia.org/wiki/%C4%B0stanbul",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "everyday_tr",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3928",
+  "text": "Türkiye'nin uluslararası telefon ülke kodu kaçtır?",
+  "answer": 90,
+  "unit": "numara",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://tr.wikipedia.org/wiki/T%C3%BCrkiye_Ulusal_Numaraland%C4%B1rma_Plan%C4%B1",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "everyday_tr",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3929",
+  "text": "Bir hentbol sahası kaç metre uzunluğundadır?",
+  "answer": 40,
+  "unit": "m",
+  "kind": "magnitude",
+  "category": "spor",
+  "source": "https://en.wikipedia.org/wiki/Handball",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "rules_sports",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3930",
+  "text": "Bir kara mili kaç metredir?",
+  "answer": 1609.344,
+  "unit": "m",
+  "kind": "magnitude",
+  "category": "gündelik",
+  "source": "https://en.wikipedia.org/wiki/Mile",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "standards_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3931",
+  "text": "Bir inç kaç milimetredir?",
+  "answer": 25.4,
+  "unit": "mm",
+  "kind": "magnitude",
+  "category": "gündelik",
+  "source": "https://en.wikipedia.org/wiki/Inch",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "standards_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3932",
+  "text": "Bir futbol maçının normal süresi kaç dakikadır?",
+  "answer": 90,
+  "unit": "dakika",
+  "kind": "magnitude",
+  "category": "spor",
+  "source": "https://tr.wikipedia.org/wiki/Futbol",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "rules_sports",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3933",
+  "text": "Bir hafta kaç gündür?",
+  "answer": 7,
+  "unit": "gün",
+  "kind": "magnitude",
+  "category": "gündelik",
+  "source": "https://en.wikipedia.org/wiki/Week",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "calendar_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3934",
+  "text": "Standart bir atletizm pistinin iç kulvarında bir tur kaç metredir?",
+  "answer": 400,
+  "unit": "m",
+  "kind": "magnitude",
+  "category": "spor",
+  "source": "https://en.wikipedia.org/wiki/Running_track",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "rules_sports",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3935",
+  "text": "Standart bir golf sahasında kaç delik vardır?",
+  "answer": 18,
+  "unit": "delik",
+  "kind": "magnitude",
+  "category": "spor",
+  "source": "https://en.wikipedia.org/wiki/Golf_course",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "rules_sports",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3936",
+  "text": "FIBA kurallarına göre basketbolda bir periyot kaç dakikadır?",
+  "answer": 10,
+  "unit": "dakika",
+  "kind": "magnitude",
+  "category": "spor",
+  "source": "https://en.wikipedia.org/wiki/Basketball",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "rules_sports",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3937",
+  "text": "Yerçekimi ivmesinin standart değeri saniye karede kaç metredir?",
+  "answer": 9.80665,
+  "unit": "m/s²",
+  "kind": "magnitude",
+  "category": "gündelik",
+  "source": "https://en.wikipedia.org/wiki/Standard_gravity",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "standards_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3938",
+  "text": "İskambil destesinde her renkte (maça, kupa, karo, sinek) kaç kart vardır?",
+  "answer": 13,
+  "unit": "kart",
+  "kind": "magnitude",
+  "category": "gündelik",
+  "source": "https://en.wikipedia.org/wiki/Playing_card_suit",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "games_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3939",
+  "text": "4K (UHD) bir ekranın yatayda kaç pikseli vardır?",
+  "answer": 3840,
+  "unit": "piksel",
+  "kind": "magnitude",
+  "category": "gündelik",
+  "source": "https://en.wikipedia.org/wiki/4K_resolution",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "standards_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3940",
+  "text": "Bir masa tenisi masası kaç metre uzunluğundadır?",
+  "answer": 2.74,
+  "unit": "m",
+  "kind": "magnitude",
+  "category": "spor",
+  "source": "https://en.wikipedia.org/wiki/Table_tennis",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "rules_sports",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3941",
+  "text": "Işık boşlukta saniyede kaç metre yol alır?",
+  "answer": 299792458,
+  "unit": "m/s",
+  "kind": "magnitude",
+  "category": "gündelik",
+  "source": "https://en.wikipedia.org/wiki/Speed_of_light",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "standards_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3942",
+  "text": "Türkiye saati, UTC'nin kaç saat ilerisindedir?",
+  "answer": 3,
+  "unit": "saat",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://tr.wikipedia.org/wiki/T%C3%BCrkiye_Saati",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "everyday_tr",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3943",
+  "text": "Futbolda serbest vuruşta rakip oyuncular toptan en az kaç metre uzakta durmalıdır?",
+  "answer": 9.15,
+  "unit": "m",
+  "kind": "magnitude",
+  "category": "spor",
+  "source": "https://en.wikipedia.org/wiki/Free_kick_(association_football)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "rules_sports",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3944",
+  "text": "ABD'de kullanılan \"Letter\" kâğıdının kısa kenarı kaç inçtir?",
+  "answer": 8.5,
+  "unit": "inç",
+  "kind": "magnitude",
+  "category": "gündelik",
+  "source": "https://en.wikipedia.org/wiki/Letter_(paper_size)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "standards_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3945",
+  "text": "Bowlingde kaç lobut dizilir?",
+  "answer": 10,
+  "unit": "lobut",
+  "kind": "magnitude",
+  "category": "spor",
+  "source": "https://tr.wikipedia.org/wiki/Bovling",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "rules_sports",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3946",
+  "text": "Türk alfabesinde kaç ünsüz (sessiz) harf vardır?",
+  "answer": 21,
+  "unit": "ünsüz",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://tr.wikipedia.org/wiki/T%C3%BCrk_alfabesi",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "everyday_tr",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3947",
+  "text": "Dünya teorik olarak kaç saat dilimine ayrılır?",
+  "answer": 24,
+  "unit": "saat dilimi",
+  "kind": "magnitude",
+  "category": "gündelik",
+  "source": "https://en.wikipedia.org/wiki/Time_zone",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "calendar_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3948",
+  "text": "A4 kâğıdının kısa kenarı kaç milimetredir?",
+  "answer": 210,
+  "unit": "mm",
+  "kind": "magnitude",
+  "category": "gündelik",
+  "source": "https://en.wikipedia.org/wiki/International_standard_paper_sizes",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "standards_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3949",
+  "text": "Türkiye'de IBAN kaç karakterdir?",
+  "answer": 26,
+  "unit": "karakter",
+  "kind": "magnitude",
+  "category": "gündelik",
+  "source": "https://tr.wikipedia.org/wiki/IBAN",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "standards_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3950",
+  "text": "Full HD (1080p) bir ekranın yatayda kaç pikseli vardır?",
+  "answer": 1920,
+  "unit": "piksel",
+  "kind": "magnitude",
+  "category": "gündelik",
+  "source": "https://en.wikipedia.org/wiki/1080p",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "standards_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3951",
+  "text": "Bir ton kaç kilogramdır?",
+  "answer": 1000,
+  "unit": "kg",
+  "kind": "magnitude",
+  "category": "gündelik",
+  "source": "https://en.wikipedia.org/wiki/Tonne",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "standards_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3952",
+  "text": "Standart bir CD'nin çapı kaç milimetredir?",
+  "answer": 120,
+  "unit": "mm",
+  "kind": "magnitude",
+  "category": "gündelik",
+  "source": "https://en.wikipedia.org/wiki/Compact_disc",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "standards_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3953",
+  "text": "Bir insan ayağında kaç kemik vardır?",
+  "answer": 26,
+  "unit": "kemik",
+  "kind": "magnitude",
+  "category": "vücut",
+  "source": "https://en.wikipedia.org/wiki/Foot",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "body_curated",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3954",
+  "text": "Bir ABD galonu kaç litredir?",
+  "answer": 3.785411784,
+  "unit": "litre",
+  "kind": "magnitude",
+  "category": "gündelik",
+  "source": "https://en.wikipedia.org/wiki/Gallon",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "standards_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3955",
+  "text": "Voleybolda bir set (beşinci set hariç) kaç sayıda biter?",
+  "answer": 25,
+  "unit": "sayı",
+  "kind": "magnitude",
+  "category": "spor",
+  "source": "https://en.wikipedia.org/wiki/Volleyball",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "rules_sports",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3956",
+  "text": "Saf altın kaç ayardır?",
+  "answer": 24,
+  "unit": "ayar",
+  "kind": "magnitude",
+  "category": "gündelik",
+  "source": "https://en.wikipedia.org/wiki/Fineness",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "standards_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3957",
+  "text": "Amerikan tombalasında (bingo) kaç numaralı top vardır?",
+  "answer": 75,
+  "unit": "top",
+  "kind": "magnitude",
+  "category": "gündelik",
+  "source": "https://en.wikipedia.org/wiki/Bingo_(American_version)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "games_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3958",
+  "text": "Bir akre (acre) kaç metrekaredir?",
+  "answer": 4046.8564224,
+  "unit": "m²",
+  "kind": "magnitude",
+  "category": "gündelik",
+  "source": "https://en.wikipedia.org/wiki/Acre",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "standards_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3959",
+  "text": "Şubat ayı (artık yıl değilse) kaç gündür?",
+  "answer": 28,
+  "unit": "gün",
+  "kind": "magnitude",
+  "category": "gündelik",
+  "source": "https://en.wikipedia.org/wiki/February",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "calendar_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3960",
+  "text": "Pac-Man'de oyunun çöktüğü ünlü son seviye kaçıncı seviyedir?",
+  "answer": 256,
+  "unit": "seviye",
+  "kind": "magnitude",
+  "category": "gündelik",
+  "source": "https://en.wikipedia.org/wiki/Pac-Man",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "games_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3961",
+  "text": "Tombalada torbada kaç numaralı pul vardır?",
+  "answer": 90,
+  "unit": "numara",
+  "kind": "magnitude",
+  "category": "gündelik",
+  "source": "https://tr.wikipedia.org/wiki/Tombala",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "games_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3962",
+  "text": "Bir Türk lirası kaç kuruştur?",
+  "answer": 100,
+  "unit": "kuruş",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://tr.wikipedia.org/wiki/Kuru%C5%9F",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "everyday_tr",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3963",
+  "text": "TBMM'de kaç milletvekili vardır?",
+  "answer": 600,
+  "unit": "milletvekili",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://tr.wikipedia.org/wiki/T%C3%BCrkiye_B%C3%BCy%C3%BCk_Millet_Meclisi",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "everyday_tr",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3964",
+  "text": "Badmintonda bir oyun kaç sayıda biter?",
+  "answer": 21,
+  "unit": "sayı",
+  "kind": "magnitude",
+  "category": "spor",
+  "source": "https://en.wikipedia.org/wiki/Badminton",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "rules_sports",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3965",
+  "text": "Bir hektar kaç metrekaredir?",
+  "answer": 10000,
+  "unit": "m²",
+  "kind": "magnitude",
+  "category": "gündelik",
+  "source": "https://en.wikipedia.org/wiki/Hectare",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "standards_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3966",
+  "text": "Plaj voleybolunda bir takım kaç oyuncudan oluşur?",
+  "answer": 2,
+  "unit": "oyuncu",
+  "kind": "magnitude",
+  "category": "spor",
+  "source": "https://tr.wikipedia.org/wiki/Plaj_voleybolu",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "rules_sports",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3967",
+  "text": "Bir insan elinde (bilek dahil) kaç kemik vardır?",
+  "answer": 27,
+  "unit": "kemik",
+  "kind": "magnitude",
+  "category": "vücut",
+  "source": "https://en.wikipedia.org/wiki/Hand",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "body_curated",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3968",
+  "text": "Bir masa tenisi topunun çapı kaç milimetredir?",
+  "answer": 40,
+  "unit": "mm",
+  "kind": "magnitude",
+  "category": "spor",
+  "source": "https://en.wikipedia.org/wiki/Table_tennis",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "rules_sports",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3969",
+  "text": "Bir yılda yaklaşık kaç hafta vardır?",
+  "answer": 52,
+  "unit": "hafta",
+  "kind": "magnitude",
+  "category": "gündelik",
+  "source": "https://en.wikipedia.org/wiki/Week",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "calendar_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3970",
+  "text": "Hicri (ay) takviminde bir yıl yaklaşık kaç gündür?",
+  "answer": 354,
+  "unit": "gün",
+  "kind": "magnitude",
+  "category": "gündelik",
+  "source": "https://en.wikipedia.org/wiki/Islamic_calendar",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "calendar_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3971",
+  "text": "Klasik Monopoly'de her oyuncu oyuna kaç dolarla başlar?",
+  "answer": 1500,
+  "unit": "dolar",
+  "kind": "magnitude",
+  "category": "gündelik",
+  "source": "https://en.wikipedia.org/wiki/Monopoly_(game)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "games_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3972",
+  "text": "Bir dönüm kaç metrekaredir?",
+  "answer": 1000,
+  "unit": "m²",
+  "kind": "magnitude",
+  "category": "gündelik",
+  "source": "https://tr.wikipedia.org/wiki/D%C3%B6n%C3%BCm",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "standards_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3973",
+  "text": "Standart bir Go tahtası kaça kaç çizgiden oluşur?",
+  "answer": 19,
+  "unit": "çizgi",
+  "kind": "magnitude",
+  "category": "gündelik",
+  "source": "https://en.wikipedia.org/wiki/Go_(game)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "games_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3974",
+  "text": "Güneş Sistemi'nde kaç gezegen vardır?",
+  "answer": 8,
+  "unit": "gezegen",
+  "kind": "magnitude",
+  "category": "uzay",
+  "source": "https://tr.wikipedia.org/wiki/G%C3%BCne%C5%9F_Sistemi",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "space_curated",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3975",
+  "text": "Masa tenisinde bir oyun (set) kaç sayıda biter?",
+  "answer": 11,
+  "unit": "sayı",
+  "kind": "magnitude",
+  "category": "spor",
+  "source": "https://en.wikipedia.org/wiki/Table_tennis",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "rules_sports",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3976",
+  "text": "FIBA kurallarına göre bir basketbol sahası kaç metre uzunluğundadır?",
+  "answer": 28,
+  "unit": "m",
+  "kind": "magnitude",
+  "category": "spor",
+  "source": "https://en.wikipedia.org/wiki/Basketball_court",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "rules_sports",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3977",
+  "text": "Ankara ilinde kaç ilçe vardır?",
+  "answer": 25,
+  "unit": "ilçe",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://tr.wikipedia.org/wiki/Ankara_(il)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "everyday_tr",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3978",
+  "text": "Sinema filmleri geleneksel olarak saniyede kaç kare çekilir?",
+  "answer": 24,
+  "unit": "kare",
+  "kind": "magnitude",
+  "category": "gündelik",
+  "source": "https://en.wikipedia.org/wiki/Frame_rate",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "standards_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3979",
+  "text": "Bir deniz mili kaç metredir?",
+  "answer": 1852,
+  "unit": "m",
+  "kind": "magnitude",
+  "category": "gündelik",
+  "source": "https://en.wikipedia.org/wiki/Nautical_mile",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "standards_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3980",
+  "text": "Bir gün kaç saniyedir?",
+  "answer": 86400,
+  "unit": "saniye",
+  "kind": "magnitude",
+  "category": "gündelik",
+  "source": "https://en.wikipedia.org/wiki/Day",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "calendar_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3981",
+  "text": "Dünya'nın eksen eğikliği kaç derecedir?",
+  "answer": 23.44,
+  "unit": "derece",
+  "kind": "magnitude",
+  "category": "gündelik",
+  "source": "https://en.wikipedia.org/wiki/Axial_tilt",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "calendar_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3982",
+  "text": "Su topunda bir periyot kaç dakikadır?",
+  "answer": 8,
+  "unit": "dakika",
+  "kind": "magnitude",
+  "category": "spor",
+  "source": "https://tr.wikipedia.org/wiki/Sutopu",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "rules_sports",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3983",
+  "text": "Çin takviminde kaç hayvan burcu vardır?",
+  "answer": 12,
+  "unit": "hayvan",
+  "kind": "magnitude",
+  "category": "gündelik",
+  "source": "https://en.wikipedia.org/wiki/Chinese_zodiac",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "calendar_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3984",
+  "text": "Rugby union'da bir maç kaç dakika sürer?",
+  "answer": 80,
+  "unit": "dakika",
+  "kind": "magnitude",
+  "category": "spor",
+  "source": "https://en.wikipedia.org/wiki/Rugby_union",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "rules_sports",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3985",
+  "text": "Bowlingde bir oyunda alınabilecek en yüksek sayı kaçtır?",
+  "answer": 300,
+  "unit": "sayı",
+  "kind": "magnitude",
+  "category": "spor",
+  "source": "https://en.wikipedia.org/wiki/Perfect_game_(bowling)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "rules_sports",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3986",
+  "text": "Standart bir piyanoda kaç beyaz tuş vardır?",
+  "answer": 52,
+  "unit": "beyaz tuş",
+  "kind": "magnitude",
+  "category": "gündelik",
+  "source": "https://en.wikipedia.org/wiki/Piano",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "games_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3987",
+  "text": "Olimpiyatlarda okçuluk yarışmaları hedefe kaç metre uzaklıktan atılır?",
+  "answer": 70,
+  "unit": "m",
+  "kind": "magnitude",
+  "category": "spor",
+  "source": "https://en.wikipedia.org/wiki/Archery_at_the_Summer_Olympics",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "rules_sports",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3988",
+  "text": "Dart tahtası kaç sayı bölgesine (dilime) ayrılmıştır?",
+  "answer": 20,
+  "unit": "bölge",
+  "kind": "magnitude",
+  "category": "spor",
+  "source": "https://en.wikipedia.org/wiki/Darts",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "rules_sports",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3989",
+  "text": "Türkiye'de oy kullanabilmek için en az kaç yaşında olmak gerekir?",
+  "answer": 18,
+  "unit": "yaş",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://tr.wikipedia.org/wiki/Se%C3%A7im",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "everyday_tr",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3990",
+  "text": "Her saat dilimi boylamda kaç derecelik bir dilimdir?",
+  "answer": 15,
+  "unit": "derece",
+  "kind": "magnitude",
+  "category": "gündelik",
+  "source": "https://en.wikipedia.org/wiki/Time_zone",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "calendar_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3991",
+  "text": "Bir bowling oyunu kaç frame'den (çerçeveden) oluşur?",
+  "answer": 10,
+  "unit": "frame",
+  "kind": "magnitude",
+  "category": "spor",
+  "source": "https://tr.wikipedia.org/wiki/Bovling",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "rules_sports",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3992",
+  "text": "Hentbolda bir devre kaç dakikadır?",
+  "answer": 30,
+  "unit": "dakika",
+  "kind": "magnitude",
+  "category": "spor",
+  "source": "https://en.wikipedia.org/wiki/Handball",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "rules_sports",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3993",
+  "text": "Amerikan futbolunda bir maçın oyun süresi kaç dakikadır?",
+  "answer": 60,
+  "unit": "dakika",
+  "kind": "magnitude",
+  "category": "spor",
+  "source": "https://en.wikipedia.org/wiki/American_football",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "rules_sports",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3994",
+  "text": "Bir masa tenisi masası kaç santimetre yüksekliğindedir?",
+  "answer": 76,
+  "unit": "cm",
+  "kind": "magnitude",
+  "category": "spor",
+  "source": "https://en.wikipedia.org/wiki/Table_tennis",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "rules_sports",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3995",
+  "text": "Türkiye'de cumhurbaşkanı kaç yıllığına seçilir?",
+  "answer": 5,
+  "unit": "yıl",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://tr.wikipedia.org/wiki/T%C3%BCrkiye_cumhurba%C5%9Fkan%C4%B1",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "everyday_tr",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3996",
+  "text": "Türk damasında her oyuncu oyuna kaç taşla başlar?",
+  "answer": 16,
+  "unit": "taş",
+  "kind": "magnitude",
+  "category": "gündelik",
+  "source": "https://en.wikipedia.org/wiki/Turkish_draughts",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "games_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3997",
+  "text": "Snookerda tek seferde yapılabilecek en yüksek sayı (maksimum break) kaçtır?",
+  "answer": 147,
+  "unit": "sayı",
+  "kind": "magnitude",
+  "category": "spor",
+  "source": "https://en.wikipedia.org/wiki/Maximum_break",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "rules_sports",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3998",
+  "text": "Kızma Birader'de her oyuncunun kaç piyonu vardır?",
+  "answer": 4,
+  "unit": "piyon",
+  "kind": "magnitude",
+  "category": "gündelik",
+  "source": "https://tr.wikipedia.org/wiki/K%C4%B1zma_birader",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "games_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q3999",
+  "text": "Basketbolda bir takımın sahada kaç oyuncusu bulunur?",
+  "answer": 5,
+  "unit": "oyuncu",
+  "kind": "magnitude",
+  "category": "spor",
+  "source": "https://tr.wikipedia.org/wiki/Basketbol",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "rules_sports",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4000",
+  "text": "1982 Anayasası (geçici maddeler hariç) kaç maddeden oluşur?",
+  "answer": 177,
+  "unit": "madde",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://tr.wikipedia.org/wiki/T%C3%BCrkiye_Cumhuriyeti_Anayasas%C4%B1",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "everyday_tr",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4001",
+  "text": "Erkekler gülle atmada kullanılan gülle kaç kilogramdır?",
+  "answer": 7.26,
+  "unit": "kg",
+  "kind": "magnitude",
+  "category": "spor",
+  "source": "https://en.wikipedia.org/wiki/Shot_put",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "rules_sports",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4002",
+  "text": "Rugby union'da bir takımın sahada kaç oyuncusu bulunur?",
+  "answer": 15,
+  "unit": "oyuncu",
+  "kind": "magnitude",
+  "category": "spor",
+  "source": "https://en.wikipedia.org/wiki/Rugby_union",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "rules_sports",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4003",
+  "text": "Bir yıl (artık yıl değilse) kaç gündür?",
+  "answer": 365,
+  "unit": "gün",
+  "kind": "magnitude",
+  "category": "gündelik",
+  "source": "https://en.wikipedia.org/wiki/Year",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "calendar_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4004",
+  "text": "T.C. kimlik numarası kaç hanelidir?",
+  "answer": 11,
+  "unit": "hane",
+  "kind": "magnitude",
+  "category": "gündelik",
+  "source": "https://tr.wikipedia.org/wiki/T.C._Kimlik_Numaras%C4%B1",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "standards_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4005",
+  "text": "Bir karat kaç miligramdır?",
+  "answer": 200,
+  "unit": "mg",
+  "kind": "magnitude",
+  "category": "gündelik",
+  "source": "https://en.wikipedia.org/wiki/Carat_(mass)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "standards_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4006",
+  "text": "Batı astrolojisinde kaç burç vardır?",
+  "answer": 12,
+  "unit": "burç",
+  "kind": "magnitude",
+  "category": "gündelik",
+  "source": "https://en.wikipedia.org/wiki/Zodiac",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "calendar_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4007",
+  "text": "Buz hokeyinde bir periyot kaç dakikadır?",
+  "answer": 20,
+  "unit": "dakika",
+  "kind": "magnitude",
+  "category": "spor",
+  "source": "https://en.wikipedia.org/wiki/Ice_hockey",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "rules_sports",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4008",
+  "text": "Yaygın EAN barkodu kaç haneden oluşur?",
+  "answer": 13,
+  "unit": "hane",
+  "kind": "magnitude",
+  "category": "gündelik",
+  "source": "https://en.wikipedia.org/wiki/International_Article_Number",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "standards_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4009",
+  "text": "Dartta atış çizgisi tahtadan kaç metre uzaktadır?",
+  "answer": 2.37,
+  "unit": "m",
+  "kind": "magnitude",
+  "category": "spor",
+  "source": "https://en.wikipedia.org/wiki/Darts",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "rules_sports",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4010",
+  "text": "Hentbolda bir takımın sahada kaç oyuncusu bulunur?",
+  "answer": 7,
+  "unit": "oyuncu",
+  "kind": "magnitude",
+  "category": "spor",
+  "source": "https://tr.wikipedia.org/wiki/Hentbol",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "rules_sports",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4011",
+  "text": "Bir UNO destesinde kaç kart vardır?",
+  "answer": 108,
+  "unit": "kart",
+  "kind": "magnitude",
+  "category": "gündelik",
+  "source": "https://en.wikipedia.org/wiki/Uno_(card_game)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "games_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4012",
+  "text": "Bir ons kaç gramdır?",
+  "answer": 28.349523125,
+  "unit": "g",
+  "kind": "magnitude",
+  "category": "gündelik",
+  "source": "https://en.wikipedia.org/wiki/Ounce",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "standards_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4013",
+  "text": "Türkiye ve Avrupa'da şebeke elektriğinin frekansı kaç hertzdir?",
+  "answer": 50,
+  "unit": "hertz",
+  "kind": "magnitude",
+  "category": "gündelik",
+  "source": "https://en.wikipedia.org/wiki/Utility_frequency",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "standards_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4014",
+  "text": "Su topunda bir takımın havuzda (kaleci dahil) kaç oyuncusu bulunur?",
+  "answer": 7,
+  "unit": "oyuncu",
+  "kind": "magnitude",
+  "category": "spor",
+  "source": "https://tr.wikipedia.org/wiki/Sutopu",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "rules_sports",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4015",
+  "text": "Futbolda ceza sahası kale çizgisinden sahanın içine doğru kaç metre uzanır?",
+  "answer": 16.5,
+  "unit": "m",
+  "kind": "magnitude",
+  "category": "spor",
+  "source": "https://en.wikipedia.org/wiki/Penalty_area",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "rules_sports",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4016",
+  "text": "Ay'dan yansıyan ışık Dünya'ya yaklaşık kaç saniyede ulaşır?",
+  "answer": 1.3,
+  "unit": "saniye",
+  "kind": "magnitude",
+  "category": "uzay",
+  "source": "https://en.wikipedia.org/wiki/Lunar_distance",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "space_curated",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4017",
+  "text": "İnsan kalbi kaç odacıktan oluşur?",
+  "answer": 4,
+  "unit": "odacık",
+  "kind": "magnitude",
+  "category": "vücut",
+  "source": "https://tr.wikipedia.org/wiki/Kalp",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "body_curated",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4018",
+  "text": "Türkiye'de zorunlu eğitim kaç yıldır?",
+  "answer": 12,
+  "unit": "yıl",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://tr.wikipedia.org/wiki/4%2B4%2B4_E%C4%9Fitim_Sistemi",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "everyday_tr",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4019",
+  "text": "Amerikan futbolunda bir takımın sahada kaç oyuncusu bulunur?",
+  "answer": 11,
+  "unit": "oyuncu",
+  "kind": "magnitude",
+  "category": "spor",
+  "source": "https://en.wikipedia.org/wiki/American_football",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "rules_sports",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4020",
+  "text": "Tavla tahtasında kaç üçgen (hane) vardır?",
+  "answer": 24,
+  "unit": "üçgen",
+  "kind": "magnitude",
+  "category": "gündelik",
+  "source": "https://en.wikipedia.org/wiki/Backgammon",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "games_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4021",
+  "text": "FIBA kurallarına göre basketbolda şut saati kaç saniyedir?",
+  "answer": 24,
+  "unit": "saniye",
+  "kind": "magnitude",
+  "category": "spor",
+  "source": "https://en.wikipedia.org/wiki/Shot_clock",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "rules_sports",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4022",
+  "text": "Ayın evreleri (bir kameri ay) yaklaşık kaç gün sürer?",
+  "answer": 29.53,
+  "unit": "gün",
+  "kind": "magnitude",
+  "category": "gündelik",
+  "source": "https://en.wikipedia.org/wiki/Lunar_month",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "calendar_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4023",
+  "text": "Dartta üç okla en fazla kaç sayı yapılabilir?",
+  "answer": 180,
+  "unit": "sayı",
+  "kind": "magnitude",
+  "category": "spor",
+  "source": "https://en.wikipedia.org/wiki/Darts",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "rules_sports",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4024",
+  "text": "Uluslararası bir futsal maçının oynandığı saha kaç metre uzunluğundadır?",
+  "answer": 40,
+  "unit": "m",
+  "kind": "magnitude",
+  "category": "spor",
+  "source": "https://en.wikipedia.org/wiki/Futsal",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "rules_sports",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4025",
+  "text": "Türkçede kaç ünlü (sesli) harf vardır?",
+  "answer": 8,
+  "unit": "ünlü",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://tr.wikipedia.org/wiki/T%C3%BCrk_alfabesi",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "everyday_tr",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4026",
+  "text": "Dekatlon kaç atletizm branşından oluşur?",
+  "answer": 10,
+  "unit": "branş",
+  "kind": "magnitude",
+  "category": "spor",
+  "source": "https://tr.wikipedia.org/wiki/Dekatlon",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "rules_sports",
+  "scale": {
+   "factor": 3
+  }
  }
 ]
