@@ -55932,5 +55932,1237 @@
   "scale": {
    "factor": 3
   }
+ },
+ {
+  "id": "q3838",
+  "text": "Aydın'ın plaka kodu kaçtır?",
+  "answer": 9,
+  "unit": "numara",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://tr.wikipedia.org/wiki/Ayd%C4%B1n_(il)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "plates_tr",
+  "scale": {
+   "half": 27
+  }
+ },
+ {
+  "id": "q3839",
+  "text": "Isparta'nın plaka kodu kaçtır?",
+  "answer": 32,
+  "unit": "numara",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://tr.wikipedia.org/wiki/Isparta_(il)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "plates_tr",
+  "scale": {
+   "half": 27
+  }
+ },
+ {
+  "id": "q3840",
+  "text": "Bolu'nun plaka kodu kaçtır?",
+  "answer": 14,
+  "unit": "numara",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://tr.wikipedia.org/wiki/Bolu_(il)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "plates_tr",
+  "scale": {
+   "half": 27
+  }
+ },
+ {
+  "id": "q3841",
+  "text": "Sinop'un plaka kodu kaçtır?",
+  "answer": 57,
+  "unit": "numara",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://tr.wikipedia.org/wiki/Sinop_(il)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "plates_tr",
+  "scale": {
+   "half": 27
+  }
+ },
+ {
+  "id": "q3842",
+  "text": "Şanlıurfa'nın plaka kodu kaçtır?",
+  "answer": 63,
+  "unit": "numara",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://tr.wikipedia.org/wiki/%C5%9Eanl%C4%B1urfa_(il)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "plates_tr",
+  "scale": {
+   "half": 27
+  }
+ },
+ {
+  "id": "q3843",
+  "text": "Çanakkale'nin plaka kodu kaçtır?",
+  "answer": 17,
+  "unit": "numara",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://tr.wikipedia.org/wiki/%C3%87anakkale_(il)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "plates_tr",
+  "scale": {
+   "half": 27
+  }
+ },
+ {
+  "id": "q3844",
+  "text": "Batman'ın plaka kodu kaçtır?",
+  "answer": 72,
+  "unit": "numara",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://tr.wikipedia.org/wiki/Batman_(il)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "plates_tr",
+  "scale": {
+   "half": 27
+  }
+ },
+ {
+  "id": "q3845",
+  "text": "Niğde'nin plaka kodu kaçtır?",
+  "answer": 51,
+  "unit": "numara",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://tr.wikipedia.org/wiki/Ni%C4%9Fde_(il)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "plates_tr",
+  "scale": {
+   "half": 27
+  }
+ },
+ {
+  "id": "q3846",
+  "text": "Düzce'nin plaka kodu kaçtır?",
+  "answer": 81,
+  "unit": "numara",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://tr.wikipedia.org/wiki/D%C3%BCzce_(il)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "plates_tr",
+  "scale": {
+   "half": 27
+  }
+ },
+ {
+  "id": "q3847",
+  "text": "Ordu'nun plaka kodu kaçtır?",
+  "answer": 52,
+  "unit": "numara",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://tr.wikipedia.org/wiki/Ordu_(il)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "plates_tr",
+  "scale": {
+   "half": 27
+  }
+ },
+ {
+  "id": "q3848",
+  "text": "Iğdır'ın plaka kodu kaçtır?",
+  "answer": 76,
+  "unit": "numara",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://tr.wikipedia.org/wiki/I%C4%9Fd%C4%B1r_(il)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "plates_tr",
+  "scale": {
+   "half": 27
+  }
+ },
+ {
+  "id": "q3849",
+  "text": "Kayseri'nin plaka kodu kaçtır?",
+  "answer": 38,
+  "unit": "numara",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://tr.wikipedia.org/wiki/Kayseri_(il)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "plates_tr",
+  "scale": {
+   "half": 27
+  }
+ },
+ {
+  "id": "q3850",
+  "text": "Tekirdağ'ın plaka kodu kaçtır?",
+  "answer": 59,
+  "unit": "numara",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://tr.wikipedia.org/wiki/Tekirda%C4%9F_(il)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "plates_tr",
+  "scale": {
+   "half": 27
+  }
+ },
+ {
+  "id": "q3851",
+  "text": "Van'ın plaka kodu kaçtır?",
+  "answer": 65,
+  "unit": "numara",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://tr.wikipedia.org/wiki/Van_(il)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "plates_tr",
+  "scale": {
+   "half": 27
+  }
+ },
+ {
+  "id": "q3852",
+  "text": "Karaman'ın plaka kodu kaçtır?",
+  "answer": 70,
+  "unit": "numara",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://tr.wikipedia.org/wiki/Karaman_(il)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "plates_tr",
+  "scale": {
+   "half": 27
+  }
+ },
+ {
+  "id": "q3853",
+  "text": "Mardin'in plaka kodu kaçtır?",
+  "answer": 47,
+  "unit": "numara",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://tr.wikipedia.org/wiki/Mardin_(il)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "plates_tr",
+  "scale": {
+   "half": 27
+  }
+ },
+ {
+  "id": "q3854",
+  "text": "Gümüşhane'nin plaka kodu kaçtır?",
+  "answer": 29,
+  "unit": "numara",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://tr.wikipedia.org/wiki/G%C3%BCm%C3%BC%C5%9Fhane_(il)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "plates_tr",
+  "scale": {
+   "half": 27
+  }
+ },
+ {
+  "id": "q3855",
+  "text": "Antalya'nın plaka kodu kaçtır?",
+  "answer": 7,
+  "unit": "numara",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://tr.wikipedia.org/wiki/Antalya_(il)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "plates_tr",
+  "scale": {
+   "half": 27
+  }
+ },
+ {
+  "id": "q3856",
+  "text": "Çankırı'nın plaka kodu kaçtır?",
+  "answer": 18,
+  "unit": "numara",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://tr.wikipedia.org/wiki/%C3%87ank%C4%B1r%C4%B1_(il)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "plates_tr",
+  "scale": {
+   "half": 27
+  }
+ },
+ {
+  "id": "q3857",
+  "text": "Bursa'nın plaka kodu kaçtır?",
+  "answer": 16,
+  "unit": "numara",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://tr.wikipedia.org/wiki/Bursa_(il)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "plates_tr",
+  "scale": {
+   "half": 27
+  }
+ },
+ {
+  "id": "q3858",
+  "text": "Erzincan'ın plaka kodu kaçtır?",
+  "answer": 24,
+  "unit": "numara",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://tr.wikipedia.org/wiki/Erzincan_(il)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "plates_tr",
+  "scale": {
+   "half": 27
+  }
+ },
+ {
+  "id": "q3859",
+  "text": "Yozgat'ın plaka kodu kaçtır?",
+  "answer": 66,
+  "unit": "numara",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://tr.wikipedia.org/wiki/Yozgat_(il)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "plates_tr",
+  "scale": {
+   "half": 27
+  }
+ },
+ {
+  "id": "q3860",
+  "text": "Konya'nın plaka kodu kaçtır?",
+  "answer": 42,
+  "unit": "numara",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://tr.wikipedia.org/wiki/Konya_(il)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "plates_tr",
+  "scale": {
+   "half": 27
+  }
+ },
+ {
+  "id": "q3861",
+  "text": "Kırşehir'in plaka kodu kaçtır?",
+  "answer": 40,
+  "unit": "numara",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://tr.wikipedia.org/wiki/K%C4%B1r%C5%9Fehir_(il)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "plates_tr",
+  "scale": {
+   "half": 27
+  }
+ },
+ {
+  "id": "q3862",
+  "text": "Trabzon'un plaka kodu kaçtır?",
+  "answer": 61,
+  "unit": "numara",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://tr.wikipedia.org/wiki/Trabzon_(il)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "plates_tr",
+  "scale": {
+   "half": 27
+  }
+ },
+ {
+  "id": "q3863",
+  "text": "Hakkari'nin plaka kodu kaçtır?",
+  "answer": 30,
+  "unit": "numara",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://tr.wikipedia.org/wiki/Hakk%C3%A2ri_(il)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "plates_tr",
+  "scale": {
+   "half": 27
+  }
+ },
+ {
+  "id": "q3864",
+  "text": "Malatya'nın plaka kodu kaçtır?",
+  "answer": 44,
+  "unit": "numara",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://tr.wikipedia.org/wiki/Malatya_(il)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "plates_tr",
+  "scale": {
+   "half": 27
+  }
+ },
+ {
+  "id": "q3865",
+  "text": "Eskişehir'in plaka kodu kaçtır?",
+  "answer": 26,
+  "unit": "numara",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://tr.wikipedia.org/wiki/Eski%C5%9Fehir_(il)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "plates_tr",
+  "scale": {
+   "half": 27
+  }
+ },
+ {
+  "id": "q3866",
+  "text": "Bingöl'ün plaka kodu kaçtır?",
+  "answer": 12,
+  "unit": "numara",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://tr.wikipedia.org/wiki/Bing%C3%B6l_(il)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "plates_tr",
+  "scale": {
+   "half": 27
+  }
+ },
+ {
+  "id": "q3867",
+  "text": "Bartın'ın plaka kodu kaçtır?",
+  "answer": 74,
+  "unit": "numara",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://tr.wikipedia.org/wiki/Bart%C4%B1n_(il)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "plates_tr",
+  "scale": {
+   "half": 27
+  }
+ },
+ {
+  "id": "q3868",
+  "text": "Muğla'nın plaka kodu kaçtır?",
+  "answer": 48,
+  "unit": "numara",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://tr.wikipedia.org/wiki/Mu%C4%9Fla_(il)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "plates_tr",
+  "scale": {
+   "half": 27
+  }
+ },
+ {
+  "id": "q3869",
+  "text": "Diyarbakır'ın plaka kodu kaçtır?",
+  "answer": 21,
+  "unit": "numara",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://tr.wikipedia.org/wiki/Diyarbak%C4%B1r_(il)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "plates_tr",
+  "scale": {
+   "half": 27
+  }
+ },
+ {
+  "id": "q3870",
+  "text": "Giresun'un plaka kodu kaçtır?",
+  "answer": 28,
+  "unit": "numara",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://tr.wikipedia.org/wiki/Giresun_(il)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "plates_tr",
+  "scale": {
+   "half": 27
+  }
+ },
+ {
+  "id": "q3871",
+  "text": "Sivas'ın plaka kodu kaçtır?",
+  "answer": 58,
+  "unit": "numara",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://tr.wikipedia.org/wiki/Sivas_(il)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "plates_tr",
+  "scale": {
+   "half": 27
+  }
+ },
+ {
+  "id": "q3872",
+  "text": "Mersin'in plaka kodu kaçtır?",
+  "answer": 33,
+  "unit": "numara",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://tr.wikipedia.org/wiki/Mersin_(il)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "plates_tr",
+  "scale": {
+   "half": 27
+  }
+ },
+ {
+  "id": "q3873",
+  "text": "İzmir'in plaka kodu kaçtır?",
+  "answer": 35,
+  "unit": "numara",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://tr.wikipedia.org/wiki/%C4%B0zmir_(il)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "plates_tr",
+  "scale": {
+   "half": 27
+  }
+ },
+ {
+  "id": "q3874",
+  "text": "Burdur'un plaka kodu kaçtır?",
+  "answer": 15,
+  "unit": "numara",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://tr.wikipedia.org/wiki/Burdur_(il)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "plates_tr",
+  "scale": {
+   "half": 27
+  }
+ },
+ {
+  "id": "q3875",
+  "text": "Manisa'nın plaka kodu kaçtır?",
+  "answer": 45,
+  "unit": "numara",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://tr.wikipedia.org/wiki/Manisa_(il)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "plates_tr",
+  "scale": {
+   "half": 27
+  }
+ },
+ {
+  "id": "q3876",
+  "text": "Artvin'in plaka kodu kaçtır?",
+  "answer": 8,
+  "unit": "numara",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://tr.wikipedia.org/wiki/Artvin_(il)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "plates_tr",
+  "scale": {
+   "half": 27
+  }
+ },
+ {
+  "id": "q3877",
+  "text": "Sakarya'nın plaka kodu kaçtır?",
+  "answer": 54,
+  "unit": "numara",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://tr.wikipedia.org/wiki/Sakarya",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "plates_tr",
+  "scale": {
+   "half": 27
+  }
+ },
+ {
+  "id": "q3878",
+  "text": "Çorum'un plaka kodu kaçtır?",
+  "answer": 19,
+  "unit": "numara",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://tr.wikipedia.org/wiki/%C3%87orum_(il)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "plates_tr",
+  "scale": {
+   "half": 27
+  }
+ },
+ {
+  "id": "q3879",
+  "text": "Afyonkarahisar'ın plaka kodu kaçtır?",
+  "answer": 3,
+  "unit": "numara",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://tr.wikipedia.org/wiki/Afyonkarahisar_(il)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "plates_tr",
+  "scale": {
+   "half": 27
+  }
+ },
+ {
+  "id": "q3880",
+  "text": "Amasya'nın plaka kodu kaçtır?",
+  "answer": 5,
+  "unit": "numara",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://tr.wikipedia.org/wiki/Amasya_(il)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "plates_tr",
+  "scale": {
+   "half": 27
+  }
+ },
+ {
+  "id": "q3881",
+  "text": "Nevşehir'in plaka kodu kaçtır?",
+  "answer": 50,
+  "unit": "numara",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://tr.wikipedia.org/wiki/Nev%C5%9Fehir_(il)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "plates_tr",
+  "scale": {
+   "half": 27
+  }
+ },
+ {
+  "id": "q3882",
+  "text": "Siirt'in plaka kodu kaçtır?",
+  "answer": 56,
+  "unit": "numara",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://tr.wikipedia.org/wiki/Siirt_(il)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "plates_tr",
+  "scale": {
+   "half": 27
+  }
+ },
+ {
+  "id": "q3883",
+  "text": "Karabük'ün plaka kodu kaçtır?",
+  "answer": 78,
+  "unit": "numara",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://tr.wikipedia.org/wiki/Karab%C3%BCk_(il)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "plates_tr",
+  "scale": {
+   "half": 27
+  }
+ },
+ {
+  "id": "q3884",
+  "text": "Elazığ'ın plaka kodu kaçtır?",
+  "answer": 23,
+  "unit": "numara",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://tr.wikipedia.org/wiki/Elaz%C4%B1%C4%9F_(il)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "plates_tr",
+  "scale": {
+   "half": 27
+  }
+ },
+ {
+  "id": "q3885",
+  "text": "Gaziantep'in plaka kodu kaçtır?",
+  "answer": 27,
+  "unit": "numara",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://tr.wikipedia.org/wiki/Gaziantep_(il)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "plates_tr",
+  "scale": {
+   "half": 27
+  }
+ },
+ {
+  "id": "q3886",
+  "text": "Kocaeli'nin plaka kodu kaçtır?",
+  "answer": 41,
+  "unit": "numara",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://tr.wikipedia.org/wiki/Kocaeli",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "plates_tr",
+  "scale": {
+   "half": 27
+  }
+ },
+ {
+  "id": "q3887",
+  "text": "Bitlis'in plaka kodu kaçtır?",
+  "answer": 13,
+  "unit": "numara",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://tr.wikipedia.org/wiki/Bitlis_(il)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "plates_tr",
+  "scale": {
+   "half": 27
+  }
+ },
+ {
+  "id": "q3888",
+  "text": "Kütahya'nın plaka kodu kaçtır?",
+  "answer": 43,
+  "unit": "numara",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://tr.wikipedia.org/wiki/K%C3%BCtahya_(il)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "plates_tr",
+  "scale": {
+   "half": 27
+  }
+ },
+ {
+  "id": "q3889",
+  "text": "Tokat'ın plaka kodu kaçtır?",
+  "answer": 60,
+  "unit": "numara",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://tr.wikipedia.org/wiki/Tokat_(il)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "plates_tr",
+  "scale": {
+   "half": 27
+  }
+ },
+ {
+  "id": "q3890",
+  "text": "Kahramanmaraş'ın plaka kodu kaçtır?",
+  "answer": 46,
+  "unit": "numara",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://tr.wikipedia.org/wiki/Kahramanmara%C5%9F_(il)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "plates_tr",
+  "scale": {
+   "half": 27
+  }
+ },
+ {
+  "id": "q3891",
+  "text": "Erzurum'un plaka kodu kaçtır?",
+  "answer": 25,
+  "unit": "numara",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://tr.wikipedia.org/wiki/Erzurum_(il)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "plates_tr",
+  "scale": {
+   "half": 27
+  }
+ },
+ {
+  "id": "q3892",
+  "text": "Bilecik'in plaka kodu kaçtır?",
+  "answer": 11,
+  "unit": "numara",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://tr.wikipedia.org/wiki/Bilecik_(il)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "plates_tr",
+  "scale": {
+   "half": 27
+  }
+ },
+ {
+  "id": "q3893",
+  "text": "Ağrı'nın plaka kodu kaçtır?",
+  "answer": 4,
+  "unit": "numara",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://tr.wikipedia.org/wiki/A%C4%9Fr%C4%B1_(il)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "plates_tr",
+  "scale": {
+   "half": 27
+  }
+ },
+ {
+  "id": "q3894",
+  "text": "Edirne'nin plaka kodu kaçtır?",
+  "answer": 22,
+  "unit": "numara",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://tr.wikipedia.org/wiki/Edirne_(il)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "plates_tr",
+  "scale": {
+   "half": 27
+  }
+ },
+ {
+  "id": "q3895",
+  "text": "Muş'un plaka kodu kaçtır?",
+  "answer": 49,
+  "unit": "numara",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://tr.wikipedia.org/wiki/Mu%C5%9F_(il)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "plates_tr",
+  "scale": {
+   "half": 27
+  }
+ },
+ {
+  "id": "q3896",
+  "text": "Zonguldak'ın plaka kodu kaçtır?",
+  "answer": 67,
+  "unit": "numara",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://tr.wikipedia.org/wiki/Zonguldak_(il)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "plates_tr",
+  "scale": {
+   "half": 27
+  }
+ },
+ {
+  "id": "q3897",
+  "text": "Hatay'ın plaka kodu kaçtır?",
+  "answer": 31,
+  "unit": "numara",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://tr.wikipedia.org/wiki/Hatay",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "plates_tr",
+  "scale": {
+   "half": 27
+  }
+ },
+ {
+  "id": "q3898",
+  "text": "Kırklareli'nin plaka kodu kaçtır?",
+  "answer": 39,
+  "unit": "numara",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://tr.wikipedia.org/wiki/K%C4%B1rklareli_(il)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "plates_tr",
+  "scale": {
+   "half": 27
+  }
+ },
+ {
+  "id": "q3899",
+  "text": "Kastamonu'nun plaka kodu kaçtır?",
+  "answer": 37,
+  "unit": "numara",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://tr.wikipedia.org/wiki/Kastamonu_(il)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "plates_tr",
+  "scale": {
+   "half": 27
+  }
+ },
+ {
+  "id": "q3900",
+  "text": "Kırıkkale'nin plaka kodu kaçtır?",
+  "answer": 71,
+  "unit": "numara",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://tr.wikipedia.org/wiki/K%C4%B1r%C4%B1kkale_(il)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "plates_tr",
+  "scale": {
+   "half": 27
+  }
+ },
+ {
+  "id": "q3901",
+  "text": "Bayburt'un plaka kodu kaçtır?",
+  "answer": 69,
+  "unit": "numara",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://tr.wikipedia.org/wiki/Bayburt_(il)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "plates_tr",
+  "scale": {
+   "half": 27
+  }
+ },
+ {
+  "id": "q3902",
+  "text": "Osmaniye'nin plaka kodu kaçtır?",
+  "answer": 80,
+  "unit": "numara",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://tr.wikipedia.org/wiki/Osmaniye_(il)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "plates_tr",
+  "scale": {
+   "half": 27
+  }
+ },
+ {
+  "id": "q3903",
+  "text": "Adana'nın plaka kodu kaçtır?",
+  "answer": 1,
+  "unit": "numara",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://tr.wikipedia.org/wiki/Adana_(il)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "plates_tr",
+  "scale": {
+   "half": 27
+  }
+ },
+ {
+  "id": "q3904",
+  "text": "Ankara'nın plaka kodu kaçtır?",
+  "answer": 6,
+  "unit": "numara",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://tr.wikipedia.org/wiki/Ankara_(il)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "plates_tr",
+  "scale": {
+   "half": 27
+  }
+ },
+ {
+  "id": "q3905",
+  "text": "Denizli'nin plaka kodu kaçtır?",
+  "answer": 20,
+  "unit": "numara",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://tr.wikipedia.org/wiki/Denizli_(il)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "plates_tr",
+  "scale": {
+   "half": 27
+  }
+ },
+ {
+  "id": "q3906",
+  "text": "Rize'nin plaka kodu kaçtır?",
+  "answer": 53,
+  "unit": "numara",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://tr.wikipedia.org/wiki/Rize_(il)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "plates_tr",
+  "scale": {
+   "half": 27
+  }
+ },
+ {
+  "id": "q3907",
+  "text": "Yalova'nın plaka kodu kaçtır?",
+  "answer": 77,
+  "unit": "numara",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://tr.wikipedia.org/wiki/Yalova_(il)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "plates_tr",
+  "scale": {
+   "half": 27
+  }
+ },
+ {
+  "id": "q3908",
+  "text": "Ardahan'ın plaka kodu kaçtır?",
+  "answer": 75,
+  "unit": "numara",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://tr.wikipedia.org/wiki/Ardahan_(il)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "plates_tr",
+  "scale": {
+   "half": 27
+  }
+ },
+ {
+  "id": "q3909",
+  "text": "Kilis'in plaka kodu kaçtır?",
+  "answer": 79,
+  "unit": "numara",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://tr.wikipedia.org/wiki/Kilis_(il)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "plates_tr",
+  "scale": {
+   "half": 27
+  }
+ },
+ {
+  "id": "q3910",
+  "text": "Balıkesir'in plaka kodu kaçtır?",
+  "answer": 10,
+  "unit": "numara",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://tr.wikipedia.org/wiki/Bal%C4%B1kesir_(il)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "plates_tr",
+  "scale": {
+   "half": 27
+  }
+ },
+ {
+  "id": "q3911",
+  "text": "Uşak'ın plaka kodu kaçtır?",
+  "answer": 64,
+  "unit": "numara",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://tr.wikipedia.org/wiki/U%C5%9Fak_(il)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "plates_tr",
+  "scale": {
+   "half": 27
+  }
+ },
+ {
+  "id": "q3912",
+  "text": "Adıyaman'ın plaka kodu kaçtır?",
+  "answer": 2,
+  "unit": "numara",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://tr.wikipedia.org/wiki/Ad%C4%B1yaman_(il)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "plates_tr",
+  "scale": {
+   "half": 27
+  }
+ },
+ {
+  "id": "q3913",
+  "text": "Aksaray'ın plaka kodu kaçtır?",
+  "answer": 68,
+  "unit": "numara",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://tr.wikipedia.org/wiki/Aksaray_(il)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "plates_tr",
+  "scale": {
+   "half": 27
+  }
+ },
+ {
+  "id": "q3914",
+  "text": "İstanbul'un plaka kodu kaçtır?",
+  "answer": 34,
+  "unit": "numara",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://tr.wikipedia.org/wiki/%C4%B0stanbul_(il)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "plates_tr",
+  "scale": {
+   "half": 27
+  }
  }
 ]

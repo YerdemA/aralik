@@ -134,7 +134,8 @@ def number_pattern(answer: int | float) -> re.Pattern:
         groups = re.findall(r"\d{1,3}(?=(?:\d{3})*$)", whole)
         whole = "(?:" + whole + "|" + r"[,.\s ]".join(groups) + ")"
     tail = rf"[.,]{fraction}" if fraction else r"(?![.,]?\d)"
-    return re.compile(rf"(?<![\d.,]){whole}{tail}")
+    # Leading zeros: plate codes are written "01", "06" (2026-12-08).
+    return re.compile(rf"(?<![\d.,])0*{whole}{tail}")
 
 
 def find_evidence(text: str, answer: int | float) -> tuple[str, str] | None:
