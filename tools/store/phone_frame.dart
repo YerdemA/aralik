@@ -3,8 +3,11 @@
 // Roboto font, and sample stats of a regular player.
 //
 // With `--dart-define=phone=iphone` the phone is an iPhone 16 Pro Max
-// (1320 × 2868, the App Store's 6.9" size): iOS status bar (9:41, Dynamic
-// Island) and home indicator, no Android chrome (App Store rule 2.3.10).
+// (1320 × 2868, the App Store's 6.9" size): only the home indicator. No
+// status bar at all: App Review rejected a drawn iOS one (Roboto 9:41,
+// icons, Dynamic Island) as a "non-Apple platform status bar" under rule
+// 2.3.10 (2026-12-07). The top inset stays empty, as the app lays out on
+// the phone.
 import 'dart:io';
 import 'dart:math' as math;
 import 'dart:ui' as ui;
@@ -177,65 +180,8 @@ List<Widget> _androidChrome(Color ink) => [
   ),
 ];
 
-/// iOS's status bar (9:41 beside the Dynamic Island, signal, Wi-Fi and a
-/// full battery, drawn) and the home indicator.
+/// The home indicator. The status bar's area is left empty (see the top).
 List<Widget> _iosChrome(Color ink) => [
-  Positioned(
-    top: 0,
-    left: 0,
-    right: 0,
-    height: 54,
-    child: IgnorePointer(
-      child: Stack(
-        children: [
-          Positioned(
-            left: 0,
-            width: 150,
-            top: 0,
-            bottom: 0,
-            child: Center(
-              child: Text(
-                '9:41',
-                style: TextStyle(
-                  fontFamily: 'Roboto',
-                  fontSize: 17,
-                  fontWeight: FontWeight.w700,
-                  color: ink,
-                ),
-              ),
-            ),
-          ),
-          Positioned(
-            top: 11,
-            left: 0,
-            right: 0,
-            child: Center(
-              child: Container(
-                width: 126,
-                height: 37,
-                decoration: BoxDecoration(
-                  color: Colors.black,
-                  borderRadius: BorderRadius.circular(19),
-                ),
-              ),
-            ),
-          ),
-          Positioned(
-            right: 0,
-            width: 150,
-            top: 0,
-            bottom: 0,
-            child: Center(
-              child: CustomPaint(
-                size: const Size(78, 13),
-                painter: _IosStatusIcons(ink),
-              ),
-            ),
-          ),
-        ],
-      ),
-    ),
-  ),
   Positioned(
     bottom: 8,
     left: 0,
@@ -254,69 +200,6 @@ List<Widget> _iosChrome(Color ink) => [
     ),
   ),
 ];
-
-/// Signal bars, the Wi-Fi fan and the battery, in a 78 × 13 box.
-class _IosStatusIcons extends CustomPainter {
-  const _IosStatusIcons(this.ink);
-
-  final Color ink;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final fill = Paint()..color = ink;
-    // Signal: four bars, rising.
-    for (var i = 0; i < 4; i++) {
-      final h = 4.0 + i * 3;
-      canvas.drawRRect(
-        RRect.fromRectAndRadius(
-          Rect.fromLTWH(i * 4.5, size.height - h, 3, h),
-          const Radius.circular(1),
-        ),
-        fill,
-      );
-    }
-    // Wi-Fi: three arcs and a dot, fanning up from one point.
-    final centre = Offset(28.5, size.height);
-    final arc = Paint()
-      ..color = ink
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 2
-      ..strokeCap = StrokeCap.round;
-    for (final r in [5.5, 9.0, 12.5]) {
-      canvas.drawArc(
-        Rect.fromCircle(center: centre, radius: r),
-        math.pi * 1.25,
-        math.pi * .5,
-        false,
-        arc,
-      );
-    }
-    canvas.drawCircle(centre.translate(0, -1.5), 1.6, fill);
-    // Battery: outline, full charge and the cap.
-    const body = Rect.fromLTWH(46, .5, 25, 12);
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(body, const Radius.circular(3.5)),
-      Paint()
-        ..color = ink.withValues(alpha: .4)
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 1,
-    );
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(body.deflate(2), const Radius.circular(2)),
-      fill,
-    );
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(
-        const Rect.fromLTWH(72.5, 4.5, 1.5, 4),
-        const Radius.circular(1),
-      ),
-      Paint()..color = ink.withValues(alpha: .4),
-    );
-  }
-
-  @override
-  bool shouldRepaint(_IosStatusIcons old) => old.ink != ink;
-}
 
 /// [home] in the app's theme inside the phone.
 Widget phoneApp(Widget home, {bool dark = false}) => _Phone(
