@@ -19,7 +19,9 @@
 //             ask for a rematch and to accept one
 //   v         3 since the hit rates were cut to five sixths of the first
 //             ones (2026-12-06; two thirds for a moment, v 2, too few;
-//             migrations/0008_bot_hit.sql cuts the bots made before)
+//             migrations/0008_bot_hit.sql cuts the bots made before);
+//             4 since they were cut by 35 % more, to 0.65 of v 3
+//             (2026-12-16, migrations/0009_bot_hit_35.sql)
 // No chance is 0 or above 0.9.
 //
 // Pure functions first (tested), then the D1 queries.
@@ -62,8 +64,8 @@ export const SEED_BOTS = [
     look: '003310041',
     persona: {
       type: 'cirkef',
-      v: 3,
-      hit: 0.25,
+      v: 4,
+      hit: 0.16,
       react: {
         hit: { p: 0.5, pick: [['laugh', 1], ['easy', 1]] },
         miss: { p: 0, pick: [] },
@@ -84,8 +86,8 @@ export const SEED_BOTS = [
     look: '012101152',
     persona: {
       type: 'efendi',
-      v: 3,
-      hit: 0.38,
+      v: 4,
+      hit: 0.25,
       react: {
         hit: { p: 0.35, pick: [['wow', 1], ['close', 1]] },
         miss: {
@@ -107,8 +109,8 @@ export const SEED_BOTS = [
     look: '110020012',
     persona: {
       type: 'klasik',
-      v: 3,
-      hit: 0.58,
+      v: 4,
+      hit: 0.38,
       react: {
         hit: { p: 0.2, pick: [['laugh', 4], ['easy', 3], ['wow', 3]] },
         miss: {
@@ -149,13 +151,14 @@ function randomPick(list, rng) {
 
 /**
  * A new bot's character: every chance between 5 % and 85 %; the hit rate
- * 21–67 % (five sixths of the first 25–80 %: the bots won too often).
+ * 14–44 % (0.65 of v 3's 21–67 %, itself five sixths of the first
+ * 25–80 %: the bots won too often).
  */
 export function randomPersona(rng = Math.random) {
   return {
     type: 'random',
-    v: 3,
-    hit: chance(rng, 0.21, 0.67),
+    v: 4,
+    hit: chance(rng, 0.14, 0.44),
     react: {
       hit: { p: chance(rng, 0.05, 0.6), pick: randomPick(AFTER_HIT, rng) },
       miss: { p: chance(rng, 0.05, 0.6), pick: randomPick(AFTER_MISS, rng) },

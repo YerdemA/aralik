@@ -57,10 +57,10 @@ test('the hand-made bots have valid names, mascots and reactions', () => {
     }
   }
   const [cirkef, efendi, klasik] = SEED_BOTS.map((b) => b.persona);
-  assert.equal(cirkef.hit, 0.25);
-  assert.equal(efendi.hit, 0.38);
-  assert.equal(klasik.hit, 0.58);
-  for (const p of [cirkef, efendi, klasik]) assert.equal(p.v, 3);
+  assert.equal(cirkef.hit, 0.16);
+  assert.equal(efendi.hit, 0.25);
+  assert.equal(klasik.hit, 0.38);
+  for (const p of [cirkef, efendi, klasik]) assert.equal(p.v, 4);
   assert.equal(cirkef.react.miss.p, 0);
   assert.deepEqual(efendi.rematch.won, { ask: 0.2, accept: 0.75 });
   assert.equal(isWomanLook(SEED_BOTS[2].look), true);
@@ -80,8 +80,8 @@ test('random personas keep every chance between 5 % and 85 %', () => {
       p.rematch.lost.accept,
     ];
     for (const c of chances) assert.ok(c >= 0.05 && c <= 0.85, String(c));
-    assert.ok(p.hit >= 0.21 && p.hit <= 0.67, String(p.hit));
-    assert.equal(p.v, 3);
+    assert.ok(p.hit >= 0.14 && p.hit <= 0.44, String(p.hit));
+    assert.equal(p.v, 4);
     for (const [id, w] of [...p.react.hit.pick, ...p.react.miss.pick]) {
       assert.ok(REACTIONS.has(id));
       assert.ok(w >= 1);
@@ -288,4 +288,24 @@ test('migration 0008 cuts the hit rate of bots made before, once', () => {
   assert.deepEqual(hit('b'), { type: 'random', v: 3, hit: 0.4 });
   // The two-thirds draft: up to five sixths of the first 0.72.
   assert.deepEqual(hit('c'), { type: 'random', v: 3, hit: 0.6 });
+});
+
+test('migration 0009 cuts the hit rate of v 3 bots by 35 %, once', () => {
+  const db = createD1();
+  const v3 = JSON.stringify({ type: 'random', v: 3, hit: 0.6 });
+  const v4 = JSON.stringify({ type: 'random', v: 4, hit: 0.3 });
+  db.raw.exec(
+    `INSERT INTO bots VALUES ('a', 'A', '011100000', '${v3}', 0, 0);
+     INSERT INTO bots VALUES ('b', 'B', '011100000', '${v4}', 0, 0);`,
+  );
+  const sql = readFileSync(
+    new URL('../migrations/0009_bot_hit_35.sql', import.meta.url),
+    'utf8',
+  );
+  db.raw.exec(sql);
+  db.raw.exec(sql); // twice: no harm
+  const hit = (id) =>
+    JSON.parse(db.raw.prepare('SELECT persona FROM bots WHERE id = ?').get(id).persona);
+  assert.deepEqual(hit('a'), { type: 'random', v: 4, hit: 0.39 });
+  assert.deepEqual(hit('b'), { type: 'random', v: 4, hit: 0.3 });
 });
