@@ -20,8 +20,8 @@
 //   v         3 since the hit rates were cut to five sixths of the first
 //             ones (2026-12-06; two thirds for a moment, v 2, too few;
 //             migrations/0008_bot_hit.sql cuts the bots made before);
-//             4 since they were cut by 35 % more, to 0.65 of v 3
-//             (2026-12-16, migrations/0009_bot_hit_35.sql)
+//             4 since they were cut by 27 % more, to 0.73 of v 3
+//             (2026-12-16, migrations/0009_bot_hit_27.sql)
 // No chance is 0 or above 0.9.
 //
 // Pure functions first (tested), then the D1 queries.
@@ -65,7 +65,7 @@ export const SEED_BOTS = [
     persona: {
       type: 'cirkef',
       v: 4,
-      hit: 0.16,
+      hit: 0.18,
       react: {
         hit: { p: 0.5, pick: [['laugh', 1], ['easy', 1]] },
         miss: { p: 0, pick: [] },
@@ -87,7 +87,7 @@ export const SEED_BOTS = [
     persona: {
       type: 'efendi',
       v: 4,
-      hit: 0.25,
+      hit: 0.28,
       react: {
         hit: { p: 0.35, pick: [['wow', 1], ['close', 1]] },
         miss: {
@@ -110,7 +110,7 @@ export const SEED_BOTS = [
     persona: {
       type: 'klasik',
       v: 4,
-      hit: 0.38,
+      hit: 0.42,
       react: {
         hit: { p: 0.2, pick: [['laugh', 4], ['easy', 3], ['wow', 3]] },
         miss: {
@@ -151,14 +151,14 @@ function randomPick(list, rng) {
 
 /**
  * A new bot's character: every chance between 5 % and 85 %; the hit rate
- * 14–44 % (0.65 of v 3's 21–67 %, itself five sixths of the first
+ * 15–49 % (0.73 of v 3's 21–67 %, itself five sixths of the first
  * 25–80 %: the bots won too often).
  */
 export function randomPersona(rng = Math.random) {
   return {
     type: 'random',
     v: 4,
-    hit: chance(rng, 0.14, 0.44),
+    hit: chance(rng, 0.15, 0.49),
     react: {
       hit: { p: chance(rng, 0.05, 0.6), pick: randomPick(AFTER_HIT, rng) },
       miss: { p: chance(rng, 0.05, 0.6), pick: randomPick(AFTER_MISS, rng) },

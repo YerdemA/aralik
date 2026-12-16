@@ -57,9 +57,9 @@ test('the hand-made bots have valid names, mascots and reactions', () => {
     }
   }
   const [cirkef, efendi, klasik] = SEED_BOTS.map((b) => b.persona);
-  assert.equal(cirkef.hit, 0.16);
-  assert.equal(efendi.hit, 0.25);
-  assert.equal(klasik.hit, 0.38);
+  assert.equal(cirkef.hit, 0.18);
+  assert.equal(efendi.hit, 0.28);
+  assert.equal(klasik.hit, 0.42);
   for (const p of [cirkef, efendi, klasik]) assert.equal(p.v, 4);
   assert.equal(cirkef.react.miss.p, 0);
   assert.deepEqual(efendi.rematch.won, { ask: 0.2, accept: 0.75 });
@@ -80,7 +80,7 @@ test('random personas keep every chance between 5 % and 85 %', () => {
       p.rematch.lost.accept,
     ];
     for (const c of chances) assert.ok(c >= 0.05 && c <= 0.85, String(c));
-    assert.ok(p.hit >= 0.14 && p.hit <= 0.44, String(p.hit));
+    assert.ok(p.hit >= 0.15 && p.hit <= 0.49, String(p.hit));
     assert.equal(p.v, 4);
     for (const [id, w] of [...p.react.hit.pick, ...p.react.miss.pick]) {
       assert.ok(REACTIONS.has(id));
@@ -290,7 +290,7 @@ test('migration 0008 cuts the hit rate of bots made before, once', () => {
   assert.deepEqual(hit('c'), { type: 'random', v: 3, hit: 0.6 });
 });
 
-test('migration 0009 cuts the hit rate of v 3 bots by 35 %, once', () => {
+test('migration 0009 cuts the hit rate of v 3 bots by 27 %, once', () => {
   const db = createD1();
   const v3 = JSON.stringify({ type: 'random', v: 3, hit: 0.6 });
   const v4 = JSON.stringify({ type: 'random', v: 4, hit: 0.3 });
@@ -299,13 +299,13 @@ test('migration 0009 cuts the hit rate of v 3 bots by 35 %, once', () => {
      INSERT INTO bots VALUES ('b', 'B', '011100000', '${v4}', 0, 0);`,
   );
   const sql = readFileSync(
-    new URL('../migrations/0009_bot_hit_35.sql', import.meta.url),
+    new URL('../migrations/0009_bot_hit_27.sql', import.meta.url),
     'utf8',
   );
   db.raw.exec(sql);
   db.raw.exec(sql); // twice: no harm
   const hit = (id) =>
     JSON.parse(db.raw.prepare('SELECT persona FROM bots WHERE id = ?').get(id).persona);
-  assert.deepEqual(hit('a'), { type: 'random', v: 4, hit: 0.39 });
+  assert.deepEqual(hit('a'), { type: 'random', v: 4, hit: 0.44 });
   assert.deepEqual(hit('b'), { type: 'random', v: 4, hit: 0.3 });
 });
