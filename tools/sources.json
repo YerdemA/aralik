@@ -220,7 +220,8 @@
     "body_curated", "food_curated", "transport_curated", "space_curated",
     "tv_finale_tr", "tv_episodes_tr", "film_admissions_tr", "media_tr",
     "plates_tr", "rules_sports", "games_everyday", "standards_everyday",
-    "everyday_tr", "calendar_everyday"
+    "everyday_tr", "calendar_everyday", "animals_everyday", "food_everyday",
+    "science_everyday", "geography_everyday", "landmarks_everyday"
    ]
   },
   {
