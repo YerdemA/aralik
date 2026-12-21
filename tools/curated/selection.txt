@@ -1825,3 +1825,53 @@
 1|26|harf|en:English alphabet|26|İngiliz alfabesinde kaç harf vardır?
 1|16|hane|en:Payment card number|vast majority|Bir banka kartı numarası genellikle kaç hanelidir?
 2|42.67|mm|en:Golf ball|diameter|Bir golf topunun çapı kaç milimetredir?
+
+# --- 2026-12-21, kolay soru partisi 3 (birimler, teknoloji, vücut, bilim, spor; Claude yazdı, kanıtlar okundu) ---
+# body_curated|vücut
+1|100000|saç teli|en:Human hair|black-haired|Siyah saçlı bir insanın kafasında ortalama kaç saç teli bulunur?
+1|120|mmHg|en:Blood pressure|120|Normal kabul edilen büyük (sistolik) tansiyonun üst sınırı kaç mmHg'dir?
+1|98.6|°F|en:Human body temperature|98.6|Normal vücut sıcaklığı Fahrenheit ölçeğinde kaç derecedir?
+2|6|litre|en:Lung volumes|total lung capacity|Yetişkin bir erkeğin akciğerleri toplam kaç litre hava alabilir?
+2|3.1|milyar baz çifti|en:Human genome|base pairs|İnsan genomu yaklaşık kaç milyar baz çiftinden oluşur?
+# science_everyday|bilim
+1|1|proton|en:Hydrogen|atomic number|Hidrojen atomunun çekirdeğinde kaç proton vardır?
+1|3|proton|en:Lithium|atomic number|Lityum atomunun çekirdeğinde kaç proton vardır?
+2|14|proton|en:Silicon|atomic number|Silisyum atomunun çekirdeğinde kaç proton vardır?
+1|32|°F|en:Fahrenheit|freezes|Su Fahrenheit ölçeğinde kaç derecede donar?
+1|212|°F|en:Water|212|Su deniz seviyesinde Fahrenheit ölçeğinde kaç derecede kaynar?
+1|90|derece|en:Right angle|90|Bir dik açı kaç derecedir?
+1|1000|kg|en:Cubic metre|water|Bir metreküp saf su yaklaşık kaç kilogramdır?
+1|70.8|%|en:Earth|ocean|Dünya yüzeyinin yüzde kaçı okyanuslarla kaplıdır?
+1|78|%|en:Nitrogen|atmosphere|Havanın yaklaşık yüzde kaçı azottur?
+1|7|renk|tr:Gökkuşağı|renk|Gökkuşağında geleneksel olarak kaç renk sayılır?
+# space_curated|uzay
+2|87400|ışık yılı|en:Milky Way|isophotal diameter|Samanyolu galaksisinin çapı yaklaşık kaç ışık yılıdır?
+# standards_everyday|gündelik
+1|0.3048|m|en:Foot (unit)|0.3048|Bir ayak (fit) kaç metredir?
+1|0.9144|m|en:Yard|0.9144|Bir yarda kaç metredir?
+1|0.45|kg|en:Pound (mass)|0.45359237|Bir libre (pound) yaklaşık kaç kilogramdır?
+1|159|litre|en:Barrel (unit)|159|Bir varil petrol yaklaşık kaç litredir?
+1|230|volt|en:Mains electricity|230|Türkiye ve Avrupa'da prizdeki elektrik gerilimi kaç volttur?
+1|1.5|volt|en:AA battery|fresh disposable alkaline|Yeni bir alkalin kalem pil (AA) kaç volt gerilim verir?
+1|12|volt|en:Automotive battery|12|Bir otomobil aküsü kaç voltluktur?
+2|5|volt|en:USB|5 v|USB bağlantı noktası cihazlara kaç volt gerilim verir?
+1|4.7|GB|en:DVD|4.7|Tek katmanlı bir DVD kaç gigabayt veri alır?
+1|1.44|MB|en:Floppy disk|1.44|3,5 inçlik bir disket kaç megabayt veri alır?
+1|700|MB|en:CD-ROM|700|Standart bir CD-ROM yaklaşık kaç megabayt veri alır?
+1|25|GB|en:Blu-ray|25|Tek katmanlı bir Blu-ray disk kaç gigabayt veri alır?
+2|128|karakter|en:ASCII|128|ASCII karakter kümesinde kaç karakter vardır?
+2|32|bit|en:IPv4|32-bit|Bir IPv4 adresi kaç bitten oluşur?
+2|128|bit|en:IPv6|128-bit|Bir IPv6 adresi kaç bitten oluşur?
+2|2.4|GHz|en:Wi-Fi|2.4|Wi-Fi ağlarının en yaygın frekans bandı kaç gigahertzdir?
+1|330|ml|en:Beverage can|carbonated soft drink cans|Pek çok ülkede standart bir gazlı içecek kutusu kaç mililitredir?
+# calendar_everyday|gündelik
+1|168|saat|en:Week|168|Bir hafta kaç saattir?
+1|8760|saat|en:Year|8760|Artık yıl olmayan bir yıl kaç saattir?
+# everyday_tr|türkiye
+1|20|%|tr:Katma değer vergisi|kdv,çıkarıldı|Türkiye'de genel KDV oranı yüzde kaçtır?
+# rules_sports|spor
+1|11|oyuncu|en:Association football|11 players|Futbolda bir takımın sahada kaç oyuncusu bulunur?
+1|21|etap|en:Tour de France|21|Fransa Bisiklet Turu (Tour de France) kaç etaptan oluşur?
+1|25|puan|en:List of Formula One World Championship points scoring systems|since 2010|Formula 1'de yarışı kazanan pilot kaç puan alır?
+1|30|takım|en:National Basketball Association|30 teams|NBA'de kaç takım vardır?
+2|72|vuruş|en:Par (golf)|72|Standart bir 18 delikli golf sahasının toplam par değeri genellikle kaçtır?
