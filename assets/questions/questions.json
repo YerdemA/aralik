@@ -60735,5 +60735,514 @@
   "scale": {
    "factor": 3
   }
+ },
+ {
+  "id": "q4147",
+  "text": "Euro'yu resmî para birimi olarak kullanan AB ülkesi (Euro Bölgesi) kaç tanedir?",
+  "answer": 21,
+  "unit": "ülke",
+  "kind": "magnitude",
+  "category": "coğrafya",
+  "source": "https://en.wikipedia.org/wiki/Eurozone",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "admin_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4148",
+  "text": "Orkestraların akort için kullandığı La (A) notası kaç hertzdir?",
+  "answer": 440,
+  "unit": "Hz",
+  "kind": "magnitude",
+  "category": "sanat",
+  "source": "https://en.wikipedia.org/wiki/A440_(pitch_standard)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "music_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4149",
+  "text": "Bir gram yağ kaç kilokalori enerji verir?",
+  "answer": 9,
+  "unit": "kcal",
+  "kind": "magnitude",
+  "category": "mutfak",
+  "source": "https://en.wikipedia.org/wiki/Food_energy",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "nutrition_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4150",
+  "text": "Esmâ-ül Hüsnâ'da Allah'ın kaç ismi sayılır?",
+  "answer": 99,
+  "unit": "isim",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://tr.wikipedia.org/wiki/Allah'%C4%B1n_isimleri",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "culture_tr",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4151",
+  "text": "Kur'an-ı Kerim'de kaç sure vardır?",
+  "answer": 114,
+  "unit": "sure",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://tr.wikipedia.org/wiki/Kur'an",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "culture_tr",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4152",
+  "text": "Standart bir gitarda kaç tel bulunur?",
+  "answer": 6,
+  "unit": "tel",
+  "kind": "magnitude",
+  "category": "sanat",
+  "source": "https://tr.wikipedia.org/wiki/Gitar",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "music_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4153",
+  "text": "Konser arpında (pedallı arp) kaç tel bulunur?",
+  "answer": 47,
+  "unit": "tel",
+  "kind": "magnitude",
+  "category": "sanat",
+  "source": "https://en.wikipedia.org/wiki/Pedal_harp",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "music_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4154",
+  "text": "Almanya kaç eyaletten oluşur?",
+  "answer": 16,
+  "unit": "eyalet",
+  "kind": "magnitude",
+  "category": "coğrafya",
+  "source": "https://en.wikipedia.org/wiki/States_of_Germany",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "admin_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4155",
+  "text": "Avrupa Birliği'nin kaç üye ülkesi vardır?",
+  "answer": 27,
+  "unit": "ülke",
+  "kind": "magnitude",
+  "category": "coğrafya",
+  "source": "https://en.wikipedia.org/wiki/Member_state_of_the_European_Union",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "admin_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4156",
+  "text": "Ölü Deniz'in suyu yüzde kaç tuzludur?",
+  "answer": 34.2,
+  "unit": "%",
+  "kind": "magnitude",
+  "category": "coğrafya",
+  "source": "https://en.wikipedia.org/wiki/Dead_Sea",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "admin_everyday"
+ },
+ {
+  "id": "q4157",
+  "text": "NATO'nun kaç üye ülkesi vardır?",
+  "answer": 32,
+  "unit": "ülke",
+  "kind": "magnitude",
+  "category": "coğrafya",
+  "source": "https://en.wikipedia.org/wiki/Member_states_of_NATO",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "admin_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4158",
+  "text": "Sağlıklı bir yetişkin için güvenli kabul edilen günlük kafein üst sınırı kaç miligramdır?",
+  "answer": 400,
+  "unit": "mg",
+  "kind": "magnitude",
+  "category": "mutfak",
+  "source": "https://en.wikipedia.org/wiki/Caffeine",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "nutrition_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4159",
+  "text": "\"Sayfa bulunamadı\" hatasının HTTP durum kodu kaçtır?",
+  "answer": 404,
+  "unit": "kod",
+  "kind": "magnitude",
+  "category": "gündelik",
+  "source": "https://en.wikipedia.org/wiki/HTTP_404",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "tech_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4160",
+  "text": "Bir uyku döngüsü yaklaşık kaç dakika sürer?",
+  "answer": 90,
+  "unit": "dakika",
+  "kind": "magnitude",
+  "category": "vücut",
+  "source": "https://en.wikipedia.org/wiki/Sleep_cycle",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "body_curated",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4161",
+  "text": "İsviçre kaç kantondan oluşur?",
+  "answer": 26,
+  "unit": "kanton",
+  "kind": "magnitude",
+  "category": "coğrafya",
+  "source": "https://en.wikipedia.org/wiki/Cantons_of_Switzerland",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "admin_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4162",
+  "text": "Hindistan'da kaç eyalet vardır?",
+  "answer": 28,
+  "unit": "eyalet",
+  "kind": "magnitude",
+  "category": "coğrafya",
+  "source": "https://en.wikipedia.org/wiki/States_and_union_territories_of_India",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "admin_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4163",
+  "text": "Brezilya'da (başkent bölgesi hariç) kaç eyalet vardır?",
+  "answer": 26,
+  "unit": "eyalet",
+  "kind": "magnitude",
+  "category": "coğrafya",
+  "source": "https://en.wikipedia.org/wiki/Federative_units_of_Brazil",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "admin_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4164",
+  "text": "Dede Korkut Kitabı'nda kaç hikâye vardır?",
+  "answer": 12,
+  "unit": "hikâye",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://tr.wikipedia.org/wiki/Dede_Korkut_Kitab%C4%B1",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "culture_tr",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4165",
+  "text": "Geleneksel olarak iyi bir baklavada kaç kat yufka olduğu söylenir?",
+  "answer": 40,
+  "unit": "kat",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://tr.wikipedia.org/wiki/Baklava",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "culture_tr",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4166",
+  "text": "Sıradan bir Bluetooth bağlantısının menzili yaklaşık kaç metredir?",
+  "answer": 10,
+  "unit": "m",
+  "kind": "magnitude",
+  "category": "gündelik",
+  "source": "https://en.wikipedia.org/wiki/Bluetooth",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "tech_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4167",
+  "text": "Mozart'ın numaralandırılmış kaç senfonisi vardır?",
+  "answer": 41,
+  "unit": "senfoni",
+  "kind": "magnitude",
+  "category": "sanat",
+  "source": "https://en.wikipedia.org/wiki/List_of_symphonies_by_Wolfgang_Amadeus_Mozart",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "music_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4168",
+  "text": "2005'te Türk lirasından kaç sıfır atılmıştır?",
+  "answer": 6,
+  "unit": "sıfır",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://tr.wikipedia.org/wiki/T%C3%BCrk_liras%C4%B1",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "culture_tr",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4169",
+  "text": "Bir gram karbonhidrat kaç kilokalori enerji verir?",
+  "answer": 4,
+  "unit": "kcal",
+  "kind": "magnitude",
+  "category": "mutfak",
+  "source": "https://en.wikipedia.org/wiki/Carbohydrate",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "nutrition_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4170",
+  "text": "Küçük plaklar (single) dakikada kaç devirle çalınır?",
+  "answer": 45,
+  "unit": "devir/dakika",
+  "kind": "magnitude",
+  "category": "sanat",
+  "source": "https://en.wikipedia.org/wiki/Single_(music)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "music_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4171",
+  "text": "Bir Ironman triatlonunda bisiklet etabı kaç kilometredir?",
+  "answer": 180.2,
+  "unit": "km",
+  "kind": "magnitude",
+  "category": "spor",
+  "source": "https://en.wikipedia.org/wiki/Ironman_Triathlon",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "rules_sports",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4172",
+  "text": "Tazı (bloodhound) gibi bazı köpek ırklarının burnunda kaç milyon koku alıcısı bulunur?",
+  "answer": 300,
+  "unit": "milyon",
+  "kind": "magnitude",
+  "category": "hayvanlar",
+  "source": "https://en.wikipedia.org/wiki/Dog",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "animals_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4173",
+  "text": "ABD'de kaç eyalet vardır?",
+  "answer": 50,
+  "unit": "eyalet",
+  "kind": "magnitude",
+  "category": "coğrafya",
+  "source": "https://en.wikipedia.org/wiki/U.S._state",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "admin_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4174",
+  "text": "Yarı maraton kaç kilometredir?",
+  "answer": 21.0975,
+  "unit": "km",
+  "kind": "magnitude",
+  "category": "spor",
+  "source": "https://en.wikipedia.org/wiki/Half_marathon",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "rules_sports",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4175",
+  "text": "Bir oktavda kaç yarım ses (perde) vardır?",
+  "answer": 12,
+  "unit": "yarım ses",
+  "kind": "magnitude",
+  "category": "sanat",
+  "source": "https://en.wikipedia.org/wiki/Chromatic_scale",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "music_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4176",
+  "text": "Rusya kaç saat dilimine yayılır?",
+  "answer": 11,
+  "unit": "saat dilimi",
+  "kind": "magnitude",
+  "category": "coğrafya",
+  "source": "https://en.wikipedia.org/wiki/Time_in_Russia",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "admin_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4177",
+  "text": "Afrika kıtasında kaç bağımsız ülke vardır?",
+  "answer": 54,
+  "unit": "ülke",
+  "kind": "magnitude",
+  "category": "coğrafya",
+  "source": "https://en.wikipedia.org/wiki/Africa",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "admin_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4178",
+  "text": "Dünya Sağlık Örgütü'ne göre bir yetişkin günde en fazla kaç gram tuz tüketmelidir?",
+  "answer": 5,
+  "unit": "g",
+  "kind": "magnitude",
+  "category": "mutfak",
+  "source": "https://en.wikipedia.org/wiki/Salt",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "nutrition_everyday",
+  "scale": {
+   "factor": 3
+  }
  }
 ]
