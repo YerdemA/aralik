@@ -60088,5 +60088,1161 @@
   "fun_fact": null,
   "difficulty": 2,
   "dataset": "landmarks_everyday"
+ },
+ {
+  "id": "q4106",
+  "text": "İnsan genomu yaklaşık kaç milyar baz çiftinden oluşur?",
+  "answer": 3.1,
+  "unit": "milyar baz çifti",
+  "kind": "magnitude",
+  "category": "vücut",
+  "source": "https://en.wikipedia.org/wiki/Human_genome",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "body_curated",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4107",
+  "text": "Dünya yüzeyinin yüzde kaçı okyanuslarla kaplıdır?",
+  "answer": 70.8,
+  "unit": "%",
+  "kind": "magnitude",
+  "category": "bilim",
+  "source": "https://en.wikipedia.org/wiki/Earth",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "science_everyday"
+ },
+ {
+  "id": "q4108",
+  "text": "Bir IPv6 adresi kaç bitten oluşur?",
+  "answer": 128,
+  "unit": "bit",
+  "kind": "magnitude",
+  "category": "gündelik",
+  "source": "https://en.wikipedia.org/wiki/IPv6",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "standards_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4109",
+  "text": "Fransa Bisiklet Turu (Tour de France) kaç etaptan oluşur?",
+  "answer": 21,
+  "unit": "etap",
+  "kind": "magnitude",
+  "category": "spor",
+  "source": "https://en.wikipedia.org/wiki/Tour_de_France",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "rules_sports",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4110",
+  "text": "Su Fahrenheit ölçeğinde kaç derecede donar?",
+  "answer": 32,
+  "unit": "°F",
+  "kind": "magnitude",
+  "category": "bilim",
+  "source": "https://en.wikipedia.org/wiki/Fahrenheit",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "science_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4111",
+  "text": "Bir libre (pound) yaklaşık kaç kilogramdır?",
+  "answer": 0.45,
+  "unit": "kg",
+  "kind": "magnitude",
+  "category": "gündelik",
+  "source": "https://en.wikipedia.org/wiki/Pound_(mass)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "standards_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4112",
+  "text": "Formula 1'de yarışı kazanan pilot kaç puan alır?",
+  "answer": 25,
+  "unit": "puan",
+  "kind": "magnitude",
+  "category": "spor",
+  "source": "https://en.wikipedia.org/wiki/List_of_Formula_One_points_systems",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "rules_sports",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4113",
+  "text": "Yetişkin bir erkeğin akciğerleri toplam kaç litre hava alabilir?",
+  "answer": 6,
+  "unit": "litre",
+  "kind": "magnitude",
+  "category": "vücut",
+  "source": "https://en.wikipedia.org/wiki/Lung_volumes_and_capacities",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "body_curated",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4114",
+  "text": "USB bağlantı noktası cihazlara kaç volt gerilim verir?",
+  "answer": 5,
+  "unit": "volt",
+  "kind": "magnitude",
+  "category": "gündelik",
+  "source": "https://en.wikipedia.org/wiki/USB",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "standards_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4115",
+  "text": "Bir metreküp saf su yaklaşık kaç kilogramdır?",
+  "answer": 1000,
+  "unit": "kg",
+  "kind": "magnitude",
+  "category": "bilim",
+  "source": "https://en.wikipedia.org/wiki/Cubic_metre",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "science_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4116",
+  "text": "Bir otomobil aküsü kaç voltluktur?",
+  "answer": 12,
+  "unit": "volt",
+  "kind": "magnitude",
+  "category": "gündelik",
+  "source": "https://en.wikipedia.org/wiki/Automotive_battery",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "standards_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4117",
+  "text": "Tek katmanlı bir DVD kaç gigabayt veri alır?",
+  "answer": 4.7,
+  "unit": "GB",
+  "kind": "magnitude",
+  "category": "gündelik",
+  "source": "https://en.wikipedia.org/wiki/DVD",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "standards_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4118",
+  "text": "ASCII karakter kümesinde kaç karakter vardır?",
+  "answer": 128,
+  "unit": "karakter",
+  "kind": "magnitude",
+  "category": "gündelik",
+  "source": "https://en.wikipedia.org/wiki/ASCII",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "standards_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4119",
+  "text": "Türkiye ve Avrupa'da prizdeki elektrik gerilimi kaç volttur?",
+  "answer": 230,
+  "unit": "volt",
+  "kind": "magnitude",
+  "category": "gündelik",
+  "source": "https://en.wikipedia.org/wiki/Mains_electricity",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "standards_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4120",
+  "text": "Silisyum atomunun çekirdeğinde kaç proton vardır?",
+  "answer": 14,
+  "unit": "proton",
+  "kind": "magnitude",
+  "category": "bilim",
+  "source": "https://en.wikipedia.org/wiki/Silicon",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "science_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4121",
+  "text": "Lityum atomunun çekirdeğinde kaç proton vardır?",
+  "answer": 3,
+  "unit": "proton",
+  "kind": "magnitude",
+  "category": "bilim",
+  "source": "https://en.wikipedia.org/wiki/Lithium",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "science_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4122",
+  "text": "Bir yarda kaç metredir?",
+  "answer": 0.9144,
+  "unit": "m",
+  "kind": "magnitude",
+  "category": "gündelik",
+  "source": "https://en.wikipedia.org/wiki/Yard",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "standards_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4123",
+  "text": "Normal vücut sıcaklığı Fahrenheit ölçeğinde kaç derecedir?",
+  "answer": 98.6,
+  "unit": "°F",
+  "kind": "magnitude",
+  "category": "vücut",
+  "source": "https://en.wikipedia.org/wiki/Human_body_temperature",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "body_curated",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4124",
+  "text": "3,5 inçlik bir disket kaç megabayt veri alır?",
+  "answer": 1.44,
+  "unit": "MB",
+  "kind": "magnitude",
+  "category": "gündelik",
+  "source": "https://en.wikipedia.org/wiki/Floppy_disk",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "standards_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4125",
+  "text": "Normal kabul edilen büyük (sistolik) tansiyonun üst sınırı kaç mmHg'dir?",
+  "answer": 120,
+  "unit": "mmHg",
+  "kind": "magnitude",
+  "category": "vücut",
+  "source": "https://en.wikipedia.org/wiki/Blood_pressure",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "body_curated",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4126",
+  "text": "Su deniz seviyesinde Fahrenheit ölçeğinde kaç derecede kaynar?",
+  "answer": 212,
+  "unit": "°F",
+  "kind": "magnitude",
+  "category": "bilim",
+  "source": "https://en.wikipedia.org/wiki/Water",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "science_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4127",
+  "text": "Wi-Fi ağlarının en yaygın frekans bandı kaç gigahertzdir?",
+  "answer": 2.4,
+  "unit": "GHz",
+  "kind": "magnitude",
+  "category": "gündelik",
+  "source": "https://en.wikipedia.org/wiki/Wi-Fi",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "standards_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4128",
+  "text": "Tek katmanlı bir Blu-ray disk kaç gigabayt veri alır?",
+  "answer": 25,
+  "unit": "GB",
+  "kind": "magnitude",
+  "category": "gündelik",
+  "source": "https://en.wikipedia.org/wiki/Blu-ray",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "standards_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4129",
+  "text": "Yeni bir alkalin kalem pil (AA) kaç volt gerilim verir?",
+  "answer": 1.5,
+  "unit": "volt",
+  "kind": "magnitude",
+  "category": "gündelik",
+  "source": "https://en.wikipedia.org/wiki/AA_battery",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "standards_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4130",
+  "text": "Bir IPv4 adresi kaç bitten oluşur?",
+  "answer": 32,
+  "unit": "bit",
+  "kind": "magnitude",
+  "category": "gündelik",
+  "source": "https://en.wikipedia.org/wiki/IPv4",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "standards_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4131",
+  "text": "Bir hafta kaç saattir?",
+  "answer": 168,
+  "unit": "saat",
+  "kind": "magnitude",
+  "category": "gündelik",
+  "source": "https://en.wikipedia.org/wiki/Week",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "calendar_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4132",
+  "text": "Havanın yaklaşık yüzde kaçı azottur?",
+  "answer": 78,
+  "unit": "%",
+  "kind": "magnitude",
+  "category": "bilim",
+  "source": "https://en.wikipedia.org/wiki/Nitrogen",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "science_everyday"
+ },
+ {
+  "id": "q4133",
+  "text": "Futbolda bir takımın sahada kaç oyuncusu bulunur?",
+  "answer": 11,
+  "unit": "oyuncu",
+  "kind": "magnitude",
+  "category": "spor",
+  "source": "https://en.wikipedia.org/wiki/Association_football",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "rules_sports",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4134",
+  "text": "Standart bir CD-ROM yaklaşık kaç megabayt veri alır?",
+  "answer": 700,
+  "unit": "MB",
+  "kind": "magnitude",
+  "category": "gündelik",
+  "source": "https://en.wikipedia.org/wiki/CD-ROM",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "standards_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4135",
+  "text": "Samanyolu galaksisinin çapı yaklaşık kaç ışık yılıdır?",
+  "answer": 87400,
+  "unit": "ışık yılı",
+  "kind": "magnitude",
+  "category": "uzay",
+  "source": "https://en.wikipedia.org/wiki/Milky_Way",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "space_curated",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4136",
+  "text": "Bir ayak (fit) kaç metredir?",
+  "answer": 0.3048,
+  "unit": "m",
+  "kind": "magnitude",
+  "category": "gündelik",
+  "source": "https://en.wikipedia.org/wiki/Foot_(unit)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "standards_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4137",
+  "text": "Bir varil petrol yaklaşık kaç litredir?",
+  "answer": 159,
+  "unit": "litre",
+  "kind": "magnitude",
+  "category": "gündelik",
+  "source": "https://en.wikipedia.org/wiki/Barrel_(unit)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "standards_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4138",
+  "text": "Gökkuşağında geleneksel olarak kaç renk sayılır?",
+  "answer": 7,
+  "unit": "renk",
+  "kind": "magnitude",
+  "category": "bilim",
+  "source": "https://tr.wikipedia.org/wiki/G%C3%B6kku%C5%9Fa%C4%9F%C4%B1",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "science_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4139",
+  "text": "NBA'de kaç takım vardır?",
+  "answer": 30,
+  "unit": "takım",
+  "kind": "magnitude",
+  "category": "spor",
+  "source": "https://en.wikipedia.org/wiki/National_Basketball_Association",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "rules_sports",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4140",
+  "text": "Standart bir 18 delikli golf sahasının toplam par değeri genellikle kaçtır?",
+  "answer": 72,
+  "unit": "vuruş",
+  "kind": "magnitude",
+  "category": "spor",
+  "source": "https://en.wikipedia.org/wiki/Par_(score)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "rules_sports",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4141",
+  "text": "Bir dik açı kaç derecedir?",
+  "answer": 90,
+  "unit": "derece",
+  "kind": "magnitude",
+  "category": "bilim",
+  "source": "https://en.wikipedia.org/wiki/Right_angle",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "science_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4142",
+  "text": "Siyah saçlı bir insanın kafasında ortalama kaç saç teli bulunur?",
+  "answer": 100000,
+  "unit": "saç teli",
+  "kind": "magnitude",
+  "category": "vücut",
+  "source": "https://en.wikipedia.org/wiki/Hair",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "body_curated",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4143",
+  "text": "Pek çok ülkede standart bir gazlı içecek kutusu kaç mililitredir?",
+  "answer": 330,
+  "unit": "ml",
+  "kind": "magnitude",
+  "category": "gündelik",
+  "source": "https://en.wikipedia.org/wiki/Drink_can",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "standards_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4144",
+  "text": "Hidrojen atomunun çekirdeğinde kaç proton vardır?",
+  "answer": 1,
+  "unit": "proton",
+  "kind": "magnitude",
+  "category": "bilim",
+  "source": "https://en.wikipedia.org/wiki/Hydrogen",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "science_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4145",
+  "text": "Türkiye'de genel KDV oranı yüzde kaçtır?",
+  "answer": 20,
+  "unit": "%",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://tr.wikipedia.org/wiki/Katma_de%C4%9Fer_vergisi",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "everyday_tr"
+ },
+ {
+  "id": "q4146",
+  "text": "Artık yıl olmayan bir yıl kaç saattir?",
+  "answer": 8760,
+  "unit": "saat",
+  "kind": "magnitude",
+  "category": "gündelik",
+  "source": "https://en.wikipedia.org/wiki/Year",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "calendar_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4147",
+  "text": "Euro'yu resmî para birimi olarak kullanan AB ülkesi (Euro Bölgesi) kaç tanedir?",
+  "answer": 21,
+  "unit": "ülke",
+  "kind": "magnitude",
+  "category": "coğrafya",
+  "source": "https://en.wikipedia.org/wiki/Eurozone",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "admin_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4148",
+  "text": "Orkestraların akort için kullandığı La (A) notası kaç hertzdir?",
+  "answer": 440,
+  "unit": "Hz",
+  "kind": "magnitude",
+  "category": "sanat",
+  "source": "https://en.wikipedia.org/wiki/A440_(pitch_standard)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "music_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4149",
+  "text": "Bir gram yağ kaç kilokalori enerji verir?",
+  "answer": 9,
+  "unit": "kcal",
+  "kind": "magnitude",
+  "category": "mutfak",
+  "source": "https://en.wikipedia.org/wiki/Food_energy",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "nutrition_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4150",
+  "text": "Esmâ-ül Hüsnâ'da Allah'ın kaç ismi sayılır?",
+  "answer": 99,
+  "unit": "isim",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://tr.wikipedia.org/wiki/Allah'%C4%B1n_isimleri",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "culture_tr",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4151",
+  "text": "Kur'an-ı Kerim'de kaç sure vardır?",
+  "answer": 114,
+  "unit": "sure",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://tr.wikipedia.org/wiki/Kur'an",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "culture_tr",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4152",
+  "text": "Standart bir gitarda kaç tel bulunur?",
+  "answer": 6,
+  "unit": "tel",
+  "kind": "magnitude",
+  "category": "sanat",
+  "source": "https://tr.wikipedia.org/wiki/Gitar",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "music_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4153",
+  "text": "Konser arpında (pedallı arp) kaç tel bulunur?",
+  "answer": 47,
+  "unit": "tel",
+  "kind": "magnitude",
+  "category": "sanat",
+  "source": "https://en.wikipedia.org/wiki/Pedal_harp",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "music_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4154",
+  "text": "Almanya kaç eyaletten oluşur?",
+  "answer": 16,
+  "unit": "eyalet",
+  "kind": "magnitude",
+  "category": "coğrafya",
+  "source": "https://en.wikipedia.org/wiki/States_of_Germany",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "admin_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4155",
+  "text": "Avrupa Birliği'nin kaç üye ülkesi vardır?",
+  "answer": 27,
+  "unit": "ülke",
+  "kind": "magnitude",
+  "category": "coğrafya",
+  "source": "https://en.wikipedia.org/wiki/Member_state_of_the_European_Union",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "admin_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4156",
+  "text": "Ölü Deniz'in suyu yüzde kaç tuzludur?",
+  "answer": 34.2,
+  "unit": "%",
+  "kind": "magnitude",
+  "category": "coğrafya",
+  "source": "https://en.wikipedia.org/wiki/Dead_Sea",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "admin_everyday"
+ },
+ {
+  "id": "q4157",
+  "text": "NATO'nun kaç üye ülkesi vardır?",
+  "answer": 32,
+  "unit": "ülke",
+  "kind": "magnitude",
+  "category": "coğrafya",
+  "source": "https://en.wikipedia.org/wiki/Member_states_of_NATO",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "admin_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4158",
+  "text": "Sağlıklı bir yetişkin için güvenli kabul edilen günlük kafein üst sınırı kaç miligramdır?",
+  "answer": 400,
+  "unit": "mg",
+  "kind": "magnitude",
+  "category": "mutfak",
+  "source": "https://en.wikipedia.org/wiki/Caffeine",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "nutrition_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4159",
+  "text": "\"Sayfa bulunamadı\" hatasının HTTP durum kodu kaçtır?",
+  "answer": 404,
+  "unit": "kod",
+  "kind": "magnitude",
+  "category": "gündelik",
+  "source": "https://en.wikipedia.org/wiki/HTTP_404",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "tech_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4160",
+  "text": "Bir uyku döngüsü yaklaşık kaç dakika sürer?",
+  "answer": 90,
+  "unit": "dakika",
+  "kind": "magnitude",
+  "category": "vücut",
+  "source": "https://en.wikipedia.org/wiki/Sleep_cycle",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "body_curated",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4161",
+  "text": "İsviçre kaç kantondan oluşur?",
+  "answer": 26,
+  "unit": "kanton",
+  "kind": "magnitude",
+  "category": "coğrafya",
+  "source": "https://en.wikipedia.org/wiki/Cantons_of_Switzerland",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "admin_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4162",
+  "text": "Hindistan'da kaç eyalet vardır?",
+  "answer": 28,
+  "unit": "eyalet",
+  "kind": "magnitude",
+  "category": "coğrafya",
+  "source": "https://en.wikipedia.org/wiki/States_and_union_territories_of_India",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "admin_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4163",
+  "text": "Brezilya'da (başkent bölgesi hariç) kaç eyalet vardır?",
+  "answer": 26,
+  "unit": "eyalet",
+  "kind": "magnitude",
+  "category": "coğrafya",
+  "source": "https://en.wikipedia.org/wiki/Federative_units_of_Brazil",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "admin_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4164",
+  "text": "Dede Korkut Kitabı'nda kaç hikâye vardır?",
+  "answer": 12,
+  "unit": "hikâye",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://tr.wikipedia.org/wiki/Dede_Korkut_Kitab%C4%B1",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "culture_tr",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4165",
+  "text": "Geleneksel olarak iyi bir baklavada kaç kat yufka olduğu söylenir?",
+  "answer": 40,
+  "unit": "kat",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://tr.wikipedia.org/wiki/Baklava",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "culture_tr",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4166",
+  "text": "Sıradan bir Bluetooth bağlantısının menzili yaklaşık kaç metredir?",
+  "answer": 10,
+  "unit": "m",
+  "kind": "magnitude",
+  "category": "gündelik",
+  "source": "https://en.wikipedia.org/wiki/Bluetooth",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "tech_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4167",
+  "text": "Mozart'ın numaralandırılmış kaç senfonisi vardır?",
+  "answer": 41,
+  "unit": "senfoni",
+  "kind": "magnitude",
+  "category": "sanat",
+  "source": "https://en.wikipedia.org/wiki/List_of_symphonies_by_Wolfgang_Amadeus_Mozart",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "music_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4168",
+  "text": "2005'te Türk lirasından kaç sıfır atılmıştır?",
+  "answer": 6,
+  "unit": "sıfır",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://tr.wikipedia.org/wiki/T%C3%BCrk_liras%C4%B1",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "culture_tr",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4169",
+  "text": "Bir gram karbonhidrat kaç kilokalori enerji verir?",
+  "answer": 4,
+  "unit": "kcal",
+  "kind": "magnitude",
+  "category": "mutfak",
+  "source": "https://en.wikipedia.org/wiki/Carbohydrate",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "nutrition_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4170",
+  "text": "Küçük plaklar (single) dakikada kaç devirle çalınır?",
+  "answer": 45,
+  "unit": "devir/dakika",
+  "kind": "magnitude",
+  "category": "sanat",
+  "source": "https://en.wikipedia.org/wiki/Single_(music)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "music_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4171",
+  "text": "Bir Ironman triatlonunda bisiklet etabı kaç kilometredir?",
+  "answer": 180.2,
+  "unit": "km",
+  "kind": "magnitude",
+  "category": "spor",
+  "source": "https://en.wikipedia.org/wiki/Ironman_Triathlon",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "rules_sports",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4172",
+  "text": "Tazı (bloodhound) gibi bazı köpek ırklarının burnunda kaç milyon koku alıcısı bulunur?",
+  "answer": 300,
+  "unit": "milyon",
+  "kind": "magnitude",
+  "category": "hayvanlar",
+  "source": "https://en.wikipedia.org/wiki/Dog",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "animals_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4173",
+  "text": "ABD'de kaç eyalet vardır?",
+  "answer": 50,
+  "unit": "eyalet",
+  "kind": "magnitude",
+  "category": "coğrafya",
+  "source": "https://en.wikipedia.org/wiki/U.S._state",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "admin_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4174",
+  "text": "Yarı maraton kaç kilometredir?",
+  "answer": 21.0975,
+  "unit": "km",
+  "kind": "magnitude",
+  "category": "spor",
+  "source": "https://en.wikipedia.org/wiki/Half_marathon",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "rules_sports",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4175",
+  "text": "Bir oktavda kaç yarım ses (perde) vardır?",
+  "answer": 12,
+  "unit": "yarım ses",
+  "kind": "magnitude",
+  "category": "sanat",
+  "source": "https://en.wikipedia.org/wiki/Chromatic_scale",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "music_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4176",
+  "text": "Rusya kaç saat dilimine yayılır?",
+  "answer": 11,
+  "unit": "saat dilimi",
+  "kind": "magnitude",
+  "category": "coğrafya",
+  "source": "https://en.wikipedia.org/wiki/Time_in_Russia",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "admin_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4177",
+  "text": "Afrika kıtasında kaç bağımsız ülke vardır?",
+  "answer": 54,
+  "unit": "ülke",
+  "kind": "magnitude",
+  "category": "coğrafya",
+  "source": "https://en.wikipedia.org/wiki/Africa",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "admin_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4178",
+  "text": "Dünya Sağlık Örgütü'ne göre bir yetişkin günde en fazla kaç gram tuz tüketmelidir?",
+  "answer": 5,
+  "unit": "g",
+  "kind": "magnitude",
+  "category": "mutfak",
+  "source": "https://en.wikipedia.org/wiki/Salt",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "nutrition_everyday",
+  "scale": {
+   "factor": 3
+  }
  }
 ]
