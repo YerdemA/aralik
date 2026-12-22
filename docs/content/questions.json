@@ -58956,5 +58956,1137 @@
   "scale": {
    "factor": 3
   }
+ },
+ {
+  "id": "q4027",
+  "text": "Kuru soğanın yüzde kaçı sudur?",
+  "answer": 89,
+  "unit": "%",
+  "kind": "magnitude",
+  "category": "mutfak",
+  "source": "https://en.wikipedia.org/wiki/Onion",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "food_everyday"
+ },
+ {
+  "id": "q4028",
+  "text": "Dolmabahçe Sarayı hangi yıl tamamlanmıştır?",
+  "answer": 1856,
+  "unit": "",
+  "kind": "year",
+  "category": "mimari",
+  "source": "https://tr.wikipedia.org/wiki/Dolmabah%C3%A7e_Saray%C4%B1",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "landmarks_everyday"
+ },
+ {
+  "id": "q4029",
+  "text": "Karbon atomunun çekirdeğinde kaç proton vardır?",
+  "answer": 6,
+  "unit": "proton",
+  "kind": "magnitude",
+  "category": "bilim",
+  "source": "https://en.wikipedia.org/wiki/Carbon",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "science_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4030",
+  "text": "Brokolinin yüzde kaçı sudur?",
+  "answer": 89,
+  "unit": "%",
+  "kind": "magnitude",
+  "category": "mutfak",
+  "source": "https://en.wikipedia.org/wiki/Broccoli",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "food_everyday"
+ },
+ {
+  "id": "q4031",
+  "text": "Avokadonun yüzde kaçı sudur?",
+  "answer": 73,
+  "unit": "%",
+  "kind": "magnitude",
+  "category": "mutfak",
+  "source": "https://en.wikipedia.org/wiki/Avocado",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "food_everyday"
+ },
+ {
+  "id": "q4032",
+  "text": "Bir tavuk yumurtası kaç günde civciv çıkarır?",
+  "answer": 21,
+  "unit": "gün",
+  "kind": "magnitude",
+  "category": "hayvanlar",
+  "source": "https://en.wikipedia.org/wiki/Chicken",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "animals_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4033",
+  "text": "Alüminyum atomunun çekirdeğinde kaç proton vardır?",
+  "answer": 13,
+  "unit": "proton",
+  "kind": "magnitude",
+  "category": "bilim",
+  "source": "https://en.wikipedia.org/wiki/Aluminium",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "science_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4034",
+  "text": "Armudun yüzde kaçı sudur?",
+  "answer": 84,
+  "unit": "%",
+  "kind": "magnitude",
+  "category": "mutfak",
+  "source": "https://en.wikipedia.org/wiki/Pear",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "food_everyday"
+ },
+ {
+  "id": "q4035",
+  "text": "Bir golf topunun çapı kaç milimetredir?",
+  "answer": 42.67,
+  "unit": "mm",
+  "kind": "magnitude",
+  "category": "gündelik",
+  "source": "https://en.wikipedia.org/wiki/Golf_ball",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "standards_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4036",
+  "text": "Bir örümceğin kaç bacağı vardır?",
+  "answer": 8,
+  "unit": "bacak",
+  "kind": "magnitude",
+  "category": "hayvanlar",
+  "source": "https://tr.wikipedia.org/wiki/%C3%96r%C3%BCmcek",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "animals_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4037",
+  "text": "İstanbul Havalimanı hangi yıl açılmıştır?",
+  "answer": 2018,
+  "unit": "",
+  "kind": "year",
+  "category": "ulaşım",
+  "source": "https://tr.wikipedia.org/wiki/%C4%B0stanbul_Havaliman%C4%B1",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "transport_curated"
+ },
+ {
+  "id": "q4038",
+  "text": "Deve kuşu kısa mesafede saatte en fazla yaklaşık kaç kilometre hızla koşabilir?",
+  "answer": 70,
+  "unit": "km/sa",
+  "kind": "magnitude",
+  "category": "hayvanlar",
+  "source": "https://en.wikipedia.org/wiki/Common_ostrich",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "animals_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4039",
+  "text": "Limonun yüzde kaçı sudur?",
+  "answer": 89,
+  "unit": "%",
+  "kind": "magnitude",
+  "category": "mutfak",
+  "source": "https://en.wikipedia.org/wiki/Lemon",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "food_everyday"
+ },
+ {
+  "id": "q4040",
+  "text": "Balın yaklaşık yüzde kaçı sudur?",
+  "answer": 17,
+  "unit": "%",
+  "kind": "magnitude",
+  "category": "mutfak",
+  "source": "https://en.wikipedia.org/wiki/Honey",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "food_everyday"
+ },
+ {
+  "id": "q4041",
+  "text": "Çiğ havucun yüzde kaçı sudur?",
+  "answer": 88,
+  "unit": "%",
+  "kind": "magnitude",
+  "category": "mutfak",
+  "source": "https://en.wikipedia.org/wiki/Carrot",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "food_everyday"
+ },
+ {
+  "id": "q4042",
+  "text": "Çileğin yüzde kaçı sudur?",
+  "answer": 91,
+  "unit": "%",
+  "kind": "magnitude",
+  "category": "mutfak",
+  "source": "https://en.wikipedia.org/wiki/Strawberry",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "food_everyday"
+ },
+ {
+  "id": "q4043",
+  "text": "Boeing 747 \"Jumbo Jet\" ilk uçuşunu hangi yıl yapmıştır?",
+  "answer": 1969,
+  "unit": "",
+  "kind": "year",
+  "category": "ulaşım",
+  "source": "https://en.wikipedia.org/wiki/Boeing_747",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "transport_curated"
+ },
+ {
+  "id": "q4044",
+  "text": "Sirkeci Garı hangi yıl açılmıştır?",
+  "answer": 1890,
+  "unit": "",
+  "kind": "year",
+  "category": "ulaşım",
+  "source": "https://tr.wikipedia.org/wiki/Sirkeci_Gar%C4%B1",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "transport_curated"
+ },
+ {
+  "id": "q4045",
+  "text": "Bir düzine kaç tanedir?",
+  "answer": 12,
+  "unit": "adet",
+  "kind": "magnitude",
+  "category": "mutfak",
+  "source": "https://en.wikipedia.org/wiki/Dozen",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "food_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4046",
+  "text": "Saf suyun pH değeri kaçtır?",
+  "answer": 7,
+  "unit": "pH",
+  "kind": "magnitude",
+  "category": "bilim",
+  "source": "https://en.wikipedia.org/wiki/PH",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "science_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4047",
+  "text": "Helyum atomunun çekirdeğinde kaç proton vardır?",
+  "answer": 2,
+  "unit": "proton",
+  "kind": "magnitude",
+  "category": "bilim",
+  "source": "https://en.wikipedia.org/wiki/Helium",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "science_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4048",
+  "text": "Su deniz seviyesinde kaç santigrat derecede kaynar?",
+  "answer": 100,
+  "unit": "°C",
+  "kind": "magnitude",
+  "category": "bilim",
+  "source": "https://en.wikipedia.org/wiki/Water",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "science_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4049",
+  "text": "Oksijen atomunun çekirdeğinde kaç proton vardır?",
+  "answer": 8,
+  "unit": "proton",
+  "kind": "magnitude",
+  "category": "bilim",
+  "source": "https://en.wikipedia.org/wiki/Oxygen",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "science_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4050",
+  "text": "Efsanevi Doğu Ekspresi (Orient Express) ilk seferini hangi yıl yapmıştır?",
+  "answer": 1883,
+  "unit": "",
+  "kind": "year",
+  "category": "ulaşım",
+  "source": "https://en.wikipedia.org/wiki/Orient_Express",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "transport_curated"
+ },
+ {
+  "id": "q4051",
+  "text": "Panama Kanalı hangi yıl açılmıştır?",
+  "answer": 1914,
+  "unit": "",
+  "kind": "year",
+  "category": "ulaşım",
+  "source": "https://en.wikipedia.org/wiki/Panama_Canal",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "transport_curated"
+ },
+ {
+  "id": "q4052",
+  "text": "Jüpiter'in çapı Dünya'nınkinin yaklaşık kaç katıdır?",
+  "answer": 11,
+  "unit": "kat",
+  "kind": "magnitude",
+  "category": "uzay",
+  "source": "https://en.wikipedia.org/wiki/Jupiter",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "space_curated",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4053",
+  "text": "Süleymaniye Camii'nin kaç minaresi vardır?",
+  "answer": 4,
+  "unit": "minare",
+  "kind": "magnitude",
+  "category": "mimari",
+  "source": "https://tr.wikipedia.org/wiki/S%C3%BCleymaniye_Camii",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "landmarks_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4054",
+  "text": "Karpuzun yüzde kaçı sudur?",
+  "answer": 91,
+  "unit": "%",
+  "kind": "magnitude",
+  "category": "mutfak",
+  "source": "https://en.wikipedia.org/wiki/Watermelon",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "food_everyday"
+ },
+ {
+  "id": "q4055",
+  "text": "İngiliz alfabesinde kaç harf vardır?",
+  "answer": 26,
+  "unit": "harf",
+  "kind": "magnitude",
+  "category": "gündelik",
+  "source": "https://en.wikipedia.org/wiki/English_alphabet",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "standards_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4056",
+  "text": "Kükürt atomunun çekirdeğinde kaç proton vardır?",
+  "answer": 16,
+  "unit": "proton",
+  "kind": "magnitude",
+  "category": "bilim",
+  "source": "https://en.wikipedia.org/wiki/Sulfur",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "science_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4057",
+  "text": "Üzümün yüzde kaçı sudur?",
+  "answer": 81,
+  "unit": "%",
+  "kind": "magnitude",
+  "category": "mutfak",
+  "source": "https://en.wikipedia.org/wiki/Grape",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "food_everyday"
+ },
+ {
+  "id": "q4058",
+  "text": "Ispanağın yüzde kaçı sudur?",
+  "answer": 91,
+  "unit": "%",
+  "kind": "magnitude",
+  "category": "mutfak",
+  "source": "https://en.wikipedia.org/wiki/Spinach",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "food_everyday"
+ },
+ {
+  "id": "q4059",
+  "text": "Su kaç santigrat derecede en yoğun hâlindedir?",
+  "answer": 4,
+  "unit": "°C",
+  "kind": "magnitude",
+  "category": "bilim",
+  "source": "https://en.wikipedia.org/wiki/Properties_of_water",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "science_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4060",
+  "text": "Neon atomunun çekirdeğinde kaç proton vardır?",
+  "answer": 10,
+  "unit": "proton",
+  "kind": "magnitude",
+  "category": "bilim",
+  "source": "https://en.wikipedia.org/wiki/Neon",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "science_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4061",
+  "text": "Ay yüzeyinde yerçekimi ivmesi saniye karede kaç metredir?",
+  "answer": 1.62,
+  "unit": "m/s²",
+  "kind": "magnitude",
+  "category": "uzay",
+  "source": "https://en.wikipedia.org/wiki/Moon",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "space_curated",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4062",
+  "text": "Özgürlük Heykeli hangi yıl açılmıştır?",
+  "answer": 1886,
+  "unit": "",
+  "kind": "year",
+  "category": "mimari",
+  "source": "https://en.wikipedia.org/wiki/Statue_of_Liberty",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "landmarks_everyday"
+ },
+ {
+  "id": "q4063",
+  "text": "Bir banka kartı numarası genellikle kaç hanelidir?",
+  "answer": 16,
+  "unit": "hane",
+  "kind": "magnitude",
+  "category": "gündelik",
+  "source": "https://en.wikipedia.org/wiki/Payment_card_number",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "standards_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4064",
+  "text": "Çitanın güvenilir biçimde ölçülmüş en yüksek koşu hızı saatte kaç kilometredir?",
+  "answer": 104,
+  "unit": "km/sa",
+  "kind": "magnitude",
+  "category": "hayvanlar",
+  "source": "https://en.wikipedia.org/wiki/Cheetah",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "animals_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4065",
+  "text": "Gökdoğan (doğan) avına dalarken saatte kaç kilometreyi aşabilir?",
+  "answer": 320,
+  "unit": "km/sa",
+  "kind": "magnitude",
+  "category": "hayvanlar",
+  "source": "https://en.wikipedia.org/wiki/Peregrine_falcon",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "animals_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4066",
+  "text": "Bir tam daire kaç derecedir?",
+  "answer": 360,
+  "unit": "derece",
+  "kind": "magnitude",
+  "category": "bilim",
+  "source": "https://en.wikipedia.org/wiki/Degree_(angle)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "science_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4067",
+  "text": "İstanbul'daki Tünel hangi yıl hizmete girmiştir?",
+  "answer": 1875,
+  "unit": "",
+  "kind": "year",
+  "category": "ulaşım",
+  "source": "https://tr.wikipedia.org/wiki/T%C3%BCnel_(%C4%B0stanbul)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "transport_curated"
+ },
+ {
+  "id": "q4068",
+  "text": "Londra'daki Big Ben saat kulesi hangi yıl tamamlanmıştır?",
+  "answer": 1859,
+  "unit": "",
+  "kind": "year",
+  "category": "mimari",
+  "source": "https://en.wikipedia.org/wiki/Big_Ben",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "landmarks_everyday"
+ },
+ {
+  "id": "q4069",
+  "text": "Halley Kuyruklu Yıldızı en son hangi yıl Dünya'dan görülmüştür?",
+  "answer": 1986,
+  "unit": "",
+  "kind": "year",
+  "category": "uzay",
+  "source": "https://en.wikipedia.org/wiki/Halley's_Comet",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "space_curated"
+ },
+ {
+  "id": "q4070",
+  "text": "Dünyanın ilk metrosu olan Londra Metrosu hangi yıl açılmıştır?",
+  "answer": 1863,
+  "unit": "",
+  "kind": "year",
+  "category": "ulaşım",
+  "source": "https://en.wikipedia.org/wiki/London_Underground",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "transport_curated"
+ },
+ {
+  "id": "q4071",
+  "text": "Dünyanın ilk halka açık buharlı demiryolu (Stockton–Darlington) hangi yıl açılmıştır?",
+  "answer": 1825,
+  "unit": "",
+  "kind": "year",
+  "category": "ulaşım",
+  "source": "https://en.wikipedia.org/wiki/Stockton_and_Darlington_Railway",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "transport_curated"
+ },
+ {
+  "id": "q4072",
+  "text": "Haydarpaşa Garı'nın binası hangi yıl tamamlanmıştır?",
+  "answer": 1908,
+  "unit": "",
+  "kind": "year",
+  "category": "ulaşım",
+  "source": "https://tr.wikipedia.org/wiki/Haydarpa%C5%9Fa_Gar%C4%B1",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "transport_curated"
+ },
+ {
+  "id": "q4073",
+  "text": "Domatesin yüzde kaçı sudur?",
+  "answer": 95,
+  "unit": "%",
+  "kind": "magnitude",
+  "category": "mutfak",
+  "source": "https://en.wikipedia.org/wiki/Tomato",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "food_everyday"
+ },
+ {
+  "id": "q4074",
+  "text": "Alexander Fleming penisilini hangi yıl keşfetmiştir?",
+  "answer": 1928,
+  "unit": "",
+  "kind": "year",
+  "category": "bilim",
+  "source": "https://en.wikipedia.org/wiki/Penicillin",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "science_everyday"
+ },
+ {
+  "id": "q4075",
+  "text": "Bir atın gebelik süresi yaklaşık kaç aydır?",
+  "answer": 11,
+  "unit": "ay",
+  "kind": "magnitude",
+  "category": "hayvanlar",
+  "source": "https://tr.wikipedia.org/wiki/At",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "animals_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4076",
+  "text": "Magnezyum atomunun çekirdeğinde kaç proton vardır?",
+  "answer": 12,
+  "unit": "proton",
+  "kind": "magnitude",
+  "category": "bilim",
+  "source": "https://en.wikipedia.org/wiki/Magnesium",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "science_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4077",
+  "text": "Plüton hangi yıl gezegen sayılmaktan çıkarılmıştır?",
+  "answer": 2006,
+  "unit": "",
+  "kind": "year",
+  "category": "uzay",
+  "source": "https://en.wikipedia.org/wiki/IAU_definition_of_planet",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "space_curated"
+ },
+ {
+  "id": "q4078",
+  "text": "Metrik bir çay kaşığı kaç mililitredir?",
+  "answer": 5,
+  "unit": "ml",
+  "kind": "magnitude",
+  "category": "mutfak",
+  "source": "https://en.wikipedia.org/wiki/Teaspoon",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "food_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4079",
+  "text": "İnsan genomunda protein kodlayan yaklaşık kaç gen vardır?",
+  "answer": 20000,
+  "unit": "gen",
+  "kind": "magnitude",
+  "category": "bilim",
+  "source": "https://en.wikipedia.org/wiki/Human_genome",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "science_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4080",
+  "text": "Çin Seddi (tüm kollarıyla) kaç kilometre uzunluğundadır?",
+  "answer": 21196.18,
+  "unit": "km",
+  "kind": "magnitude",
+  "category": "mimari",
+  "source": "https://en.wikipedia.org/wiki/Great_Wall_of_China",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "landmarks_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4081",
+  "text": "Metrik bir yemek kaşığı kaç mililitredir?",
+  "answer": 15,
+  "unit": "ml",
+  "kind": "magnitude",
+  "category": "mutfak",
+  "source": "https://en.wikipedia.org/wiki/Tablespoon",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "food_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4082",
+  "text": "Bir üçgenin iç açılarının toplamı kaç derecedir?",
+  "answer": 180,
+  "unit": "derece",
+  "kind": "magnitude",
+  "category": "bilim",
+  "source": "https://en.wikipedia.org/wiki/Triangle",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "science_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4083",
+  "text": "Louvre Piramidi hangi yıl tamamlanmıştır?",
+  "answer": 1989,
+  "unit": "",
+  "kind": "year",
+  "category": "mimari",
+  "source": "https://en.wikipedia.org/wiki/Louvre_Pyramid",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "landmarks_everyday"
+ },
+ {
+  "id": "q4084",
+  "text": "Galata Kulesi hangi yıl yapılmıştır?",
+  "answer": 1348,
+  "unit": "",
+  "kind": "year",
+  "category": "mimari",
+  "source": "https://tr.wikipedia.org/wiki/Galata_Kulesi",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "landmarks_everyday"
+ },
+ {
+  "id": "q4085",
+  "text": "Yaşı belgelenmiş en uzun yaşayan insan (Jeanne Calment) kaç yıl yaşamıştır?",
+  "answer": 122,
+  "unit": "yıl",
+  "kind": "magnitude",
+  "category": "vücut",
+  "source": "https://en.wikipedia.org/wiki/Jeanne_Calment",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "body_curated",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4086",
+  "text": "Yavuz Sultan Selim Köprüsü hangi yıl açılmıştır?",
+  "answer": 2016,
+  "unit": "",
+  "kind": "year",
+  "category": "ulaşım",
+  "source": "https://tr.wikipedia.org/wiki/Yavuz_Sultan_Selim_K%C3%B6pr%C3%BCs%C3%BC",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "transport_curated"
+ },
+ {
+  "id": "q4087",
+  "text": "Bir gros kaç tanedir?",
+  "answer": 144,
+  "unit": "adet",
+  "kind": "magnitude",
+  "category": "mutfak",
+  "source": "https://en.wikipedia.org/wiki/Gross_(unit)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "food_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4088",
+  "text": "İstanbul'da ilk hafif metro hattı hangi yıl açılmıştır?",
+  "answer": 1989,
+  "unit": "",
+  "kind": "year",
+  "category": "ulaşım",
+  "source": "https://tr.wikipedia.org/wiki/%C4%B0stanbul_Metrosu",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "transport_curated"
+ },
+ {
+  "id": "q4089",
+  "text": "Elmanın yüzde kaçı sudur?",
+  "answer": 86,
+  "unit": "%",
+  "kind": "magnitude",
+  "category": "mutfak",
+  "source": "https://en.wikipedia.org/wiki/Apple",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "food_everyday"
+ },
+ {
+  "id": "q4090",
+  "text": "Azot atomunun çekirdeğinde kaç proton vardır?",
+  "answer": 7,
+  "unit": "proton",
+  "kind": "magnitude",
+  "category": "bilim",
+  "source": "https://en.wikipedia.org/wiki/Nitrogen",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "science_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4091",
+  "text": "Ford Model T hangi yıl piyasaya çıkmıştır?",
+  "answer": 1908,
+  "unit": "",
+  "kind": "year",
+  "category": "ulaşım",
+  "source": "https://en.wikipedia.org/wiki/Ford_Model_T",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "transport_curated"
+ },
+ {
+  "id": "q4092",
+  "text": "Ankara Metrosu (Ankaray) hangi yıl hizmete girmiştir?",
+  "answer": 1996,
+  "unit": "",
+  "kind": "year",
+  "category": "ulaşım",
+  "source": "https://tr.wikipedia.org/wiki/Ankara_Metrosu",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "transport_curated"
+ },
+ {
+  "id": "q4093",
+  "text": "Pizza Margherita'nın ortaya çıkışı hangi yıla dayandırılır?",
+  "answer": 1889,
+  "unit": "",
+  "kind": "year",
+  "category": "mutfak",
+  "source": "https://en.wikipedia.org/wiki/Pizza_Margherita",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "food_everyday"
+ },
+ {
+  "id": "q4094",
+  "text": "Portakalın yüzde kaçı sudur?",
+  "answer": 87,
+  "unit": "%",
+  "kind": "magnitude",
+  "category": "mutfak",
+  "source": "https://en.wikipedia.org/wiki/Orange_(fruit)",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "food_everyday"
+ },
+ {
+  "id": "q4095",
+  "text": "Uluslararası Uzay İstasyonu'nun ilk modülü hangi yıl fırlatılmıştır?",
+  "answer": 1998,
+  "unit": "",
+  "kind": "year",
+  "category": "uzay",
+  "source": "https://en.wikipedia.org/wiki/International_Space_Station",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "space_curated"
+ },
+ {
+  "id": "q4096",
+  "text": "Beyin, vücudun harcadığı enerjinin yaklaşık yüzde kaçını kullanır?",
+  "answer": 20,
+  "unit": "%",
+  "kind": "magnitude",
+  "category": "vücut",
+  "source": "https://en.wikipedia.org/wiki/Human_brain",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "body_curated"
+ },
+ {
+  "id": "q4097",
+  "text": "Bir yetişkinin ince bağırsağı yaklaşık kaç metre uzunluğundadır?",
+  "answer": 6.5,
+  "unit": "m",
+  "kind": "magnitude",
+  "category": "vücut",
+  "source": "https://en.wikipedia.org/wiki/Small_intestine",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "body_curated",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4098",
+  "text": "Antarktika kıtası kaç kilometrekaredir?",
+  "answer": 14200000,
+  "unit": "km²",
+  "kind": "magnitude",
+  "category": "coğrafya",
+  "source": "https://en.wikipedia.org/wiki/Antarctica",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "geography_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4099",
+  "text": "Concorde ilk uçuşunu hangi yıl yapmıştır?",
+  "answer": 1969,
+  "unit": "",
+  "kind": "year",
+  "category": "ulaşım",
+  "source": "https://en.wikipedia.org/wiki/Concorde",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "transport_curated"
+ },
+ {
+  "id": "q4100",
+  "text": "Edison elektrik ampulü için patent başvurusunu hangi yıl yapmıştır?",
+  "answer": 1879,
+  "unit": "",
+  "kind": "year",
+  "category": "bilim",
+  "source": "https://en.wikipedia.org/wiki/Incandescent_light_bulb",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "science_everyday"
+ },
+ {
+  "id": "q4101",
+  "text": "Manş Tüneli hangi yıl açılmıştır?",
+  "answer": 1994,
+  "unit": "",
+  "kind": "year",
+  "category": "ulaşım",
+  "source": "https://en.wikipedia.org/wiki/Channel_Tunnel",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "transport_curated"
+ },
+ {
+  "id": "q4102",
+  "text": "Büyük Çamlıca Camii hangi yıl ibadete açılmıştır?",
+  "answer": 2019,
+  "unit": "",
+  "kind": "year",
+  "category": "mimari",
+  "source": "https://tr.wikipedia.org/wiki/%C3%87aml%C4%B1ca_Camii",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "landmarks_everyday"
+ },
+ {
+  "id": "q4103",
+  "text": "Bir zürafanın boynu kaç metreye kadar uzayabilir?",
+  "answer": 2.4,
+  "unit": "m",
+  "kind": "magnitude",
+  "category": "hayvanlar",
+  "source": "https://en.wikipedia.org/wiki/Giraffe",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "animals_everyday",
+  "scale": {
+   "factor": 3
+  }
+ },
+ {
+  "id": "q4104",
+  "text": "Ananasın yüzde kaçı sudur?",
+  "answer": 86,
+  "unit": "%",
+  "kind": "magnitude",
+  "category": "mutfak",
+  "source": "https://en.wikipedia.org/wiki/Pineapple",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 1,
+  "dataset": "food_everyday"
+ },
+ {
+  "id": "q4105",
+  "text": "Brüksel'deki Atomium hangi yıl yapılmıştır?",
+  "answer": 1958,
+  "unit": "",
+  "kind": "year",
+  "category": "mimari",
+  "source": "https://en.wikipedia.org/wiki/Atomium",
+  "data_year": 2026,
+  "fun_fact": null,
+  "difficulty": 2,
+  "dataset": "landmarks_everyday"
  }
 ]

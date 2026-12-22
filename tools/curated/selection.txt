@@ -1735,3 +1735,93 @@
 # transport_curated|ulaşım
 1|1435|mm|en:Standard-gauge railway|mm|Standart demiryolu ray açıklığı kaç milimetredir?
 1|853|yolcu|en:Airbus A380|passengers|Airbus A380 en fazla kaç yolcu taşıyabilir?
+
+# --- 2026-12-18, kolay soru partisi 2 (hayvan, mutfak, ulaşım, uzay, vücut, bilim, mimari; Claude yazdı, kanıtlar okundu) ---
+# animals_everyday|hayvanlar
+1|8|bacak|tr:Örümcek|bacak|Bir örümceğin kaç bacağı vardır?
+1|11|ay|tr:At|gebe|Bir atın gebelik süresi yaklaşık kaç aydır?
+1|21|gün|en:Chicken|incubat|Bir tavuk yumurtası kaç günde civciv çıkarır?
+1|70|km/sa|en:Common ostrich|bursts|Deve kuşu kısa mesafede saatte en fazla yaklaşık kaç kilometre hızla koşabilir?
+1|104|km/sa|en:Cheetah|highest reliably|Çitanın güvenilir biçimde ölçülmüş en yüksek koşu hızı saatte kaç kilometredir?
+2|320|km/sa|en:Peregrine falcon|stoop|Gökdoğan (doğan) avına dalarken saatte kaç kilometreyi aşabilir?
+2|2.4|m|en:Giraffe|neck|Bir zürafanın boynu kaç metreye kadar uzayabilir?
+# food_everyday|mutfak
+1|15|ml|en:Tablespoon|metric|Metrik bir yemek kaşığı kaç mililitredir?
+1|5|ml|en:Teaspoon|metric|Metrik bir çay kaşığı kaç mililitredir?
+1|91|%|en:Watermelon|water|Karpuzun yüzde kaçı sudur?
+1|95|%|en:Tomato|water|Domatesin yüzde kaçı sudur?
+1|86|%|en:Apple|water|Elmanın yüzde kaçı sudur?
+1|88|%|en:Carrot|water|Çiğ havucun yüzde kaçı sudur?
+1|91|%|en:Strawberry|water|Çileğin yüzde kaçı sudur?
+1|17|%|en:Honey|water|Balın yaklaşık yüzde kaçı sudur?
+1|12|adet|en:Dozen|dozen|Bir düzine kaç tanedir?
+1|144|adet|en:Gross (unit)|dozen|Bir gros kaç tanedir?
+2|1889||en:Pizza Margherita|1889|Pizza Margherita'nın ortaya çıkışı hangi yıla dayandırılır?
+1|87|%|en:Orange (fruit)|water|Portakalın yüzde kaçı sudur?
+1|81|%|en:Grape|water|Üzümün yüzde kaçı sudur?
+1|89|%|en:Onion|water|Kuru soğanın yüzde kaçı sudur?
+1|89|%|en:Lemon|water|Limonun yüzde kaçı sudur?
+1|73|%|en:Avocado|water|Avokadonun yüzde kaçı sudur?
+1|84|%|en:Pear|water|Armudun yüzde kaçı sudur?
+1|86|%|en:Pineapple|water|Ananasın yüzde kaçı sudur?
+1|89|%|en:Broccoli|water|Brokolinin yüzde kaçı sudur?
+1|91|%|en:Spinach|water|Ispanağın yüzde kaçı sudur?
+# transport_curated|ulaşım
+1|1825||en:Stockton and Darlington Railway|opened|Dünyanın ilk halka açık buharlı demiryolu (Stockton–Darlington) hangi yıl açılmıştır?
+1|1863||en:London Underground|opened|Dünyanın ilk metrosu olan Londra Metrosu hangi yıl açılmıştır?
+1|1875||tr:Tünel (İstanbul)|1875|İstanbul'daki Tünel hangi yıl hizmete girmiştir?
+1|2016||tr:Yavuz Sultan Selim Köprüsü|2016|Yavuz Sultan Selim Köprüsü hangi yıl açılmıştır?
+1|2018||tr:İstanbul Havalimanı|2018|İstanbul Havalimanı hangi yıl açılmıştır?
+1|1908||en:Ford Model T|1908|Ford Model T hangi yıl piyasaya çıkmıştır?
+1|1969||en:Concorde|flew|Concorde ilk uçuşunu hangi yıl yapmıştır?
+1|1994||en:Channel Tunnel|opened|Manş Tüneli hangi yıl açılmıştır?
+1|1914||en:Panama Canal|opened|Panama Kanalı hangi yıl açılmıştır?
+1|1969||en:Boeing 747|first flight|Boeing 747 "Jumbo Jet" ilk uçuşunu hangi yıl yapmıştır?
+2|1883||en:Orient Express|1883|Efsanevi Doğu Ekspresi (Orient Express) ilk seferini hangi yıl yapmıştır?
+2|1996||tr:Ankara Metrosu|1996|Ankara Metrosu (Ankaray) hangi yıl hizmete girmiştir?
+2|1989||tr:İstanbul Metrosu|1989|İstanbul'da ilk hafif metro hattı hangi yıl açılmıştır?
+2|1908||tr:Haydarpaşa Garı|1908|Haydarpaşa Garı'nın binası hangi yıl tamamlanmıştır?
+2|1890||tr:Sirkeci Garı|1890|Sirkeci Garı hangi yıl açılmıştır?
+# space_curated|uzay
+1|2006||en:IAU definition of planet|2006|Plüton hangi yıl gezegen sayılmaktan çıkarılmıştır?
+1|1998||en:International Space Station|launched|Uluslararası Uzay İstasyonu'nun ilk modülü hangi yıl fırlatılmıştır?
+2|1.62|m/s²|en:Moon|gravity|Ay yüzeyinde yerçekimi ivmesi saniye karede kaç metredir?
+1|1986||en:Halley's Comet|1986|Halley Kuyruklu Yıldızı en son hangi yıl Dünya'dan görülmüştür?
+1|11|kat|en:Jupiter|diameter|Jüpiter'in çapı Dünya'nınkinin yaklaşık kaç katıdır?
+# body_curated|vücut
+1|20|%|en:Human brain|energy,consumes|Beyin, vücudun harcadığı enerjinin yaklaşık yüzde kaçını kullanır?
+2|122|yıl|en:Jeanne Calment|122|Yaşı belgelenmiş en uzun yaşayan insan (Jeanne Calment) kaç yıl yaşamıştır?
+2|6.5|m|en:Small intestine|long|Bir yetişkinin ince bağırsağı yaklaşık kaç metre uzunluğundadır?
+# science_everyday|bilim
+1|100|°C|en:Water|boil|Su deniz seviyesinde kaç santigrat derecede kaynar?
+1|8|proton|en:Oxygen|atomic number|Oksijen atomunun çekirdeğinde kaç proton vardır?
+1|6|proton|en:Carbon|atomic number|Karbon atomunun çekirdeğinde kaç proton vardır?
+1|2|proton|en:Helium|atomic number|Helyum atomunun çekirdeğinde kaç proton vardır?
+1|7|proton|en:Nitrogen|atomic number|Azot atomunun çekirdeğinde kaç proton vardır?
+1|1879||en:Incandescent light bulb|edison,filed|Edison elektrik ampulü için patent başvurusunu hangi yıl yapmıştır?
+1|1928||en:Penicillin|fleming|Alexander Fleming penisilini hangi yıl keşfetmiştir?
+1|360|derece|en:Degree (angle)|360|Bir tam daire kaç derecedir?
+1|180|derece|en:Triangle|180|Bir üçgenin iç açılarının toplamı kaç derecedir?
+1|7|pH|en:PH|neutral|Saf suyun pH değeri kaçtır?
+1|10|proton|en:Neon|atomic number|Neon atomunun çekirdeğinde kaç proton vardır?
+1|16|proton|en:Sulfur|atomic number|Kükürt atomunun çekirdeğinde kaç proton vardır?
+1|13|proton|en:Aluminium|atomic number|Alüminyum atomunun çekirdeğinde kaç proton vardır?
+1|12|proton|en:Magnesium|atomic number|Magnezyum atomunun çekirdeğinde kaç proton vardır?
+1|4|°C|en:Properties of water|less dense|Su kaç santigrat derecede en yoğun hâlindedir?
+2|20000|gen|en:Human genome|genes|İnsan genomunda protein kodlayan yaklaşık kaç gen vardır?
+# geography_everyday|coğrafya
+2|14200000|km²|en:Antarctica|fifth-largest|Antarktika kıtası kaç kilometrekaredir?
+# landmarks_everyday|mimari
+1|1886||en:Statue of Liberty|dedicated|Özgürlük Heykeli hangi yıl açılmıştır?
+1|4|minare|tr:Süleymaniye Camii|minare|Süleymaniye Camii'nin kaç minaresi vardır?
+2|1348||tr:Galata Kulesi|1348|Galata Kulesi hangi yıl yapılmıştır?
+2|1856||tr:Dolmabahçe Sarayı|1856|Dolmabahçe Sarayı hangi yıl tamamlanmıştır?
+2|1989||en:Louvre Pyramid|1989|Louvre Piramidi hangi yıl tamamlanmıştır?
+2|21196.18|km|en:Great Wall of China|total length|Çin Seddi (tüm kollarıyla) kaç kilometre uzunluğundadır?
+1|1859||en:Big Ben|1859|Londra'daki Big Ben saat kulesi hangi yıl tamamlanmıştır?
+2|1958||en:Atomium|1958|Brüksel'deki Atomium hangi yıl yapılmıştır?
+1|2019||tr:Çamlıca Camii|2019|Büyük Çamlıca Camii hangi yıl ibadete açılmıştır?
+# standards_everyday|gündelik
+1|26|harf|en:English alphabet|26|İngiliz alfabesinde kaç harf vardır?
+1|16|hane|en:Payment card number|vast majority|Bir banka kartı numarası genellikle kaç hanelidir?
+2|42.67|mm|en:Golf ball|diameter|Bir golf topunun çapı kaç milimetredir?
