@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kabaca · Günlük tahmin oyunu</title>
-<meta name="description" content="Kabaca, Türkçe bir günlük tahmin oyunudur. Sayısal sorulara tek bir sayıyla değil, %90 emin olduğun bir aralıkla cevap verirsin. Android için.">
+<meta name="description" content="Kabaca, Türkçe bir günlük tahmin oyunudur. Sayısal sorulara tek bir sayıyla değil, %90 emin olduğun bir aralıkla cevap verirsin. Android ve iPhone için.">
 <meta name="theme-color" content="#2C209E">
 <meta property="og:title" content="Kabaca · %90 emin olduğun aralığı ver">
 <meta property="og:description" content="Tek sayı değil, aralık tahmin et. Her gün 5 yeni soru, düello, turnuva, aylık sıralama ve kalibrasyon.">
@@ -274,6 +274,10 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 3.3v17.4c0 .5.5.8.9.6l15-8.7c.4-.3.4-.9 0-1.2l-15-8.7C4.5 2.5 4 2.8 4 3.3z"/></svg>
           <span data-i18n="play">Google Play'den indir</span>
         </a>
+        <a class="btn btn-sun" href="https://apps.apple.com/tr/app/id6839573164">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16 1H8a3 3 0 0 0-3 3v16a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3V4a3 3 0 0 0-3-3zm-2.5 20h-3v-1.2h3V21zM17 18H7V4.5h10V18z"/></svg>
+          <span data-i18n="appStore">App Store'dan indir</span>
+        </a>
         <a class="btn btn-ghost" href="#nasil" data-i18n="howBtn">Nasıl oynanır?</a>
       </div>
       <div class="example" aria-label="Örnek soru">
@@ -461,7 +465,7 @@ Kalibrasyon %80</div>
       <a href="https://yerdema.github.io/aralik/attributions.html" data-i18n="lnkSources">Veri kaynakları ve lisanslar</a>
       <a href="https://github.com/YerdemA/aralik" data-i18n="lnkCode">Kaynak kodu (GitHub)</a>
     </div>
-    <div data-i18n="credit">Kabaca · Geliştirici: Yusuf Erdem Aykaç · Android 7.0 ve üstü</div>
+    <div data-i18n="credit">Kabaca · Geliştirici: Yusuf Erdem Aykaç · Android 7.0 ve üstü, iOS 15 ve üstü</div>
   </div>
 </footer>
 
@@ -469,12 +473,12 @@ Kalibrasyon %80</div>
 (function () {
   var en = {
     _title: 'Kabaca · Daily estimation game',
-    _desc: 'Kabaca is a daily estimation game in Turkish. Answer numeric questions not with a single number but with a range you are 90% sure of. For Android.',
+    _desc: 'Kabaca is a daily estimation game in Turkish. Answer numeric questions not with a single number but with a range you are 90% sure of. For Android and iPhone.',
     navHow: 'How to play', navModes: 'Modes', navMath: 'Math', navScore: 'Scoring', navPrivacy: 'Privacy',
     pill: '🔥 <b>Every day</b> 5 new questions',
     title: 'Not a number. Guess a <em>range</em>.',
     lead: 'Kabaca is a daily estimation game for the 5–10 minutes you spend waiting. You answer numeric questions with a range you are 90% sure of. If the range holds the answer you score, and the narrower it is, the more you get.',
-    play: 'Get it on Google Play',
+    play: 'Get it on Google Play', appStore: 'Download on the App Store',
     howBtn: 'How to play',
     exChip: '✓ Hit · +89 points',
     exQ: 'How high is Mount Ararat, in metres?',
@@ -537,7 +541,7 @@ Kalibrasyon %80</div>
     privTitle: 'No sign-up, your data stays on your phone.',
     privText: 'Your game data stays on your phone and the app works fully offline. The Android version shows a few ads served by Google; the daily set, duels and tournaments are ad-free. The internet is only used to download new questions, for duels and tournaments, and for the leaderboards if you join. The tables show only your nickname, mascot and score; you can leave and delete your data at any time.',
     lnkPrivacy: 'Privacy policy', lnkSources: 'Data sources and licences', lnkCode: 'Source code (GitHub)',
-    credit: 'Kabaca · Developer: Yusuf Erdem Aykaç · Android 7.0 and later'
+    credit: 'Kabaca · Developer: Yusuf Erdem Aykaç · Android 7.0 and later, iOS 15 and later'
   };
 
   var nodes = document.querySelectorAll('[data-i18n]');

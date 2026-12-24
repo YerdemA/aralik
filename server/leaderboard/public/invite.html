@@ -65,6 +65,8 @@
     min-height: 54px; border-radius: 999px; padding: 0 22px; font-weight: 800;
     text-decoration: none; background: var(--sun); color: var(--on-sun); font-size: 17px;
   }
+  .btn + .btn { margin-top: 12px; }
+  [hidden] { display: none !important; }
   .btn svg { width: 20px; height: 20px; }
   ol { text-align: left; color: var(--muted); padding-left: 22px; margin: 22px 0 0; }
   ol li { margin: 6px 0; }
@@ -81,12 +83,16 @@
   <div class="card">
     <p class="label" id="label">Oda kodu</p>
     <div class="code" id="code">·····</div>
-    <a class="btn" href="https://play.google.com/store/apps/details?id=com.yerdema.kabaca">
+    <a class="btn" id="play" href="https://play.google.com/store/apps/details?id=com.yerdema.kabaca">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 3.3v17.4c0 .5.5.8.9.6l15-8.7c.4-.3.4-.9 0-1.2l-15-8.7C4.5 2.5 4 2.8 4 3.3z"/></svg>
-      <span id="get">Uygulamayı indir</span>
+      <span id="getPlay">Google Play'den indir</span>
+    </a>
+    <a class="btn" id="appStore" href="https://apps.apple.com/tr/app/id6839573164">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16 1H8a3 3 0 0 0-3 3v16a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3V4a3 3 0 0 0-3-3zm-2.5 20h-3v-1.2h3V21zM17 18H7V4.5h10V18z"/></svg>
+      <span id="getAppStore">App Store'dan indir</span>
     </a>
     <ol>
-      <li id="s1">Kabaca'yı Google Play'den indir.</li>
+      <li id="s1">Kabaca'yı indir.</li>
       <li id="s2">Bu bağlantıya yeniden dokun ya da kodu uygulamada gir.</li>
     </ol>
     <a class="more" href="/" id="more">Kabaca nedir?</a>
@@ -101,19 +107,26 @@
   var code = m ? m[2].toUpperCase() : '';
   document.getElementById('code').textContent = code || '·····';
   document.getElementById('top').className = 'top ' + (duel ? 'duel' : 'cup');
+  // A phone gets only its own store; a computer (or an iPad, which says it
+  // is a Mac) gets both.
+  if (/iPhone|iPad|iPod/.test(navigator.userAgent)) {
+    document.getElementById('play').hidden = true;
+  } else if (/Android/.test(navigator.userAgent)) {
+    document.getElementById('appStore').hidden = true;
+  }
   var text = {
     tr: {
       title: duel ? 'Düelloya davet edildin' : 'Turnuvaya davet edildin',
-      label: 'Oda kodu', get: 'Uygulamayı indir',
-      s1: "Kabaca'yı Google Play'den indir.",
+      label: 'Oda kodu', getPlay: "Google Play'den indir", getAppStore: "App Store'dan indir",
+      s1: "Kabaca'yı indir.",
       s2: duel ? "Bu bağlantıya yeniden dokun ya da Düello'da kodu gir."
                : "Bu bağlantıya yeniden dokun ya da Turnuva'da kodu gir.",
       more: 'Kabaca nedir?', other: 'EN'
     },
     en: {
       title: duel ? "You're invited to a duel" : "You're invited to a tournament",
-      label: 'Room code', get: 'Get the app',
-      s1: 'Install Kabaca from Google Play.',
+      label: 'Room code', getPlay: 'Get it on Google Play', getAppStore: 'Download on the App Store',
+      s1: 'Install Kabaca.',
       s2: duel ? 'Tap this link again, or enter the code under Duel.'
                : 'Tap this link again, or enter the code under Tournament.',
       more: 'What is Kabaca?', other: 'TR'
@@ -122,7 +135,7 @@
   function apply(lang) {
     var t = text[lang];
     document.documentElement.lang = lang;
-    ['title', 'label', 'get', 's1', 's2', 'more'].forEach(function (k) {
+    ['title', 'label', 'getPlay', 'getAppStore', 's1', 's2', 'more'].forEach(function (k) {
       document.getElementById(k).textContent = t[k];
     });
     document.getElementById('lang').textContent = t.other;
