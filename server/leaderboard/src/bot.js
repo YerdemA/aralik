@@ -2,7 +2,7 @@
 // random-opponent lobby.
 //
 // After BOT_AFTER_MS of waiting the lobby rolls once a second: 1 % at
-// first, BOT_STEP more every second (botChance). When the roll comes up,
+// first, BOT_STEP more every second, at most BOT_MAX_CHANCE (botChance). When the roll comes up,
 // a free bot is taken (busy_until in the past), or a new one is made when
 // none is free, and the lobby opens a room with the bot already in seat 0.
 // The app joins it like any random room and cannot tell the difference: the
@@ -35,19 +35,21 @@ import { MATH_VERSION } from './math.js';
 export const BOT_AFTER_MS = 10_000;
 export const BOT_FIRST_CHANCE = 0.01;
 export const BOT_STEP = 0.06;
+/** A roll is never surer than this, however long the wait. */
+export const BOT_MAX_CHANCE = 0.75;
 /** How long a bot is held for a room (freed earlier when the room closes). */
 export const BOT_HOLD_MS = 30 * 60_000;
 
 /**
  * The chance that a roll after [waitedMs] of waiting brings a bot: 0 up to
  * BOT_AFTER_MS, then 1 % in the first second after it, 6 % more each
- * second (7 %, 13 %, …), at most 1.
+ * second (7 %, 13 %, …), at most BOT_MAX_CHANCE.
  */
 export function botChance(waitedMs) {
   const seconds = Math.floor(waitedMs / 1000);
   const step = seconds - Math.floor(BOT_AFTER_MS / 1000) - 1;
   if (step < 0) return 0;
-  return Math.min(1, BOT_FIRST_CHANCE + BOT_STEP * step);
+  return Math.min(BOT_MAX_CHANCE, BOT_FIRST_CHANCE + BOT_STEP * step);
 }
 
 // --- Personas ---
