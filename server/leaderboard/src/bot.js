@@ -32,7 +32,7 @@ import { isHit, scaleOf } from './scoring.js';
 import { MATH_VERSION } from './math.js';
 
 /** No bot before a player has waited this long. */
-export const BOT_AFTER_MS = 5_000;
+export const BOT_AFTER_MS = 10_000;
 export const BOT_FIRST_CHANCE = 0.01;
 export const BOT_STEP = 0.06;
 /** How long a bot is held for a room (freed earlier when the room closes). */

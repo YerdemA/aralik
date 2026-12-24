@@ -36,13 +36,13 @@ function seeded(seed) {
   };
 }
 
-test('the bot chance starts at 1 % after five seconds and grows 6 % a second', () => {
+test('the bot chance starts at 1 % after ten seconds and grows 6 % a second', () => {
   assert.equal(botChance(0), 0);
-  assert.equal(botChance(5_000), 0);
-  assert.equal(botChance(5_999), 0);
-  assert.equal(botChance(6_000), 0.01);
-  assert.ok(Math.abs(botChance(7_000) - 0.07) < 1e-9);
-  assert.ok(Math.abs(botChance(8_500) - 0.13) < 1e-9);
+  assert.equal(botChance(10_000), 0);
+  assert.equal(botChance(10_999), 0);
+  assert.equal(botChance(11_000), 0.01);
+  assert.ok(Math.abs(botChance(12_000) - 0.07) < 1e-9);
+  assert.ok(Math.abs(botChance(13_500) - 0.13) < 1e-9);
   assert.equal(botChance(60_000), 1);
 });
 
