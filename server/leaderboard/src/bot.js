@@ -32,16 +32,16 @@ import { isHit, scaleOf } from './scoring.js';
 import { MATH_VERSION } from './math.js';
 
 /** No bot before a player has waited this long. */
-export const BOT_AFTER_MS = 5_000;
+export const BOT_AFTER_MS = 10_000;
 export const BOT_FIRST_CHANCE = 0.01;
-export const BOT_STEP = 0.08;
+export const BOT_STEP = 0.06;
 /** How long a bot is held for a room (freed earlier when the room closes). */
 export const BOT_HOLD_MS = 30 * 60_000;
 
 /**
  * The chance that a roll after [waitedMs] of waiting brings a bot: 0 up to
- * BOT_AFTER_MS, then 1 % in the first second after it, 8 % more each
- * second (9 %, 17 %, …), at most 1.
+ * BOT_AFTER_MS, then 1 % in the first second after it, 6 % more each
+ * second (7 %, 13 %, …), at most 1.
  */
 export function botChance(waitedMs) {
   const seconds = Math.floor(waitedMs / 1000);
