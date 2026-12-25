@@ -11,6 +11,7 @@ import 'data/leaderboard.dart';
 import 'data/moderation.dart';
 import 'data/pending_match.dart';
 import 'data/question_repository.dart';
+import 'data/reminders.dart';
 import 'data/settings_store.dart';
 import 'data/sound.dart';
 import 'data/stats_store.dart';
@@ -59,10 +60,18 @@ Future<void> main() async {
   );
   // Invite links (kabaca.app/d/KOD) the app was opened with.
   InviteLinks.instance.start().ignore();
+  // The daily reminder, planned on the phone (no server).
+  final stats = StatsStore(prefs);
+  final reminders = Reminders.instance = Reminders(
+    settings: settings,
+    stats: stats,
+    leaderboard: leaderboard,
+  );
+  reminders.start().ignore();
   runApp(
     KabacaApp(
       repository: repository,
-      stats: StatsStore(prefs),
+      stats: stats,
       settings: settings,
       leaderboard: leaderboard,
       ranked: ranked,
@@ -87,6 +96,7 @@ Future<void> main() async {
   // A first launch without network: look again when the app comes back.
   AppLifecycleListener(
     onResume: () {
+      reminders.refresh().ignore();
       if (!leaderboard.isAvailable) syncContent().ignore();
     },
   );

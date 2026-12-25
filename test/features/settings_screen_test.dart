@@ -4,11 +4,14 @@ import 'package:aralik/core/strings.dart';
 import 'package:aralik/core/theme.dart';
 import 'package:aralik/data/attributions.dart';
 import 'package:aralik/data/leaderboard.dart';
+import 'package:aralik/data/reminders.dart';
 import 'package:aralik/data/settings_store.dart';
+import 'package:aralik/data/stats_store.dart';
 import 'package:aralik/features/settings/attributions_screen.dart';
 import 'package:aralik/features/settings/connection_test_screen.dart';
 import 'package:aralik/features/settings/settings_screen.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -102,6 +105,61 @@ void main() {
     await tester.pumpAndSettle();
     expect(settings.soundOn, isFalse);
     expect((await SettingsStore.open()).soundOn, isFalse);
+  });
+
+  testWidgets('the daily reminder has a time and can be turned off', (
+    tester,
+  ) async {
+    _tall(tester);
+    final settings = await settingsStore();
+    await tester.pumpWidget(app(SettingsScreen(settings: settings)));
+    expect(find.text('20:00'), findsOneWidget);
+    // No platform side here, so nothing to complain about.
+    expect(find.text(AppStrings.reminderBlocked), findsNothing);
+
+    await tester.tap(find.text(AppStrings.reminderTime));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byIcon(Icons.keyboard_outlined));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField).first, '9');
+    await tester.enterText(find.byType(TextField).last, '30');
+    await tester.tap(find.text(AppStrings.save));
+    await tester.pumpAndSettle();
+    expect(settings.reminderMinutes, 9 * 60 + 30);
+    expect(find.text('09:30'), findsOneWidget);
+
+    await tester.tap(find.text(AppStrings.reminderSetting));
+    await tester.pumpAndSettle();
+    expect((await SettingsStore.open()).reminderOn, isFalse);
+    expect(find.text(AppStrings.reminderTime), findsNothing);
+  });
+
+  testWidgets('without the permission settings lead to it', (tester) async {
+    _tall(tester);
+    var allowed = false;
+    const channel = MethodChannel('com.yerdema.kabaca/reminders');
+    final messenger = tester.binding.defaultBinaryMessenger;
+    messenger.setMockMethodCallHandler(channel, (call) async {
+      if (call.method == 'request') {
+        allowed = true;
+        return 'granted';
+      }
+      return call.method == 'allowed' ? allowed : null;
+    });
+    final settings = await settingsStore();
+    final reminders = Reminders.instance = Reminders(
+      settings: settings,
+      stats: await StatsStore.open(),
+    );
+    addTearDown(() {
+      Reminders.instance = null;
+      messenger.setMockMethodCallHandler(channel, null);
+    });
+    await reminders.checkAllowed();
+    await tester.pumpWidget(app(SettingsScreen(settings: settings)));
+    await tester.tap(find.text(AppStrings.reminderBlocked));
+    await tester.pumpAndSettle();
+    expect(find.text(AppStrings.reminderBlocked), findsNothing);
   });
 
   testWidgets('the app follows the chosen theme', (tester) async {
@@ -318,6 +376,9 @@ void main() {
       200,
       scrollable: find.byType(Scrollable).first,
     );
+    // Found while still just below the edge: all the way in.
+    await tester.ensureVisible(find.text(AppStrings.tourReplay));
+    await tester.pumpAndSettle();
     await tester.tap(find.text(AppStrings.tourReplay));
     await tester.pumpAndSettle();
     expect(replay, isTrue); // home starts it

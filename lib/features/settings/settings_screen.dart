@@ -4,6 +4,7 @@ import '../../data/ads.dart';
 import '../../core/strings.dart';
 import '../../data/moderation.dart';
 import '../../data/leaderboard.dart';
+import '../../data/reminders.dart';
 import '../../data/settings_store.dart';
 import '../../widgets/link_text.dart';
 import '../../widgets/mascot_portrait.dart';
@@ -15,7 +16,7 @@ import 'mascot_screen.dart';
 import 'user_name_sheet.dart';
 
 /// Settings: the player's one name (the only place it is typed), the
-/// theme, sound effects, the leaderboard while joined, and "Hakkında" with
+/// theme, sound effects, the daily reminder, the leaderboard while joined, and "Hakkında" with
 /// data sources and licenses, open-source licenses and the privacy policy.
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key, required this.settings, this.leaderboard});
@@ -144,6 +145,9 @@ class SettingsScreen extends StatelessWidget {
                 ),
               ),
             ),
+            const SizedBox(height: 24),
+            const _SectionTitle(AppStrings.reminderSection),
+            _ReminderCard(settings: settings),
             if (leaderboard != null)
               ListenableBuilder(
                 listenable: leaderboard!,
@@ -265,6 +269,92 @@ class SettingsScreen extends StatelessWidget {
                 ],
               ),
             ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// The daily reminder: on or off, its time, and a way to the permission
+/// when the phone does not allow notifications.
+class _ReminderCard extends StatelessWidget {
+  const _ReminderCard({required this.settings});
+
+  final SettingsStore settings;
+
+  Future<void> _toggle(bool on) async {
+    await settings.setReminderOn(on);
+    final reminders = Reminders.instance;
+    if (!on || reminders == null) return;
+    if (!await reminders.checkAllowed()) await reminders.request();
+  }
+
+  Future<void> _pickTime(BuildContext context) async {
+    final minutes = settings.reminderMinutes;
+    final picked = await showTimePicker(
+      context: context,
+      initialTime: TimeOfDay(hour: minutes ~/ 60, minute: minutes % 60),
+      helpText: AppStrings.reminderTime,
+      cancelText: AppStrings.cancel,
+      confirmText: AppStrings.save,
+      hourLabelText: AppStrings.reminderHour,
+      minuteLabelText: AppStrings.reminderMinute,
+      errorInvalidText: AppStrings.reminderTimeInvalid,
+      builder: (context, child) => MediaQuery(
+        data: MediaQuery.of(context).copyWith(alwaysUse24HourFormat: true),
+        child: child!,
+      ),
+    );
+    if (picked == null) return;
+    await settings.setReminderMinutes(picked.hour * 60 + picked.minute);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final reminders = Reminders.instance;
+    return Card(
+      clipBehavior: Clip.antiAlias,
+      child: ListenableBuilder(
+        listenable: Listenable.merge([settings, reminders]),
+        builder: (context, _) => Column(
+          children: [
+            SwitchListTile(
+              secondary: Icon(
+                settings.reminderOn
+                    ? Icons.notifications_active_rounded
+                    : Icons.notifications_off_rounded,
+              ),
+              title: const Text(AppStrings.reminderSetting),
+              subtitle: const Text(AppStrings.reminderSettingHint),
+              value: settings.reminderOn,
+              onChanged: _toggle,
+            ),
+            if (settings.reminderOn) ...[
+              const Divider(height: 1),
+              ListTile(
+                leading: const Icon(Icons.schedule_rounded),
+                title: const Text(AppStrings.reminderTime),
+                trailing: Text(
+                  AppStrings.clock(settings.reminderMinutes),
+                  style: Theme.of(context).textTheme.titleMedium,
+                ),
+                onTap: () => _pickTime(context),
+              ),
+              if (reminders != null && !reminders.allowed) ...[
+                const Divider(height: 1),
+                ListTile(
+                  leading: Icon(
+                    Icons.error_outline_rounded,
+                    color: Theme.of(context).colorScheme.error,
+                  ),
+                  title: const Text(AppStrings.reminderBlocked),
+                  subtitle: const Text(AppStrings.reminderBlockedHint),
+                  trailing: const Icon(Icons.chevron_right_rounded),
+                  onTap: reminders.requestOrOpenSettings,
+                ),
+              ],
+            ],
           ],
         ),
       ),

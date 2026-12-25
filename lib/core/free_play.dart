@@ -5,26 +5,47 @@ import 'package:flutter/foundation.dart';
 import '../data/question.dart';
 import 'daily.dart';
 
-/// Picks a generated question that [accept] allows, or null when it has
+/// Picks a computed question that [accept] allows, or null when it has
 /// none left (e.g. `DistanceQuestions.pick`).
 typedef QuestionGenerator = Question? Function(
   math.Random rng,
   bool Function(Question q) accept,
 );
 
-/// Generated questions per round, all generators together.
+/// Data set families of the bank's own computed questions
+/// (tools/import_computed.py): years between two events, one country as a
+/// multiple of another. Free play picks them like generated ones
+/// ([bankGenerator]); distances it makes on the device.
+const List<String> computedBankFamilies = ['gap', 'ratio'];
+
+/// Computed questions per round, all generators together. Every round has
+/// one, and [secondGeneratedChance] of them a second one of another kind:
+/// with three generators each kind comes up in about half of the rounds.
 const int maxGeneratedPerRound = 2;
+const double secondGeneratedChance = 0.5;
 
 /// Questions per round from one generator (so at most one distance
 /// question).
 const int maxPerGenerator = 1;
+
+/// A generator that picks from [pool]'s questions of one data set [family].
+QuestionGenerator bankGenerator(List<Question> pool, String family) {
+  final questions = [
+    for (final q in pool)
+      if (datasetFamily(q.dataset) == family) q,
+  ];
+  return (rng, accept) {
+    final free = questions.where(accept).toList();
+    return free.isEmpty ? null : free[rng.nextInt(free.length)];
+  };
+}
 
 /// Builds one free-play round of [size] questions the player has never
 /// answered ([seen] holds every answered id).
 ///
 /// Mostly bank questions from [bankPool] (those outside the upcoming
 /// schedule), plus at most [maxPerGenerator] question from each of
-/// [generators] and [maxGeneratedPerRound] in total. The round is shorter
+/// [generators]: one in total, now and then [maxGeneratedPerRound]. The round is shorter
 /// than [size] only when the bank pool runs out; it is empty when nothing
 /// is left at all.
 List<Question> buildFreeRound({
@@ -36,8 +57,11 @@ List<Question> buildFreeRound({
 }) {
   final generated = <Question>[];
   final usedIds = <String>{};
+  final wanted = rng.nextDouble() < secondGeneratedChance
+      ? maxGeneratedPerRound
+      : 1;
   for (final generate in [...generators]..shuffle(rng)) {
-    if (generated.length >= maxGeneratedPerRound || generated.length >= size) {
+    if (generated.length >= wanted || generated.length >= size) {
       break;
     }
     for (var n = 0; n < maxPerGenerator; n++) {
