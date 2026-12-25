@@ -18,7 +18,7 @@ enum CoachOutcome { finished, skipped }
 
 /// Shows [steps] one by one over the current screen: the screen dims, the
 /// step's widget stays lit in a rounded hole that glides to the next one,
-/// with a card saying what it is, "2 / 9", "Geç" and "Tanıtımdan çık".
+/// with a card saying what it is, "2 / 9", "İleri" and "Tanıtımdan çık".
 /// Steps whose widget is not on screen are left out. No package.
 Future<CoachOutcome> showCoachTour(
   BuildContext context,

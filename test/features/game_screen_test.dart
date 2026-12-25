@@ -251,4 +251,45 @@ void main() {
     expect(find.text(AppStrings.lock), findsOneWidget);
     expect(settings.tourSeen(TourPart.range), isTrue);
   });
+
+  testWidgets('leaving the tour at the question leaves out the interval part', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1080, 2340);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+    SharedPreferences.setMockInitialValues({});
+    final settings = await SettingsStore.open();
+    final now = DateTime(2026, 11, 8, 12);
+    var started = 0;
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.light,
+        home: GameScreen(
+          questions: const [_question],
+          settings: settings,
+          startQuestion: (_) {
+            started++;
+            return now;
+          },
+          now: () => now,
+        ),
+      ),
+    );
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    await tester.tap(find.text(AppStrings.tourSkip));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(started, 1); // the clock runs once the tour is left
+    expect(settings.tourSeen(TourPart.range), isTrue);
+
+    await tester.tap(find.text('5'));
+    await tester.pump();
+    await tester.tap(find.text(AppStrings.next));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 700));
+    expect(find.text(AppStrings.lock), findsOneWidget);
+    expect(find.text(AppStrings.tourRange), findsNothing);
+  });
 }
