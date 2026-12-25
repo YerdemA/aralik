@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../core/strings.dart';
+import 'math_skin.dart';
 
 /// Large 3×4 digit pad. The bottom-left key is "000" (handy for big
 /// magnitudes) or empty for years. Long-press ⌫ clears.
@@ -107,13 +108,17 @@ class _PadKey extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final skin = MathSkin.of(context);
+    final shape =
+        skin?.keyShape ??
+        RoundedRectangleBorder(borderRadius: BorderRadius.circular(14));
     return Padding(
       padding: EdgeInsets.all(gap),
       child: Material(
         color: theme.colorScheme.surfaceContainerHigh,
-        borderRadius: BorderRadius.circular(14),
+        shape: shape,
         child: InkWell(
-          borderRadius: BorderRadius.circular(14),
+          customBorder: shape,
           onTap: () {
             HapticFeedback.selectionClick();
             onTap();
@@ -131,7 +136,7 @@ class _PadKey extends StatelessWidget {
               height: height,
               child: Center(
                 child: DefaultTextStyle.merge(
-                  style: theme.textTheme.headlineSmall,
+                  style: skin?.style(26) ?? theme.textTheme.headlineSmall,
                   child: child,
                 ),
               ),

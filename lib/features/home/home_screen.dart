@@ -3,6 +3,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../../widgets/math_skin.dart';
 import '../math/math_mode_screen.dart';
 import '../../widgets/coach_tour.dart';
 import '../../core/math/math_question.dart';
@@ -613,9 +614,11 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Future<void> _mathRounds() => _guarded(() async {
-    final tier = await Navigator.of(
-      context,
-    ).push<MathTier>(MaterialPageRoute(builder: (_) => const MathModeScreen()));
+    final tier = await Navigator.of(context).push<MathTier>(
+      MaterialPageRoute(
+        builder: (_) => MathModeScreen(look: widget.settings.mathLook),
+      ),
+    );
     if (tier == null) return;
     while (mounted) {
       final round = [
@@ -625,17 +628,20 @@ class _HomeScreenState extends State<HomeScreen> {
       if (!mounted) return;
       final answers = await Navigator.of(context).push<List<RoundAnswer>>(
         MaterialPageRoute(
-          builder: (_) => GameScreen(
-            settings: widget.settings,
-            questions: round,
-            startQuestion: (_) => DateTime.now(),
-            timeLimit: mathTimeLimit,
-            scale: mathScaleOf,
-            minPoints: mathMinPoints,
-            onLocked: (a) {
-              _stats.recordMathAnswer(hit: a.hit);
-              _stats.addHistory(a.toHistory(AnswerMode.math));
-            },
+          builder: (_) => MathThemed(
+            look: widget.settings.mathLook,
+            child: GameScreen(
+              settings: widget.settings,
+              questions: round,
+              startQuestion: (_) => DateTime.now(),
+              timeLimit: mathTimeLimit,
+              scale: mathScaleOf,
+              minPoints: mathMinPoints,
+              onLocked: (a) {
+                _stats.recordMathAnswer(hit: a.hit);
+                _stats.addHistory(a.toHistory(AnswerMode.math));
+              },
+            ),
           ),
         ),
       );
@@ -643,15 +649,20 @@ class _HomeScreenState extends State<HomeScreen> {
       Sounds.play(Sfx.done);
       final action = await Navigator.of(context).push<SummaryAction>(
         MaterialPageRoute(
-          builder: (_) => SummaryScreen(
-            mascot: widget.settings.mascot,
-            results: [for (final a in answers) (points: a.points, hit: a.hit)],
-            answers: answers,
-            hits: _stats.mathHits,
-            answered: _stats.mathAnswered,
-            roundLabel: AppStrings.mathRoundLabel,
-            calibrationTitle: AppStrings.mathCalibration,
-            math: true,
+          builder: (_) => MathThemed(
+            look: widget.settings.mathLook,
+            child: SummaryScreen(
+              mascot: widget.settings.mascot,
+              results: [
+                for (final a in answers) (points: a.points, hit: a.hit),
+              ],
+              answers: answers,
+              hits: _stats.mathHits,
+              answered: _stats.mathAnswered,
+              roundLabel: AppStrings.mathRoundLabel,
+              calibrationTitle: AppStrings.mathCalibration,
+              math: true,
+            ),
           ),
         ),
       );

@@ -172,24 +172,29 @@ class GameController extends ChangeNotifier {
   }
 
   /// The interval as shown and scored. Only valid in the width phase.
-  Bounds get interval {
+  Bounds get interval => _intervalAt(_width);
+
+  /// The interval at the slider's right end.
+  Bounds get widestInterval => _intervalAt(1);
+
+  Bounds _intervalAt(double width) {
     final g = guess!;
     final scale = _scale;
     if (scale != null && scale.linearHalf > 0 && !isPercent) {
-      return linearInterval(g, _width, maxHalf: scale.linearHalf);
+      return linearInterval(g, width, maxHalf: scale.linearHalf);
     }
     if (isPercent) {
       final half = scale != null && scale.linearHalf > 0
           ? scale.linearHalf
           : maxPercentHalfWidth;
-      return percentInterval(g, _width, maxHalf: half);
+      return percentInterval(g, width, maxHalf: half);
     }
     if (scale == null) {
-      return isYear ? yearInterval(g, _width) : magnitudeInterval(g, _width);
+      return isYear ? yearInterval(g, width) : magnitudeInterval(g, width);
     }
     return isYear
-        ? yearInterval(g, _width, maxHalf: scale.maxYearHalf)
-        : magnitudeInterval(g, _width, maxFactor: scale.maxFactor);
+        ? yearInterval(g, width, maxHalf: scale.maxYearHalf)
+        : magnitudeInterval(g, width, maxFactor: scale.maxFactor);
   }
 
   /// Points if the current interval turns out to contain the answer.

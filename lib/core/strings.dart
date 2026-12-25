@@ -929,6 +929,11 @@ abstract final class AppStrings {
   static const themeSystem = 'Sistem';
   static const themeLight = 'Açık';
   static const themeDark = 'Koyu';
+  static const mathTheme = 'Matematik teması';
+  static const mathThemeHint = 'Yalnızca matematik modunda görünür.';
+  static const mathThemeChalkboard = 'Kara tahta';
+  static const mathThemeNotebook = 'Kareli defter';
+  static const mathThemeSand = 'Kumda geometri';
   static const soundEffects = 'Ses efektleri';
   static const soundEffectsHint = 'Telefon sessizdeyken çalmaz.';
 

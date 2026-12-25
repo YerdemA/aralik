@@ -14,6 +14,7 @@ import '../../core/theme.dart';
 import '../../widgets/ad_banner.dart';
 import '../../widgets/calibration_text.dart';
 import '../../widgets/count_up.dart';
+import '../../widgets/math_skin.dart';
 import '../../widgets/share_origin.dart';
 import '../game/game_controller.dart';
 import 'result_screen.dart';
@@ -193,16 +194,23 @@ class SummaryScreen extends StatelessWidget {
             results: results,
             onTap: !canReview
                 ? null
-                : (i) => Navigator.of(context).push(
-                    MaterialPageRoute<void>(
-                      builder: (_) => ResultScreen.review(
-                        answer: answers[i],
-                        everyone: rates != null && i < rates.length
-                            ? rates[i]
-                            : null,
+                : (i) {
+                    // A new route loses the math round's look.
+                    final look = MathSkin.of(context)?.look;
+                    final review = ResultScreen.review(
+                      answer: answers[i],
+                      everyone: rates != null && i < rates.length
+                          ? rates[i]
+                          : null,
+                    );
+                    Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => look == null
+                            ? review
+                            : MathThemed(look: look, child: review),
                       ),
-                    ),
-                  ),
+                    );
+                  },
           ),
           if (canReview) ...[
             const SizedBox(height: 8),
