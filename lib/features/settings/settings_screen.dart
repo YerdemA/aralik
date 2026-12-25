@@ -10,6 +10,7 @@ import '../../widgets/mascot_portrait.dart';
 import '../leaderboard/join_sheet.dart';
 import 'attributions_screen.dart';
 import 'connection_test_screen.dart';
+import 'math_look_picker.dart';
 import 'mascot_screen.dart';
 import 'user_name_sheet.dart';
 
@@ -123,6 +124,8 @@ class SettingsScreen extends StatelessWidget {
                 ),
               ),
             ),
+            const SizedBox(height: 8),
+            MathLookPicker(settings: settings),
             const SizedBox(height: 8),
             Card(
               clipBehavior: Clip.antiAlias,

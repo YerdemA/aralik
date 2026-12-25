@@ -29,10 +29,10 @@ Future<SettingsStore> settingsStore([Map<String, Object> prefs = const {}]) {
   return SettingsStore.open();
 }
 
-/// The whole settings list on one screen (the mascot card made it longer
-/// than the default 800 × 600 test view).
+/// The whole settings list on one screen (the mascot card and the math
+/// themes made it longer than the default 800 × 600 test view).
 void _tall(WidgetTester tester) {
-  tester.view.physicalSize = const Size(800, 2000);
+  tester.view.physicalSize = const Size(800, 2400);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
 }
@@ -94,6 +94,7 @@ void main() {
   testWidgets('sound effects are on by default and can be turned off', (
     tester,
   ) async {
+    _tall(tester);
     final settings = await settingsStore();
     expect(settings.soundOn, isTrue);
     await tester.pumpWidget(app(SettingsScreen(settings: settings)));
@@ -193,6 +194,7 @@ void main() {
   testWidgets('while joined a change renames on the leaderboard too', (
     tester,
   ) async {
+    _tall(tester);
     final settings = await settingsStore({'duel_name': 'Ayşe'});
     final prefs = await SharedPreferences.getInstance();
     final sent = <String, Object?>{};

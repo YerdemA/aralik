@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../widgets/coach_tour.dart';
+import '../../widgets/math_skin.dart';
 import '../../data/settings_store.dart';
 import '../../core/answer_scale.dart';
 import '../../core/question_timer.dart';
@@ -242,9 +243,13 @@ class _GameScreenState extends State<GameScreen> {
     if (!timedOut) Sounds.play(Sfx.lock);
     Sounds.play(Sfx.of(answer.tier));
     widget.onLocked?.call(answer);
+    final look = MathSkin.of(context)?.look;
+    final result = ResultScreen(answer: answer, isLast: _game.isLast);
     await Navigator.of(context).push(
       MaterialPageRoute<void>(
-        builder: (_) => ResultScreen(answer: answer, isLast: _game.isLast),
+        // A new route is outside this one's theme: math's goes along.
+        builder: (_) =>
+            look == null ? result : MathThemed(look: look, child: result),
       ),
     );
     if (!mounted) return;
@@ -400,6 +405,7 @@ class _Progress extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
+    final skin = MathSkin.of(context);
     return Padding(
       padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
       child: Row(
@@ -412,10 +418,10 @@ class _Progress extends StatelessWidget {
                 margin: const EdgeInsets.symmetric(horizontal: 3),
                 decoration: BoxDecoration(
                   color: i < done
-                      ? scheme.tertiary
+                      ? skin?.done ?? scheme.tertiary
                       : i == done
-                      ? scheme.primary
-                      : scheme.surfaceContainerHighest,
+                      ? skin?.current ?? scheme.primary
+                      : skin?.todo ?? scheme.surfaceContainerHighest,
                   borderRadius: BorderRadius.circular(3),
                 ),
               ),

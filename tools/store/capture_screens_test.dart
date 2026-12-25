@@ -20,6 +20,8 @@ import 'package:aralik/core/math/math_question.dart';
 import 'package:aralik/core/math/math_problem.dart';
 import 'package:aralik/core/answer_scale.dart';
 import 'package:aralik/core/daily.dart';
+import 'package:aralik/core/math_look.dart';
+import 'package:aralik/widgets/math_skin.dart';
 import 'package:aralik/core/scoring.dart';
 import 'package:aralik/core/strings.dart';
 import 'package:aralik/data/duel_client.dart';
@@ -320,14 +322,17 @@ void main() {
     var mathClock = mathShown.add(const Duration(seconds: 9));
     await tester.pumpWidget(
       phoneApp(
-        GameScreen(
-          questions: [ladder, bank[1], bank[2], bank[3]],
-          alreadyAnswered: 1,
-          startQuestion: (_) => mathShown,
-          now: () => mathClock,
-          timeLimit: mathTimeLimit,
-          scale: mathScaleOf,
-          minPoints: mathMinPoints,
+        MathThemed(
+          look: MathLook.chalkboard,
+          child: GameScreen(
+            questions: [ladder, bank[1], bank[2], bank[3]],
+            alreadyAnswered: 1,
+            startQuestion: (_) => mathShown,
+            now: () => mathClock,
+            timeLimit: mathTimeLimit,
+            scale: mathScaleOf,
+            minPoints: mathMinPoints,
+          ),
         ),
       ),
     );
