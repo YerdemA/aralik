@@ -38,11 +38,15 @@ class MainActivity : FlutterActivity() {
     // Ads (Ads.kt, lib/data/ads.dart).
     private var ads: Ads? = null
 
+    // The daily reminder (Reminders.kt, lib/data/reminders.dart).
+    private var reminders: ReminderChannel? = null
+
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         initialLink = linkOf(intent)
         ads?.dispose()
         ads = Ads(this, flutterEngine.dartExecutor.binaryMessenger)
+        reminders = ReminderChannel(this, flutterEngine.dartExecutor.binaryMessenger)
         links = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "com.yerdema.kabaca/links")
             .apply {
                 setMethodCallHandler { call, result ->
@@ -147,13 +151,24 @@ class MainActivity : FlutterActivity() {
     private fun linkOf(intent: Intent?): String? =
         if (intent?.action == Intent.ACTION_VIEW) intent.dataString else null
 
+    override fun onRequestPermissionsResult(
+        requestCode: Int,
+        permissions: Array<out String>,
+        grantResults: IntArray,
+    ) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        reminders?.onPermissionResult(requestCode)
+    }
+
     override fun onPause() {
+        Reminders.appInFront = false
         ads?.onPause()
         super.onPause()
     }
 
     override fun onResume() {
         super.onResume()
+        Reminders.appInFront = true
         ads?.onResume()
     }
 
