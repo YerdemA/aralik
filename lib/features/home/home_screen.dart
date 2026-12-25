@@ -18,6 +18,7 @@ import '../../core/strings.dart';
 import '../../core/theme.dart';
 import '../../core/answer_scale.dart';
 import '../../core/app_update.dart';
+import '../../data/distance_questions.dart';
 import '../../data/duel_client.dart';
 import '../../data/store_link.dart';
 import '../../data/leaderboard.dart';
@@ -388,10 +389,17 @@ class _HomeScreenState extends State<HomeScreen> {
     // Free play loops: round → summary → new round, until "Ana ekran".
     while (mounted) {
       final distance = await _repository.distanceQuestions();
+      final pool = await _repository.freePlayPool(_today);
+      final inBank = DistanceQuestions.pairIdsIn(pool);
       final round = buildFreeRound(
-        bankPool: await _repository.freePlayPool(_today),
+        bankPool: pool,
         generators: [
-          (rng, accept) => distance.pick(rng, accept: (q, _, _) => accept(q)),
+          (rng, accept) => distance.pick(
+            rng,
+            accept: (q, _, _) => !inBank.contains(q.id) && accept(q),
+          ),
+          for (final family in computedBankFamilies)
+            bankGenerator(pool, family),
         ],
         seen: _stats.seenIds,
         rng: _rng,

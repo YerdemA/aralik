@@ -4,6 +4,7 @@ import 'dart:math' as math;
 import 'package:aralik/data/distance_questions.dart';
 import 'package:aralik/data/place.dart';
 import 'package:aralik/data/question.dart';
+import 'package:aralik/data/question_repository.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 const _a = Place(id: 'Q1', name: 'Ankara', lat: 0, lon: 0);
@@ -73,6 +74,52 @@ void main() {
       expect(g.pairCount, 3);
       final ids = {for (var i = 0; i < 200; i++) g.pick(math.Random(i))!.id};
       expect(ids, contains(DistanceQuestions.idFor(istanbul, _x)));
+    });
+
+    test('has the data set and scale of the same question in the bank', () {
+      final home = generator().build(_a, _b, category: QuestionCategory.turkey);
+      final abroad = generator().build(
+        _x,
+        _y,
+        category: QuestionCategory.geography,
+      );
+      expect(home.dataset, DistanceQuestions.turkeyDataset);
+      expect(home.scale, DistanceQuestions.turkeyScale);
+      expect(abroad.dataset, DistanceQuestions.worldDataset);
+      expect(abroad.scale, DistanceQuestions.worldScale);
+      // The bank's copies must agree (tools/scales.json).
+      final bank = parseQuestions(
+        File('assets/questions/questions.json').readAsStringSync(),
+      );
+      for (final (dataset, scale) in [
+        (DistanceQuestions.turkeyDataset, DistanceQuestions.turkeyScale),
+        (DistanceQuestions.worldDataset, DistanceQuestions.worldScale),
+      ]) {
+        final own = bank.where((q) => q.dataset == dataset);
+        expect(own, isNotEmpty);
+        expect(own.map((q) => q.scale).toSet(), {scale});
+      }
+    });
+
+    test('the bank\'s pairs and answers match the generator', () {
+      final bank = parseQuestions(
+        File('assets/questions/questions.json').readAsStringSync(),
+      ).where((q) => q.dataset?.startsWith('distance_') ?? false).toList();
+      final data = PlaceData.parse(
+        File('assets/data/places.json').readAsStringSync(),
+      );
+      final places = {
+        for (final p in [...data.world, ...data.turkey]) p.id: p,
+      };
+      final g = DistanceQuestions(data);
+      for (final q in bank) {
+        final id = DistanceQuestions.pairIdsIn([q]).single;
+        final [_, a, b] = id.split(':');
+        final built = g.build(places[a]!, places[b]!, category: q.category);
+        expect(built.id, id);
+        expect(built.answer, q.answer, reason: q.text);
+      }
+      expect(DistanceQuestions.pairIdsIn(bank), hasLength(bank.length));
     });
 
     test('ids do not depend on order', () {

@@ -58,7 +58,8 @@ OPTIONAL = {
 }
 ANCHOR_FIELDS = {"text": str, "value": (int, float), "unit": str, "source": str}
 ID_PATTERN = re.compile(r"^q(\d{4,})$")
-SOURCE_PATTERN = re.compile(r"^https://\S+$")
+# Two links for a question computed from two facts (tools/import_computed.py).
+SOURCE_PATTERN = re.compile(r"^https://\S+(, https://\S+)?$")
 QUESTIONS_PER_DAY = 5
 
 
