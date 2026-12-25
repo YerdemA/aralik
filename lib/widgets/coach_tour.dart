@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import '../core/strings.dart';
@@ -24,6 +26,8 @@ Future<CoachOutcome> showCoachTour(
   BuildContext context,
   List<CoachStep> steps,
 ) async {
+  await _screenSettled(context);
+  if (!context.mounted) return CoachOutcome.skipped;
   final shown = [
     for (final s in steps)
       if (s.target == null || _rectOf(s.target!) != null) s,
@@ -39,6 +43,23 @@ Future<CoachOutcome> showCoachTour(
         FadeTransition(opacity: animation, child: child),
   );
   return outcome ?? CoachOutcome.skipped;
+}
+
+/// Waits until the screen of [context] has finished sliding in: a widget
+/// measured on the way would leave its hole beside it.
+Future<void> _screenSettled(BuildContext context) async {
+  final animation = ModalRoute.of(context)?.animation;
+  if (animation == null || !animation.isAnimating) return;
+  final done = Completer<void>();
+  void onStatus(AnimationStatus status) {
+    if (!status.isAnimating && !done.isCompleted) done.complete();
+  }
+
+  animation.addStatusListener(onStatus);
+  await done.future;
+  animation.removeStatusListener(onStatus);
+  // The frame that lays it out in its place.
+  await WidgetsBinding.instance.endOfFrame;
 }
 
 /// Where [key]'s widget is on screen, or null when it is not there.

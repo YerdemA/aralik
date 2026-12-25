@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import '../../core/answer_scale.dart';
 import '../../core/duel.dart';
 import '../../core/strings.dart';
-import '../../core/theme.dart';
 import '../../data/duel_client.dart';
 import '../../data/leaderboard.dart';
 import '../../data/pending_match.dart';
@@ -11,11 +10,11 @@ import '../../data/question_repository.dart';
 import '../../data/settings_store.dart';
 import '../../data/stats_store.dart';
 import '../../data/tournament_client.dart';
+import '../../widgets/lobby_cards.dart';
 import '../../widgets/room_code_field.dart';
 import '../settings/user_name_sheet.dart';
 import '../settings/settings_screen.dart';
 import 'tournament_screen.dart';
-import 'tournament_table.dart';
 
 /// Start of a tournament: open a room (main action) or join one with its
 /// code. The name comes from Settings, as for duels.
@@ -146,63 +145,57 @@ class _TournamentEntryScreenState extends State<TournamentEntryScreen> {
     final theme = Theme.of(context);
     final ready = name != null && !_busy;
     return Scaffold(
-      appBar: AppBar(title: const Text(AppStrings.tournament)),
-      body: SafeArea(
-        child: ListView(
-          padding: const EdgeInsets.only(bottom: 24),
-          children: [
-            TournamentTable(
-              guests: [TableGuest(id: 0, look: widget.settings.mascot)],
-              maxSide: (MediaQuery.sizeOf(context).height * .48).clamp(
-                220.0,
-                400.0,
-              ),
-              onEmptySeat: ready ? _create : null,
-              child: const _TableTop(),
+      appBar: AppBar(
+        title: const Text(AppStrings.tournament),
+        actions: [
+          if (name != null)
+            LobbyPlayer(
+              look: widget.settings.mascot,
+              name: name,
+              onTap: _openSettings,
             ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(20, 4, 20, 0),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
+        ],
+      ),
+      body: SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (name == null) ...[
+                NameNeededCard(onPick: _pickName),
+                const SizedBox(height: 16),
+              ],
+              Text(
+                AppStrings.tournamentIntro,
+                style: theme.textTheme.bodyMedium,
+              ),
+              const SizedBox(height: 18),
+              LobbyCard.main(
+                title: AppStrings.tournamentNew,
+                hint: AppStrings.tournamentNewHint,
                 children: [
-                  if (name == null) ...[
-                    const SizedBox(height: 8),
-                    NameNeededCard(onPick: _pickName),
-                  ] else
-                    Center(
-                      child: ActionChip(
-                        label: Text(name),
-                        labelStyle: theme.textTheme.titleMedium,
-                        avatar: const Icon(Icons.settings_rounded),
-                        tooltip: AppStrings.duelNameInSettings,
-                        shape: const StadiumBorder(),
-                        backgroundColor: theme.cardTheme.color,
-                        onPressed: _openSettings,
-                      ),
-                    ),
-                  const SizedBox(height: 8),
-                  Text(
-                    AppStrings.tournamentIntro,
-                    textAlign: TextAlign.center,
-                    style: theme.textTheme.bodyMedium,
-                  ),
-                  const SizedBox(height: 14),
                   FilledButton.icon(
+                    style: LobbyCard.mainButton,
                     onPressed: ready ? _create : null,
                     icon: _busy
                         ? const SizedBox.square(
                             dimension: 20,
-                            child: CircularProgressIndicator(strokeWidth: 2.5),
+                            child: CircularProgressIndicator(
+                              strokeWidth: 2.5,
+                              color: Colors.white,
+                            ),
                           )
                         : const Icon(Icons.groups_rounded),
                     label: const Text(AppStrings.tournamentCreate),
                   ),
-                  const SizedBox(height: 24),
-                  Text(
-                    AppStrings.tournamentJoinTitle,
-                    style: theme.textTheme.titleMedium,
-                  ),
-                  const SizedBox(height: 10),
+                ],
+              ),
+              const SizedBox(height: 14),
+              LobbyCard(
+                title: AppStrings.tournamentJoinTitle,
+                hint: AppStrings.tournamentJoinHint,
+                children: [
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -228,36 +221,10 @@ class _TournamentEntryScreenState extends State<TournamentEntryScreen> {
                   ),
                 ],
               ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-/// On the table: a cup, and who plays what.
-class _TableTop extends StatelessWidget {
-  const _TableTop();
-
-  @override
-  Widget build(BuildContext context) {
-    final text = Theme.of(context).textTheme;
-    return Column(
-      children: [
-        const Icon(Icons.emoji_events_rounded, color: Palette.sun, size: 64),
-        Text(
-          AppStrings.tournamentTableSize,
-          style: text.titleLarge?.copyWith(
-            color: Colors.white,
-            fontWeight: FontWeight.w900,
+            ],
           ),
         ),
-        Text(
-          AppStrings.tournamentTableQuestions,
-          style: text.bodyMedium?.copyWith(color: Colors.white),
-        ),
-      ],
+      ),
     );
   }
 }
