@@ -168,15 +168,12 @@ abstract final class AppStrings {
   static String leaderboardJoinBody(String name) =>
       'Tabloda kullanıcı adın ($name) ve günlük puanın görünür. Başka '
       'hiçbir bilgi gönderilmez.';
-  static const leaderboardJoinNeedsName =
-      "Tabloya katılmak için önce Ayarlar'dan bir kullanıcı adı seç.";
   static const leaderboardNameTaken =
       "Bu ad tabloda başka bir oyuncuda. Ayarlar'dan yeni bir ad seçip "
       'tekrar katıl; beklemeden değiştirebilirsin.';
   static const leaderboardNameBlocked =
       "Bu ad tabloda kullanılamaz. Ayarlar'dan yeni bir ad seçip tekrar "
       'katıl; beklemeden değiştirebilirsin.';
-  static const openSettings = "Ayarlar'a git";
   static const leaderboardFinishSet =
       'Günün setini bitirince puanın buraya eklenir.';
   static const leaderboardSendFailed = 'Puanın henüz gönderilemedi.';
@@ -229,6 +226,15 @@ abstract final class AppStrings {
   static const userNameBody =
       'Liderlik tablosunda, düelloda ve turnuvada bu adla görünürsün. '
       'Adını 3 günde bir değiştirebilirsin.';
+  static const userNameWelcomeTitle = 'Sana ne diyelim?';
+  static const userNameWelcomeBody =
+      'Düelloda, turnuvada ve liderlik tablosunda bu adla görünürsün. '
+      "Sonra Ayarlar'dan değiştirebilirsin.";
+  static const userNameNeededTitle = 'Önce bir kullanıcı adı seç';
+  static const userNameNeededBody =
+      "Diğer oyuncular seni bu adla görür. Sonra Ayarlar'dan "
+      'değiştirebilirsin.';
+  static const userNameLater = 'Şimdi değil';
 
   // Monthly ranked duels (core/ranked.dart).
   static const rankedRule =
@@ -1143,9 +1149,8 @@ abstract final class AppStrings {
   static const duelFound = 'Rakip bulundu, bağlanıyor…';
   static const duelNoShow = 'Rakibin odaya gelmedi. Tekrar dene.';
   static const duelNameNeeded =
-      "Oynamak için önce Ayarlar'dan bir kullanıcı adı seç. Rakiplerin bu "
-      'adı görür.';
-  static const duelPickName = "Ayarlar'da ad seç";
+      'Oynamak için önce bir kullanıcı adı seç. Rakiplerin bu adı görür.';
+  static const duelPickName = 'Kullanıcı adı seç';
   static const duelNameInSettings = "Değiştirmek için Ayarlar'a git";
   static const duelCreate = 'Oda kur';
   static const duelOrJoin = 'Arkadaşın oda kurduysa koduyla katıl';

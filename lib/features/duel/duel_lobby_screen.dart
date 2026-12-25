@@ -14,9 +14,8 @@ import '../settings/settings_screen.dart';
 import 'duel_screen.dart';
 
 /// Start of a duel: find a random opponent (main action), or play a
-/// friend: open a room, or join theirs with its code. The name comes from
-/// Settings (it is only typed there); without one the lobby sends the
-/// player there first.
+/// friend: open a room, or join theirs with its code. The name is
+/// the player's one name; without one the lobby asks for it first.
 class DuelLobbyScreen extends StatefulWidget {
   const DuelLobbyScreen({
     super.key,
@@ -82,6 +81,8 @@ class _DuelLobbyScreenState extends State<DuelLobbyScreen> {
 
   /// The name from Settings, or null when none is chosen yet.
   String? get _name => widget.settings.userName;
+
+  void _pickName() => askUserName(context, widget.settings, widget.leaderboard);
 
   void _openSettings() => Navigator.of(context).push(
     MaterialPageRoute<void>(
@@ -167,7 +168,7 @@ class _DuelLobbyScreenState extends State<DuelLobbyScreen> {
             Text(AppStrings.duelIntro, style: theme.textTheme.bodyLarge),
             const SizedBox(height: 24),
             if (name == null) ...[
-              NameNeededCard(onPick: _openSettings),
+              NameNeededCard(onPick: _pickName),
               const SizedBox(height: 16),
             ] else ...[
               PlayingAsCard(name: name, onChange: _openSettings),

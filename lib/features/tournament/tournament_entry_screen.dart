@@ -74,6 +74,8 @@ class _TournamentEntryScreenState extends State<TournamentEntryScreen> {
 
   String? get _name => widget.settings.userName;
 
+  void _pickName() => askUserName(context, widget.settings, widget.leaderboard);
+
   void _openSettings() => Navigator.of(context).push(
     MaterialPageRoute<void>(
       builder: (_) => SettingsScreen(
@@ -149,7 +151,7 @@ class _TournamentEntryScreenState extends State<TournamentEntryScreen> {
             Text(AppStrings.tournamentIntro, style: theme.textTheme.bodyLarge),
             const SizedBox(height: 24),
             if (name == null)
-              NameNeededCard(onPick: _openSettings)
+              NameNeededCard(onPick: _pickName)
             else
               PlayingAsCard(name: name, onChange: _openSettings),
             const SizedBox(height: 16),

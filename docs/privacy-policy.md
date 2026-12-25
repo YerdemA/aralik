@@ -28,7 +28,7 @@ Telefonunun bağlı olduğu ağ bir vekil sunucu (proxy) kullanıyorsa, uygulama
 **Bağlantı testi (Ayarlar → Bağlantı testi):** Yalnızca sen başlatırsan çalışır. Liderlik sunucusuna ve soru dosyalarının durduğu adrese birkaç deneme bağlantısı kurar, düello bağlantısını 15 saniye boyunca içeriksiz sinyallerle yoklar ve sonucu ekranda gösterir. Bu bağlantılarda senin hakkında hiçbir bilgi gönderilmez ve sunucuda hiçbir şey saklanmaz. "Sonucu kopyala" ile aldığın rapor yalnızca senin panonda durur; onu kimseye kendiliğinden göndermeyiz.
 
 ## Günün liderleri (isteğe bağlı)
-Günün liderleri tablosuna katılmak tamamen isteğe bağlıdır. Katılmak için yalnızca Ayarlar'da seçtiğin **kullanıcı adı** gerekir; e-posta, telefon numarası, gerçek isim ya da giriş istenmez. Uygulamada tek bir kullanıcı adın vardır: tabloda, düelloda ve turnuvada aynı ad görünür. Bu ad, sunucuya gönderilene kadar yalnızca telefonunda durur.
+Günün liderleri tablosuna katılmak tamamen isteğe bağlıdır. Katılmak için yalnızca seçtiğin **kullanıcı adı** gerekir; e-posta, telefon numarası, gerçek isim ya da giriş istenmez. Uygulamada tek bir kullanıcı adın vardır: tabloda, düelloda ve turnuvada aynı ad görünür. Bu ad, sunucuya gönderilene kadar yalnızca telefonunda durur.
 
 Katıldığında şunlar Cloudflare üzerinde çalışan sunucumuza gönderilir ve saklanır:
 - **Kullanıcı adın** (tablodaki takma adın),
@@ -53,7 +53,7 @@ Bu veriler yalnızca liderlik tablosu için kullanılır; satılmaz, reklam ya d
 {: .callout}
 
 ## Düello ve turnuva
-Düello (bilgi ya da matematik düellosu; arkadaşınla ya da rastgele bir rakiple) ya da turnuva (3–8 kişilik oda) oynadığında, aynı sunucudaki odaya şunlar gönderilir: Ayarlar'da seçtiğin **kullanıcı adın**, tasarladıysan **maskotunun görünümü** (seçtiğin saç, gözlük, şapka gibi özellikleri anlatan 9 haneli bir kod), uygulamadaki soru sayısı ve kilitlediğin **aralıklar**. Hesap ya da kimlik gerekmez. Maskotun rakiplerine kendi tasarladığın hâliyle gösterilir.
+Düello (bilgi ya da matematik düellosu; arkadaşınla ya da rastgele bir rakiple) ya da turnuva (3–8 kişilik oda) oynadığında, aynı sunucudaki odaya şunlar gönderilir: seçtiğin **kullanıcı adın**, tasarladıysan **maskotunun görünümü** (seçtiğin saç, gözlük, şapka gibi özellikleri anlatan 9 haneli bir kod), uygulamadaki soru sayısı ve kilitlediğin **aralıklar**. Hesap ya da kimlik gerekmez. Maskotun rakiplerine kendi tasarladığın hâliyle gösterilir.
 
 Rakip ararken de yalnızca kullanıcı adın ve soru sayısı gider. Adın ve aralıkların yalnızca o odadaki oyunculara gösterilir: düelloda rakibine, turnuvada odadaki herkese.
 

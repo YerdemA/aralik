@@ -9,19 +9,58 @@ import '../../widgets/reward_button.dart';
 import '../leaderboard/join_sheet.dart';
 
 /// The player's one name, used on the leaderboard, in duels and in
-/// tournaments. It is typed only here (Settings); everywhere else shows it
-/// and sends the player to Settings to choose or change it. It may change
-/// once every three days ([nameChangeEvery]); while joined the server
-/// checks that too and the leaderboard nickname changes with it.
+/// tournaments. It is typed only in this sheet: opened from Settings to
+/// choose or change it, or by [askUserName] where a name is needed. It may
+/// change once every three days ([nameChangeEvery]); while joined the
+/// server checks that too and the leaderboard nickname changes with it.
 Future<void> showUserNameSheet(
   BuildContext context,
   SettingsStore settings,
   LeaderboardStore? leaderboard,
+) => _showSheet(context, settings, leaderboard, _NameAsk.settings);
+
+/// The player's name, asking for it on the spot when there is none yet.
+/// Null when the player put it off. [firstLaunch] greets a new player
+/// instead of saying what the name is needed for.
+Future<String?> askUserName(
+  BuildContext context,
+  SettingsStore settings,
+  LeaderboardStore? leaderboard, {
+  bool firstLaunch = false,
+}) async {
+  if (settings.userName == null) {
+    await _showSheet(
+      context,
+      settings,
+      leaderboard,
+      firstLaunch ? _NameAsk.firstLaunch : _NameAsk.needed,
+    );
+  }
+  return settings.userName;
+}
+
+/// Why the sheet is open; sets its words and whether it can be put off.
+enum _NameAsk {
+  settings(AppStrings.userNameSection, AppStrings.userNameBody),
+  firstLaunch(AppStrings.userNameWelcomeTitle, AppStrings.userNameWelcomeBody),
+  needed(AppStrings.userNameNeededTitle, AppStrings.userNameNeededBody);
+
+  const _NameAsk(this.title, this.body);
+  final String title;
+  final String body;
+}
+
+Future<void> _showSheet(
+  BuildContext context,
+  SettingsStore settings,
+  LeaderboardStore? leaderboard,
+  _NameAsk ask,
 ) => showModalBottomSheet<void>(
   context: context,
   isScrollControlled: true,
   showDragHandle: true,
-  builder: (_) => _UserNameSheet(settings: settings, leaderboard: leaderboard),
+  builder: (_) =>
+      _UserNameSheet(settings: settings, leaderboard: leaderboard, ask: ask),
 );
 
 /// Makes the name in Settings the leaderboard account's, when joined (an
@@ -41,10 +80,15 @@ String _problemText(NicknameProblem p) => switch (p) {
 };
 
 class _UserNameSheet extends StatefulWidget {
-  const _UserNameSheet({required this.settings, this.leaderboard});
+  const _UserNameSheet({
+    required this.settings,
+    required this.ask,
+    this.leaderboard,
+  });
 
   final SettingsStore settings;
   final LeaderboardStore? leaderboard;
+  final _NameAsk ask;
 
   @override
   State<_UserNameSheet> createState() => _UserNameSheetState();
@@ -175,10 +219,10 @@ class _UserNameSheetState extends State<_UserNameSheet> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(AppStrings.userNameSection, style: theme.textTheme.titleLarge),
+          Text(widget.ask.title, style: theme.textTheme.titleLarge),
           const SizedBox(height: 8),
           Text(
-            locked ? AppStrings.renameWait(waitUntil) : AppStrings.userNameBody,
+            locked ? AppStrings.renameWait(waitUntil) : widget.ask.body,
             style: theme.textTheme.bodyMedium,
           ),
           const SizedBox(height: 16),
@@ -208,6 +252,13 @@ class _UserNameSheetState extends State<_UserNameSheet> {
                   )
                 : const Text(AppStrings.save),
           ),
+          if (widget.ask != _NameAsk.settings) ...[
+            const SizedBox(height: 4),
+            TextButton(
+              onPressed: _busy ? null : () => Navigator.of(context).pop(),
+              child: const Text(AppStrings.userNameLater),
+            ),
+          ],
           if (locked) ...[
             const SizedBox(height: 8),
             RewardButton(
@@ -250,8 +301,7 @@ class PlayingAsCard extends StatelessWidget {
   }
 }
 
-/// No name yet: duels and tournaments wait until one is chosen in
-/// Settings.
+/// No name yet: duels and tournaments wait until one is chosen.
 class NameNeededCard extends StatelessWidget {
   const NameNeededCard({super.key, required this.onPick});
 
@@ -270,7 +320,7 @@ class NameNeededCard extends StatelessWidget {
             const SizedBox(height: 12),
             OutlinedButton.icon(
               onPressed: onPick,
-              icon: const Icon(Icons.settings_rounded),
+              icon: const Icon(Icons.badge_rounded),
               label: const Text(AppStrings.duelPickName),
             ),
           ],
