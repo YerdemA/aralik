@@ -39,7 +39,6 @@ abstract final class AppStrings {
   static const mathAdvancedHint =
       'Trigonometri, limit, türev, integral, matris…';
   static const mathRoundLabel = 'Matematik turu';
-  static const duelWhich = 'Hangi düello?';
   static const duelKindBank = 'Bilgi';
   static const duelKindMath = 'Matematik';
   static const duelKindBankHint = 'Bilgi soruları, soru başına 15 saniye.';
@@ -867,7 +866,7 @@ abstract final class AppStrings {
 
   // First-launch tour (lib/widgets/coach_tour.dart).
   static String tourCounter(int step, int count) => '$step / $count';
-  static const tourNext = 'Geç';
+  static const tourNext = 'İleri';
   static const tourDone = 'Bitti';
   static const tourSkip = 'Tanıtımdan çık';
   static const tourReplay = 'Tanıtımı yeniden oynat';
@@ -875,28 +874,28 @@ abstract final class AppStrings {
   static const tourWelcomeTitle = "Kabaca'ya hoş geldin";
   static const tourWelcome =
       'Sayısal sorulara tek bir sayıyla değil, %90 emin olduğun bir '
-      'aralıkla cevap verirsin. Aralık cevabı içeriyorsa puan alırsın; ne '
-      'kadar darsa o kadar çok. Kısaca etrafı gezelim.';
+      'aralıkla cevap verirsin. Aralık cevabı içeriyorsa puan alırsın; '
+      'aralığın ne kadar darsa o kadar çok. Kısaca etrafı gezelim.';
   static const tourDayTitle = 'Günün seti';
   static const tourDay =
       'Her gün herkes aynı 5 soruyu çözer. Her gün oynarsan serin (🔥) '
       'büyür.';
   static const tourDuelTitle = 'Düello';
   static const tourDuel =
-      'Bilgi ya da matematik: canlı bir rakiple ya da arkadaşınla aynı 5 '
-      'soru, aynı anda.';
+      'Canlı bir rakiple ya da arkadaşınla aynı 5 soruyu aynı anda '
+      'çözersin.';
   static const tourFreeTitle = 'Bir tur at';
   static const tourFree =
       'Günün seti bitince durma: sınırsız 5 soruluk turlar. Gördüğün '
       'sorular bir daha gelmez.';
   static const tourMathTitle = 'Matematik';
   static const tourMath =
-      'Hesapla üretilen sorular, temel ya da ileri. Kafadan, kabaca tahmin '
-      'et; eksi puan yok.';
+      'Hesapla üretilen sorular, temel ya da ileri seviye. Kafadan, kabaca '
+      'tahmin et; eksi puan yok.';
   static const tourCupTitle = 'Turnuva';
   static const tourCup =
-      '3–8 arkadaşınla bir oda kur, kodu paylaş, aynı '
-      'soruları birlikte çözün.';
+      'Bir oda kur, kodu paylaş, arkadaşlarınla (3–8 kişi) aynı soruları '
+      'birlikte çözün.';
   static const tourBoardTitle = 'Günün liderleri';
   static const tourBoard =
       'İstersen kullanıcı adınla günün tablosuna gir. İlk üçe altın, '
@@ -917,9 +916,7 @@ abstract final class AppStrings {
       'Süre dolunca ekrandaki cevap kendiliğinden kilitlenir. Bu anlatım '
       'sürerken süre işlemez.';
   static const tourPadTitle = 'En iyi tahminin';
-  static const tourPad =
-      "Önce aklındaki tek sayıyı yaz, sonra Devam'a bas. 000 tuşu büyük "
-      'sayıları hızlandırır.';
+  static const tourPad = "Önce aklındaki tek sayıyı yaz, sonra Devam'a bas.";
   static const tourRangeTitle = 'Aralığın';
   static const tourRange =
       'Kaydırıcıyla aralığını aç ya da daralt. %90 emin olduğun aralığı '
@@ -1099,6 +1096,9 @@ abstract final class AppStrings {
   static const duelIntro =
       'Aynı 5 soru, aynı anda. Kim daha iyi aralık verirse kazanır.';
   static const duelFindOpponent = 'Rakip bul';
+
+  /// The hidden opponent's name on the lobby's stage.
+  static const duelYourOpponent = 'Rakibin';
   static const duelWithFriend = 'Arkadaşınla oyna';
   static const duelSearching = 'Rakip aranıyor…';
   static const duelSearchingHint = 'Biri aradığı anda düello başlar.';
@@ -1258,6 +1258,8 @@ abstract final class AppStrings {
   // Tournament
   static const tournament = 'Turnuva';
   static const tournamentHomeHint = '3–8 kişi, aynı sorular';
+  static const tournamentTableSize = '3–8 kişi';
+  static const tournamentTableQuestions = 'aynı sorular';
   static const tournamentIntro =
       'Arkadaşlarınla aynı anda aynı soruları çöz. En az 3, en fazla 8 kişi.';
   static const tournamentCreate = 'Turnuva kur';

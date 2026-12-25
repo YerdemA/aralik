@@ -135,7 +135,7 @@ class _GameScreenState extends State<GameScreen> {
         await WidgetsBinding.instance.endOfFrame; // so it can be pointed at
         if (!mounted) return;
       }
-      await showCoachTour(context, [
+      final outcome = await showCoachTour(context, [
         CoachStep(
           target: _questionKey,
           title: AppStrings.tourQuestionTitle,
@@ -153,6 +153,8 @@ class _GameScreenState extends State<GameScreen> {
           body: AppStrings.tourPad,
         ),
       ]);
+      // Left: the interval part is not shown either.
+      if (outcome == CoachOutcome.skipped) await settings.markAllToursSeen();
       _touring = false;
     }
     _startClock();

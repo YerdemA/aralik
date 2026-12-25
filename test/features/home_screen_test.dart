@@ -414,6 +414,9 @@ void main() {
     expect(find.text(AppStrings.tourDay), findsNothing);
     final prefs = await SharedPreferences.getInstance();
     expect(prefs.getBool('tour_home_seen'), isTrue);
+    // Leaving it leaves all of it: no tour in the first question either.
+    expect(prefs.getBool('tour_guess_seen'), isTrue);
+    expect(prefs.getBool('tour_range_seen'), isTrue);
   });
 
   testWidgets('a player from before the tour does not get it', (tester) async {

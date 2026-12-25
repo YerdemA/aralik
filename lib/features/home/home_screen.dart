@@ -817,7 +817,7 @@ class _HomeScreenState extends State<HomeScreen> {
     if (!mounted || !(ModalRoute.of(context)?.isCurrent ?? false)) return;
     await widget.settings.markTourSeen(TourPart.home);
     if (!mounted) return;
-    await showCoachTour(context, [
+    final outcome = await showCoachTour(context, [
       const CoachStep(
         title: AppStrings.tourWelcomeTitle,
         body: AppStrings.tourWelcome,
@@ -863,6 +863,10 @@ class _HomeScreenState extends State<HomeScreen> {
         body: AppStrings.tourSettings,
       ),
     ]);
+    // Left: the parts in the game are not shown either.
+    if (outcome == CoachOutcome.skipped) {
+      await widget.settings.markAllToursSeen();
+    }
   }
 
   void _openStats() => Navigator.of(context).push(

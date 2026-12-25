@@ -5,12 +5,13 @@ import '../data/moderation.dart';
 
 /// Report or block another player's [name] seen at [place]: a bottom sheet
 /// with the two actions, then a short note. Nothing happens for an empty
-/// name.
+/// name. With [onKick], the tournament's host may also remove the player.
 Future<void> showPlayerActions(
   BuildContext context, {
   required String name,
   required ReportPlace place,
   Moderation? moderation,
+  VoidCallback? onKick,
 }) async {
   if (name.isEmpty) return;
   final m = moderation ?? Moderation.instance;
@@ -32,6 +33,12 @@ Future<void> showPlayerActions(
                 textAlign: TextAlign.center,
               ),
             ),
+            if (onKick != null)
+              ListTile(
+                leading: const Icon(Icons.person_remove_rounded),
+                title: const Text(AppStrings.tournamentKick),
+                onTap: () => Navigator.of(context).pop(_Action.kick),
+              ),
             if (m.report != null)
               ListTile(
                 leading: const Icon(Icons.flag_outlined),
@@ -67,9 +74,11 @@ Future<void> showPlayerActions(
     case _Action.unblock:
       await m.unblock(name);
       note(AppStrings.playerUnblocked);
+    case _Action.kick:
+      onKick?.call();
     case null:
       break;
   }
 }
 
-enum _Action { report, block, unblock }
+enum _Action { kick, report, block, unblock }
