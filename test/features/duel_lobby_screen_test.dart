@@ -5,7 +5,6 @@ import 'package:aralik/data/question_repository.dart';
 import 'package:aralik/data/settings_store.dart';
 import 'package:aralik/data/stats_store.dart';
 import 'package:aralik/features/duel/duel_lobby_screen.dart';
-import 'package:aralik/features/settings/settings_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -44,7 +43,7 @@ void main() {
     ),
   );
 
-  testWidgets('without a name the lobby sends the player to settings', (
+  testWidgets('without a name the lobby asks for one on the spot', (
     tester,
   ) async {
     await open(tester);
@@ -54,7 +53,12 @@ void main() {
     expect(findButton(tester).onPressed, isNull);
     await tester.tap(find.text(AppStrings.duelPickName));
     await tester.pumpAndSettle();
-    expect(find.byType(SettingsScreen), findsOneWidget);
+    expect(find.text(AppStrings.userNameNeededTitle), findsOneWidget);
+    await tester.enterText(find.byType(TextField).last, 'Pars');
+    await tester.tap(find.text(AppStrings.save));
+    await tester.pumpAndSettle();
+    expect(find.text('Pars'), findsOneWidget);
+    expect(findButton(tester).onPressed, isNotNull);
   });
 
   testWidgets('a name from settings is shown and used', (tester) async {

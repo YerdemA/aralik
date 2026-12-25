@@ -559,37 +559,63 @@ class _HomeScreenState extends State<HomeScreen> {
     look: () => widget.settings.mascotCode,
   );
 
-  void _openTournament({String? code}) => Navigator.of(context).push(
-    MaterialPageRoute<void>(
-      builder: (_) => TournamentEntryScreen(
-        code: code,
-        service: _tournaments,
-        repository: _repository,
-        stats: _stats,
-        settings: widget.settings,
-        leaderboard: _leaderboard,
-        pending: widget.pending,
-        rule: _ruleOn(_today),
-      ),
-    ),
-  );
+  Future<String?>? _nameAsk;
 
-  void _openDuel({bool math = false, String? code}) =>
-      Navigator.of(context).push(
-        MaterialPageRoute<void>(
-          builder: (_) => DuelLobbyScreen(
-            code: code,
-            math: math,
-            service: _duels,
-            repository: _repository,
-            stats: _stats,
-            settings: widget.settings,
-            leaderboard: _leaderboard,
-            pending: widget.pending,
-            rule: _ruleOn(_today),
-          ),
+  /// The player's name, asked for on the spot when there is none. One
+  /// sheet at a time: an invite that arrives while it is open waits for
+  /// the same answer.
+  Future<String?> _askName({bool firstLaunch = false}) =>
+      _nameAsk ??= askUserName(
+        context,
+        widget.settings,
+        _leaderboard,
+        firstLaunch: firstLaunch,
+      ).whenComplete(() => _nameAsk = null);
+
+  /// Before a duel or a tournament. Without a name the player stays here,
+  /// except for an invite: its [code] must not be lost, so the screen
+  /// opens with it and waits for a name there.
+  Future<bool> _readyToPlay(String? code) async {
+    final name = await _askName();
+    return mounted && (name != null || code != null);
+  }
+
+  Future<void> _openTournament({String? code}) async {
+    if (!await _readyToPlay(code) || !mounted) return;
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => TournamentEntryScreen(
+          code: code,
+          service: _tournaments,
+          repository: _repository,
+          stats: _stats,
+          settings: widget.settings,
+          leaderboard: _leaderboard,
+          pending: widget.pending,
+          rule: _ruleOn(_today),
         ),
-      );
+      ),
+    );
+  }
+
+  Future<void> _openDuel({bool math = false, String? code}) async {
+    if (!await _readyToPlay(code) || !mounted) return;
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => DuelLobbyScreen(
+          code: code,
+          math: math,
+          service: _duels,
+          repository: _repository,
+          stats: _stats,
+          settings: widget.settings,
+          leaderboard: _leaderboard,
+          pending: widget.pending,
+          rule: _ruleOn(_today),
+        ),
+      ),
+    );
+  }
 
   Future<void> _openSettings() async {
     final replay = await Navigator.of(context).push<bool>(
@@ -613,13 +639,35 @@ class _HomeScreenState extends State<HomeScreen> {
   final _tourStats = GlobalKey();
   final _tourSettings = GlobalKey();
 
-  /// The first launch shows the home screen around, once. Players from
-  /// before the tour (they have answers) are not shown it.
+  /// The first launch asks for a name, then shows the home screen around,
+  /// each once. Players from before the tour (they have answers) get
+  /// neither.
   Future<void> _firstLaunchTour() async {
+    await _firstLaunchName();
+    if (!mounted) return;
     await _maybeTour();
     // Ads ask for consent (a form in the EEA and the UK) only after the
     // tour, so the two never cover each other.
     if (mounted) Ads.instance.start().ignore();
+  }
+
+  /// Asks a new player for a name, once; it can be put off.
+  Future<void> _firstLaunchName() async {
+    final settings = widget.settings;
+    if (settings.nameAsked ||
+        settings.userName != null ||
+        settings.tourSeen(TourPart.home) ||
+        _stats.answered > 0 ||
+        _stats.mathAnswered > 0) {
+      return;
+    }
+    // After the screen's own entrance.
+    await Future<void>.delayed(const Duration(milliseconds: 450));
+    // Something on top (an invite, the update notice): next launch then.
+    if (!mounted || !(ModalRoute.of(context)?.isCurrent ?? false)) return;
+    await settings.markNameAsked();
+    if (!mounted) return;
+    await _askName(firstLaunch: true);
   }
 
   Future<void> _maybeTour() async {

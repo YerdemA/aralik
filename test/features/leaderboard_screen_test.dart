@@ -4,7 +4,6 @@ import 'package:aralik/data/leaderboard.dart';
 import 'package:aralik/data/moderation.dart';
 import 'package:aralik/data/settings_store.dart';
 import 'package:aralik/features/leaderboard/leaderboard_screen.dart';
-import 'package:aralik/features/settings/settings_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -154,19 +153,32 @@ void main() {
     expect(find.text(AppStrings.leaderboardJoin), findsOneWidget);
   });
 
-  testWidgets('without a name, joining sends the player to settings', (
+  testWidgets('without a name, joining asks for one, then goes on', (
     tester,
   ) async {
     await open(tester);
     await tester.tap(find.text(AppStrings.leaderboardJoin));
     await tester.pumpAndSettle();
-    // The name is never typed here.
-    expect(find.byType(TextField), findsNothing);
-    expect(find.text(AppStrings.leaderboardJoinNeedsName), findsOneWidget);
-    await tester.tap(find.text(AppStrings.openSettings));
+    expect(find.text(AppStrings.userNameNeededTitle), findsOneWidget);
+    await tester.enterText(find.byType(TextField), 'Kaplan');
+    await tester.tap(find.text(AppStrings.save));
     await tester.pumpAndSettle();
-    expect(find.byType(SettingsScreen), findsOneWidget);
+    expect(find.text(AppStrings.leaderboardJoinBody('Kaplan')), findsOneWidget);
+    // Nothing is sent before the player agrees to join.
     expect(paths, isNot(contains('/v1/register')));
+    await tester.tap(find.text(AppStrings.join));
+    await tester.pumpAndSettle();
+    expect(store.account?.nickname, 'Kaplan');
+  });
+
+  testWidgets('without a name, joining can be put off', (tester) async {
+    await open(tester);
+    await tester.tap(find.text(AppStrings.leaderboardJoin));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(AppStrings.userNameLater));
+    await tester.pumpAndSettle();
+    expect(find.text(AppStrings.leaderboardJoinTitle), findsNothing);
+    expect(store.joined, isFalse);
   });
 
   testWidgets('a taken name can be changed in settings without waiting', (
