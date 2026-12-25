@@ -106,8 +106,36 @@ class _UserNameSheetState extends State<_UserNameSheet> {
   /// of it from AdMob's callback a few seconds later.
   DateTime? _rewardedAt;
 
+  /// The account that came back while the sheet was open, by its name.
+  String? _restored;
+  bool _joined = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _joined = widget.leaderboard?.joined ?? false;
+    widget.leaderboard?.addListener(_onLeaderboard);
+  }
+
+  /// This phone's earlier account came back while a new player was being
+  /// asked for a name. Saving now would rename that account, so its own
+  /// name is filled in and said; changing it from there is the player's
+  /// choice.
+  Future<void> _onLeaderboard() async {
+    final account = widget.leaderboard?.account;
+    if (_joined || account == null) return;
+    _joined = true;
+    setState(() {
+      _restored = account.nickname;
+      _controller.text = account.nickname;
+      _error = null;
+    });
+    await widget.settings.adoptUserName(account.nickname);
+  }
+
   @override
   void dispose() {
+    widget.leaderboard?.removeListener(_onLeaderboard);
     _controller.dispose();
     super.dispose();
   }
@@ -221,10 +249,11 @@ class _UserNameSheetState extends State<_UserNameSheet> {
         children: [
           Text(widget.ask.title, style: theme.textTheme.titleLarge),
           const SizedBox(height: 8),
-          Text(
-            locked ? AppStrings.renameWait(waitUntil) : widget.ask.body,
-            style: theme.textTheme.bodyMedium,
-          ),
+          Text(switch (_restored) {
+            final name? => AppStrings.nameRestored(name),
+            null when locked => AppStrings.renameWait(waitUntil),
+            null => widget.ask.body,
+          }, style: theme.textTheme.bodyMedium),
           const SizedBox(height: 16),
           TextField(
             controller: _controller,

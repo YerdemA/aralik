@@ -32,7 +32,6 @@ import '../game/answer_input.dart';
 import '../game/game_controller.dart';
 import '../leaderboard/leaderboard_screen.dart' show Medal;
 import '../result/summary_screen.dart' show ShareSheet;
-import 'tournament_table.dart';
 
 /// A tournament room: the lobby (players, question count, start), then
 /// the questions, each revealed with everyone's interval, then the
@@ -634,7 +633,7 @@ class _Message extends StatelessWidget {
   }
 }
 
-/// The room before a round: everyone around the table with the code on it,
+/// The room before a round: its code, the players with the host's crown,
 /// the question count and the start button (host only).
 class _LobbyView extends StatelessWidget {
   const _LobbyView({
@@ -649,107 +648,153 @@ class _LobbyView extends StatelessWidget {
   final ValueChanged<TournamentPlayer> onKick;
   final VoidCallback onStart;
 
-  void _share(BuildContext context) => SharePlus.instance.share(
-    ShareParams(
-      text: AppStrings.tournamentInvite(room.code ?? ''),
-      sharePositionOrigin: shareOrigin(context),
-    ),
-  );
-
-  String _name(TournamentPlayer p) =>
-      p.id == room.you ? p.name : Moderation.instance.shown(p.name);
-
-  /// Why the room waits for [p], or null.
-  String? _waiting(TournamentPlayer p) => room.isAway(p.id)
-      ? AppStrings.tournamentAway
-      : room.isReviewing(p.id)
-      ? AppStrings.tournamentReviewing
-      : null;
-
-  TableGuest _guest(BuildContext context, TournamentPlayer p) {
-    final mine = p.id == room.you;
-    final removable = room.isHost && !mine;
-    return TableGuest(
-      id: p.id,
-      look: room.lookOf(p.id),
-      name: _name(p),
-      isHost: p.id == room.host,
-      waiting: _waiting(p),
-      removable: removable,
-      onTap: mine
-          ? null
-          : () => showPlayerActions(
-              context,
-              name: p.name,
-              place: ReportPlace.tournament,
-              onKick: removable ? () => onKick(p) : null,
-            ),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final players = [
-      ...room.players.where((p) => p.id == room.you),
-      ...room.players.where((p) => p.id != room.you),
-    ];
+    final scheme = theme.colorScheme;
+    final code = room.code ?? '';
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Expanded(
-          child: LayoutBuilder(
-            builder: (context, box) => SingleChildScrollView(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  const SizedBox(height: 8),
-                  TournamentTable(
-                    guests: [for (final p in players) _guest(context, p)],
-                    seats: room.maxPlayers,
-                    needed: room.minPlayers,
-                    // Leaves room for the question count below.
-                    maxSide: (box.maxHeight - 130).clamp(280.0, 420.0),
-                    onEmptySeat: () => _share(context),
-                    child: _code(context),
-                  ),
-                  const SizedBox(height: 28),
-                  for (final p in players)
-                    if (_waiting(p) case final why?)
-                      Text(
-                        '${_name(p)}: $why',
-                        style: theme.textTheme.bodyMedium,
-                        textAlign: TextAlign.center,
-                      ),
-                  const SizedBox(height: 8),
-                  Text(
-                    AppStrings.tournamentQuestions,
-                    style: theme.textTheme.titleSmall,
-                    textAlign: TextAlign.center,
-                  ),
-                  const SizedBox(height: 8),
-                  if (room.isHost)
-                    SegmentedButton<int>(
-                      segments: [
-                        for (final n in tournamentQuestionCounts)
-                          ButtonSegment(
-                            value: n,
-                            label: Text(AppStrings.tournamentQuestionCount(n)),
-                          ),
-                      ],
-                      selected: {room.count},
-                      showSelectedIcon: false,
-                      onSelectionChanged: (s) => onCount(s.single),
-                    )
-                  else
-                    Text(
-                      AppStrings.tournamentQuestionCount(room.count),
-                      style: theme.textTheme.titleMedium,
-                      textAlign: TextAlign.center,
-                    ),
-                ],
-              ),
+        Container(
+          padding: const EdgeInsets.fromLTRB(20, 12, 8, 12),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(22),
+            gradient: const LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: [Palette.heroTop, Palette.heroBottom],
             ),
+          ),
+          child: Row(
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      AppStrings.tournamentRoomCode,
+                      style: theme.textTheme.labelLarge?.copyWith(
+                        color: Colors.white.withValues(alpha: .85),
+                      ),
+                    ),
+                    SelectableText(
+                      code,
+                      style: theme.textTheme.headlineMedium?.copyWith(
+                        color: Colors.white,
+                        letterSpacing: 6,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              IconButton(
+                tooltip: AppStrings.duelShareCode,
+                color: Colors.white,
+                icon: const Icon(Icons.share_rounded),
+                onPressed: () => SharePlus.instance.share(
+                  ShareParams(
+                    text: AppStrings.tournamentInvite(code),
+                    sharePositionOrigin: shareOrigin(context),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 16),
+        Text(AppStrings.tournamentQuestions, style: theme.textTheme.titleSmall),
+        const SizedBox(height: 8),
+        if (room.isHost)
+          SegmentedButton<int>(
+            segments: [
+              for (final n in tournamentQuestionCounts)
+                ButtonSegment(
+                  value: n,
+                  label: Text(AppStrings.tournamentQuestionCount(n)),
+                ),
+            ],
+            selected: {room.count},
+            showSelectedIcon: false,
+            onSelectionChanged: (s) => onCount(s.single),
+          )
+        else
+          Text(
+            AppStrings.tournamentQuestionCount(room.count),
+            style: theme.textTheme.titleMedium,
+          ),
+        const SizedBox(height: 16),
+        Text(
+          AppStrings.tournamentPlayers(room.players.length, room.maxPlayers),
+          style: theme.textTheme.titleSmall,
+        ),
+        const SizedBox(height: 8),
+        Expanded(
+          child: ListView(
+            children: [
+              for (final p in room.players)
+                Card(
+                  color: p.id == room.you ? scheme.primaryContainer : null,
+                  margin: const EdgeInsets.symmetric(vertical: 4),
+                  child: ListTile(
+                    subtitle: room.isAway(p.id)
+                        ? const Text(AppStrings.tournamentAway)
+                        : room.isReviewing(p.id)
+                        ? const Text(AppStrings.tournamentReviewing)
+                        : null,
+                    leading: _Face(
+                      look: room.lookOf(p.id),
+                      background: p.id == room.you
+                          ? Palette.duelMe
+                          : scheme.surfaceContainerHigh,
+                    ),
+                    title: Row(
+                      children: [
+                        Flexible(
+                          child: Text(
+                            p.id == room.you
+                                ? '${p.name} (${AppStrings.you})'
+                                : Moderation.instance.shown(p.name),
+                            overflow: TextOverflow.ellipsis,
+                            style: theme.textTheme.titleMedium?.copyWith(
+                              color: p.id == room.you
+                                  ? scheme.onPrimaryContainer
+                                  : null,
+                            ),
+                          ),
+                        ),
+                        if (p.id == room.host) ...[
+                          const SizedBox(width: 6),
+                          Tooltip(
+                            message: AppStrings.tournamentHost,
+                            child: Icon(
+                              Icons.workspace_premium_rounded,
+                              size: 22,
+                              color: Medal.gold.dark,
+                              semanticLabel: AppStrings.tournamentHost,
+                            ),
+                          ),
+                        ],
+                      ],
+                    ),
+                    onTap: p.id == room.you
+                        ? null
+                        : () => showPlayerActions(
+                            context,
+                            name: p.name,
+                            place: ReportPlace.tournament,
+                          ),
+                    trailing: room.isHost && p.id != room.you
+                        ? IconButton(
+                            tooltip: AppStrings.tournamentKick,
+                            icon: const Icon(Icons.person_remove_rounded),
+                            onPressed: () => onKick(p),
+                          )
+                        : null,
+                  ),
+                ),
+            ],
           ),
         ),
         const SizedBox(height: 8),
@@ -779,45 +824,6 @@ class _LobbyView extends StatelessWidget {
               textAlign: TextAlign.center,
             ),
           ),
-      ],
-    );
-  }
-
-  /// On the table: the code, sharing it, and how many have come.
-  Widget _code(BuildContext context) {
-    final text = Theme.of(context).textTheme;
-    final small = text.labelLarge?.copyWith(
-      color: Colors.white.withValues(alpha: .85),
-    );
-    return Column(
-      children: [
-        Text(AppStrings.tournamentRoomCode, style: small),
-        SelectableText(
-          room.code ?? '',
-          style: text.headlineMedium?.copyWith(
-            color: Colors.white,
-            letterSpacing: 4,
-            fontWeight: FontWeight.w800,
-          ),
-        ),
-        const SizedBox(height: 4),
-        FilledButton.icon(
-          style: FilledButton.styleFrom(
-            backgroundColor: Palette.sun,
-            foregroundColor: Palette.onSun,
-            minimumSize: const Size(0, 42),
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            textStyle: text.titleSmall?.copyWith(fontWeight: FontWeight.w700),
-          ),
-          onPressed: () => _share(context),
-          icon: const Icon(Icons.share_rounded, size: 18),
-          label: const Text(AppStrings.duelShareCode),
-        ),
-        const SizedBox(height: 4),
-        Text(
-          AppStrings.tournamentPlayers(room.players.length, room.maxPlayers),
-          style: small,
-        ),
       ],
     );
   }

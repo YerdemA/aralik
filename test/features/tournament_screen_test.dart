@@ -91,10 +91,8 @@ void main() {
     expect(sent().last, {'t': 'count', 'n': 10});
 
     // Remove Bora, after a confirmation.
-    await tester.tap(find.text('Bora'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.widgetWithText(ListTile, AppStrings.tournamentKick));
-    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip(AppStrings.tournamentKick).first);
+    await settle(tester);
     await tester.tap(
       find.widgetWithText(FilledButton, AppStrings.tournamentKick),
     );
@@ -104,28 +102,6 @@ void main() {
     await tester.tap(find.text(AppStrings.tournamentStart));
     await settle(tester);
     expect(sent().last, {'t': 'start'});
-  });
-
-  testWidgets('a full room fits a small phone with large text', (tester) async {
-    final say = await open(tester);
-    tester.view.physicalSize = const Size(320 * 3, 568 * 3);
-    tester.platformDispatcher.textScaleFactorTestValue = 1.6;
-    addTearDown(tester.platformDispatcher.clearAllTestValues);
-    say({'t': 'welcome', 'you': 1});
-    final names = [for (var k = 1; k <= 8; k++) 'Uzunisimlioyun$k'];
-    say({
-      ...room(),
-      'players': [
-        for (final (k, name) in names.indexed) {'id': k + 1, 'name': name},
-      ],
-    });
-    await settle(tester);
-    expect(tester.takeException(), isNull);
-    for (final name in names) {
-      expect(find.text(name), findsOneWidget);
-    }
-    expect(find.byIcon(Icons.add_rounded), findsNothing);
-    expect(find.text(AppStrings.tournamentStart).hitTestable(), findsOneWidget);
   });
 
   testWidgets('the host waits for players on the standings', (tester) async {
@@ -139,14 +115,14 @@ void main() {
     };
     say(waiting);
     await settle(tester);
-    expect(find.text('Cem: ${AppStrings.tournamentReviewing}'), findsOneWidget);
+    expect(find.text(AppStrings.tournamentReviewing), findsOneWidget);
     expect(find.text(AppStrings.tournamentWaitReviewing), findsOneWidget);
     final start = find.widgetWithText(FilledButton, AppStrings.tournamentStart);
     expect(tester.widget<FilledButton>(start).onPressed, isNull);
 
     say(room());
     await settle(tester);
-    expect(find.text('Cem: ${AppStrings.tournamentReviewing}'), findsNothing);
+    expect(find.text(AppStrings.tournamentReviewing), findsNothing);
     expect(tester.widget<FilledButton>(start).onPressed, isNotNull);
   });
 
@@ -159,12 +135,7 @@ void main() {
     say(room());
     await settle(tester);
     expect(find.text(AppStrings.tournamentWaitHost), findsOneWidget);
-    await tester.tap(find.text('Ayşe'));
-    await tester.pumpAndSettle();
-    expect(find.text(AppStrings.blockPlayer), findsOneWidget);
-    expect(find.text(AppStrings.tournamentKick), findsNothing);
-    await tester.tapAt(const Offset(180, 20));
-    await tester.pumpAndSettle();
+    expect(find.byTooltip(AppStrings.tournamentKick), findsNothing);
 
     say({
       't': 'start',

@@ -234,6 +234,9 @@ abstract final class AppStrings {
       "Diğer oyuncular seni bu adla görür. Sonra Ayarlar'dan "
       'değiştirebilirsin.';
   static const userNameLater = 'Şimdi değil';
+  static String nameRestored(String name) =>
+      'Bu telefondaki önceki hesabın geri geldi. Adın: $name. '
+      'Değiştirmek istemezsen kaydetmen yeterli.';
 
   // Monthly ranked duels (core/ranked.dart).
   static const rankedRule =
