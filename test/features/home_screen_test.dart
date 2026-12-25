@@ -6,14 +6,17 @@ import 'package:aralik/core/app_update.dart';
 import 'package:aralik/core/daily.dart';
 import 'package:aralik/core/strings.dart';
 import 'package:aralik/core/theme.dart';
+import 'package:aralik/data/invite_links.dart';
 import 'package:aralik/data/leaderboard.dart';
 import 'package:aralik/data/pending_match.dart';
 import 'package:aralik/data/question_repository.dart';
 import 'package:aralik/data/settings_store.dart';
 import 'package:aralik/data/stats_store.dart';
+import 'package:aralik/features/duel/duel_lobby_screen.dart';
 import 'package:aralik/features/home/home_screen.dart';
 import 'package:aralik/features/settings/settings_screen.dart';
 import 'package:aralik/features/stats/stats_screen.dart';
+import 'package:aralik/features/tournament/tournament_entry_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -26,6 +29,7 @@ Future<StatsStore> pumpHome(
   bool withServer = false,
   PendingMatchStore? Function(SharedPreferences prefs)? pending,
   bool tour = false,
+  InviteLinks? invites,
 }) async {
   HomeScreen.updateOffered = false;
   tester.view.physicalSize = const Size(1080, 2340);
@@ -50,6 +54,7 @@ Future<StatsStore> pumpHome(
         stats: stats,
         settings: await SettingsStore.open(),
         latestAppBuild: () => latestAppBuild,
+        invites: invites,
         openStore: openStore ?? () async => true,
         pending: pending?.call(await SharedPreferences.getInstance()),
         leaderboard: withServer
@@ -309,7 +314,7 @@ void main() {
   testWidgets('a first launch shows the home screen around, once', (
     tester,
   ) async {
-    await pumpHome(tester, tour: true);
+    await pumpHome(tester, tour: true, prefs: {'name_asked': true});
     await tester.pump(const Duration(milliseconds: 500));
     await tester.pump(const Duration(milliseconds: 300));
     expect(find.text(AppStrings.tourWelcomeTitle), findsOneWidget);
@@ -331,5 +336,75 @@ void main() {
     expect(find.text(AppStrings.tourWelcomeTitle), findsNothing);
     final prefs = await SharedPreferences.getInstance();
     expect(prefs.getBool('tour_guess_seen'), isTrue);
+  });
+
+  testWidgets('a first launch asks for a name, then shows around', (
+    tester,
+  ) async {
+    await pumpHome(tester, tour: true);
+    await tester.pump(const Duration(milliseconds: 500));
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(find.text(AppStrings.userNameWelcomeTitle), findsOneWidget);
+    expect(find.text(AppStrings.tourWelcomeTitle), findsNothing);
+    await tester.enterText(find.byType(TextField), 'Pars');
+    await tester.tap(find.text(AppStrings.save));
+    await tester.pump(const Duration(milliseconds: 500));
+    await tester.pump(const Duration(milliseconds: 500));
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.text(AppStrings.userNameWelcomeTitle), findsNothing);
+    expect(find.text(AppStrings.tourWelcomeTitle), findsOneWidget);
+    final settings = await SettingsStore.open();
+    expect(settings.userName, 'Pars');
+    expect(settings.nameAsked, isTrue);
+  });
+
+  testWidgets('a name put off on the first launch is not asked again', (
+    tester,
+  ) async {
+    await pumpHome(tester, tour: true, prefs: {'name_asked': true});
+    await tester.pump(const Duration(milliseconds: 500));
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(find.text(AppStrings.userNameWelcomeTitle), findsNothing);
+    expect(find.text(AppStrings.tourWelcomeTitle), findsOneWidget);
+  });
+
+  for (final (label, screen) in [
+    (AppStrings.duel, DuelLobbyScreen),
+    (AppStrings.tournament, TournamentEntryScreen),
+  ]) {
+    testWidgets('$label without a name asks for it, then opens', (
+      tester,
+    ) async {
+      await pumpHome(tester, withServer: true);
+      await tester.pump();
+      await tester.tap(find.text(label));
+      await tester.pumpAndSettle();
+      expect(find.text(AppStrings.userNameNeededTitle), findsOneWidget);
+      // Put off: still on the home screen.
+      await tester.tap(find.text(AppStrings.userNameLater));
+      await tester.pumpAndSettle();
+      expect(find.byType(screen), findsNothing);
+      await tester.tap(find.text(label));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField), 'Pars');
+      await tester.tap(find.text(AppStrings.save));
+      await tester.pumpAndSettle();
+      expect(find.byType(screen), findsOneWidget);
+      expect(find.text('Pars'), findsOneWidget);
+    });
+  }
+
+  testWidgets('an invite opens its room even when the name is put off', (
+    tester,
+  ) async {
+    final invites = InviteLinks.instance..receive('https://kabaca.app/d/K7M3P');
+    await pumpHome(tester, withServer: true, invites: invites);
+    await tester.pumpAndSettle();
+    expect(find.text(AppStrings.userNameNeededTitle), findsOneWidget);
+    await tester.tap(find.text(AppStrings.userNameLater));
+    await tester.pumpAndSettle();
+    expect(find.byType(DuelLobbyScreen), findsOneWidget);
+    expect(find.text('K7M3P', skipOffstage: false), findsOneWidget);
+    expect(find.text(AppStrings.duelNameNeeded), findsOneWidget);
   });
 }

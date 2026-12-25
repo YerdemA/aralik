@@ -18,6 +18,7 @@ class SettingsStore extends ChangeNotifier {
   static const _themeKey = 'theme_mode';
   // The one user name; the key is from when it was only the duel name.
   static const _nameKey = 'duel_name';
+  static const _nameAskedKey = 'name_asked';
   static const _nameChangedKey = 'name_changed_at';
   static const _soundKey = 'sound_on';
   static const _mascotKey = 'mascot_look';
@@ -59,10 +60,16 @@ class SettingsStore extends ChangeNotifier {
   }
 
   /// The player's one name: on the leaderboard, in duels and tournaments.
-  /// Null until chosen. It is only typed in Settings
+  /// Null until chosen. It is only typed in the name sheet
   /// (features/settings/user_name_sheet.dart); while joined it is the
   /// leaderboard nickname too.
   String? get userName => _prefs.getString(_nameKey);
+
+  /// Whether the first launch already asked for a name (asked once, even
+  /// when the player put it off).
+  bool get nameAsked => _prefs.getBool(_nameAskedKey) ?? false;
+
+  Future<void> markNameAsked() => _prefs.setBool(_nameAskedKey, true);
 
   /// When the name last changed (not set by the first choice).
   DateTime? get nameChangedAt {
