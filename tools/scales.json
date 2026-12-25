@@ -92,7 +92,13 @@
   "wdi_density": {"factor": 4},
   "wdi_child_mortality": {"factor": 3},
   "wdi_mobile": {"factor": 1.5},
-  "wdi_birth_rate": {"factor": 2}
+  "wdi_birth_rate": {"factor": 2},
+  "distance_tr": {"factor": 1.8},
+  "distance_world": {"factor": 2},
+  "gap_modern": {"half": 25},
+  "gap_history": {"half": 100},
+  "ratio_area": {"factor": 2},
+  "ratio_population": {"factor": 2}
  },
  "questions": {
   "q1390": {"half": 4},
