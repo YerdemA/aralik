@@ -24,6 +24,7 @@ import '../../data/leaderboard.dart';
 import '../../data/ranked_client.dart';
 import '../../data/pending_match.dart';
 import '../../data/question_repository.dart';
+import '../../data/reminders.dart';
 import '../../data/settings_store.dart';
 import '../../data/sound.dart';
 import '../../data/stats_store.dart';
@@ -355,7 +356,49 @@ class _HomeScreenState extends State<HomeScreen> {
     _leaderboard?.submit(day).ignore();
     Sounds.play(Sfx.done);
     await _showDaySummary(day);
+    await _offerReminder();
   });
+
+  /// After the first finished set, once: explains the daily reminder
+  /// before the phone's own permission question. Not needed where
+  /// notifications are allowed already (Android 12 and older).
+  Future<void> _offerReminder() async {
+    final reminders = Reminders.instance;
+    final settings = widget.settings;
+    if (reminders == null || !settings.reminderOn || settings.reminderAsked) {
+      return;
+    }
+    if (await reminders.checkAllowed()) return;
+    // The leaderboard or another screen is on top: after the next set.
+    if (!mounted || !(ModalRoute.of(context)?.isCurrent ?? false)) return;
+    await settings.markReminderAsked();
+    if (!mounted) return;
+    final yes = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        icon: const Icon(Icons.notifications_active_rounded),
+        title: const Text(AppStrings.reminderOfferTitle),
+        content: Text(
+          AppStrings.reminderOffer(AppStrings.clock(settings.reminderMinutes)),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: const Text(AppStrings.reminderOfferNo),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(context).pop(true),
+            child: const Text(AppStrings.reminderOfferYes),
+          ),
+        ],
+      ),
+    );
+    if (yes == true) {
+      await reminders.requestOrOpenSettings();
+    } else if (yes == false) {
+      await settings.setReminderOn(false);
+    }
+  }
 
   Future<void> _showDaySummary(int day) => Navigator.of(context).push(
     MaterialPageRoute<SummaryAction>(

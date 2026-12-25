@@ -9,12 +9,14 @@ import 'package:aralik/core/theme.dart';
 import 'package:aralik/data/leaderboard.dart';
 import 'package:aralik/data/pending_match.dart';
 import 'package:aralik/data/question_repository.dart';
+import 'package:aralik/data/reminders.dart';
 import 'package:aralik/data/settings_store.dart';
 import 'package:aralik/data/stats_store.dart';
 import 'package:aralik/features/home/home_screen.dart';
 import 'package:aralik/features/settings/settings_screen.dart';
 import 'package:aralik/features/stats/stats_screen.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -221,6 +223,88 @@ void main() {
     expect(find.text(AppStrings.newRound), findsOneWidget);
     expect(find.text(AppStrings.todayTitle), findsNothing);
     expect(find.text(AppStrings.streakPill(1)), findsOneWidget);
+  });
+
+  group('the daily reminder', () {
+    /// Finishes today's set (its last question has run out of time) and
+    /// comes back from the summary.
+    Future<List<String>> finishSet(
+      WidgetTester tester, {
+      required bool allowed,
+    }) async {
+      final calls = <String>[];
+      rootBundle.clear(); // its cached futures belong to the last test
+      const channel = MethodChannel('com.yerdema.kabaca/reminders');
+      final messenger = tester.binding.defaultBinaryMessenger;
+      messenger.setMockMethodCallHandler(channel, (call) async {
+        calls.add(call.method);
+        return switch (call.method) {
+          'allowed' => allowed,
+          'request' => 'denied',
+          _ => null,
+        };
+      });
+      final stats = await pumpHome(
+        tester,
+        prefs: {
+          'daily_results_$today': ['80:1', '-20:0', '50:1', '60:1'],
+          'daily_started_$today': '4:0',
+        },
+      );
+      Reminders.instance = Reminders(
+        settings: await SettingsStore.open(),
+        stats: stats,
+      );
+      addTearDown(() {
+        Reminders.instance = null;
+        messenger.setMockMethodCallHandler(channel, null);
+      });
+      // The bank is read from the assets, outside the fake clock, so what
+      // follows it takes turns between the two.
+      Future<void> tap(String text) async {
+        await tester.tap(find.text(text));
+        for (var i = 0; i < 4; i++) {
+          await tester.runAsync(
+            () => Future<void>.delayed(const Duration(milliseconds: 100)),
+          );
+          await tester.pumpAndSettle();
+        }
+      }
+
+      await tap(AppStrings.continueToday(4, 5));
+      await tap(AppStrings.finish);
+      await tap(AppStrings.backHome);
+      return calls;
+    }
+
+    testWidgets('is offered after a finished set, then the phone asks', (
+      tester,
+    ) async {
+      final calls = await finishSet(tester, allowed: false);
+      expect(find.text(AppStrings.reminderOfferTitle), findsOneWidget);
+      expect(calls, isNot(contains('request')));
+      await tester.tap(find.text(AppStrings.reminderOfferYes));
+      await tester.pumpAndSettle();
+      expect(calls, contains('request'));
+      final settings = await SettingsStore.open();
+      expect(settings.reminderAsked, isTrue);
+      expect(settings.reminderOn, isTrue);
+    });
+
+    testWidgets('a no turns it off without the phone asking', (tester) async {
+      final calls = await finishSet(tester, allowed: false);
+      await tester.tap(find.text(AppStrings.reminderOfferNo));
+      await tester.pumpAndSettle();
+      expect(calls, isNot(contains('request')));
+      expect((await SettingsStore.open()).reminderOn, isFalse);
+    });
+
+    testWidgets('is not offered where notifications are allowed', (
+      tester,
+    ) async {
+      await finishSet(tester, allowed: true);
+      expect(find.text(AppStrings.reminderOfferTitle), findsNothing);
+    });
   });
 
   testWidgets('the date and weekday are on today\'s card', (tester) async {
