@@ -396,6 +396,76 @@ void main() {
     }
   });
 
+  testWidgets('render tournament rooms', (tester) async {
+    await tester.runAsync(_loadRoboto);
+    final repository = QuestionRepository();
+    await tester.runAsync(repository.load);
+    const people = [
+      ('Ayşe', '110030010'),
+      ('Bora', '011211101'),
+      ('Cem', '014110303'),
+      ('Deniz', '120010004'),
+      ('Ece', '100020022'),
+      ('Kartal', '013300211'),
+      ('Pars', '022400131'),
+      ('Baykuş', '010000040'),
+    ];
+    for (final (name, theme, size, count, you) in [
+      ('uc', AppTheme.light, const Size(360, 780), 3, 1),
+      ('sekiz', AppTheme.light, const Size(360, 780), 8, 1),
+      ('sekiz-koyu', AppTheme.dark, const Size(360, 780), 8, 2),
+      ('kucuk', AppTheme.light, const Size(320, 568), 5, 1),
+    ]) {
+      tester.view.physicalSize = size * 3;
+      tester.view.devicePixelRatio = 3;
+      addTearDown(tester.view.reset);
+      // ignore: invalid_use_of_visible_for_testing_member
+      SharedPreferences.setMockInitialValues({});
+      final stats = await StatsStore.open();
+      final channel = _Channel();
+      void say(Map<String, Object?> m) => channel.incoming.add(jsonEncode(m));
+      await tester.pumpWidget(
+        RepaintBoundary(
+          key: boundary,
+          child: MaterialApp(
+            key: UniqueKey(),
+            debugShowCheckedModeBanner: false,
+            theme: _withRoboto(theme),
+            home: TournamentScreen(
+              service: TournamentService(
+                serviceUri: () => Uri.parse('https://lb.example/'),
+                connect: (_) async => channel,
+              ),
+              repository: repository,
+              stats: stats,
+              code: 'K7M2P',
+              name: people[you - 1].$1,
+            ),
+          ),
+        ),
+      );
+      await tester.runAsync(() => Future<void>.delayed(Duration.zero));
+      await tester.pump();
+      say({'t': 'welcome', 'you': you});
+      say({
+        't': 'room',
+        'code': 'K7M2P',
+        'host': 1,
+        'count': 5,
+        'players': [
+          for (final (k, (n, look)) in people.take(count).indexed)
+            {'id': k + 1, 'name': n, 'look': look, 'results': k == 3},
+        ],
+        'min': 3,
+        'max': 8,
+      });
+      for (var i = 0; i < 4; i++) {
+        await tester.pump(const Duration(milliseconds: 250));
+      }
+      await snap(tester, 'turnuva-oda-$name');
+    }
+  });
+
   for (final (suffix, theme) in [
     ('', AppTheme.light),
     ('-koyu', AppTheme.dark),
