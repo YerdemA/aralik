@@ -3,6 +3,7 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:share_plus/share_plus.dart';
 
+import '../../core/community.dart';
 import '../../core/mascot_look.dart';
 import '../../core/daily.dart';
 import '../../core/scoring.dart';
@@ -14,6 +15,8 @@ import '../../widgets/ad_banner.dart';
 import '../../widgets/calibration_text.dart';
 import '../../widgets/count_up.dart';
 import '../../widgets/share_origin.dart';
+import '../game/game_controller.dart';
+import 'result_screen.dart';
 import 'share_card.dart';
 
 enum SummaryAction { newRound, home }
@@ -33,7 +36,21 @@ class SummaryScreen extends StatelessWidget {
     this.calibrationTitle,
     this.math = false,
     this.mascot = MascotLook.philosopher,
+    this.answers = const [],
+    this.community,
+    this.sent = false,
   });
+
+  /// The round's answers, to look at again by tapping a square; empty (or
+  /// not one per result) when they are not kept.
+  final List<RoundAnswer> answers;
+
+  /// How everyone did on the day's set; null hides the card, as does a
+  /// null result.
+  final Future<DayCommunity?>? community;
+
+  /// Whether the player's own score is among [community]'s.
+  final bool sent;
 
   /// The player's mascot on the share card.
   final MascotLook mascot;
@@ -110,7 +127,32 @@ class SummaryScreen extends StatelessWidget {
     );
   }
 
-  Widget _content(BuildContext context, ThemeData theme, int total, int max) {
+  /// Scrolls only when the screen is too short for everything.
+  Widget _content(BuildContext context, ThemeData theme, int total, int max) =>
+      LayoutBuilder(
+        builder: (context, box) => SingleChildScrollView(
+          child: ConstrainedBox(
+            constraints: BoxConstraints(minHeight: box.maxHeight),
+            child: IntrinsicHeight(
+              child: FutureBuilder(
+                future: community,
+                builder: (context, snapshot) =>
+                    _column(context, theme, total, max, snapshot.data),
+              ),
+            ),
+          ),
+        ),
+      );
+
+  Widget _column(
+    BuildContext context,
+    ThemeData theme,
+    int total,
+    int max,
+    DayCommunity? everyone,
+  ) {
+    final canReview = answers.length == results.length;
+    final rates = everyone?.questions;
     return Padding(
       padding: const EdgeInsets.all(20),
       child: Column(
@@ -123,29 +165,56 @@ class SummaryScreen extends StatelessWidget {
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: 8),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.baseline,
-            textBaseline: TextBaseline.alphabetic,
-            children: [
-              CountUp(
-                value: total,
-                duration: const Duration(milliseconds: 1000),
-                style: theme.textTheme.displayLarge?.copyWith(
-                  color: theme.colorScheme.primary,
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.baseline,
+              textBaseline: TextBaseline.alphabetic,
+              children: [
+                CountUp(
+                  value: total,
+                  duration: const Duration(milliseconds: 1000),
+                  style: theme.textTheme.displayLarge?.copyWith(
+                    color: theme.colorScheme.primary,
+                  ),
                 ),
-              ),
-              Text(
-                ' / $max',
-                style: theme.textTheme.headlineSmall?.copyWith(
-                  color: theme.colorScheme.onSurfaceVariant,
+                Text(
+                  ' / $max',
+                  style: theme.textTheme.headlineSmall?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
           const SizedBox(height: 24),
-          _TierRow(results: results),
-          const SizedBox(height: 28),
+          _TierRow(
+            results: results,
+            onTap: !canReview
+                ? null
+                : (i) => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => ResultScreen.review(
+                        answer: answers[i],
+                        everyone: rates != null && i < rates.length
+                            ? rates[i]
+                            : null,
+                      ),
+                    ),
+                  ),
+          ),
+          if (canReview) ...[
+            const SizedBox(height: 8),
+            Text(
+              AppStrings.summaryReviewHint,
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
+              textAlign: TextAlign.center,
+            ),
+          ],
+          const SizedBox(height: 20),
           Card(
             child: Padding(
               padding: const EdgeInsets.all(16),
@@ -178,6 +247,10 @@ class SummaryScreen extends StatelessWidget {
               ),
             ),
           ),
+          if (everyone != null) ...[
+            const SizedBox(height: 12),
+            _CommunityCard(everyone: everyone, points: total, sent: sent),
+          ],
           if (_isDaily) ...[
             const SizedBox(height: 8),
             Text(
@@ -187,6 +260,7 @@ class SummaryScreen extends StatelessWidget {
             ),
           ],
           const Spacer(),
+          const SizedBox(height: 16),
           if (_isDaily)
             FilledButton.icon(
               onPressed: () => _openShare(context),
@@ -227,62 +301,140 @@ class SummaryScreen extends StatelessWidget {
   }
 }
 
+/// "Herkes ne dedi?": how the day compares with the leaderboard's players,
+/// and the question most of them missed.
+class _CommunityCard extends StatelessWidget {
+  const _CommunityCard({
+    required this.everyone,
+    required this.points,
+    required this.sent,
+  });
+
+  final DayCommunity everyone;
+  final int points;
+  final bool sent;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final better = everyone.betterThan(points, counted: sent);
+    final hardest = everyone.hardest;
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Row(
+          children: [
+            Icon(Icons.groups_rounded, color: theme.colorScheme.tertiary),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    AppStrings.communityTitle,
+                    style: theme.textTheme.labelLarge?.copyWith(
+                      color: theme.colorScheme.onSurfaceVariant,
+                    ),
+                  ),
+                  if (better != null)
+                    Text(
+                      better > 0
+                          ? AppStrings.communityBetter(better)
+                          : AppStrings.communityLast,
+                      style: theme.textTheme.titleMedium,
+                    ),
+                  if (hardest != null)
+                    Text(
+                      AppStrings.communityHardest(
+                        hardest.index + 1,
+                        hardest.percent,
+                      ),
+                      style: theme.textTheme.bodyMedium,
+                    ),
+                  Text(
+                    AppStrings.communityPlayers(everyone.players),
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: theme.colorScheme.onSurfaceVariant,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
 /// Coloured squares matching the share card, popping in one by one, with
 /// each question's points below.
 class _TierRow extends StatelessWidget {
-  const _TierRow({required this.results});
+  const _TierRow({required this.results, this.onTap});
 
   final List<QuestionResult> results;
+
+  /// Opens the question of a square (0-based); null: not tappable.
+  final void Function(int index)? onTap;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colors = theme.extension<GameColors>()!;
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        for (final (i, r) in results.indexed)
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 5),
-            child: Column(
-              children: [
-                // Later squares take longer, so they land one after another.
-                TweenAnimationBuilder<double>(
-                  tween: Tween(begin: 0, end: 1),
-                  duration: Duration(milliseconds: 350 + 150 * i),
-                  curve: Interval(
-                    i / (results.length + 1),
-                    1,
-                    curve: Curves.easeOutBack,
-                  ),
-                  builder: (context, t, child) =>
-                      Transform.scale(scale: t, child: child),
-                  child: Container(
-                    width: 48,
-                    height: 48,
-                    decoration: BoxDecoration(
-                      color: colors.forTier(r.tier),
-                      borderRadius: BorderRadius.circular(12),
+    // Narrower on a small phone instead of running over the edge.
+    return FittedBox(
+      fit: BoxFit.scaleDown,
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          for (final (i, r) in results.indexed)
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 5),
+              child: Column(
+                children: [
+                  // Later squares take longer, so they land one after another.
+                  TweenAnimationBuilder<double>(
+                    tween: Tween(begin: 0, end: 1),
+                    duration: Duration(milliseconds: 350 + 150 * i),
+                    curve: Interval(
+                      i / (results.length + 1),
+                      1,
+                      curve: Curves.easeOutBack,
+                    ),
+                    builder: (context, t, child) =>
+                        Transform.scale(scale: t, child: child),
+                    child: Semantics(
+                      button: onTap != null,
+                      label: AppStrings.questionProgress(i + 1, results.length),
+                      child: Material(
+                        color: colors.forTier(r.tier),
+                        borderRadius: BorderRadius.circular(12),
+                        child: InkWell(
+                          borderRadius: BorderRadius.circular(12),
+                          onTap: onTap == null ? null : () => onTap!(i),
+                          child: const SizedBox.square(dimension: 48),
+                        ),
+                      ),
                     ),
                   ),
-                ),
-                const SizedBox(height: 6),
-                Text(
-                  '${r.points}',
-                  style: theme.textTheme.labelMedium?.copyWith(
-                    color: theme.colorScheme.onSurfaceVariant,
+                  const SizedBox(height: 6),
+                  Text(
+                    '${r.points}',
+                    style: theme.textTheme.labelMedium?.copyWith(
+                      color: theme.colorScheme.onSurfaceVariant,
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
-          ),
-      ],
+        ],
+      ),
     );
   }
 }
 
-/// Preview of the story card with two ways to share: the image (with the
-/// text as caption) or the Wordle-style text alone.
+/// Preview of the story card with two ways to share: the image (with a
+/// short invitation and the link) or the Wordle-style text alone.
 class ShareSheet extends StatefulWidget {
   const ShareSheet({
     super.key,
@@ -316,14 +468,21 @@ class _ShareSheetState extends State<ShareSheet> {
     null => widget.render(widget.card!),
   };
 
+  /// Goes with the image, so it repeats nothing the image shows.
+  String get _caption => switch (widget.match) {
+    final match? => matchShareCaption(match),
+    null => shareCaption(
+      dayIndex: widget.card!.dayIndex,
+      math: widget.card!.math,
+    ),
+  };
+
   String get _text => switch (widget.match) {
     final match? => matchShareText(match),
     null => shareText(
       dayIndex: widget.card!.dayIndex,
       label: widget.card!.label,
       results: widget.card!.results,
-      hits: widget.card!.hits,
-      answered: widget.card!.answered,
     ),
   };
 
@@ -340,7 +499,7 @@ class _ShareSheetState extends State<ShareSheet> {
     final navigator = Navigator.of(context);
     await SharePlus.instance.share(
       ShareParams(
-        text: _text,
+        text: png == null ? _text : _caption,
         subject: AppStrings.shareSubject,
         sharePositionOrigin: shareOrigin(context),
         files: png == null

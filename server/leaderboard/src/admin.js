@@ -10,6 +10,8 @@
 //   GET  /v1/admin/suspects?days=3         suspect scores of the last days
 //   GET  /v1/admin/players?q=AD            players whose name starts with AD
 //   GET  /v1/admin/banned                  banned names
+//   GET  /v1/admin/questions               questions reported in the last 30 days
+//   POST /v1/admin/action {action: 'dismiss_question', question}
 //   POST /v1/admin/action {action, name}   hide | unhide | ban | unban | dismiss
 //
 // dismiss: the reports were not right; they are deleted and the player is
@@ -138,6 +140,42 @@ export async function banned(db) {
     )
     .all();
   return results.map((r) => ({ name: r.nickname ?? r.key, at: r.at }));
+}
+
+/** Reported questions, the most reported first, with their text and answer. */
+export async function questionReports(db, content) {
+  const { results } = await db
+    .prepare(
+      `SELECT question_id, reason, COUNT(*) AS n, MAX(at) AS last
+         FROM question_reports GROUP BY question_id, reason`,
+    )
+    .all();
+  const byId = new Map();
+  for (const r of results) {
+    const q = content.questions.get(r.question_id);
+    const row = byId.get(r.question_id) ?? {
+      id: r.question_id,
+      text: q?.text ?? null,
+      answer: q ? `${q.answer} ${q.unit}`.trim() : null,
+      reports: 0,
+      reasons: {},
+      last: 0,
+    };
+    row.reports += r.n;
+    row.reasons[r.reason] = r.n;
+    row.last = Math.max(row.last, r.last);
+    byId.set(r.question_id, row);
+  }
+  return [...byId.values()]
+    .sort((a, b) => b.reports - a.reports || b.last - a.last)
+    .slice(0, 200);
+}
+
+/** A question was looked at (fixed or right as it is): its reports go. */
+export async function dismissQuestion(db, id) {
+  if (typeof id !== 'string' || !id) throw new AdminError(400, 'bad_question');
+  await db.prepare('DELETE FROM question_reports WHERE question_id = ?').bind(id).run();
+  return { question: id };
 }
 
 /** Applies one moderation [action] to the name [raw]; returns the new state. */

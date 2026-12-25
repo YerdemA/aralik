@@ -41,6 +41,7 @@ export async function loadContent(base, fetchFn, nowMs) {
       bank.map((q) => [
         q.id,
         {
+          text: q.text, // for the moderation panel's question reports
           answer: q.answer,
           kind: q.kind,
           category: q.category,

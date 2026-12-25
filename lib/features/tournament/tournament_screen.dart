@@ -15,6 +15,7 @@ import '../../core/scoring.dart';
 import '../../core/strings.dart';
 import '../../core/theme.dart';
 import '../../core/tournament.dart';
+import '../../data/answer_history.dart';
 import '../../data/moderation.dart';
 import '../../data/duel_client.dart';
 import '../../data/pending_match.dart';
@@ -250,6 +251,7 @@ class _TournamentScreenState extends State<TournamentScreen> {
     }
     if (!_endHeard && room.phase == TournamentPhase.standings) {
       _endHeard = true;
+      widget.stats.recordTournament(won: room.myRank == 1);
       Sounds.play(room.myRank == 1 ? Sfx.duelWin : Sfx.done);
     }
   }
@@ -329,6 +331,7 @@ class _TournamentScreenState extends State<TournamentScreen> {
     final answer = timedOut ? game.timeOut() : game.lock();
     if (!timedOut) Sounds.play(Sfx.lock);
     _session?.lock(_room.index, low: answer.low, high: answer.high);
+    widget.stats.addHistory(answer.toHistory(AnswerMode.tournament));
     // Like duels: calibration, and never again in free play.
     widget.stats.recordAnswer(
       questionId: answer.question.id,

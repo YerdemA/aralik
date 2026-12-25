@@ -3,10 +3,12 @@ import 'dart:collection';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../core/achievements.dart';
 import '../core/daily.dart';
 import '../core/rewards.dart' as rewards;
 import '../core/scoring.dart';
 import '../core/stats.dart';
+import 'answer_history.dart';
 import 'question.dart';
 
 /// On-device player history (shared_preferences). Nothing leaves the device.
@@ -22,6 +24,10 @@ class StatsStore extends ChangeNotifier {
       _log = [
         for (final entry in _prefs.getStringList(_logKey) ?? const [])
           ?_decodeRecord(entry),
+      ],
+      _history = [
+        for (final entry in _prefs.getStringList(_historyKey) ?? const [])
+          ?HistoryEntry.decode(entry),
       ];
 
   static Future<StatsStore> open() async =>
@@ -37,6 +43,16 @@ class StatsStore extends ChangeNotifier {
   static const _savedKey = 'saved_days';
   static const _hintDayKey = 'hint_day';
   static const _hintQuestionKey = 'hint_question';
+  static const _shieldedKey = 'shielded_days';
+  static const _historyKey = 'answer_history';
+  static const _badgesKey = 'badges';
+  static const _reviewAskedKey = 'review_asked_day';
+  static const _freeRoundsKey = 'free_rounds';
+  static const _duelsPlayedKey = 'duels_played';
+  static const _duelsWonKey = 'duels_won';
+  static const _mathDuelsWonKey = 'math_duels_won';
+  static const _tournamentsPlayedKey = 'tournaments_played';
+  static const _tournamentsWonKey = 'tournaments_won';
   static String _dailyKey(int day) => 'daily_results_$day';
   static String _startedKey(int day) => 'daily_started_$day';
 
@@ -44,6 +60,7 @@ class StatsStore extends ChangeNotifier {
   final Set<String> _seenIds;
   final Set<int> _completedDays;
   final List<AnswerRecord> _log;
+  final List<HistoryEntry> _history;
   int _answered;
   int _hits;
 
@@ -90,16 +107,47 @@ class StatsStore extends ChangeNotifier {
   int streak(int today) => currentStreak(streakDays, today);
 
   /// Missed days a rewarded ad saved (core/rewards.dart).
-  Set<int> get savedDays => {
-    for (final d in _prefs.getStringList(_savedKey) ?? const []) int.parse(d),
+  Set<int> get savedDays => _daySet(_savedKey);
+
+  /// Missed days a streak's own shield covered (core/rewards.dart).
+  Set<int> get shieldedDays => _daySet(_shieldedKey);
+
+  Set<int> _daySet(String key) => {
+    for (final d in _prefs.getStringList(key) ?? const []) int.parse(d),
   };
 
-  /// Days that keep a streak going: finished sets and saved days.
-  Set<int> get streakDays => {..._completedDays, ...savedDays};
+  /// Days that keep a streak going: finished sets, saved and shielded days.
+  Set<int> get streakDays => {..._completedDays, ...savedDays, ...shieldedDays};
+
+  /// The running streak's shield on [today].
+  rewards.StreakShield streakShield(int today) => rewards.streakShield(
+    completed: _completedDays,
+    saved: savedDays,
+    shielded: shieldedDays,
+    last: streakDays.contains(today) ? today : today - 1,
+  );
+
+  /// Spends the shield when yesterday was missed and the streak has one.
+  /// Returns whether it did.
+  Future<bool> useStreakShield(int today) async {
+    final shielded = shieldedDays;
+    final day = rewards.shieldDay(
+      completed: _completedDays,
+      saved: savedDays,
+      shielded: shielded,
+      today: today,
+    );
+    if (day == null) return false;
+    await _prefs.setStringList(_shieldedKey, [
+      for (final d in {...shielded, day}) '$d',
+    ]);
+    notifyListeners();
+    return true;
+  }
 
   /// The missed day an ad may save now, or null.
   int? streakSaveDay(int today) => rewards.streakSaveDay(
-    completed: _completedDays,
+    completed: {..._completedDays, ...shieldedDays},
     saved: savedDays,
     today: today,
   );
@@ -211,6 +259,90 @@ class StatsStore extends ChangeNotifier {
     notifyListeners();
     await Future.wait(writes);
   }
+
+  /// The last [answerHistoryLimit] answers of every mode, oldest first.
+  List<HistoryEntry> get history => UnmodifiableListView(_history);
+
+  /// Keeps an answer for "Cevapların".
+  Future<void> addHistory(HistoryEntry entry) async {
+    _history.add(entry);
+    if (_history.length > answerHistoryLimit) {
+      _history.removeRange(0, _history.length - answerHistoryLimit);
+    }
+    await _prefs.setStringList(_historyKey, [
+      for (final e in _history) e.encode(),
+    ]);
+    notifyListeners();
+  }
+
+  Future<void> _count(String key) =>
+      _prefs.setInt(key, (_prefs.getInt(key) ?? 0) + 1);
+
+  Future<void> recordFreeRound() => _count(_freeRoundsKey);
+
+  /// A duel ended (rematches count on their own).
+  Future<void> recordDuel({required bool won, required bool math}) async {
+    await _count(_duelsPlayedKey);
+    if (won) await _count(_duelsWonKey);
+    if (won && math) await _count(_mathDuelsWonKey);
+  }
+
+  Future<void> recordTournament({required bool won}) async {
+    await _count(_tournamentsPlayedKey);
+    if (won) await _count(_tournamentsWonKey);
+  }
+
+  /// What the badges look at (core/achievements.dart).
+  PlayerRecord playerRecord({required bool mascotDesigned}) {
+    int count(String key) => _prefs.getInt(key) ?? 0;
+    return PlayerRecord(
+      completedDays: _completedDays,
+      longestStreak: longestStreak(streakDays),
+      dayResults: {for (final d in _completedDays) d: dailyResults(d)},
+      dayFinishHours: {for (final d in _completedDays) d: ?_finishHour(d)},
+      hits: _hits,
+      log: _log,
+      mathHits: mathHits,
+      freeRounds: count(_freeRoundsKey),
+      duelsPlayed: count(_duelsPlayedKey),
+      duelsWon: count(_duelsWonKey),
+      mathDuelsWon: count(_mathDuelsWonKey),
+      tournamentsPlayed: count(_tournamentsPlayedKey),
+      tournamentsWon: count(_tournamentsWonKey),
+      mascotDesigned: mascotDesigned,
+    );
+  }
+
+  /// The hour the last question of [day]'s set was opened.
+  int? _finishHour(int day) {
+    final millis = int.tryParse(
+      _prefs.getString(_startedKey(day))?.split(':').last ?? '',
+    );
+    return millis == null
+        ? null
+        : DateTime.fromMillisecondsSinceEpoch(millis).hour;
+  }
+
+  /// Ids of the badges earned so far.
+  Set<String> get earnedBadges => {...?_prefs.getStringList(_badgesKey)};
+
+  /// Keeps every badge [record] reached; returns the new ones.
+  Future<List<Achievement>> earnBadges(PlayerRecord record) async {
+    final earned = earnedBadges;
+    final fresh = newlyReached(record, earned);
+    if (fresh.isEmpty) return const [];
+    await _prefs.setStringList(_badgesKey, [
+      ...earned,
+      for (final a in fresh) a.id,
+    ]);
+    notifyListeners();
+    return fresh;
+  }
+
+  /// The day a store rating was last asked for (core/review_policy.dart).
+  int? get reviewAskedDay => _prefs.getInt(_reviewAskedKey);
+
+  Future<void> markReviewAsked(int day) => _prefs.setInt(_reviewAskedKey, day);
 
   static const _outcomeCodes = {
     Outcome.hit: 'h',

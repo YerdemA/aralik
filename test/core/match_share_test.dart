@@ -25,7 +25,7 @@ void main() {
       'Kabaca · Bilgi düellosu · Kazandım!\n'
       'Ayşe (Ben) 281 – 178 Bora\n'
       '🟩🟩🟨⬛🟩\n'
-      '🟩🟨⬛⬛🟩',
+      'https://kabaca.app',
     );
   });
 
@@ -44,7 +44,8 @@ void main() {
       opponentLeft: true,
     );
     expect(left.outcome, MatchOutcome.win);
-    expect(matchShareText(left), endsWith(AppStrings.duelOpponentLeft));
+    expect(matchShareCaption(left), startsWith(AppStrings.captionDuelWin));
+    expect(matchShareCaption(lost), startsWith(AppStrings.captionDuelLoss));
     final draw = MatchShare.duel(
       math: false,
       me: _row('Ben', [50], me: true),
@@ -68,10 +69,11 @@ void main() {
       matchShareText(share),
       'Kabaca · Turnuva · 2. oldum\n'
       '🟩⬛\n'
-      '🥇 Ayşe 180\n'
-      '🥈 Ece (Ben) 112\n'
-      '🥉 Cem 80\n'
-      '4. Deniz -100 (ayrıldı)',
+      'https://kabaca.app',
+    );
+    expect(
+      matchShareCaption(share),
+      '${AppStrings.captionTournament}\nhttps://kabaca.app',
     );
     final first = MatchShare.tournament(
       rows: [

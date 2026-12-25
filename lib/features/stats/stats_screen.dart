@@ -1,23 +1,40 @@
 import 'package:flutter/material.dart';
 
+import '../../core/achievements.dart';
 import '../../core/daily.dart';
+import '../../core/rewards.dart';
 import '../../core/number_format.dart';
 import '../../core/scoring.dart';
 import '../../core/stats.dart';
 import '../../core/strings.dart';
 import '../../core/theme.dart';
+import '../../data/question_repository.dart';
 import '../../data/stats_store.dart';
 import '../../widgets/calibration_text.dart';
 import '../../widgets/stat_tile.dart';
+import '../achievements/achievements_screen.dart';
+import '../history/history_screen.dart';
 import 'calibration_chart.dart';
 
 /// Daily totals, calibration over time, miss direction and per-category
 /// hit rates. Everything comes from [StatsStore]; nothing leaves the device.
 class StatsScreen extends StatelessWidget {
-  const StatsScreen({super.key, required this.stats, required this.today});
+  const StatsScreen({
+    super.key,
+    required this.stats,
+    required this.today,
+    this.repository,
+    this.mascotDesigned = false,
+  });
 
   final StatsStore stats;
   final int today;
+
+  /// For the questions in "Cevapların"; null leaves the entry out.
+  final QuestionRepository? repository;
+
+  /// For the mascot's badge.
+  final bool mascotDesigned;
 
   @override
   Widget build(BuildContext context) {
@@ -37,6 +54,8 @@ class StatsScreen extends StatelessWidget {
             : ListView(
                 padding: const EdgeInsets.fromLTRB(24, 8, 24, 24),
                 children: [
+                  _links(context),
+                  const SizedBox(height: 16),
                   if (stats.answered > 0) ...[
                     _Section(
                       child: _DailySection(stats: stats, today: today),
@@ -54,6 +73,47 @@ class StatsScreen extends StatelessWidget {
                   ],
                 ],
               ),
+      ),
+    );
+  }
+
+  /// The badges and the answers given so far.
+  Widget _links(BuildContext context) {
+    void open(Widget screen) =>
+        Navigator.of(context)
+            .push(MaterialPageRoute<void>(builder: (_) => screen));
+    final repository = this.repository;
+    return Card(
+      clipBehavior: Clip.antiAlias,
+      child: Column(
+        children: [
+          ListTile(
+            leading: const Icon(Icons.workspace_premium_rounded),
+            title: const Text(AppStrings.badges),
+            subtitle: Text(
+              AppStrings.badgesCount(
+                stats.earnedBadges.length,
+                achievements.length,
+              ),
+            ),
+            trailing: const Icon(Icons.chevron_right_rounded),
+            onTap: () => open(
+              AchievementsScreen(
+                record: stats.playerRecord(mascotDesigned: mascotDesigned),
+                earned: stats.earnedBadges,
+              ),
+            ),
+          ),
+          if (repository != null)
+            ListTile(
+              leading: const Icon(Icons.history_rounded),
+              title: const Text(AppStrings.history),
+              subtitle: const Text(AppStrings.historyHint),
+              trailing: const Icon(Icons.chevron_right_rounded),
+              onTap: () =>
+                  open(HistoryScreen(stats: stats, repository: repository)),
+            ),
+        ],
       ),
     );
   }
@@ -161,6 +221,42 @@ class _DailySection extends StatelessWidget {
               value: formatNumber(stats.answered),
             ),
           ],
+        ),
+        const SizedBox(height: 16),
+        _ShieldLine(shield: stats.streakShield(today)),
+      ],
+    );
+  }
+}
+
+/// Where the running streak's shield stands.
+class _ShieldLine extends StatelessWidget {
+  const _ShieldLine({required this.shield});
+
+  final StreakShield shield;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final ready = shield.earned && !shield.used;
+    return Row(
+      children: [
+        Icon(
+          ready ? Icons.shield_rounded : Icons.shield_outlined,
+          color: ready
+              ? theme.extension<GameColors>()!.good
+              : theme.colorScheme.onSurfaceVariant,
+        ),
+        const SizedBox(width: 8),
+        Expanded(
+          child: Text(
+            shield.used
+                ? AppStrings.shieldSpent
+                : ready
+                ? AppStrings.shieldReady
+                : AppStrings.shieldIn(shieldStreakDays - shield.played),
+            style: theme.textTheme.bodyMedium,
+          ),
         ),
       ],
     );

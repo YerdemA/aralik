@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 
 import 'mascot_look.dart';
 import 'scoring.dart';
+import 'share_text.dart';
 import 'strings.dart';
 
 /// What a shared duel or tournament result is.
@@ -106,50 +107,41 @@ class MatchShare {
       : AppStrings.shareTournamentFileName;
 }
 
-/// The result as text, Wordle style:
+/// What goes with the result's image: an invitation and the link (the image
+/// shows the names and the points).
+String matchShareCaption(MatchShare share) => withLink(
+  share.isDuel
+      ? switch (share.outcome) {
+          MatchOutcome.win => AppStrings.captionDuelWin,
+          MatchOutcome.loss => AppStrings.captionDuelLoss,
+          MatchOutcome.draw => AppStrings.captionDuelDraw,
+        }
+      : AppStrings.captionTournament,
+);
+
+/// The result as text alone, with the link:
 ///
 /// ```
 /// Kabaca · Bilgi düellosu · Kazandım!
 /// Ayşe (Ben) 320 – 280 Bora
 /// 🟩🟨⬛🟩🟩
-/// 🟨🟨⬛⬛🟩
+/// https://kabaca.app
 /// ```
 ///
 /// ```
 /// Kabaca · Turnuva · 2. oldum
 /// 🟩🟨⬛🟩🟩
-/// 🥇 Ayşe 410
-/// 🥈 Ayşe (Ben) 320
-/// 🥉 Cem 200
-/// 4. Deniz 150
+/// https://kabaca.app
 /// ```
 String matchShareText(MatchShare share) {
-  final title = [
-    AppStrings.appName,
-    share.kind.label,
-    share.headline,
-  ].join(' · ');
-  String squares(MatchShareRow r) => r.tiers.map((t) => t.emoji).join();
-  if (share.isDuel) {
-    final me = share.me, them = share.opponent;
-    return [
-      title,
-      '${me.label} ${me.points} – ${them.points} ${them.label}',
-      if (me.tiers.isNotEmpty) squares(me),
-      if (them.tiers.isNotEmpty) squares(them),
-      if (share.opponentLeft) AppStrings.duelOpponentLeft,
-    ].join('\n');
-  }
-  const medals = ['🥇', '🥈', '🥉'];
-  return [
-    title,
-    if (share.me.tiers.isNotEmpty) squares(share.me),
-    for (final (k, r) in share.rows.indexed)
-      [
-        k < medals.length ? medals[k] : '${k + 1}.',
-        r.label,
-        '${r.points}',
-        if (r.left) '(${AppStrings.tournamentLeft})',
-      ].join(' '),
-  ].join('\n');
+  final me = share.me;
+  return withLink(
+    [
+      [AppStrings.appName, share.kind.label, share.headline].join(' · '),
+      if (share.isDuel)
+        '${me.label} ${me.points} – '
+            '${share.opponent.points} ${share.opponent.label}',
+      if (me.tiers.isNotEmpty) me.tiers.map((t) => t.emoji).join(),
+    ].join('\n'),
+  );
 }

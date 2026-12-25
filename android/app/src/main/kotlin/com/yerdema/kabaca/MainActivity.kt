@@ -15,6 +15,7 @@ import android.provider.MediaStore
 import android.provider.Settings
 import java.io.File
 import java.security.MessageDigest
+import com.google.android.play.core.review.ReviewManagerFactory
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
@@ -67,13 +68,17 @@ class MainActivity : FlutterActivity() {
                 }
             }
         // Opens the app's Play Store page for the update notice
-        // (lib/data/store_link.dart).
+        // (lib/data/store_link.dart), and Play's own rating dialog
+        // (lib/data/store_review.dart).
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "com.yerdema.kabaca/store")
             .setMethodCallHandler { call, result ->
-                if (call.method == "openStore") {
-                    result.success(openStore())
-                } else {
-                    result.notImplemented()
+                when (call.method) {
+                    "openStore" -> result.success(openStore())
+                    "requestReview" -> {
+                        requestReview()
+                        result.success(null)
+                    }
+                    else -> result.notImplemented()
                 }
             }
         // The leaderboard's device key (lib/data/device_key.dart): a hash of
@@ -229,6 +234,14 @@ class MainActivity : FlutterActivity() {
         val digest = MessageDigest.getInstance("SHA-256")
             .digest("kabaca-device:$id".toByteArray(Charsets.UTF_8))
         return digest.joinToString("") { "%02x".format(it) }
+    }
+
+    /** Play decides whether its dialog appears, and does not say. */
+    private fun requestReview() {
+        val manager = ReviewManagerFactory.create(this)
+        manager.requestReviewFlow().addOnCompleteListener { task ->
+            if (task.isSuccessful && !isFinishing) manager.launchReviewFlow(this, task.result)
+        }
     }
 
     private fun openStore(): Boolean {

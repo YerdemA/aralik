@@ -189,10 +189,14 @@ void main() {
     expect(card(5, 10).mood.name, 'proud');
     expect(card(6, 10).mood.name, 'unsure');
     expect(
-      card(2, 10).shareText,
+      card(2, 10).label,
       'Kabaca · Kasım 2026 · Matematik düellosu\n'
       '2. oldum · 1012 puan\n'
       '5 düello, 3 galibiyet',
+    );
+    expect(
+      card(2, 10).shareCaption,
+      '${AppStrings.captionMonth}\nhttps://kabaca.app',
     );
     expect(card(2, 10).fileName, 'kabaca-2026-11-matematik.png');
   });

@@ -86,7 +86,7 @@ class _TableRecapState extends State<_TableRecap> {
   Future<void> _share(Uint8List png) async {
     await SharePlus.instance.share(
       ShareParams(
-        text: widget.card.shareText,
+        text: widget.card.shareCaption,
         subject: AppStrings.shareSubject,
         sharePositionOrigin: shareOrigin(context),
         files: [
@@ -147,7 +147,7 @@ class _TableRecapState extends State<_TableRecap> {
                             borderRadius: BorderRadius.circular(16),
                             child: Image.memory(
                               png,
-                              semanticLabel: widget.card.shareText,
+                              semanticLabel: widget.card.label,
                             ),
                           ),
                   ),

@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart';
 import '../../core/answer_scale.dart';
 import '../../core/interval.dart';
 import '../../core/scoring.dart';
+import '../../data/answer_history.dart';
 import '../../data/question.dart';
 
 enum GamePhase {
@@ -49,6 +50,27 @@ class RoundAnswer {
   Outcome? get outcome =>
       hasInterval ? Outcome.of(low!, high!, question.answer) : null;
   ResultTier get tier => ResultTier.of(points: points, hit: hit);
+
+  /// This answer as kept in the player's history.
+  HistoryEntry toHistory(AnswerMode mode) => HistoryEntry.of(
+    question,
+    mode: mode,
+    at: DateTime.now(),
+    points: points,
+    guess: guess,
+    low: low,
+    high: high,
+  );
+
+  /// A kept answer again, for the result screen.
+  static RoundAnswer fromHistory(HistoryEntry e, Question question) =>
+      RoundAnswer(
+        question: question,
+        guess: e.guess,
+        low: e.low,
+        high: e.high,
+        points: e.points,
+      );
 }
 
 /// State of one round (a list of questions answered in order).

@@ -22,6 +22,8 @@ CREATE TABLE IF NOT EXISTS scores (
   submitted_at INTEGER NOT NULL,
   suspect INTEGER NOT NULL DEFAULT 0,  -- 1: points at or above SUSPECT_POINTS
   look TEXT,                     -- mascot code sent with the score (archive)
+  hit_mask INTEGER,              -- bit k: question k of the set was a hit;
+                                 -- null for scores from before 2026-12-25
   PRIMARY KEY (day, player_id)
 );
 CREATE INDEX IF NOT EXISTS scores_rank
@@ -56,6 +58,18 @@ CREATE TABLE IF NOT EXISTS reports (
   PRIMARY KEY (name_key, reporter)
 );
 CREATE INDEX IF NOT EXISTS reports_at ON reports (at);
+
+-- Questions players reported as wrong ("Bu soruda hata var"): one row per
+-- question and reporter (a salted hash of the IP); kept 30 days. Reviewed in
+-- the moderation panel (/admin).
+CREATE TABLE IF NOT EXISTS question_reports (
+  question_id TEXT NOT NULL,
+  reason TEXT NOT NULL,          -- answer, unclear, outdated or typo
+  reporter TEXT NOT NULL,
+  at INTEGER NOT NULL,
+  PRIMARY KEY (question_id, reporter)
+);
+CREATE INDEX IF NOT EXISTS question_reports_at ON question_reports (at);
 
 -- Names the moderator banned: they cannot be taken, nor used in duels or
 -- tournaments.

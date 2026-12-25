@@ -18,6 +18,7 @@ import '../../core/reaction.dart';
 import '../../core/scoring.dart';
 import '../../core/strings.dart';
 import '../../core/theme.dart';
+import '../../data/answer_history.dart';
 import '../../data/moderation.dart';
 import '../../data/duel_client.dart';
 import '../../data/pending_match.dart';
@@ -315,6 +316,10 @@ class _DuelScreenState extends State<DuelScreen> {
     }
     if (!_outcomeHeard && match.phase == DuelPhase.over && !_showsLastReveal) {
       _outcomeHeard = true;
+      widget.stats.recordDuel(
+        won: match.outcome == DuelOutcome.win,
+        math: match.questionIds.any((id) => id.startsWith('math:')),
+      );
       Sounds.play(switch (match.outcome ?? DuelOutcome.draw) {
         DuelOutcome.win => Sfx.duelWin,
         DuelOutcome.loss => Sfx.duelLoss,
@@ -493,6 +498,7 @@ class _DuelScreenState extends State<DuelScreen> {
     final answer = timedOut ? game.timeOut() : game.lock();
     if (!timedOut) Sounds.play(Sfx.lock);
     _session?.lock(_match.index, low: answer.low, high: answer.high);
+    widget.stats.addHistory(answer.toHistory(AnswerMode.duel));
     // Duel answers count like free play: calibration, and never again in
     // free play.
     if (answer.question.category == QuestionCategory.math) {

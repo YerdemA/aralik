@@ -3,7 +3,7 @@ layout: page
 title: Gizlilik Politikası
 lead: Kabaca hangi verileri nasıl kullanır? Kısa cevap, neredeyse hiçbirini.
 description: Kabaca kişisel veri toplamaz. Oyun verileri cihazda kalır; istisnalar isteğe bağlı liderlik tablosu, düello ve turnuva ile Android'deki Google AdMob reklamlarıdır.
-updated: 7 Aralık 2026
+updated: 25 Aralık 2026
 ---
 
 Kabaca, Yusuf Erdem Aykaç tarafından geliştirilen bir tahmin oyunudur. Bu politika uygulamanın hangi verileri nasıl kullandığını açıklar.
@@ -33,13 +33,15 @@ Günün liderleri tablosuna katılmak tamamen isteğe bağlıdır. Katılmak iç
 Katıldığında şunlar Cloudflare üzerinde çalışan sunucumuza gönderilir ve saklanır:
 - **Kullanıcı adın** (tablodaki takma adın),
 - Uygulamanın ürettiği **rastgele bir kimlik** ve gizli bir anahtar (anahtarın yalnızca özeti saklanır), hesabın senin olduğunu kanıtlamak için,
-- Bitirdiğin her günlük set için **5 cevabın (aralıkların)**, bunlardan hesaplanan **puanın ve isabet sayın**, gönderim zamanı ve tasarladıysan **maskotunun görünümü** (9 haneli kod).
+- Bitirdiğin her günlük set için **5 cevabın (aralıkların)**, bunlardan hesaplanan **puanın, isabet sayın ve hangi sorularda isabet ettiğin**, gönderim zamanı ve tasarladıysan **maskotunun görünümü** (9 haneli kod).
 - Kullanıcı adını en son ne zaman değiştirdiğin. Ad 3 günde bir değiştirilebilir; bu, adların kötüye kullanılmasını önlemek içindir.
 - **Cihazının tek yönlü özeti.** Android'de, Android'in her uygulamaya ayrı verdiği cihaz kimliğinden; iPhone'da, uygulamanın ilk kez gerektiğinde ürettiği ve telefonun anahtar zincirinde (Keychain) yalnızca o cihazda sakladığı rastgele bir kimlikten telefonunda üretilen bir özet (hash). Kimliğin kendisi telefondan çıkmaz; sunucu bu özeti bir kez daha özetleyerek saklar. Amacı hileyi önlemek: her cihazda tek hesap olur ve aynı günün puanı ikinci kez gönderilemez. Uygulamayı silip yeniden kurduğunda ya da verilerini temizlediğinde hesabın bu sayede geri gelir.
 
 Bu yüzden uygulama, telefonunda tabloya katılmış bir hesap bulamadığında günde en fazla bir kez aynı özeti sunucuya sorar: "Bu cihazın hesabı var mı, bugünün setini gönderdi mi?" Cevaba göre hesabın geri gelir ve aynı günün seti yeniden oynanamaz. Tabloya hiç katılmamış bir cihaz için bu sorgudan sunucuda hiçbir şey saklanmaz.
 
 Takma adın ve günlük puanın, o günün tablosunda diğer oyunculara görünür. Bir günü birinci bitirirsen adın, maskotun ve o günün puanı 7 gün boyunca tablonun **Arşiv** sekmesinde de görünür. Cevapların (aralıkların) kimseye gösterilmez; yalnızca puanı hesaplamak için kullanılır.
+
+**Herkes ne dedi?** Günün özetinde, tablodaki oyuncuların o günkü puan dağılımı ve her sorudaki isabet oranı **adsız ve toplu** olarak gösterilir. Bu sayılar en az 10 oyuncu olunca hesaplanır. Uygulama bunları sunucudan indirir ve karşılaştırmayı telefonunda yapar; tabloya katılmadıysan puanın gönderilmez.
 
 Hileyi ayıklamak için olağanüstü yüksek günlük puanlar (500 üzerinden 470 ve üstü) sunucuda "incelenecek" diye işaretlenir. Geliştirici bu puanlara bakabilir ve hile olduğu açık bir hesabı tablodan gizleyebilir; gizlenen hesap tabloyu kendisi görmeye devam eder, başka oyunculara görünmez. Bu işaret de puanla birlikte silinir.
 
@@ -74,6 +76,7 @@ Kullanıcı adın, maskotun ve bu sayılar o ayın sıralamasında diğer oyuncu
 Tabloda, düelloda ya da turnuvada gördüğün başka bir oyuncunun adına dokunarak onu **bildirebilir** ya da **engelleyebilirsin**.
 
 - **Bildir:** Sunucuya yalnızca bildirilen ad ve nerede görüldüğü (tablo, düello, turnuva) gider. Aynı kişinin aynı adı iki kez saymaması için IP adresinin tek yönlü özeti en fazla 7 gün saklanır; IP adresinin kendisi saklanmaz, senin adın gönderilmez. Birkaç farklı kişinin bildirdiği bir ad, geliştirici inceleyene kadar tabloda gizlenir. Uygunsuz bulunan ad kaldırılır ve tabloda, düelloda ve turnuvada bir daha kullanılamaz.
+- **Bu soruda hata var:** Bir cevabın altındaki bu düğmeyle bir soruyu bildirirsen sunucuya yalnızca sorunun kimliği ve seçtiğin neden (dört hazır seçenekten biri) gider. Aynı kişinin aynı soruyu iki kez saymaması için IP adresinin tek yönlü özeti en fazla 30 gün saklanır; adın ve cevabın gönderilmez.
 - **Engelle:** Yalnızca telefonunda tutulur; engellediğin ad sana "Engellenen oyuncu" olarak gösterilir. Ayarlar → Engellenen oyuncular'dan engeli kaldırabilirsin.
 
 ## Reklamlar (yalnızca Android)
@@ -88,13 +91,13 @@ Reklam gösterebilmek için Google'ın uygulamaya eklenmiş yazılımı, cihazı
 Google'ın bu verileri nasıl kullandığını [Google'ın iş ortaklarının sitelerini ya da uygulamalarını kullandığınızda Google'ın verileri nasıl kullandığı](https://policies.google.com/technologies/partner-sites) ve [Google Gizlilik Politikası](https://policies.google.com/privacy) sayfalarında okuyabilirsin.
 
 ## Telefonunda kalanlar
-Matematik modundaki cevapların ayrı bir kalibrasyon olarak, tanıtımı görüp görmediğin bilgisi, engellediğin adlar, ayarların ve tam ekran reklamların ne zaman gösterildiği (sıklık sınırı için) yalnızca telefonunda saklanır.
+Son 500 cevabın ("Cevapların" ekranı için), rozetlerin ve seri korumanın durumu, oynadığın düello ve turnuva sayısı, matematik modundaki cevapların ayrı bir kalibrasyon olarak, tanıtımı görüp görmediğin bilgisi, engellediğin adlar, ayarların ve tam ekran reklamların ne zaman gösterildiği (sıklık sınırı için) yalnızca telefonunda saklanır.
 
 ## Web sitesi
 [kabaca.app](https://kabaca.app) oyunu tanıtan statik bir sayfadır: çerez, analiz ya da takip aracı kullanmaz, form içermez. Seçtiğin dil (TR / EN) yalnızca tarayıcında hatırlanır. Sayfayı Cloudflare sunar; bağlantı bilgileri için yukarıdaki Cloudflare politikası geçerlidir.
 
 ## Paylaşım
-"Paylaş" düğmesine bastığında skor kartın, senin seçtiğin uygulamaya (örneğin bir mesajlaşma uygulamasına) telefonunun paylaşım penceresi üzerinden gönderilir. Bu yalnızca sen istediğinde olur ve içerik yalnızca skorundur.
+"Paylaş" düğmesine bastığında skor kartın, senin seçtiğin uygulamaya (örneğin bir mesajlaşma uygulamasına) telefonunun paylaşım penceresi üzerinden gönderilir. Bu yalnızca sen istediğinde olur ve içerik yalnızca skorun, kısa bir davet cümlesi ve kabaca.app bağlantısıdır.
 
 ## Verilerin silinmesi
 Cihazındaki tüm oyun verilerini (kullanıcı adın dahil) silmek için uygulamayı kaldırman ya da Android ayarlarından uygulamanın verilerini temizlemen yeterlidir. iPhone'da cihaz özetinin kaynağı olan rastgele kimlik, uygulama kaldırılsa da anahtar zincirinde kalır; yalnızca o cihazda tabloya katıldığında kullanılır, tek başına seninle ilişkilendirilemez. Liderlik tablosuna katıldıysan, önce Ayarlar → Liderlik tablosu → Tablodan ayrıl ile sunucudaki verini sil.

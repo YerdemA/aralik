@@ -8,6 +8,7 @@ import 'data/invite_links.dart';
 import 'data/leaderboard.dart';
 import 'data/moderation.dart';
 import 'data/pending_match.dart';
+import 'data/question_reports.dart';
 import 'data/question_repository.dart';
 import 'data/settings_store.dart';
 import 'data/sound.dart';
@@ -40,6 +41,9 @@ Future<void> main() async {
   Moderation.instance = Moderation(
     prefs: prefs,
     report: (name, place) => leaderboard.report(name, place.name),
+  );
+  QuestionReports.instance = QuestionReports(
+    send: (id, problem) => leaderboard.reportQuestion(id, problem.name),
   );
   // Invite links (kabaca.app/d/KOD) the app was opened with.
   InviteLinks.instance.start().ignore();
