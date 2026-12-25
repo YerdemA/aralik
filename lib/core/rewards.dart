@@ -2,7 +2,8 @@ import '../data/question.dart';
 import 'daily.dart';
 
 /// Rewards a player earns by watching a rewarded ad (Android only, see
-/// data/ads.dart). Pure rules; the state lives in StatsStore.
+/// data/ads.dart), and the streak shield earned by playing (every phone).
+/// Pure rules; the state lives in StatsStore.
 
 /// Missed days a player may save in one calendar month.
 const streakSavesPerMonth = 2;
@@ -40,6 +41,56 @@ int? streakSaveDay({
   if (run < minStreakToSave) return null;
   if (savesInMonth(saved, today) >= streakSavesPerMonth) return null;
   return yesterday;
+}
+
+/// The day of a streak on which its one shield is earned (Erdem,
+/// 2026-12-25: only on the seventh day).
+const shieldStreakDays = 7;
+
+/// Where the running streak's shield stands: [earned] once the streak has
+/// [shieldStreakDays] played sets, [used] once it saved a day. One per
+/// streak; a new streak earns its own. [played] counts the streak's
+/// finished sets (saved days do not count).
+typedef StreakShield = ({int played, bool earned, bool used});
+
+/// The shield of the streak that ends on [last] (or has nothing there).
+StreakShield streakShield({
+  required Set<int> completed,
+  required Set<int> saved,
+  required Set<int> shielded,
+  required int last,
+}) {
+  var played = 0;
+  var used = false;
+  for (var day = last; ; day--) {
+    if (completed.contains(day)) {
+      played++;
+    } else if (shielded.contains(day)) {
+      used = true;
+    } else if (!saved.contains(day)) {
+      break;
+    }
+  }
+  return (played: played, earned: played >= shieldStreakDays, used: used);
+}
+
+/// The missed day the shield covers now, or null: yesterday, when the
+/// streak before it earned a shield that is still there.
+int? shieldDay({
+  required Set<int> completed,
+  required Set<int> saved,
+  required Set<int> shielded,
+  required int today,
+}) {
+  final yesterday = today - 1;
+  if ({...completed, ...saved, ...shielded}.contains(yesterday)) return null;
+  final shield = streakShield(
+    completed: completed,
+    saved: saved,
+    shielded: shielded,
+    last: yesterday - 1,
+  );
+  return shield.earned && !shield.used ? yesterday : null;
 }
 
 /// The daily-set hint: how many digits the answer has, or which hundred

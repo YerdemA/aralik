@@ -72,6 +72,7 @@
   <section id="app" hidden>
     <nav class="tabs" role="tablist">
       <button data-tab="reports" aria-selected="true">Bildirimler</button>
+      <button data-tab="questions" aria-selected="false">Hatalı sorular</button>
       <button data-tab="suspects" aria-selected="false">Kuşkulu puanlar</button>
       <button data-tab="players" aria-selected="false">Oyuncu ara</button>
       <button data-tab="banned" aria-selected="false">Yasaklı adlar</button>
@@ -103,6 +104,9 @@
   try { token = sessionStorage.getItem(KEY); } catch {}
 
   const PLACES = { board: 'tablo', duel: 'düello', tournament: 'turnuva' };
+  const REASONS = {
+    answer: 'cevap yanlış', unclear: 'soru anlaşılmıyor', outdated: 'bilgi eski', typo: 'yazım hatası',
+  };
   const LABELS = {
     hide: 'Gizle', unhide: 'Göster', ban: 'Yasakla', unban: 'Yasağı kaldır', dismiss: 'Bildirimleri sil',
   };
@@ -216,6 +220,32 @@
         tagCell(tr, r);
         actionCell(tr, r, actionsFor(r, r.banned ? [] : ['dismiss']));
       }, 'Son 7 günde bildirim yok.');
+    },
+    async questions() {
+      const { questions } = await api('/v1/admin/questions');
+      render(['Soru', 'Cevap', 'Bildiren', 'Neden', 'Son', ''], questions, (tr, r) => {
+        cell(tr, r.text ? `${r.text} (${r.id})` : r.id);
+        cell(tr, r.answer || '');
+        cell(tr, String(r.reports));
+        cell(tr, Object.entries(r.reasons).map(([k, n]) => `${REASONS[k] || k} (${n})`).join(', '));
+        cell(tr, when(r.last));
+        const td = cell(tr, '');
+        td.className = 'actions';
+        const b = document.createElement('button');
+        b.textContent = 'İncelendi';
+        b.className = 'ghost';
+        b.addEventListener('click', async () => {
+          b.disabled = true;
+          try {
+            await api('/v1/admin/action', { action: 'dismiss_question', question: r.id });
+            await VIEWS.questions();
+          } catch (e) {
+            if (e.message !== 'unauthorized') note(e.message, 'err');
+            b.disabled = false;
+          }
+        });
+        td.append(b);
+      }, 'Son 30 günde bildirilen soru yok.');
     },
     async suspects() {
       const days = Number($('days').value) || 3;

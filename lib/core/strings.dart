@@ -129,6 +129,17 @@ abstract final class AppStrings {
   static const shareMatchStandings = 'Sıralama';
   static const shareDuelFileName = 'kabaca-duello.png';
   static const shareTournamentFileName = 'kabaca-turnuva.png';
+  // The text sent with a share image: an invitation and the link only. The
+  // image already shows the score, so the text never repeats it.
+  static const siteUrl = 'https://kabaca.app';
+  static const captionDay = 'Bugünün 5 sorusunda beni geçebilir misin?';
+  static const captionRound = 'Aynı turda sen kaç puan alırdın?';
+  static const captionMath = 'Kafadan hesapta beni geçebilir misin?';
+  static const captionDuelWin = 'Sıradaki rakibim sen ol!';
+  static const captionDuelLoss = 'Rövanşımı sen alır mısın?';
+  static const captionDuelDraw = 'Bu eşitliği sen bozar mısın?';
+  static const captionTournament = 'Bir sonraki turnuvaya sen de gel!';
+  static const captionMonth = 'Gelecek ay sıralamada görüşelim mi?';
   // Share card moods: the player speaks, since the card is theirs to share.
   static const moodLegend = 'Efsane!';
   static const moodLegendLine = 'Aralıklarım tam isabet, kaslarım yerinde.';
@@ -284,7 +295,9 @@ abstract final class AppStrings {
   static const monthEndDownload = 'İndir';
   static const monthEndSaved = 'Görsel galeriye kaydedildi.';
   static const monthEndClose = 'Kapat';
-  static String monthEndShareText(
+
+  /// What the month-end card shows, for screen readers.
+  static String monthEndLabel(
     String month,
     bool math,
     int rank,
@@ -383,6 +396,58 @@ abstract final class AppStrings {
   static String categoryTally(String percent, int answered) =>
       '$percent · $answered soru';
 
+  // Answer history (features/history).
+  static const history = 'Cevapların';
+  static const historyHint = 'Eski sorulara ve ıskalarına yeniden bak';
+  static const historyAll = 'Hepsi';
+  static const historyMisses = 'Yanlışlarım';
+  static const historyEmpty =
+      'Henüz kayıtlı cevap yok. Bundan sonra çözdüğün sorular burada birikir.';
+  static const historyNoMisses = 'Hiç yanlışın yok. Böyle devam!';
+  static String historyLimit(int n) => 'Son $n cevabın telefonunda saklanır.';
+  static const historyModeDaily = 'Günün seti';
+  static const historyModeFree = 'Serbest tur';
+  static const historyModeMath = 'Matematik';
+  static const historyModeDuel = 'Düello';
+  static const historyModeTournament = 'Turnuva';
+  static const reviewTitle = 'Soru ve cevabın';
+  static const summaryReviewHint = 'Soruyu görmek için karesine dokun.';
+  // Everyone's results on the day's summary ("Herkes ne dedi?").
+  static const communityTitle = 'Herkes ne dedi?';
+  static String communityBetter(int percent) =>
+      'Oyuncuların %$percent kadarından iyisin.';
+  static const communityLast = 'Bugün tablo zorlu, yarın yeni bir şans.';
+  static String communityHardest(int question, int percent) =>
+      'En çok ıskalanan $question. soru: isabet %$percent.';
+  static String communityQuestion(int percent) =>
+      'Tablodaki oyuncularda isabet: %$percent';
+  static String communityPlayers(int n) => 'Tablodaki $n oyuncuya göre';
+  // The streak shield earned on a streak's seventh day (core/rewards.dart).
+  static const shieldUsed =
+      'Dün oynamadın ama seri koruman devreye girdi. Serin sürüyor!';
+  static const shieldReady =
+      'Seri koruman hazır: bir gün kaçırırsan serin bozulmaz.';
+  static const shieldSpent = 'Bu serinin korumasını kullandın.';
+  static String shieldIn(int days) =>
+      'Serinin 7. gününde bir seri koruması kazanırsın ($days gün kaldı).';
+  // Achievements (core/achievements.dart).
+  static const badges = 'Rozetler';
+  static String badgesCount(int n, int total) => '$n / $total rozet';
+  static String badgesNew(int n) =>
+      n == 1 ? 'Yeni rozet kazandın!' : '$n yeni rozet kazandın!';
+  static const badgesSeeAll = 'Tüm rozetler';
+  static const badgesClose = 'Harika';
+  static String badgesMore(int n) => 've $n rozet daha';
+  static String badgeProgress(int value, int goal) => '$value / $goal';
+  static const badgeEarned = 'Kazanıldı';
+  // Reporting a question.
+  static const questionReport = 'Bu soruda hata var';
+  static const questionReportTitle = 'Sorun ne?';
+  static const questionReportAnswer = 'Cevap yanlış';
+  static const questionReportUnclear = 'Soru anlaşılmıyor';
+  static const questionReportOutdated = 'Bilgi güncel değil';
+  static const questionReportTypo = 'Yazım hatası var';
+  static const questionReportSent = 'Bildirildi, teşekkürler. İnceleyeceğiz.';
   // Categories
   static const categoryGeography = 'Coğrafya';
   static const categoryHistory = 'Tarih';

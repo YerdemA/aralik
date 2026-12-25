@@ -18,10 +18,8 @@ void main() {
             (points: -20, hit: false),
             (points: 72, hit: true),
           ],
-          hits: 80,
-          answered: 100,
         ),
-        'Kabaca · 12 Aralık · 260/500\n🟩🟩🟨⬛🟩\nKalibrasyon %80',
+        'Kabaca · 12 Aralık · 260/500\n🟩🟩🟨⬛🟩\nhttps://kabaca.app',
       );
     });
 
@@ -33,14 +31,12 @@ void main() {
             (points: -20, hit: false),
             (points: 72, hit: true),
           ],
-          hits: 80,
-          answered: 100,
         ),
-        'Kabaca · Serbest tur · 145/300\n🟩⬛🟩\nKalibrasyon %80',
+        'Kabaca · Serbest tur · 145/300\n🟩⬛🟩\nhttps://kabaca.app',
       );
     });
 
-    test('omits calibration with too few answers', () {
+    test('a near miss shows as a miss', () {
       expect(
         shareText(
           dayIndex: 0,
@@ -51,11 +47,21 @@ void main() {
             (points: 0, hit: false),
             (points: 10, hit: true),
           ],
-          hits: 2,
-          answered: 5,
         ),
-        'Kabaca · 1 Kasım · 195/500\n🟩⬛⬛⬛🟨',
+        'Kabaca · 1 Kasım · 195/500\n🟩⬛⬛⬛🟨\nhttps://kabaca.app',
       );
+    });
+
+    test('the caption beside the image repeats nothing it shows', () {
+      for (final caption in [
+        shareCaption(dayIndex: 41),
+        shareCaption(),
+        shareCaption(math: true),
+      ]) {
+        expect(caption, endsWith('\nhttps://kabaca.app'));
+        expect(caption, isNot(matches(RegExp(r'\d{2,}|🟩|Kasım|Aralık'))));
+        expect(caption.split('\n'), hasLength(2));
+      }
     });
 
     test('dates the closed-test days before the epoch too', () {
@@ -63,8 +69,6 @@ void main() {
         shareText(
           dayIndex: -3,
           results: [for (var i = 0; i < 5; i++) (points: 0, hit: false)],
-          hits: 0,
-          answered: 5,
         ),
         startsWith('Kabaca · 29 Ekim · 0/500'),
       );

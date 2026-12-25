@@ -2,6 +2,7 @@ import AVFoundation
 import CryptoKit
 import Flutter
 import Security
+import StoreKit
 import UIKit
 import UserNotifications
 
@@ -75,9 +76,16 @@ final class KabacaPlugin: NSObject, FlutterPlugin, FlutterSceneLifeCycleDelegate
 
     FlutterMethodChannel(name: "com.yerdema.kabaca/store", binaryMessenger: messenger)
       .setMethodCallHandler { call, result in
-        guard call.method == "openStore" else { return result(FlutterMethodNotImplemented) }
-        let id = (call.arguments as? [String: Any])?["appStoreId"] as? String
-        openStore(appStoreId: id, result: result)
+        switch call.method {
+        case "openStore":
+          let id = (call.arguments as? [String: Any])?["appStoreId"] as? String
+          openStore(appStoreId: id, result: result)
+        case "requestReview":
+          requestReview()
+          result(nil)
+        default:
+          result(FlutterMethodNotImplemented)
+        }
       }
 
     FlutterMethodChannel(name: "com.yerdema.kabaca/device", binaryMessenger: messenger)
@@ -174,6 +182,21 @@ final class KabacaPlugin: NSObject, FlutterPlugin, FlutterSceneLifeCycleDelegate
     let player = list.first(where: { !$0.isPlaying }) ?? list[0]
     player.currentTime = 0
     return player.play()
+  }
+
+  // MARK: The App Store's rating dialog (lib/data/store_review.dart)
+
+  /// iOS decides whether it appears (at most three times a year).
+  private static func requestReview() {
+    let scenes = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
+    guard let scene = scenes.first(where: { $0.activationState == .foregroundActive }) else {
+      return
+    }
+    if #available(iOS 16.0, *) {
+      Task { @MainActor in AppStore.requestReview(in: scene) }
+    } else {
+      SKStoreReviewController.requestReview(in: scene)
+    }
   }
 
   // MARK: Store page (the update notice)

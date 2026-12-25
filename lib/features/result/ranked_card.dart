@@ -27,7 +27,11 @@ class RankedCardData {
     _ => DayMood.unsure,
   };
 
-  String get shareText => AppStrings.monthEndShareText(
+  /// Sent with the image, which shows the numbers.
+  String get shareCaption => withLink(AppStrings.captionMonth);
+
+  /// The card in words, for screen readers.
+  String get label => AppStrings.monthEndLabel(
     rankedMonthLabel(month),
     math,
     me.rank,

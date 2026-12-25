@@ -92,6 +92,10 @@ void main() {
         ),
       ),
     );
+    // The last test's sound may still count as recent (wall-clock time).
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 350)),
+    );
     await tester.tap(find.text('open'));
     await tester.pumpAndSettle();
     expect(played, [Sfx.page]);

@@ -279,6 +279,8 @@ void main() {
       await tap(AppStrings.continueToday(4, 5));
       await tap(AppStrings.finish);
       await tap(AppStrings.backHome);
+      // The first set also earns badges; their sheet comes first.
+      await tap(AppStrings.badgesClose);
       return calls;
     }
 

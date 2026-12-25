@@ -6,6 +6,7 @@ import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../core/archive.dart';
+import '../core/community.dart';
 import '../core/daily.dart';
 import 'device_key.dart' as device;
 import 'net.dart';
@@ -389,6 +390,30 @@ class LeaderboardStore extends ChangeNotifier {
       return true;
     } on LeaderboardException {
       return false;
+    }
+  }
+
+  /// Reports a question ([reason]: answer, unclear, outdated or typo); no
+  /// account needed. True once the server took it.
+  Future<bool> reportQuestion(String questionId, String reason) async {
+    try {
+      await _call('POST', 'v1/question-report', {
+        'question': questionId,
+        'reason': reason,
+      });
+      return true;
+    } on LeaderboardException {
+      return false;
+    }
+  }
+
+  /// How everyone did on [day], or null: offline, too few players, or an
+  /// older server. Nothing about the player is sent.
+  Future<DayCommunity?> fetchCommunity(int day) async {
+    try {
+      return DayCommunity.fromJson(await _call('GET', 'v1/day/$day/stats'));
+    } on LeaderboardException {
+      return null;
     }
   }
 

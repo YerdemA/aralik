@@ -8,7 +8,9 @@ import '../math/math_mode_screen.dart';
 import '../../widgets/coach_tour.dart';
 import '../../core/math/math_question.dart';
 import '../../core/math/math_problem.dart';
+import '../../core/community.dart';
 import '../../core/daily.dart';
+import '../../core/review_policy.dart';
 import '../../core/question_timer.dart';
 import '../../core/free_play.dart';
 import '../../core/invite_link.dart';
@@ -29,12 +31,15 @@ import '../../data/question_repository.dart';
 import '../../data/reminders.dart';
 import '../../data/settings_store.dart';
 import '../../data/sound.dart';
+import '../../data/answer_history.dart';
 import '../../data/stats_store.dart';
+import '../../data/store_review.dart';
 import '../../data/tournament_client.dart';
 import '../../widgets/mascot.dart';
 import '../../widgets/reward_button.dart';
 import '../game/game_controller.dart';
 import '../game/game_screen.dart';
+import '../achievements/achievements_screen.dart';
 import '../duel/duel_lobby_screen.dart';
 import '../duel/duel_screen.dart';
 import '../tournament/tournament_screen.dart';
@@ -123,6 +128,8 @@ class _HomeScreenState extends State<HomeScreen> {
     // apart from the duel name; the account's wins.
     syncUserName(widget.settings, _leaderboard);
     _checkDevice();
+    _useShield();
+    _resumed = AppLifecycleListener(onResume: _useShield);
     _checkPending();
     WidgetsBinding.instance.addPostFrameCallback((_) => _firstLaunchTour());
     _monthEnd();
@@ -133,7 +140,92 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void dispose() {
     widget.invites?.removeListener(_openInvite);
+    _resumed.dispose();
     super.dispose();
+  }
+
+  late final AppLifecycleListener _resumed;
+
+  /// A missed yesterday is covered by the streak's shield, if it has one
+  /// (core/rewards.dart), and the player is told.
+  Future<void> _useShield() async {
+    if (!await _stats.useStreakShield(_today) || !mounted) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          duration: Duration(seconds: 6),
+          content: Text(AppStrings.shieldUsed),
+        ),
+      );
+    });
+  }
+
+  /// Back on the home screen after playing: shows the badges just earned.
+  /// Returns whether there were any.
+  Future<bool> _showNewBadges() async {
+    if (!mounted) return false;
+    final fresh = await _stats.earnBadges(
+      _stats.playerRecord(mascotDesigned: widget.settings.mascotCode != null),
+    );
+    // Something else is on top (an invite opened a room): the badges stay
+    // earned and are on their screen.
+    if (fresh.isEmpty || !mounted) return false;
+    if (!(ModalRoute.of(context)?.isCurrent ?? false)) return false;
+    Sounds.play(Sfx.good);
+    await showNewAchievements(
+      context,
+      fresh,
+      onSeeAll: () => Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          builder: (_) => AchievementsScreen(
+            record: _stats.playerRecord(
+              mascotDesigned: widget.settings.mascotCode != null,
+            ),
+            earned: _stats.earnedBadges,
+          ),
+        ),
+      ),
+    );
+    return true;
+  }
+
+  /// After a finished daily set, now and then: the store's own rating
+  /// dialog (core/review_policy.dart).
+  void _maybeAskReview(int day) {
+    if (!mounted ||
+        !shouldAskReview(
+          completedDays: _stats.completedDays.length,
+          points: totalPoints(_stats.dailyResults(day)),
+          today: day,
+          lastAsked: _stats.reviewAskedDay,
+        )) {
+      return;
+    }
+    _stats.markReviewAsked(day).ignore();
+    requestStoreReview().ignore();
+  }
+
+  /// [day]'s answers from the history, in the set's order.
+  Future<List<RoundAnswer>> _answersOf(int day) async {
+    final entries = {
+      for (final e in _stats.history)
+        if (e.mode == AnswerMode.daily) e.questionId: e,
+    };
+    try {
+      return [
+        for (final q in await _repository.dailySet(day))
+          if (entries[q.id] case final e?) RoundAnswer.fromHistory(e, q),
+      ];
+    } on Object {
+      return const []; // the summary does without
+    }
+  }
+
+  /// Everyone's results on [day], once this player's own are in.
+  Future<DayCommunity?> _communityOf(int day) async {
+    await _leaderboard?.submit(day);
+    return _leaderboard?.fetchCommunity(day);
   }
 
   /// Opens the room of an invite link the app was opened with, on top of
@@ -203,6 +295,8 @@ class _HomeScreenState extends State<HomeScreen> {
     );
     if (again == true && mounted && match.kind == PendingKind.duel) {
       _openDuel();
+    } else {
+      await _showNewBadges();
     }
   }
 
@@ -344,6 +438,7 @@ class _HomeScreenState extends State<HomeScreen> {
               points: a.points,
               calibrated: _stats.hintedQuestion(day) != a.question.id,
             );
+            _stats.addHistory(a.toHistory(AnswerMode.daily));
             // Kept on the device; sent only after joining the leaderboard.
             _leaderboard?.recordDailyInterval(day, (
               questionId: a.question.id,
@@ -355,26 +450,29 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
     );
     if (!mounted || answers == null || !_stats.isDayComplete(day)) return;
-    _leaderboard?.submit(day).ignore();
     Sounds.play(Sfx.done);
     await _showDaySummary(day);
-    await _offerReminder();
+    final badges = await _showNewBadges();
+    final reminder = await _offerReminder();
+    // The rating waits for a day with nothing else to say.
+    if (!badges && !reminder) _maybeAskReview(day);
   });
 
   /// After the first finished set, once: explains the daily reminder
   /// before the phone's own permission question. Not needed where
-  /// notifications are allowed already (Android 12 and older).
-  Future<void> _offerReminder() async {
+  /// notifications are allowed already (Android 12 and older). True when
+  /// it was shown.
+  Future<bool> _offerReminder() async {
     final reminders = Reminders.instance;
     final settings = widget.settings;
     if (reminders == null || !settings.reminderOn || settings.reminderAsked) {
-      return;
+      return false;
     }
-    if (await reminders.checkAllowed()) return;
+    if (await reminders.checkAllowed()) return false;
     // The leaderboard or another screen is on top: after the next set.
-    if (!mounted || !(ModalRoute.of(context)?.isCurrent ?? false)) return;
+    if (!mounted || !(ModalRoute.of(context)?.isCurrent ?? false)) return false;
     await settings.markReminderAsked();
-    if (!mounted) return;
+    if (!mounted) return true;
     final yes = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
@@ -400,22 +498,32 @@ class _HomeScreenState extends State<HomeScreen> {
     } else if (yes == false) {
       await settings.setReminderOn(false);
     }
+    return true;
   }
 
-  Future<void> _showDaySummary(int day) => Navigator.of(context).push(
-    MaterialPageRoute<SummaryAction>(
-      builder: (_) => SummaryScreen(
-        mascot: widget.settings.mascot,
-        results: _stats.dailyResults(day),
-        hits: _stats.hits,
-        answered: _stats.answered,
-        dayIndex: day,
-        onLeaderboard: _leaderboard?.isAvailable == true
-            ? () => _openLeaderboard(day)
-            : null,
+  Future<void> _showDaySummary(int day) async {
+    // Sends the score too, whatever becomes of the summary.
+    final community = _communityOf(day);
+    final answers = await _answersOf(day);
+    if (!mounted) return;
+    await Navigator.of(context).push(
+      MaterialPageRoute<SummaryAction>(
+        builder: (_) => SummaryScreen(
+          mascot: widget.settings.mascot,
+          results: _stats.dailyResults(day),
+          answers: answers,
+          community: community,
+          sent: _leaderboard?.joined ?? false,
+          hits: _stats.hits,
+          answered: _stats.answered,
+          dayIndex: day,
+          onLeaderboard: _leaderboard?.isAvailable == true
+              ? () => _openLeaderboard(day)
+              : null,
+        ),
       ),
-    ),
-  );
+    );
+  }
 
   void _openLeaderboard(int day) => Navigator.of(context).push(
     MaterialPageRoute<void>(
@@ -429,7 +537,12 @@ class _HomeScreenState extends State<HomeScreen> {
     ),
   );
 
-  Future<void> _playFree() => _guarded(() async {
+  Future<void> _playFree() async {
+    await _freeRounds();
+    await _showNewBadges();
+  }
+
+  Future<void> _freeRounds() => _guarded(() async {
     // Free play loops: round → summary → new round, until "Ana ekran".
     while (mounted) {
       final distance = await _repository.distanceQuestions();
@@ -460,22 +573,27 @@ class _HomeScreenState extends State<HomeScreen> {
           builder: (_) => GameScreen(
             settings: widget.settings,
             questions: round,
-            onLocked: (a) => _stats.recordAnswer(
-              questionId: a.question.id,
-              category: a.question.category,
-              outcome: a.outcome,
-              points: a.points,
-            ),
+            onLocked: (a) {
+              _stats.recordAnswer(
+                questionId: a.question.id,
+                category: a.question.category,
+                outcome: a.outcome,
+                points: a.points,
+              );
+              _stats.addHistory(a.toHistory(AnswerMode.free));
+            },
           ),
         ),
       );
       if (!mounted || answers == null) return;
+      _stats.recordFreeRound().ignore();
       Sounds.play(Sfx.done);
       final action = await Navigator.of(context).push<SummaryAction>(
         MaterialPageRoute(
           builder: (_) => SummaryScreen(
             mascot: widget.settings.mascot,
             results: [for (final a in answers) (points: a.points, hit: a.hit)],
+            answers: answers,
             hits: _stats.hits,
             answered: _stats.answered,
           ),
@@ -490,7 +608,12 @@ class _HomeScreenState extends State<HomeScreen> {
   /// Math mode: basic or further on, then rounds of five generated
   /// questions, 30 s each, until "Ana ekran". Answers count in math's own
   /// calibration only and may come again.
-  Future<void> _playMath() => _guarded(() async {
+  Future<void> _playMath() async {
+    await _mathRounds();
+    await _showNewBadges();
+  }
+
+  Future<void> _mathRounds() => _guarded(() async {
     final tier = await Navigator.of(context).push<MathTier>(
       MaterialPageRoute(
         builder: (_) => MathModeScreen(look: widget.settings.mathLook),
@@ -514,7 +637,10 @@ class _HomeScreenState extends State<HomeScreen> {
               timeLimit: mathTimeLimit,
               scale: mathScaleOf,
               minPoints: mathMinPoints,
-              onLocked: (a) => _stats.recordMathAnswer(hit: a.hit),
+              onLocked: (a) {
+                _stats.recordMathAnswer(hit: a.hit);
+                _stats.addHistory(a.toHistory(AnswerMode.math));
+              },
             ),
           ),
         ),
@@ -530,6 +656,7 @@ class _HomeScreenState extends State<HomeScreen> {
               results: [
                 for (final a in answers) (points: a.points, hit: a.hit),
               ],
+              answers: answers,
               hits: _stats.mathHits,
               answered: _stats.mathAnswered,
               roundLabel: AppStrings.mathRoundLabel,
@@ -596,6 +723,7 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
       ),
     );
+    await _showNewBadges();
   }
 
   Future<void> _openDuel({bool math = false, String? code}) async {
@@ -615,6 +743,7 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
       ),
     );
+    await _showNewBadges();
   }
 
   Future<void> _openSettings() async {
@@ -742,7 +871,12 @@ class _HomeScreenState extends State<HomeScreen> {
 
   void _openStats() => Navigator.of(context).push(
     MaterialPageRoute<void>(
-      builder: (_) => StatsScreen(stats: _stats, today: _today),
+      builder: (_) => StatsScreen(
+        stats: _stats,
+        today: _today,
+        repository: _repository,
+        mascotDesigned: widget.settings.mascotCode != null,
+      ),
     ),
   );
 
@@ -765,6 +899,7 @@ class _HomeScreenState extends State<HomeScreen> {
             final playedBefore = _playedBefore(today);
             final hasDuel = _leaderboard?.isAvailable == true;
             final streak = _stats.streak(today);
+            final shield = _stats.streakShield(today);
             final left = widget.pending?.current;
             final pending = left != null && left.isLive(DateTime.now())
                 ? left
@@ -877,6 +1012,7 @@ class _HomeScreenState extends State<HomeScreen> {
                               _TodayDoneStrip(
                                 results: results,
                                 streak: streak,
+                                shield: shield.earned && !shield.used,
                                 onShare: _loading
                                     ? null
                                     : () => _showDaySummary(today),
@@ -1175,11 +1311,15 @@ class _TodayDoneStrip extends StatelessWidget {
   const _TodayDoneStrip({
     required this.results,
     required this.streak,
+    required this.shield,
     required this.onShare,
   });
 
   final List<QuestionResult> results;
   final int streak;
+
+  /// Whether the streak has its shield (core/rewards.dart).
+  final bool shield;
   final VoidCallback? onShare;
 
   @override
@@ -1215,7 +1355,7 @@ class _TodayDoneStrip extends StatelessWidget {
                 const SizedBox(height: 6),
                 _ProgressPips(results: results),
                 const SizedBox(height: 10),
-                _StreakPill(days: streak),
+                _StreakPill(days: streak, shield: shield),
               ],
             ),
           ),
@@ -1265,9 +1405,12 @@ class _DayPill extends StatelessWidget {
 
 /// The streak on today's card: a flame and "3 gün seri".
 class _StreakPill extends StatelessWidget {
-  const _StreakPill({required this.days});
+  const _StreakPill({required this.days, this.shield = false});
 
   final int days;
+
+  /// Shows a shield after the days.
+  final bool shield;
 
   @override
   Widget build(BuildContext context) {
@@ -1300,6 +1443,15 @@ class _StreakPill extends StatelessWidget {
               ),
             ),
           ),
+          if (shield) ...[
+            const SizedBox(width: 6),
+            const Icon(
+              Icons.shield_rounded,
+              size: 16,
+              color: Palette.sun,
+              semanticLabel: AppStrings.shieldReady,
+            ),
+          ],
         ],
       ),
     );

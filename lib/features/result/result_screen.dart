@@ -11,15 +11,28 @@ import '../../data/question.dart';
 import '../../widgets/fun_fact.dart';
 import '../../widgets/count_up.dart';
 import '../../widgets/interval_bar.dart';
+import '../../widgets/question_report_button.dart';
 import '../game/game_controller.dart';
 
 /// Outcome of one locked interval: hit/miss, points, where the answer fell
 /// relative to the interval, fun fact and source.
 class ResultScreen extends StatelessWidget {
-  const ResultScreen({super.key, required this.answer, required this.isLast});
+  const ResultScreen({super.key, required this.answer, required this.isLast})
+    : review = false,
+      everyone = null;
+
+  /// Looked at again later, from the summary or "Cevapların": a title and
+  /// a way back instead of the button that moves on.
+  const ResultScreen.review({super.key, required this.answer, this.everyone})
+    : review = true,
+      isLast = true;
 
   final RoundAnswer answer;
   final bool isLast;
+  final bool review;
+
+  /// Percent of the leaderboard's players who hit this question.
+  final int? everyone;
 
   @override
   Widget build(BuildContext context) {
@@ -37,8 +50,11 @@ class ResultScreen extends StatelessWidget {
           ].join(' ');
 
     return PopScope(
-      canPop: false, // leave only through the main button
+      canPop: review, // in play, leave only through the main button
       child: Scaffold(
+        appBar: review
+            ? AppBar(title: const Text(AppStrings.reviewTitle))
+            : null,
         body: SafeArea(
           child: Padding(
             padding: const EdgeInsets.fromLTRB(20, 20, 20, 16),
@@ -142,6 +158,14 @@ class ResultScreen extends StatelessWidget {
                                 ),
                               ),
                             ),
+                            if (everyone case final percent?) ...[
+                              const SizedBox(height: 12),
+                              Text(
+                                AppStrings.communityQuestion(percent),
+                                style: theme.textTheme.titleSmall,
+                                textAlign: TextAlign.center,
+                              ),
+                            ],
                             if (q.funFact != null) ...[
                               const SizedBox(height: 12),
                               FunFactBox(text: q.funFact!),
@@ -155,20 +179,23 @@ class ResultScreen extends StatelessWidget {
                                 ),
                               ),
                             ],
+                            QuestionReportButton(questionId: q.id),
                           ],
                         ),
                       ),
                     ),
                   ),
                 ),
-                const SizedBox(height: 12),
-                FilledButton.icon(
-                  onPressed: () => Navigator.of(context).pop(),
-                  icon: Icon(
-                    isLast ? Icons.flag_rounded : Icons.arrow_forward_rounded,
+                if (!review) ...[
+                  const SizedBox(height: 12),
+                  FilledButton.icon(
+                    onPressed: () => Navigator.of(context).pop(),
+                    icon: Icon(
+                      isLast ? Icons.flag_rounded : Icons.arrow_forward_rounded,
+                    ),
+                    label: Text(isLast ? AppStrings.finish : AppStrings.next),
                   ),
-                  label: Text(isLast ? AppStrings.finish : AppStrings.next),
-                ),
+                ],
               ],
             ),
           ),

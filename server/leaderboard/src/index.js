@@ -17,6 +17,9 @@
 //   POST /v1/submit    {id, token, day, answers[5], device, look}
 //                                                    → {points, hits, rank, players}
 //   GET  /v1/day/{n}?player={id}                     → board of day n
+//   GET  /v1/day/{n}/stats                           → how everyone did on
+//      day n, without names: points and how many had them, and the share
+//      that hit each question (community)
 //   GET  /v1/archive                                 → last week's day
 //      leaders and last month's duel podiums (archive.js)
 //   POST /v1/delete    {id, token}                   → {deleted: true}
@@ -45,6 +48,11 @@
 //      board for everyone else until reviewed (scripts/admin.mjs: reports,
 //      ban, unban). A banned name cannot be taken, nor used in duels or
 //      tournaments.
+//
+//   POST /v1/question-report {question, reason}      → {ok: true}
+//      "Bu soruda hata var": a question id and one of four fixed reasons (no
+//      free text). One per reporter and question, kept 30 days; read in the
+//      moderation panel.
 //
 // Moderation panel (admin.js): GET /admin on this host, its API under
 // /v1/admin/, both 404 unless the ADMIN_TOKEN secret is set.
@@ -88,10 +96,16 @@ const DEFAULTS = {
   // Different reporters within REPORT_DAYS after which a name is hidden
   // from the board until reviewed.
   REPORT_HIDE_AT: '3',
+  // Below this many players a day's statistics stay hidden: a percentage
+  // of a handful says nothing, and could tell one player's result.
+  COMMUNITY_MIN: '10',
 };
 
 const REPORT_DAYS = 7;
 const REPORT_PLACES = new Set(['board', 'duel', 'tournament']);
+
+const QUESTION_REPORT_DAYS = 30;
+const QUESTION_REASONS = new Set(['answer', 'unclear', 'outdated', 'typo']);
 
 const HOUR_MS = 60 * 60 * 1000;
 /** How long the archive is served from the edge cache. */
@@ -255,6 +269,29 @@ async function report(request, env, now) {
   return json(200, { ok: true });
 }
 
+async function reportQuestion(request, env, now) {
+  await limitDuel(request, env);
+  const body = await readBody(request);
+  // Bank ids (q0001) and generated ones (dist:Q1:Q2, math:carpma:2:123).
+  if (
+    typeof body.question !== 'string' ||
+    !/^[A-Za-z0-9_:.-]{1,80}$/.test(body.question) ||
+    !QUESTION_REASONS.has(body.reason)
+  ) {
+    throw new HttpError(400, 'bad_request');
+  }
+  const ip = request.headers.get('cf-connecting-ip') ?? 'unknown';
+  const reporter = await sha256(`${env.IP_SALT ?? 'kabaca'}:report:${ip}`);
+  await env.DB.prepare(
+    `INSERT INTO question_reports (question_id, reason, reporter, at)
+       VALUES (?, ?, ?, ?)
+     ON CONFLICT (question_id, reporter) DO UPDATE SET reason = excluded.reason, at = excluded.at`,
+  )
+    .bind(body.question, body.reason, reporter, now)
+    .run();
+  return json(200, { ok: true });
+}
+
 /** A valid, free nickname as {name, key}; throws otherwise. */
 async function checkNickname(db, raw, exceptId = null) {
   const name = cleanNickname(raw);
@@ -383,7 +420,8 @@ async function submit(request, env, now, fetchFn) {
 
   let points = 0;
   let hits = 0;
-  for (const a of answers) {
+  let hitMask = 0;
+  for (const [k, a] of answers.entries()) {
     const q = content.questions.get(a.q);
     if (!q) throw new HttpError(422, 'wrong_questions');
     const empty = a.low === null && a.high === null;
@@ -396,7 +434,10 @@ async function submit(request, env, now, fetchFn) {
     const low = empty ? null : a.low;
     const high = empty ? null : a.high;
     points += scoreFor(q.kind, low, high, q.answer, scaleOn(content, q, day));
-    if (isHit(low, high, q.answer)) hits++;
+    if (isHit(low, high, q.answer)) {
+      hits++;
+      hitMask |= 1 << k;
+    }
   }
 
   // The first submission of a day counts; a retry gets the same answer.
@@ -413,7 +454,7 @@ async function submit(request, env, now, fetchFn) {
   await db.batch([
     db
       .prepare(
-        'INSERT OR IGNORE INTO scores (day, player_id, points, hits, submitted_at, suspect, look) VALUES (?, ?, ?, ?, ?, ?, ?)',
+        'INSERT OR IGNORE INTO scores (day, player_id, points, hits, submitted_at, suspect, look, hit_mask) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
       )
       .bind(
         day,
@@ -423,6 +464,7 @@ async function submit(request, env, now, fetchFn) {
         now,
         points >= setting(env, 'SUSPECT_POINTS') ? 1 : 0,
         cleanLook(body.look),
+        hitMask,
       ),
     ...(device
       ? [
@@ -491,9 +533,17 @@ function boardCacheKey(day) {
   return new Request(`https://board.cache/v1/day/${day}`);
 }
 
+function communityCacheKey(day) {
+  return new Request(`https://board.cache/v1/day/${day}/stats`);
+}
+
 /** A new score changes [day]'s board: the next read rebuilds it. */
 async function dropCachedBoard(day) {
-  await boardCache()?.delete(boardCacheKey(day));
+  const cache = boardCache();
+  await Promise.all([
+    cache?.delete(boardCacheKey(day)),
+    cache?.delete(communityCacheKey(day)),
+  ]);
 }
 
 /**
@@ -577,6 +627,50 @@ async function board(day, url, env, now) {
     },
     'no-store',
   );
+}
+
+/**
+ * How everyone did on [day], without names. The app works out "better than
+ * %62" itself from the points, so a player who never joined sends nothing.
+ * Hidden players are left out. Under COMMUNITY_MIN players only their
+ * number is given; `questions` is null while too few scores carry a
+ * hit_mask.
+ */
+async function community(day, env, now) {
+  if (!readableDay(day, now)) throw new HttpError(404, 'not_found');
+  const cache = boardCache();
+  const hit = await cache?.match(communityCacheKey(day));
+  if (hit) return json(200, await hit.json());
+  const from = `FROM scores s JOIN players p ON p.id = s.player_id
+                WHERE s.day = ? AND p.hidden = 0`;
+  const { results } = await env.DB.prepare(
+    `SELECT s.points AS points, COUNT(*) AS n ${from} GROUP BY s.points ORDER BY s.points`,
+  )
+    .bind(day)
+    .all();
+  const players = results.reduce((sum, r) => sum + r.n, 0);
+  const min = setting(env, 'COMMUNITY_MIN');
+  const body = { day, players, scores: null, questions: null };
+  if (players >= min) {
+    body.scores = results.map((r) => [r.points, r.n]);
+    const bits = Array.from(
+      { length: QUESTIONS_PER_DAY },
+      (_, k) => `SUM((s.hit_mask >> ${k}) & 1) AS q${k}`,
+    );
+    const row = await env.DB.prepare(
+      `SELECT COUNT(*) AS n, ${bits.join(', ')} ${from} AND s.hit_mask IS NOT NULL`,
+    )
+      .bind(day)
+      .first();
+    if (row.n >= min) {
+      body.questions = bits.map((_, k) => Math.round((row[`q${k}`] / row.n) * 100));
+    }
+  }
+  await cache?.put(
+    communityCacheKey(day),
+    json(200, body, `public, max-age=${setting(env, 'BOARD_CACHE_SECONDS')}`),
+  );
+  return json(200, body);
 }
 
 async function remove(request, env) {
@@ -773,7 +867,7 @@ async function adminPage(request, env) {
 }
 
 /** /v1/admin/…: the panel's API. A wrong token is limited per IP. */
-async function adminApi(request, env, path, url, now) {
+async function adminApi(request, env, path, url, now, fetchFn) {
   if (!admin.adminEnabled(env)) throw new HttpError(404, 'not_found');
   if (!(await admin.isAdmin(request, env))) {
     await limitDuel(request, env);
@@ -791,11 +885,22 @@ async function adminApi(request, env, path, url, now) {
           });
         case '/v1/admin/players':
           return json(200, { players: await admin.players(db, url.searchParams.get('q')) });
+        case '/v1/admin/questions': {
+          const content = await loadContent(
+            env.CONTENT_BASE ?? DEFAULTS.CONTENT_BASE,
+            fetchFn,
+            now,
+          );
+          return json(200, { questions: await admin.questionReports(db, content) });
+        }
         case '/v1/admin/banned':
           return json(200, { banned: await admin.banned(db) });
       }
     } else if (request.method === 'POST' && path === '/v1/admin/action') {
       const body = await readBody(request);
+      if (body.action === 'dismiss_question') {
+        return json(200, await admin.dismissQuestion(db, body.question));
+      }
       return json(200, await admin.act(db, body.action, body.name, now));
     }
   } catch (e) {
@@ -833,12 +938,14 @@ export async function handle(request, env, now = Date.now(), fetchFn = fetch) {
   const path = url.pathname.replace(/\/+$/, '');
   try {
     if (path.startsWith('/v1/admin/')) {
-      return await adminApi(request, env, path, url, now);
+      return await adminApi(request, env, path, url, now, fetchFn);
     }
     if (request.method === 'GET') {
       if (path === '/admin') return await adminPage(request, env);
       const match = /^\/v1\/day\/(-?\d+)$/.exec(path);
       if (match) return await board(Number(match[1]), url, env, now);
+      const stats = /^\/v1\/day\/(-?\d+)\/stats$/.exec(path);
+      if (stats) return await community(Number(stats[1]), env, now);
       const room = /^\/v1\/duel\/rooms\/([^/]+)$/.exec(path);
       if (room) return await connectRoom(request, env, room[1]);
       if (path === '/v1/duel/random') return await findOpponent(request, env);
@@ -869,6 +976,8 @@ export async function handle(request, env, now = Date.now(), fetchFn = fetch) {
           return await createTournament(request, env);
         case '/v1/report':
           return await report(request, env, now);
+        case '/v1/question-report':
+          return await reportQuestion(request, env, now);
       }
       throw new HttpError(404, 'not_found');
     }
@@ -889,6 +998,9 @@ export async function cleanUp(env, now = Date.now()) {
     .run();
   await env.DB.prepare('DELETE FROM reports WHERE at < ?')
     .bind(now - REPORT_DAYS * 24 * HOUR_MS)
+    .run();
+  await env.DB.prepare('DELETE FROM question_reports WHERE at < ?')
+    .bind(now - QUESTION_REPORT_DAYS * 24 * HOUR_MS)
     .run();
   await ranked.cleanUp(env.DB, now);
   // Scores are accepted up to yesterday: older device days are not needed.
