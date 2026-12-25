@@ -1106,8 +1106,11 @@ abstract final class AppStrings {
   static const duelFindOpponent = 'Rakip bul';
 
   /// The hidden opponent's name on the lobby's stage.
-  static const duelYourOpponent = 'Rakibin';
-  static const duelWithFriend = 'Arkadaşınla oyna';
+  static const duelRandom = 'Rastgele rakip';
+  static const duelRandomHint = 'Bir rakiple hemen eşleş';
+  static const duelRandomRanked = 'Aylık sıralamaya sayılır';
+  static const duelFriend = 'Arkadaşınla';
+  static const duelFriendHint = 'Oda kur ya da arkadaşının koduyla katıl';
   static const duelSearching = 'Rakip aranıyor…';
   static const duelSearchingHint = 'Biri aradığı anda düello başlar.';
   static String duelSearchElapsed(Duration d) =>
@@ -1161,7 +1164,6 @@ abstract final class AppStrings {
   static const duelPickName = 'Kullanıcı adı seç';
   static const duelNameInSettings = "Değiştirmek için Ayarlar'a git";
   static const duelCreate = 'Oda kur';
-  static const duelOrJoin = 'Arkadaşın oda kurduysa koduyla katıl';
   static const duelCodeLabel = 'Oda kodu';
   static const duelJoin = 'Katıl';
   static const duelBadCode = 'Kod 5 karakter olmalı.';
@@ -1266,12 +1268,13 @@ abstract final class AppStrings {
   // Tournament
   static const tournament = 'Turnuva';
   static const tournamentHomeHint = '3–8 kişi, aynı sorular';
-  static const tournamentTableSize = '3–8 kişi';
-  static const tournamentTableQuestions = 'aynı sorular';
   static const tournamentIntro =
       'Arkadaşlarınla aynı anda aynı soruları çöz. En az 3, en fazla 8 kişi.';
   static const tournamentCreate = 'Turnuva kur';
+  static const tournamentNew = 'Yeni turnuva';
+  static const tournamentNewHint = 'Oda aç, kodu arkadaşlarına gönder';
   static const tournamentJoinTitle = 'Kodla katıl';
+  static const tournamentJoinHint = 'Arkadaşın kurduysa kodunu yaz';
   static const tournamentRoomCode = 'Oda kodu';
   static String tournamentPlayers(int n, int max) => 'Oyuncular $n / $max';
   static const tournamentHost = 'Kurucu';

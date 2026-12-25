@@ -1,21 +1,19 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 
 import '../../core/answer_scale.dart';
 import '../../core/duel.dart';
 import '../../core/strings.dart';
-import '../../core/theme.dart';
 import '../../data/duel_client.dart';
 import '../../data/leaderboard.dart';
 import '../../data/pending_match.dart';
 import '../../data/question_repository.dart';
 import '../../data/settings_store.dart';
 import '../../data/stats_store.dart';
+import '../../widgets/lobby_cards.dart';
 import '../../widgets/room_code_field.dart';
 import '../settings/user_name_sheet.dart';
 import '../settings/settings_screen.dart';
 import 'duel_screen.dart';
-import 'duel_stage.dart';
 
 /// Start of a duel: find a random opponent (main action), or play a
 /// friend: open a room, or join theirs with its code. The name is
@@ -167,131 +165,110 @@ class _DuelLobbyScreenState extends State<DuelLobbyScreen> {
       color: theme.colorScheme.onSurfaceVariant,
     );
     final ready = name != null && !_busy;
-    final stage = (MediaQuery.sizeOf(context).height * .44).clamp(200.0, 340.0);
+    // Random opponents' duels count for the monthly table only when the
+    // player joined the leaderboard.
+    final board = widget.leaderboard;
+    final hint = board == null || !board.isAvailable
+        ? AppStrings.duelRandomHint
+        : board.joined
+        ? AppStrings.duelRandomRanked
+        : AppStrings.rankedLobbyNotJoined;
     return Scaffold(
-      body: CustomScrollView(
-        slivers: [
-          SliverAppBar(
-            pinned: true,
-            expandedHeight: stage,
-            foregroundColor: Colors.white,
-            systemOverlayStyle: SystemUiOverlayStyle.light,
-            title: const Text(AppStrings.duelTitle),
-            titleTextStyle: theme.appBarTheme.titleTextStyle?.copyWith(
-              color: Colors.white,
-            ),
-            flexibleSpace: DuelStage(
+      appBar: AppBar(
+        title: const Text(AppStrings.duelTitle),
+        actions: [
+          if (name != null)
+            LobbyPlayer(
               look: widget.settings.mascot,
               name: name,
-              onName: name == null ? _pickName : _openSettings,
-              height: stage,
+              onTap: _openSettings,
             ),
-          ),
-          SliverSafeArea(
-            top: false,
-            sliver: SliverPadding(
-              padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
-              sliver: SliverToBoxAdapter(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    if (name == null) ...[
-                      NameNeededCard(onPick: _pickName),
-                      const SizedBox(height: 16),
-                    ],
-                    Text(
-                      AppStrings.duelIntro,
-                      textAlign: TextAlign.center,
-                      style: theme.textTheme.bodyMedium,
-                    ),
-                    const SizedBox(height: 12),
-                    // Which duel: the bank's questions or computed math ones.
-                    // A friend's code needs no choice: the room knows its kind.
-                    _KindSwitch(
-                      math: _math,
-                      onChanged: _busy
-                          ? null
-                          : (math) => setState(() => _math = math),
-                    ),
-                    const SizedBox(height: 8),
-                    Text(
-                      _math
-                          ? AppStrings.duelKindMathHint
-                          : AppStrings.duelKindBankHint,
-                      textAlign: TextAlign.center,
-                      style: muted,
-                    ),
-                    const SizedBox(height: 12),
-                    FilledButton.icon(
-                      onPressed: ready ? _findOpponent : null,
-                      icon: const Icon(Icons.person_search_rounded),
-                      label: const Text(AppStrings.duelFindOpponent),
-                    ),
-                    // Random opponents' duels count for the monthly table only
-                    // when the player joined the leaderboard.
-                    if (widget.leaderboard case final board?
-                        when board.isAvailable && !board.joined) ...[
-                      const SizedBox(height: 8),
-                      Text(
-                        AppStrings.rankedLobbyNotJoined,
-                        textAlign: TextAlign.center,
-                        style: muted,
+        ],
+      ),
+      body: SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (name == null) ...[
+                NameNeededCard(onPick: _pickName),
+                const SizedBox(height: 16),
+              ],
+              Text(AppStrings.duelIntro, style: theme.textTheme.bodyMedium),
+              const SizedBox(height: 14),
+              // Which duel: the bank's questions or computed math ones.
+              // A friend's code needs no choice: the room knows its kind.
+              _KindSwitch(
+                math: _math,
+                onChanged: _busy
+                    ? null
+                    : (math) => setState(() => _math = math),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                _math
+                    ? AppStrings.duelKindMathHint
+                    : AppStrings.duelKindBankHint,
+                style: muted,
+              ),
+              const SizedBox(height: 18),
+              LobbyCard.main(
+                title: AppStrings.duelRandom,
+                hint: hint,
+                children: [
+                  FilledButton.icon(
+                    style: LobbyCard.mainButton,
+                    onPressed: ready ? _findOpponent : null,
+                    icon: const Icon(Icons.person_search_rounded),
+                    label: const Text(AppStrings.duelFindOpponent),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 14),
+              LobbyCard(
+                title: AppStrings.duelFriend,
+                hint: AppStrings.duelFriendHint,
+                children: [
+                  OutlinedButton.icon(
+                    onPressed: ready ? _create : null,
+                    icon: _busy
+                        ? const SizedBox.square(
+                            dimension: 20,
+                            child: CircularProgressIndicator(strokeWidth: 2.5),
+                          )
+                        : const Icon(Icons.add_rounded),
+                    label: const Text(AppStrings.duelCreate),
+                  ),
+                  const SizedBox(height: 12),
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(
+                        child: RoomCodeField(
+                          controller: _code,
+                          label: AppStrings.duelCodeLabel,
+                          accent: theme.colorScheme.primary,
+                          errorText: _codeError,
+                          onSubmitted: _join,
+                        ),
+                      ),
+                      const SizedBox(width: 10),
+                      FilledButton.tonal(
+                        style: FilledButton.styleFrom(
+                          minimumSize: const Size(84, RoomCodeField.height),
+                          padding: const EdgeInsets.symmetric(horizontal: 16),
+                        ),
+                        onPressed: ready ? _join : null,
+                        child: const Text(AppStrings.duelJoin),
                       ),
                     ],
-                    const SizedBox(height: 20),
-                    Wrap(
-                      alignment: WrapAlignment.spaceBetween,
-                      crossAxisAlignment: WrapCrossAlignment.center,
-                      children: [
-                        Text(
-                          AppStrings.duelWithFriend,
-                          style: theme.textTheme.titleMedium,
-                        ),
-                        TextButton.icon(
-                          onPressed: ready ? _create : null,
-                          icon: _busy
-                              ? const SizedBox.square(
-                                  dimension: 20,
-                                  child: CircularProgressIndicator(
-                                    strokeWidth: 2.5,
-                                  ),
-                                )
-                              : const Icon(Icons.add_rounded),
-                          label: const Text(AppStrings.duelCreate),
-                        ),
-                      ],
-                    ),
-                    Text(AppStrings.duelOrJoin, style: muted),
-                    const SizedBox(height: 10),
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Expanded(
-                          child: RoomCodeField(
-                            controller: _code,
-                            label: AppStrings.duelCodeLabel,
-                            accent: Palette.duelMe,
-                            errorText: _codeError,
-                            onSubmitted: _join,
-                          ),
-                        ),
-                        const SizedBox(width: 10),
-                        FilledButton.tonal(
-                          style: FilledButton.styleFrom(
-                            minimumSize: const Size(84, RoomCodeField.height),
-                            padding: const EdgeInsets.symmetric(horizontal: 16),
-                          ),
-                          onPressed: ready ? _join : null,
-                          child: const Text(AppStrings.duelJoin),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
+                  ),
+                ],
               ),
-            ),
+            ],
           ),
-        ],
+        ),
       ),
     );
   }
