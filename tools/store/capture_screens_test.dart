@@ -18,6 +18,7 @@ import 'package:aralik/data/tournament_client.dart';
 import 'package:aralik/core/question_timer.dart';
 import 'package:aralik/core/math/math_question.dart';
 import 'package:aralik/core/math/math_problem.dart';
+import 'package:aralik/core/achievements.dart';
 import 'package:aralik/core/answer_scale.dart';
 import 'package:aralik/core/daily.dart';
 import 'package:aralik/core/math_look.dart';
@@ -28,6 +29,7 @@ import 'package:aralik/data/duel_client.dart';
 import 'package:aralik/data/leaderboard.dart';
 import 'package:aralik/data/question_repository.dart';
 import 'package:aralik/data/settings_store.dart';
+import 'package:aralik/features/achievements/achievements_screen.dart';
 import 'package:aralik/features/duel/duel_screen.dart';
 import 'package:aralik/features/game/game_screen.dart';
 import 'package:aralik/features/home/home_screen.dart';
@@ -244,7 +246,9 @@ void main() {
     await snapPhone(tester, _out, '05-rovans');
 
     // 06 Math mode: basic or further on.
-    await tester.pumpWidget(phoneApp(const MathModeScreen()));
+    await tester.pumpWidget(
+      phoneApp(const MathModeScreen(), lightChrome: true),
+    );
     await tester.pump(const Duration(seconds: 1));
     await snapPhone(tester, _out, '06-matematik');
 
@@ -287,8 +291,8 @@ void main() {
             request: (method, uri, [body]) async => (
               status: 200,
               body: <String, Object?>{
-                'month': 202611,
-                'current': 202611,
+                'month': 202612,
+                'current': 202612,
                 'mode': 'bank',
                 'players': 48,
                 'top': [for (var i = 0; i < rankNames.length; i++) rankRow(i)],
@@ -334,6 +338,7 @@ void main() {
             minPoints: mathMinPoints,
           ),
         ),
+        lightChrome: true,
       ),
     );
     await tester.pump();
@@ -348,6 +353,34 @@ void main() {
     await tester.drag(find.byType(Slider), const Offset(-60, 0));
     await tester.pump(const Duration(milliseconds: 500));
     await snapPhone(tester, _out, '07-matematik-soru');
+
+    // 11 The badges of a player with a few weeks behind them.
+    final record = PlayerRecord(
+      completedDays: {for (var d = today - 14; d < today; d++) d},
+      longestStreak: 14,
+      hits: 87,
+      mathHits: 21,
+      freeRounds: 12,
+      duelsPlayed: 18,
+      duelsWon: 12,
+      mathDuelsWon: 3,
+      tournamentsPlayed: 4,
+      tournamentsWon: 1,
+      mascotDesigned: true,
+    );
+    await tester.pumpWidget(
+      phoneApp(
+        AchievementsScreen(
+          record: record,
+          earned: {
+            for (final a in achievements)
+              if (a.valueOf(record) >= a.goal) a.id,
+          },
+        ),
+      ),
+    );
+    await tester.pump(const Duration(seconds: 1));
+    await snapPhone(tester, _out, '11-rozetler');
 
     // 08 A tournament question revealed: five intervals, best first.
     final cupChannel = _Channel();
