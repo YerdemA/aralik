@@ -56,6 +56,17 @@ Future<void> loadPhoneFonts() async {
   await (FontLoader(
     'MaterialIcons',
   )..addFont(Future.value(read('materialicons-regular.otf')))).load();
+  // The math themes' fonts.
+  for (final (family, file) in const [
+    ('PatrickHand', 'PatrickHand'),
+    ('Kalam', 'Kalam-Bold'),
+    ('Alegreya', 'Alegreya-ExtraBold'),
+  ]) {
+    final bytes = File('assets/fonts/$file.ttf').readAsBytesSync();
+    await (FontLoader(
+      family,
+    )..addFont(Future.value(ByteData.sublistView(bytes)))).load();
+  }
   // Emoji, as the phone draws them (Windows' colour emoji font).
   final emoji = File('C:/Windows/Fonts/seguiemj.ttf');
   if (emoji.existsSync()) {

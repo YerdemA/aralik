@@ -22,7 +22,8 @@
     "stadiums_world", "museums_visitors", "films_duration", "tunnels",
     "airports_passengers", "aircraft_wingspan", "aircraft_produced", "spacecraft_mass", "lakes_depth",
     "waterfalls_height", "ferris_wheels", "cars_speed", "universities_students", "islands_population",
-    "metro_length", "metro_ridership", "worldcup_attendance", "highest_points"
+    "metro_length", "metro_ridership", "worldcup_attendance", "highest_points",
+    "distance_tr", "distance_world", "ratio_area", "ratio_population"
    ]
   },
   {
@@ -222,7 +223,8 @@
     "plates_tr", "rules_sports", "games_everyday", "standards_everyday",
     "everyday_tr", "calendar_everyday", "animals_everyday", "food_everyday",
     "science_everyday", "geography_everyday", "landmarks_everyday",
-    "music_everyday", "culture_tr", "tech_everyday", "nutrition_everyday", "admin_everyday"
+    "music_everyday", "culture_tr", "tech_everyday", "nutrition_everyday", "admin_everyday",
+    "gap_modern", "gap_history"
    ]
   },
   {

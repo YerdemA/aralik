@@ -61244,5 +61244,2901 @@
   "scale": {
    "factor": 3
   }
+ },
+ {
+  "id": "q4179",
+  "text": "Nijerya'nın yüzölçümü, Portekiz'in yüzölçümünün yaklaşık kaç katıdır?",
+  "answer": 10,
+  "unit": "kat",
+  "kind": "magnitude",
+  "category": "coğrafya",
+  "source": "https://www.wikidata.org/wiki/Q1033, https://www.wikidata.org/wiki/Q45",
+  "data_year": 2026,
+  "fun_fact": "Nijerya: 923.768 km². Portekiz: 92.225 km².",
+  "difficulty": 3,
+  "dataset": "ratio_area",
+  "scale": {
+   "factor": 2
+  }
+ },
+ {
+  "id": "q4180",
+  "text": "İstanbul'daki ilk Boğaz köprüsünün açılışından Yavuz Sultan Selim Köprüsü'nün açılışına kadar kaç yıl geçmiştir?",
+  "answer": 43,
+  "unit": "yıl",
+  "kind": "magnitude",
+  "category": "tarih",
+  "source": "https://www.wikidata.org/wiki/Q4484, https://tr.wikipedia.org/wiki/Yavuz_Sultan_Selim_K%C3%B6pr%C3%BCs%C3%BC",
+  "data_year": 2026,
+  "fun_fact": "İlk köprü: 1973. Yavuz Sultan Selim Köprüsü: 2016.",
+  "difficulty": 1,
+  "dataset": "gap_modern",
+  "scale": {
+   "half": 25
+  }
+ },
+ {
+  "id": "q4181",
+  "text": "Londra Metrosu'nun açılışından Marmaray'ın açılışına kadar kaç yıl geçmiştir?",
+  "answer": 150,
+  "unit": "yıl",
+  "kind": "magnitude",
+  "category": "tarih",
+  "source": "https://en.wikipedia.org/wiki/London_Underground, https://en.wikipedia.org/wiki/Marmaray",
+  "data_year": 2026,
+  "fun_fact": "Londra Metrosu: 1863. Marmaray: 2013.",
+  "difficulty": 2,
+  "dataset": "gap_modern",
+  "scale": {
+   "half": 25
+  }
+ },
+ {
+  "id": "q4182",
+  "text": "Newton'un Principia'yı yayımlamasından Darwin'in Türlerin Kökeni'ni yayımlamasına kadar kaç yıl geçmiştir?",
+  "answer": 172,
+  "unit": "yıl",
+  "kind": "magnitude",
+  "category": "tarih",
+  "source": "https://en.wikipedia.org/wiki/Philosophi%C3%A6_Naturalis_Principia_Mathematica, https://en.wikipedia.org/wiki/On_the_Origin_of_Species",
+  "data_year": 2026,
+  "fun_fact": "Principia: 1687. Türlerin Kökeni: 1859.",
+  "difficulty": 3,
+  "dataset": "gap_history",
+  "scale": {
+   "half": 100
+  }
+ },
+ {
+  "id": "q4183",
+  "text": "Ankara ile Moskova arası kuş uçuşu kaç kilometredir?",
+  "answer": 1793,
+  "unit": "km",
+  "kind": "magnitude",
+  "category": "coğrafya",
+  "source": "https://www.wikidata.org/wiki/Q3640, https://www.wikidata.org/wiki/Q649",
+  "data_year": 2026,
+  "fun_fact": "Mesafe, iki şehrin Wikidata koordinatlarından hesaplandı.",
+  "difficulty": 1,
+  "dataset": "distance_world",
+  "scale": {
+   "factor": 2
+  }
+ },
+ {
+  "id": "q4184",
+  "text": "Apple'ın kuruluşundan ilk iPhone'un tanıtılmasına kadar kaç yıl geçmiştir?",
+  "answer": 31,
+  "unit": "yıl",
+  "kind": "magnitude",
+  "category": "tarih",
+  "source": "https://en.wikipedia.org/wiki/Apple_Inc., https://en.wikipedia.org/wiki/IPhone_(1st_generation)",
+  "data_year": 2026,
+  "fun_fact": "Apple: 1976. İlk iPhone: 2007.",
+  "difficulty": 2,
+  "dataset": "gap_modern",
+  "scale": {
+   "half": 25
+  }
+ },
+ {
+  "id": "q4185",
+  "text": "Çernobil kazasından İstanbul Havalimanı'nın açılışına kadar kaç yıl geçmiştir?",
+  "answer": 32,
+  "unit": "yıl",
+  "kind": "magnitude",
+  "category": "tarih",
+  "source": "https://en.wikipedia.org/wiki/Chernobyl_disaster, https://tr.wikipedia.org/wiki/%C4%B0stanbul_Havaliman%C4%B1",
+  "data_year": 2026,
+  "fun_fact": "Çernobil kazası: 1986. İstanbul Havalimanı: 2018.",
+  "difficulty": 2,
+  "dataset": "gap_modern",
+  "scale": {
+   "half": 25
+  }
+ },
+ {
+  "id": "q4186",
+  "text": "Dolmabahçe Sarayı'nın tamamlanmasından Cumhuriyet'in ilanına kadar kaç yıl geçmiştir?",
+  "answer": 67,
+  "unit": "yıl",
+  "kind": "magnitude",
+  "category": "tarih",
+  "source": "https://tr.wikipedia.org/wiki/Dolmabah%C3%A7e_Saray%C4%B1, https://tr.wikipedia.org/wiki/T%C3%BCrkiye%27de_cumhuriyetin_ilan%C4%B1",
+  "data_year": 2026,
+  "fun_fact": "Dolmabahçe Sarayı: 1856. Cumhuriyet'in ilanı: 1923.",
+  "difficulty": 2,
+  "dataset": "gap_modern",
+  "scale": {
+   "half": 25
+  }
+ },
+ {
+  "id": "q4187",
+  "text": "Türkiye'nin yüzölçümü, Ermenistan'ın yüzölçümünün yaklaşık kaç katıdır?",
+  "answer": 26,
+  "unit": "kat",
+  "kind": "magnitude",
+  "category": "coğrafya",
+  "source": "https://www.wikidata.org/wiki/Q43, https://www.wikidata.org/wiki/Q399",
+  "data_year": 2026,
+  "fun_fact": "Türkiye: 783.562 km². Ermenistan: 29.743 km².",
+  "difficulty": 2,
+  "dataset": "ratio_area",
+  "scale": {
+   "factor": 2
+  }
+ },
+ {
+  "id": "q4188",
+  "text": "İzmir ile Van arası kuş uçuşu kaç kilometredir?",
+  "answer": 1416,
+  "unit": "km",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://www.wikidata.org/wiki/Q35997, https://www.wikidata.org/wiki/Q83061",
+  "data_year": 2026,
+  "fun_fact": "Mesafe, iki şehrin Wikidata koordinatlarından hesaplandı.",
+  "difficulty": 2,
+  "dataset": "distance_tr",
+  "scale": {
+   "factor": 1.8
+  }
+ },
+ {
+  "id": "q4189",
+  "text": "Fransız İhtilali'nin başlamasından I. Dünya Savaşı'nın başlamasına kadar kaç yıl geçmiştir?",
+  "answer": 125,
+  "unit": "yıl",
+  "kind": "magnitude",
+  "category": "tarih",
+  "source": "https://en.wikipedia.org/wiki/French_Revolution, https://en.wikipedia.org/wiki/World_War_I",
+  "data_year": 2026,
+  "fun_fact": "Fransız İhtilali: 1789. I. Dünya Savaşı: 1914.",
+  "difficulty": 2,
+  "dataset": "gap_history",
+  "scale": {
+   "half": 100
+  }
+ },
+ {
+  "id": "q4190",
+  "text": "Galata Kulesi'nin yapılışından Eyfel Kulesi'nin açılışına kadar kaç yıl geçmiştir?",
+  "answer": 541,
+  "unit": "yıl",
+  "kind": "magnitude",
+  "category": "tarih",
+  "source": "https://tr.wikipedia.org/wiki/Galata_Kulesi, https://www.wikidata.org/wiki/Q243",
+  "data_year": 2026,
+  "fun_fact": "Galata Kulesi: 1348. Eyfel Kulesi: 1889.",
+  "difficulty": 3,
+  "dataset": "gap_history",
+  "scale": {
+   "half": 100
+  }
+ },
+ {
+  "id": "q4191",
+  "text": "Kahire ile Tahran arası kuş uçuşu kaç kilometredir?",
+  "answer": 1980,
+  "unit": "km",
+  "kind": "magnitude",
+  "category": "coğrafya",
+  "source": "https://www.wikidata.org/wiki/Q85, https://www.wikidata.org/wiki/Q3616",
+  "data_year": 2026,
+  "fun_fact": "Mesafe, iki şehrin Wikidata koordinatlarından hesaplandı.",
+  "difficulty": 2,
+  "dataset": "distance_world",
+  "scale": {
+   "factor": 2
+  }
+ },
+ {
+  "id": "q4192",
+  "text": "Çanakkale Deniz Zaferi'nden Atatürk'ün vefatına kadar kaç yıl geçmiştir?",
+  "answer": 23,
+  "unit": "yıl",
+  "kind": "magnitude",
+  "category": "tarih",
+  "source": "https://en.wikipedia.org/wiki/Naval_operations_in_the_Dardanelles_campaign, https://en.wikipedia.org/wiki/Death_and_state_funeral_of_Mustafa_Kemal_Atat%C3%BCrk",
+  "data_year": 2026,
+  "fun_fact": "Çanakkale Deniz Zaferi: 1915. Atatürk'ün vefatı: 1938.",
+  "difficulty": 1,
+  "dataset": "gap_modern",
+  "scale": {
+   "half": 25
+  }
+ },
+ {
+  "id": "q4193",
+  "text": "İstanbul ile Roma arası kuş uçuşu kaç kilometredir?",
+  "answer": 1375,
+  "unit": "km",
+  "kind": "magnitude",
+  "category": "coğrafya",
+  "source": "https://www.wikidata.org/wiki/Q406, https://www.wikidata.org/wiki/Q220",
+  "data_year": 2026,
+  "fun_fact": "Mesafe, iki şehrin Wikidata koordinatlarından hesaplandı.",
+  "difficulty": 1,
+  "dataset": "distance_world",
+  "scale": {
+   "factor": 2
+  }
+ },
+ {
+  "id": "q4194",
+  "text": "İzmir ile Trabzon arası kuş uçuşu kaç kilometredir?",
+  "answer": 1113,
+  "unit": "km",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://www.wikidata.org/wiki/Q35997, https://www.wikidata.org/wiki/Q45301",
+  "data_year": 2026,
+  "fun_fact": "Mesafe, iki şehrin Wikidata koordinatlarından hesaplandı.",
+  "difficulty": 2,
+  "dataset": "distance_tr",
+  "scale": {
+   "factor": 1.8
+  }
+ },
+ {
+  "id": "q4195",
+  "text": "Malazgirt Meydan Muharebesi'nden İstanbul'un fethine kadar kaç yıl geçmiştir?",
+  "answer": 382,
+  "unit": "yıl",
+  "kind": "magnitude",
+  "category": "tarih",
+  "source": "https://en.wikipedia.org/wiki/Battle_of_Manzikert, https://en.wikipedia.org/wiki/Fall_of_Constantinople",
+  "data_year": 2026,
+  "fun_fact": "Malazgirt: 1071. İstanbul'un fethi: 1453.",
+  "difficulty": 2,
+  "dataset": "gap_history",
+  "scale": {
+   "half": 100
+  }
+ },
+ {
+  "id": "q4196",
+  "text": "Türkiye'nin yüzölçümü, Yunanistan'ın yüzölçümünün yaklaşık kaç katıdır?",
+  "answer": 5.9,
+  "unit": "kat",
+  "kind": "magnitude",
+  "category": "coğrafya",
+  "source": "https://www.wikidata.org/wiki/Q43, https://www.wikidata.org/wiki/Q41",
+  "data_year": 2026,
+  "fun_fact": "Türkiye: 783.562 km². Yunanistan: 131.957 km².",
+  "difficulty": 2,
+  "dataset": "ratio_area",
+  "scale": {
+   "factor": 2
+  }
+ },
+ {
+  "id": "q4197",
+  "text": "Türkiye'nin yüzölçümü, Portekiz'in yüzölçümünün yaklaşık kaç katıdır?",
+  "answer": 8.5,
+  "unit": "kat",
+  "kind": "magnitude",
+  "category": "coğrafya",
+  "source": "https://www.wikidata.org/wiki/Q43, https://www.wikidata.org/wiki/Q45",
+  "data_year": 2026,
+  "fun_fact": "Türkiye: 783.562 km². Portekiz: 92.225 km².",
+  "difficulty": 2,
+  "dataset": "ratio_area",
+  "scale": {
+   "factor": 2
+  }
+ },
+ {
+  "id": "q4198",
+  "text": "Antalya ile Stockholm arası kuş uçuşu kaç kilometredir?",
+  "answer": 2653,
+  "unit": "km",
+  "kind": "magnitude",
+  "category": "coğrafya",
+  "source": "https://www.wikidata.org/wiki/Q6487, https://www.wikidata.org/wiki/Q1754",
+  "data_year": 2026,
+  "fun_fact": "Mesafe, iki şehrin Wikidata koordinatlarından hesaplandı.",
+  "difficulty": 2,
+  "dataset": "distance_world",
+  "scale": {
+   "factor": 2
+  }
+ },
+ {
+  "id": "q4199",
+  "text": "İstanbul ile Kahire arası kuş uçuşu kaç kilometredir?",
+  "answer": 1236,
+  "unit": "km",
+  "kind": "magnitude",
+  "category": "coğrafya",
+  "source": "https://www.wikidata.org/wiki/Q406, https://www.wikidata.org/wiki/Q85",
+  "data_year": 2026,
+  "fun_fact": "Mesafe, iki şehrin Wikidata koordinatlarından hesaplandı.",
+  "difficulty": 2,
+  "dataset": "distance_world",
+  "scale": {
+   "factor": 2
+  }
+ },
+ {
+  "id": "q4200",
+  "text": "Roma ile Londra arası kuş uçuşu kaç kilometredir?",
+  "answer": 1434,
+  "unit": "km",
+  "kind": "magnitude",
+  "category": "coğrafya",
+  "source": "https://www.wikidata.org/wiki/Q220, https://www.wikidata.org/wiki/Q84",
+  "data_year": 2026,
+  "fun_fact": "Mesafe, iki şehrin Wikidata koordinatlarından hesaplandı.",
+  "difficulty": 2,
+  "dataset": "distance_world",
+  "scale": {
+   "factor": 2
+  }
+ },
+ {
+  "id": "q4201",
+  "text": "Cumhuriyet'in ilanından Ay'a ilk kez ayak basılmasına kadar kaç yıl geçmiştir?",
+  "answer": 46,
+  "unit": "yıl",
+  "kind": "magnitude",
+  "category": "tarih",
+  "source": "https://tr.wikipedia.org/wiki/T%C3%BCrkiye%27de_cumhuriyetin_ilan%C4%B1, https://en.wikipedia.org/wiki/Apollo_11",
+  "data_year": 2026,
+  "fun_fact": "Cumhuriyet'in ilanı: 1923. Ay'a ilk ayak basış: 1969.",
+  "difficulty": 1,
+  "dataset": "gap_modern",
+  "scale": {
+   "half": 25
+  }
+ },
+ {
+  "id": "q4202",
+  "text": "Almanya'nın nüfusu, İsviçre'nin nüfusunun yaklaşık kaç katıdır?",
+  "answer": 9.2,
+  "unit": "kat",
+  "kind": "magnitude",
+  "category": "coğrafya",
+  "source": "https://www.wikidata.org/wiki/Q183, https://www.wikidata.org/wiki/Q39",
+  "data_year": 2025,
+  "fun_fact": "Almanya: 83.467.117 kişi (2025). İsviçre: 9.104.063 kişi (2025).",
+  "difficulty": 2,
+  "dataset": "ratio_population",
+  "scale": {
+   "factor": 2
+  }
+ },
+ {
+  "id": "q4203",
+  "text": "Microsoft'un kuruluşundan Facebook'un kuruluşuna kadar kaç yıl geçmiştir?",
+  "answer": 29,
+  "unit": "yıl",
+  "kind": "magnitude",
+  "category": "tarih",
+  "source": "https://en.wikipedia.org/wiki/Microsoft, https://en.wikipedia.org/wiki/Facebook",
+  "data_year": 2026,
+  "fun_fact": "Microsoft: 1975. Facebook: 2004.",
+  "difficulty": 2,
+  "dataset": "gap_modern",
+  "scale": {
+   "half": 25
+  }
+ },
+ {
+  "id": "q4204",
+  "text": "Ankara ile İzmir arası kuş uçuşu kaç kilometredir?",
+  "answer": 520,
+  "unit": "km",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://www.wikidata.org/wiki/Q3640, https://www.wikidata.org/wiki/Q35997",
+  "data_year": 2026,
+  "fun_fact": "Mesafe, iki şehrin Wikidata koordinatlarından hesaplandı.",
+  "difficulty": 1,
+  "dataset": "distance_tr",
+  "scale": {
+   "factor": 1.8
+  }
+ },
+ {
+  "id": "q4205",
+  "text": "Ankara ile Tahran arası kuş uçuşu kaç kilometredir?",
+  "answer": 1693,
+  "unit": "km",
+  "kind": "magnitude",
+  "category": "coğrafya",
+  "source": "https://www.wikidata.org/wiki/Q3640, https://www.wikidata.org/wiki/Q3616",
+  "data_year": 2026,
+  "fun_fact": "Mesafe, iki şehrin Wikidata koordinatlarından hesaplandı.",
+  "difficulty": 2,
+  "dataset": "distance_world",
+  "scale": {
+   "factor": 2
+  }
+ },
+ {
+  "id": "q4206",
+  "text": "II. Dünya Savaşı'nın başlamasından Berlin Duvarı'nın yıkılışına kadar kaç yıl geçmiştir?",
+  "answer": 50,
+  "unit": "yıl",
+  "kind": "magnitude",
+  "category": "tarih",
+  "source": "https://en.wikipedia.org/wiki/World_War_II, https://en.wikipedia.org/wiki/Fall_of_the_Berlin_Wall",
+  "data_year": 2026,
+  "fun_fact": "II. Dünya Savaşı: 1939. Berlin Duvarı'nın yıkılışı: 1989.",
+  "difficulty": 1,
+  "dataset": "gap_modern",
+  "scale": {
+   "half": 25
+  }
+ },
+ {
+  "id": "q4207",
+  "text": "Ankara ile Adana arası kuş uçuşu kaç kilometredir?",
+  "answer": 393,
+  "unit": "km",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://www.wikidata.org/wiki/Q3640, https://www.wikidata.org/wiki/Q38545",
+  "data_year": 2026,
+  "fun_fact": "Mesafe, iki şehrin Wikidata koordinatlarından hesaplandı.",
+  "difficulty": 1,
+  "dataset": "distance_tr",
+  "scale": {
+   "factor": 1.8
+  }
+ },
+ {
+  "id": "q4208",
+  "text": "Sovyetler Birliği'nin kuruluşundan dağılmasına kadar kaç yıl geçmiştir?",
+  "answer": 69,
+  "unit": "yıl",
+  "kind": "magnitude",
+  "category": "tarih",
+  "source": "https://en.wikipedia.org/wiki/Soviet_Union, https://en.wikipedia.org/wiki/Dissolution_of_the_Soviet_Union",
+  "data_year": 2026,
+  "fun_fact": "Sovyetler Birliği'nin kuruluşu: 1922. Sovyetler Birliği'nin dağılması: 1991.",
+  "difficulty": 1,
+  "dataset": "gap_modern",
+  "scale": {
+   "half": 25
+  }
+ },
+ {
+  "id": "q4209",
+  "text": "İstanbul ile Antalya arası kuş uçuşu kaç kilometredir?",
+  "answer": 480,
+  "unit": "km",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://www.wikidata.org/wiki/Q406, https://www.wikidata.org/wiki/Q6487",
+  "data_year": 2026,
+  "fun_fact": "Mesafe, iki şehrin Wikidata koordinatlarından hesaplandı.",
+  "difficulty": 1,
+  "dataset": "distance_tr",
+  "scale": {
+   "factor": 1.8
+  }
+ },
+ {
+  "id": "q4210",
+  "text": "Trabzon ile Tiflis arası kuş uçuşu kaç kilometredir?",
+  "answer": 431,
+  "unit": "km",
+  "kind": "magnitude",
+  "category": "coğrafya",
+  "source": "https://www.wikidata.org/wiki/Q45301, https://www.wikidata.org/wiki/Q994",
+  "data_year": 2026,
+  "fun_fact": "Mesafe, iki şehrin Wikidata koordinatlarından hesaplandı.",
+  "difficulty": 2,
+  "dataset": "distance_world",
+  "scale": {
+   "factor": 2
+  }
+ },
+ {
+  "id": "q4211",
+  "text": "İran'ın yüzölçümü, Yunanistan'ın yüzölçümünün yaklaşık kaç katıdır?",
+  "answer": 12,
+  "unit": "kat",
+  "kind": "magnitude",
+  "category": "coğrafya",
+  "source": "https://www.wikidata.org/wiki/Q794, https://www.wikidata.org/wiki/Q41",
+  "data_year": 2026,
+  "fun_fact": "İran: 1.648.195 km². Yunanistan: 131.957 km².",
+  "difficulty": 2,
+  "dataset": "ratio_area",
+  "scale": {
+   "factor": 2
+  }
+ },
+ {
+  "id": "q4212",
+  "text": "İstanbul ile Bursa arası kuş uçuşu kaç kilometredir?",
+  "answer": 92,
+  "unit": "km",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://www.wikidata.org/wiki/Q406, https://www.wikidata.org/wiki/Q40738",
+  "data_year": 2026,
+  "fun_fact": "Mesafe, iki şehrin Wikidata koordinatlarından hesaplandı.",
+  "difficulty": 1,
+  "dataset": "distance_tr",
+  "scale": {
+   "factor": 1.8
+  }
+ },
+ {
+  "id": "q4213",
+  "text": "Rusya'nın nüfusu, Finlandiya'nın nüfusunun yaklaşık kaç katıdır?",
+  "answer": 26,
+  "unit": "kat",
+  "kind": "magnitude",
+  "category": "coğrafya",
+  "source": "https://www.wikidata.org/wiki/Q159, https://www.wikidata.org/wiki/Q33",
+  "data_year": 2025,
+  "fun_fact": "Rusya: 146.119.928 kişi (2025). Finlandiya: 5.652.881 kişi (2025).",
+  "difficulty": 3,
+  "dataset": "ratio_population",
+  "scale": {
+   "factor": 2
+  }
+ },
+ {
+  "id": "q4214",
+  "text": "Ankara ile Riyad arası kuş uçuşu kaç kilometredir?",
+  "answer": 2138,
+  "unit": "km",
+  "kind": "magnitude",
+  "category": "coğrafya",
+  "source": "https://www.wikidata.org/wiki/Q3640, https://www.wikidata.org/wiki/Q3692",
+  "data_year": 2026,
+  "fun_fact": "Mesafe, iki şehrin Wikidata koordinatlarından hesaplandı.",
+  "difficulty": 2,
+  "dataset": "distance_world",
+  "scale": {
+   "factor": 2
+  }
+ },
+ {
+  "id": "q4215",
+  "text": "Türkiye'nin nüfusu, İsviçre'nin nüfusunun yaklaşık kaç katıdır?",
+  "answer": 9.4,
+  "unit": "kat",
+  "kind": "magnitude",
+  "category": "coğrafya",
+  "source": "https://www.wikidata.org/wiki/Q43, https://www.wikidata.org/wiki/Q39",
+  "data_year": 2025,
+  "fun_fact": "Türkiye: 85.372.377 kişi (2023). İsviçre: 9.104.063 kişi (2025).",
+  "difficulty": 2,
+  "dataset": "ratio_population",
+  "scale": {
+   "factor": 2
+  }
+ },
+ {
+  "id": "q4216",
+  "text": "Sputnik 1'in fırlatılışından Hubble Uzay Teleskobu'nun fırlatılışına kadar kaç yıl geçmiştir?",
+  "answer": 33,
+  "unit": "yıl",
+  "kind": "magnitude",
+  "category": "tarih",
+  "source": "https://en.wikipedia.org/wiki/Sputnik_1, https://en.wikipedia.org/wiki/Hubble_Space_Telescope",
+  "data_year": 2026,
+  "fun_fact": "Sputnik 1: 1957. Hubble: 1990.",
+  "difficulty": 2,
+  "dataset": "gap_modern",
+  "scale": {
+   "half": 25
+  }
+ },
+ {
+  "id": "q4217",
+  "text": "Cezayir'in yüzölçümü, Türkiye'nin yüzölçümünün yaklaşık kaç katıdır?",
+  "answer": 3,
+  "unit": "kat",
+  "kind": "magnitude",
+  "category": "coğrafya",
+  "source": "https://www.wikidata.org/wiki/Q262, https://www.wikidata.org/wiki/Q43",
+  "data_year": 2026,
+  "fun_fact": "Cezayir: 2.381.741 km². Türkiye: 783.562 km².",
+  "difficulty": 2,
+  "dataset": "ratio_area",
+  "scale": {
+   "factor": 2
+  }
+ },
+ {
+  "id": "q4218",
+  "text": "Almanya'nın nüfusu, Finlandiya'nın nüfusunun yaklaşık kaç katıdır?",
+  "answer": 15,
+  "unit": "kat",
+  "kind": "magnitude",
+  "category": "coğrafya",
+  "source": "https://www.wikidata.org/wiki/Q183, https://www.wikidata.org/wiki/Q33",
+  "data_year": 2025,
+  "fun_fact": "Almanya: 83.467.117 kişi (2025). Finlandiya: 5.652.881 kişi (2025).",
+  "difficulty": 2,
+  "dataset": "ratio_population",
+  "scale": {
+   "factor": 2
+  }
+ },
+ {
+  "id": "q4219",
+  "text": "Çin'in yüzölçümü, Tayland'ın yüzölçümünün yaklaşık kaç katıdır?",
+  "answer": 19,
+  "unit": "kat",
+  "kind": "magnitude",
+  "category": "coğrafya",
+  "source": "https://www.wikidata.org/wiki/Q148, https://www.wikidata.org/wiki/Q869",
+  "data_year": 2026,
+  "fun_fact": "Çin: 9.596.961 km². Tayland: 513.120 km².",
+  "difficulty": 2,
+  "dataset": "ratio_area",
+  "scale": {
+   "factor": 2
+  }
+ },
+ {
+  "id": "q4220",
+  "text": "Mona Lisa'nın yapımına başlanmasından Titanic'in batışına kadar kaç yıl geçmiştir?",
+  "answer": 409,
+  "unit": "yıl",
+  "kind": "magnitude",
+  "category": "tarih",
+  "source": "https://en.wikipedia.org/wiki/Mona_Lisa, https://en.wikipedia.org/wiki/Titanic",
+  "data_year": 2026,
+  "fun_fact": "Mona Lisa: 1503. Titanic'in batışı: 1912.",
+  "difficulty": 3,
+  "dataset": "gap_history",
+  "scale": {
+   "half": 100
+  }
+ },
+ {
+  "id": "q4221",
+  "text": "İstanbul ile Paris arası kuş uçuşu kaç kilometredir?",
+  "answer": 2254,
+  "unit": "km",
+  "kind": "magnitude",
+  "category": "coğrafya",
+  "source": "https://www.wikidata.org/wiki/Q406, https://www.wikidata.org/wiki/Q90",
+  "data_year": 2026,
+  "fun_fact": "Mesafe, iki şehrin Wikidata koordinatlarından hesaplandı.",
+  "difficulty": 1,
+  "dataset": "distance_world",
+  "scale": {
+   "factor": 2
+  }
+ },
+ {
+  "id": "q4222",
+  "text": "İlk Star Wars filminin vizyona girmesinden ilk Harry Potter kitabının yayımlanmasına kadar kaç yıl geçmiştir?",
+  "answer": 20,
+  "unit": "yıl",
+  "kind": "magnitude",
+  "category": "tarih",
+  "source": "https://en.wikipedia.org/wiki/Star_Wars_(film), https://en.wikipedia.org/wiki/Harry_Potter_and_the_Philosopher's_Stone",
+  "data_year": 2026,
+  "fun_fact": "İlk Star Wars: 1977. İlk Harry Potter: 1997.",
+  "difficulty": 2,
+  "dataset": "gap_modern",
+  "scale": {
+   "half": 25
+  }
+ },
+ {
+  "id": "q4223",
+  "text": "İlk modern Olimpiyat Oyunları'ndan Türkiye'nin Dünya Kupası'nda üçüncü olmasına kadar kaç yıl geçmiştir?",
+  "answer": 106,
+  "unit": "yıl",
+  "kind": "magnitude",
+  "category": "tarih",
+  "source": "https://en.wikipedia.org/wiki/1896_Summer_Olympics, https://en.wikipedia.org/wiki/Turkey_national_football_team",
+  "data_year": 2026,
+  "fun_fact": "İlk modern Olimpiyatlar: 1896. Türkiye'nin üçüncülüğü: 2002.",
+  "difficulty": 2,
+  "dataset": "gap_modern",
+  "scale": {
+   "half": 25
+  }
+ },
+ {
+  "id": "q4224",
+  "text": "ABD'nin yüzölçümü, Türkiye'nin yüzölçümünün yaklaşık kaç katıdır?",
+  "answer": 13,
+  "unit": "kat",
+  "kind": "magnitude",
+  "category": "coğrafya",
+  "source": "https://www.wikidata.org/wiki/Q30, https://www.wikidata.org/wiki/Q43",
+  "data_year": 2026,
+  "fun_fact": "ABD: 9.826.675 km². Türkiye: 783.562 km².",
+  "difficulty": 1,
+  "dataset": "ratio_area",
+  "scale": {
+   "factor": 2
+  }
+ },
+ {
+  "id": "q4225",
+  "text": "Eskişehir ile Sivas arası kuş uçuşu kaç kilometredir?",
+  "answer": 555,
+  "unit": "km",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://www.wikidata.org/wiki/Q168866, https://www.wikidata.org/wiki/Q107401",
+  "data_year": 2026,
+  "fun_fact": "Mesafe, iki şehrin Wikidata koordinatlarından hesaplandı.",
+  "difficulty": 2,
+  "dataset": "distance_tr",
+  "scale": {
+   "factor": 1.8
+  }
+ },
+ {
+  "id": "q4226",
+  "text": "Rusya'nın yüzölçümü, Türkiye'nin yüzölçümünün yaklaşık kaç katıdır?",
+  "answer": 22,
+  "unit": "kat",
+  "kind": "magnitude",
+  "category": "coğrafya",
+  "source": "https://www.wikidata.org/wiki/Q159, https://www.wikidata.org/wiki/Q43",
+  "data_year": 2026,
+  "fun_fact": "Rusya: 17.075.400 km². Türkiye: 783.562 km².",
+  "difficulty": 1,
+  "dataset": "ratio_area",
+  "scale": {
+   "factor": 2
+  }
+ },
+ {
+  "id": "q4227",
+  "text": "Graham Bell'in telefon için patent başvurusundan ilk iPhone'un tanıtılmasına kadar kaç yıl geçmiştir?",
+  "answer": 131,
+  "unit": "yıl",
+  "kind": "magnitude",
+  "category": "tarih",
+  "source": "https://en.wikipedia.org/wiki/Invention_of_the_telephone, https://en.wikipedia.org/wiki/IPhone_(1st_generation)",
+  "data_year": 2026,
+  "fun_fact": "Telefonun patent başvurusu: 1876. İlk iPhone: 2007.",
+  "difficulty": 2,
+  "dataset": "gap_modern",
+  "scale": {
+   "half": 25
+  }
+ },
+ {
+  "id": "q4228",
+  "text": "Rusya'nın nüfusu, Avustralya'nın nüfusunun yaklaşık kaç katıdır?",
+  "answer": 5.3,
+  "unit": "kat",
+  "kind": "magnitude",
+  "category": "coğrafya",
+  "source": "https://www.wikidata.org/wiki/Q159, https://www.wikidata.org/wiki/Q408",
+  "data_year": 2025,
+  "fun_fact": "Rusya: 146.119.928 kişi (2025). Avustralya: 27.614.411 kişi (2025).",
+  "difficulty": 3,
+  "dataset": "ratio_population",
+  "scale": {
+   "factor": 2
+  }
+ },
+ {
+  "id": "q4229",
+  "text": "İstanbul ile İzmir arası kuş uçuşu kaç kilometredir?",
+  "answer": 328,
+  "unit": "km",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://www.wikidata.org/wiki/Q406, https://www.wikidata.org/wiki/Q35997",
+  "data_year": 2026,
+  "fun_fact": "Mesafe, iki şehrin Wikidata koordinatlarından hesaplandı.",
+  "difficulty": 1,
+  "dataset": "distance_tr",
+  "scale": {
+   "factor": 1.8
+  }
+ },
+ {
+  "id": "q4230",
+  "text": "İstanbul ile Madrid arası kuş uçuşu kaç kilometredir?",
+  "answer": 2738,
+  "unit": "km",
+  "kind": "magnitude",
+  "category": "coğrafya",
+  "source": "https://www.wikidata.org/wiki/Q406, https://www.wikidata.org/wiki/Q2807",
+  "data_year": 2026,
+  "fun_fact": "Mesafe, iki şehrin Wikidata koordinatlarından hesaplandı.",
+  "difficulty": 2,
+  "dataset": "distance_world",
+  "scale": {
+   "factor": 2
+  }
+ },
+ {
+  "id": "q4231",
+  "text": "İstanbul'un fethinden Cumhuriyet'in ilanına kadar kaç yıl geçmiştir?",
+  "answer": 470,
+  "unit": "yıl",
+  "kind": "magnitude",
+  "category": "tarih",
+  "source": "https://en.wikipedia.org/wiki/Fall_of_Constantinople, https://tr.wikipedia.org/wiki/T%C3%BCrkiye%27de_cumhuriyetin_ilan%C4%B1",
+  "data_year": 2026,
+  "fun_fact": "İstanbul'un fethi: 1453. Cumhuriyet'in ilanı: 1923.",
+  "difficulty": 2,
+  "dataset": "gap_history",
+  "scale": {
+   "half": 100
+  }
+ },
+ {
+  "id": "q4232",
+  "text": "Türk Hava Yolları'nın kuruluşundan İstanbul Havalimanı'nın açılışına kadar kaç yıl geçmiştir?",
+  "answer": 85,
+  "unit": "yıl",
+  "kind": "magnitude",
+  "category": "tarih",
+  "source": "https://www.wikidata.org/wiki/Q4548, https://tr.wikipedia.org/wiki/%C4%B0stanbul_Havaliman%C4%B1",
+  "data_year": 2026,
+  "fun_fact": "Türk Hava Yolları: 1933. İstanbul Havalimanı: 2018.",
+  "difficulty": 2,
+  "dataset": "gap_modern",
+  "scale": {
+   "half": 25
+  }
+ },
+ {
+  "id": "q4233",
+  "text": "Pekin ile Tokyo arası kuş uçuşu kaç kilometredir?",
+  "answer": 2092,
+  "unit": "km",
+  "kind": "magnitude",
+  "category": "coğrafya",
+  "source": "https://www.wikidata.org/wiki/Q956, https://www.wikidata.org/wiki/Q1490",
+  "data_year": 2026,
+  "fun_fact": "Mesafe, iki şehrin Wikidata koordinatlarından hesaplandı.",
+  "difficulty": 2,
+  "dataset": "distance_world",
+  "scale": {
+   "factor": 2
+  }
+ },
+ {
+  "id": "q4234",
+  "text": "Titanic'in batışından James Cameron'ın Titanik filminin vizyona girmesine kadar kaç yıl geçmiştir?",
+  "answer": 85,
+  "unit": "yıl",
+  "kind": "magnitude",
+  "category": "tarih",
+  "source": "https://en.wikipedia.org/wiki/Titanic, https://en.wikipedia.org/wiki/Titanic_(1997_film)",
+  "data_year": 2026,
+  "fun_fact": "Titanic'in batışı: 1912. Titanik filmi: 1997.",
+  "difficulty": 1,
+  "dataset": "gap_modern",
+  "scale": {
+   "half": 25
+  }
+ },
+ {
+  "id": "q4235",
+  "text": "Çin'in nüfusu, Rusya'nın nüfusunun yaklaşık kaç katıdır?",
+  "answer": 9.6,
+  "unit": "kat",
+  "kind": "magnitude",
+  "category": "coğrafya",
+  "source": "https://www.wikidata.org/wiki/Q148, https://www.wikidata.org/wiki/Q159",
+  "data_year": 2025,
+  "fun_fact": "Çin: 1.404.890.000 kişi (2025). Rusya: 146.119.928 kişi (2025).",
+  "difficulty": 2,
+  "dataset": "ratio_population",
+  "scale": {
+   "factor": 2
+  }
+ },
+ {
+  "id": "q4236",
+  "text": "İstanbul ile Londra arası kuş uçuşu kaç kilometredir?",
+  "answer": 2499,
+  "unit": "km",
+  "kind": "magnitude",
+  "category": "coğrafya",
+  "source": "https://www.wikidata.org/wiki/Q406, https://www.wikidata.org/wiki/Q84",
+  "data_year": 2026,
+  "fun_fact": "Mesafe, iki şehrin Wikidata koordinatlarından hesaplandı.",
+  "difficulty": 1,
+  "dataset": "distance_world",
+  "scale": {
+   "factor": 2
+  }
+ },
+ {
+  "id": "q4237",
+  "text": "Süveyş Kanalı'nın açılışından Panama Kanalı'nın açılışına kadar kaç yıl geçmiştir?",
+  "answer": 45,
+  "unit": "yıl",
+  "kind": "magnitude",
+  "category": "tarih",
+  "source": "https://en.wikipedia.org/wiki/Suez_Canal, https://en.wikipedia.org/wiki/Panama_Canal",
+  "data_year": 2026,
+  "fun_fact": "Süveyş Kanalı: 1869. Panama Kanalı: 1914.",
+  "difficulty": 2,
+  "dataset": "gap_modern",
+  "scale": {
+   "half": 25
+  }
+ },
+ {
+  "id": "q4238",
+  "text": "Fransa'nın nüfusu, İsveç'in nüfusunun yaklaşık kaç katıdır?",
+  "answer": 6.5,
+  "unit": "kat",
+  "kind": "magnitude",
+  "category": "coğrafya",
+  "source": "https://www.wikidata.org/wiki/Q142, https://www.wikidata.org/wiki/Q34",
+  "data_year": 2025,
+  "fun_fact": "Fransa: 68.605.616 kişi (2025). İsveç: 10.609.460 kişi (2025).",
+  "difficulty": 2,
+  "dataset": "ratio_population",
+  "scale": {
+   "factor": 2
+  }
+ },
+ {
+  "id": "q4239",
+  "text": "Türkiye'nin nüfusu, Gürcistan'ın nüfusunun yaklaşık kaç katıdır?",
+  "answer": 22,
+  "unit": "kat",
+  "kind": "magnitude",
+  "category": "coğrafya",
+  "source": "https://www.wikidata.org/wiki/Q43, https://www.wikidata.org/wiki/Q230",
+  "data_year": 2024,
+  "fun_fact": "Türkiye: 85.372.377 kişi (2023). Gürcistan: 3.929.581 kişi (2024).",
+  "difficulty": 2,
+  "dataset": "ratio_population",
+  "scale": {
+   "factor": 2
+  }
+ },
+ {
+  "id": "q4240",
+  "text": "ABD'nin yüzölçümü, Meksika'nın yüzölçümünün yaklaşık kaç katıdır?",
+  "answer": 5,
+  "unit": "kat",
+  "kind": "magnitude",
+  "category": "coğrafya",
+  "source": "https://www.wikidata.org/wiki/Q30, https://www.wikidata.org/wiki/Q96",
+  "data_year": 2026,
+  "fun_fact": "ABD: 9.826.675 km². Meksika: 1.964.375 km².",
+  "difficulty": 2,
+  "dataset": "ratio_area",
+  "scale": {
+   "factor": 2
+  }
+ },
+ {
+  "id": "q4241",
+  "text": "Endonezya'nın nüfusu, Portekiz'in nüfusunun yaklaşık kaç katıdır?",
+  "answer": 27,
+  "unit": "kat",
+  "kind": "magnitude",
+  "category": "coğrafya",
+  "source": "https://www.wikidata.org/wiki/Q252, https://www.wikidata.org/wiki/Q45",
+  "data_year": 2021,
+  "fun_fact": "Endonezya: 275.439.000 kişi (2021). Portekiz: 10.347.892 kişi (2021).",
+  "difficulty": 2,
+  "dataset": "ratio_population",
+  "scale": {
+   "factor": 2
+  }
+ },
+ {
+  "id": "q4242",
+  "text": "Gaziantep ile Bağdat arası kuş uçuşu kaç kilometredir?",
+  "answer": 759,
+  "unit": "km",
+  "kind": "magnitude",
+  "category": "coğrafya",
+  "source": "https://www.wikidata.org/wiki/Q93338, https://www.wikidata.org/wiki/Q1530",
+  "data_year": 2026,
+  "fun_fact": "Mesafe, iki şehrin Wikidata koordinatlarından hesaplandı.",
+  "difficulty": 2,
+  "dataset": "distance_world",
+  "scale": {
+   "factor": 2
+  }
+ },
+ {
+  "id": "q4243",
+  "text": "İstanbul ile Trabzon arası kuş uçuşu kaç kilometredir?",
+  "answer": 902,
+  "unit": "km",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://www.wikidata.org/wiki/Q406, https://www.wikidata.org/wiki/Q45301",
+  "data_year": 2026,
+  "fun_fact": "Mesafe, iki şehrin Wikidata koordinatlarından hesaplandı.",
+  "difficulty": 1,
+  "dataset": "distance_tr",
+  "scale": {
+   "factor": 1.8
+  }
+ },
+ {
+  "id": "q4244",
+  "text": "Ankara ile Diyarbakır arası kuş uçuşu kaç kilometredir?",
+  "answer": 678,
+  "unit": "km",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://www.wikidata.org/wiki/Q3640, https://www.wikidata.org/wiki/Q83387",
+  "data_year": 2026,
+  "fun_fact": "Mesafe, iki şehrin Wikidata koordinatlarından hesaplandı.",
+  "difficulty": 2,
+  "dataset": "distance_tr",
+  "scale": {
+   "factor": 1.8
+  }
+ },
+ {
+  "id": "q4245",
+  "text": "Bangkok ile Pekin arası kuş uçuşu kaç kilometredir?",
+  "answer": 3296,
+  "unit": "km",
+  "kind": "magnitude",
+  "category": "coğrafya",
+  "source": "https://www.wikidata.org/wiki/Q1861, https://www.wikidata.org/wiki/Q956",
+  "data_year": 2026,
+  "fun_fact": "Mesafe, iki şehrin Wikidata koordinatlarından hesaplandı.",
+  "difficulty": 3,
+  "dataset": "distance_world",
+  "scale": {
+   "factor": 2
+  }
+ },
+ {
+  "id": "q4246",
+  "text": "Londra ile Paris arası kuş uçuşu kaç kilometredir?",
+  "answer": 344,
+  "unit": "km",
+  "kind": "magnitude",
+  "category": "coğrafya",
+  "source": "https://www.wikidata.org/wiki/Q84, https://www.wikidata.org/wiki/Q90",
+  "data_year": 2026,
+  "fun_fact": "Mesafe, iki şehrin Wikidata koordinatlarından hesaplandı.",
+  "difficulty": 1,
+  "dataset": "distance_world",
+  "scale": {
+   "factor": 2
+  }
+ },
+ {
+  "id": "q4247",
+  "text": "Jurassic Park filminin vizyona girmesinden Marmaray'ın açılışına kadar kaç yıl geçmiştir?",
+  "answer": 20,
+  "unit": "yıl",
+  "kind": "magnitude",
+  "category": "tarih",
+  "source": "https://en.wikipedia.org/wiki/Jurassic_Park, https://en.wikipedia.org/wiki/Marmaray",
+  "data_year": 2026,
+  "fun_fact": "Jurassic Park: 1993. Marmaray: 2013.",
+  "difficulty": 2,
+  "dataset": "gap_modern",
+  "scale": {
+   "half": 25
+  }
+ },
+ {
+  "id": "q4248",
+  "text": "Beşiktaş'ın kuruluşundan Cumhuriyet'in ilanına kadar kaç yıl geçmiştir?",
+  "answer": 20,
+  "unit": "yıl",
+  "kind": "magnitude",
+  "category": "tarih",
+  "source": "https://www.wikidata.org/wiki/Q172567, https://tr.wikipedia.org/wiki/T%C3%BCrkiye%27de_cumhuriyetin_ilan%C4%B1",
+  "data_year": 2026,
+  "fun_fact": "Beşiktaş: 1903. Cumhuriyet'in ilanı: 1923.",
+  "difficulty": 2,
+  "dataset": "gap_modern",
+  "scale": {
+   "half": 25
+  }
+ },
+ {
+  "id": "q4249",
+  "text": "İlk Star Wars filminin vizyona girmesinden James Cameron'ın Titanik filminin vizyona girmesine kadar kaç yıl geçmiştir?",
+  "answer": 20,
+  "unit": "yıl",
+  "kind": "magnitude",
+  "category": "tarih",
+  "source": "https://en.wikipedia.org/wiki/Star_Wars_(film), https://en.wikipedia.org/wiki/Titanic_(1997_film)",
+  "data_year": 2026,
+  "fun_fact": "İlk Star Wars: 1977. Titanik filmi: 1997.",
+  "difficulty": 2,
+  "dataset": "gap_modern",
+  "scale": {
+   "half": 25
+  }
+ },
+ {
+  "id": "q4250",
+  "text": "Sinop ile Antakya arası kuş uçuşu kaç kilometredir?",
+  "answer": 653,
+  "unit": "km",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://www.wikidata.org/wiki/Q599416, https://www.wikidata.org/wiki/Q80561",
+  "data_year": 2026,
+  "fun_fact": "Mesafe, iki şehrin Wikidata koordinatlarından hesaplandı.",
+  "difficulty": 2,
+  "dataset": "distance_tr",
+  "scale": {
+   "factor": 1.8
+  }
+ },
+ {
+  "id": "q4251",
+  "text": "Ay'a ilk kez ayak basılmasından ilk iPhone'un tanıtılmasına kadar kaç yıl geçmiştir?",
+  "answer": 38,
+  "unit": "yıl",
+  "kind": "magnitude",
+  "category": "tarih",
+  "source": "https://en.wikipedia.org/wiki/Apollo_11, https://en.wikipedia.org/wiki/IPhone_(1st_generation)",
+  "data_year": 2026,
+  "fun_fact": "Ay'a ilk ayak basış: 1969. İlk iPhone: 2007.",
+  "difficulty": 2,
+  "dataset": "gap_modern",
+  "scale": {
+   "half": 25
+  }
+ },
+ {
+  "id": "q4252",
+  "text": "Edirne ile Kars arası kuş uçuşu kaç kilometredir?",
+  "answer": 1387,
+  "unit": "km",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://www.wikidata.org/wiki/Q43387, https://www.wikidata.org/wiki/Q127063",
+  "data_year": 2026,
+  "fun_fact": "Mesafe, iki şehrin Wikidata koordinatlarından hesaplandı.",
+  "difficulty": 2,
+  "dataset": "distance_tr",
+  "scale": {
+   "factor": 1.8
+  }
+ },
+ {
+  "id": "q4253",
+  "text": "Graham Bell'in telefon için patent başvurusundan Facebook'un kuruluşuna kadar kaç yıl geçmiştir?",
+  "answer": 128,
+  "unit": "yıl",
+  "kind": "magnitude",
+  "category": "tarih",
+  "source": "https://en.wikipedia.org/wiki/Invention_of_the_telephone, https://en.wikipedia.org/wiki/Facebook",
+  "data_year": 2026,
+  "fun_fact": "Telefonun patent başvurusu: 1876. Facebook: 2004.",
+  "difficulty": 2,
+  "dataset": "gap_modern",
+  "scale": {
+   "half": 25
+  }
+ },
+ {
+  "id": "q4254",
+  "text": "Kanada'nın yüzölçümü, Türkiye'nin yüzölçümünün yaklaşık kaç katıdır?",
+  "answer": 13,
+  "unit": "kat",
+  "kind": "magnitude",
+  "category": "coğrafya",
+  "source": "https://www.wikidata.org/wiki/Q16, https://www.wikidata.org/wiki/Q43",
+  "data_year": 2026,
+  "fun_fact": "Kanada: 9.984.670 km². Türkiye: 783.562 km².",
+  "difficulty": 2,
+  "dataset": "ratio_area",
+  "scale": {
+   "factor": 2
+  }
+ },
+ {
+  "id": "q4255",
+  "text": "ABD'nin nüfusu, Türkiye'nin nüfusunun yaklaşık kaç katıdır?",
+  "answer": 4,
+  "unit": "kat",
+  "kind": "magnitude",
+  "category": "coğrafya",
+  "source": "https://www.wikidata.org/wiki/Q30, https://www.wikidata.org/wiki/Q43",
+  "data_year": 2024,
+  "fun_fact": "ABD: 340.110.988 kişi (2024). Türkiye: 85.372.377 kişi (2023).",
+  "difficulty": 1,
+  "dataset": "ratio_population",
+  "scale": {
+   "factor": 2
+  }
+ },
+ {
+  "id": "q4256",
+  "text": "İstanbul ile Van arası kuş uçuşu kaç kilometredir?",
+  "answer": 1265,
+  "unit": "km",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://www.wikidata.org/wiki/Q406, https://www.wikidata.org/wiki/Q83061",
+  "data_year": 2026,
+  "fun_fact": "Mesafe, iki şehrin Wikidata koordinatlarından hesaplandı.",
+  "difficulty": 2,
+  "dataset": "distance_tr",
+  "scale": {
+   "factor": 1.8
+  }
+ },
+ {
+  "id": "q4257",
+  "text": "İstanbul'un fethinden II. Viyana Kuşatması'na kadar kaç yıl geçmiştir?",
+  "answer": 230,
+  "unit": "yıl",
+  "kind": "magnitude",
+  "category": "tarih",
+  "source": "https://en.wikipedia.org/wiki/Fall_of_Constantinople, https://www.wikidata.org/wiki/Q200855",
+  "data_year": 2026,
+  "fun_fact": "İstanbul'un fethi: 1453. II. Viyana Kuşatması: 1683.",
+  "difficulty": 2,
+  "dataset": "gap_history",
+  "scale": {
+   "half": 100
+  }
+ },
+ {
+  "id": "q4258",
+  "text": "Çin'in yüzölçümü, Türkiye'nin yüzölçümünün yaklaşık kaç katıdır?",
+  "answer": 12,
+  "unit": "kat",
+  "kind": "magnitude",
+  "category": "coğrafya",
+  "source": "https://www.wikidata.org/wiki/Q148, https://www.wikidata.org/wiki/Q43",
+  "data_year": 2026,
+  "fun_fact": "Çin: 9.596.961 km². Türkiye: 783.562 km².",
+  "difficulty": 2,
+  "dataset": "ratio_area",
+  "scale": {
+   "factor": 2
+  }
+ },
+ {
+  "id": "q4259",
+  "text": "Ankara ile Pekin arası kuş uçuşu kaç kilometredir?",
+  "answer": 6835,
+  "unit": "km",
+  "kind": "magnitude",
+  "category": "coğrafya",
+  "source": "https://www.wikidata.org/wiki/Q3640, https://www.wikidata.org/wiki/Q956",
+  "data_year": 2026,
+  "fun_fact": "Mesafe, iki şehrin Wikidata koordinatlarından hesaplandı.",
+  "difficulty": 2,
+  "dataset": "distance_world",
+  "scale": {
+   "factor": 2
+  }
+ },
+ {
+  "id": "q4260",
+  "text": "Galatasaray'ın kuruluşundan UEFA Kupası'nı kazanmasına kadar kaç yıl geçmiştir?",
+  "answer": 95,
+  "unit": "yıl",
+  "kind": "magnitude",
+  "category": "tarih",
+  "source": "https://www.wikidata.org/wiki/Q495299, https://en.wikipedia.org/wiki/2000_UEFA_Cup_final",
+  "data_year": 2026,
+  "fun_fact": "Galatasaray: 1905. UEFA Kupası: 2000.",
+  "difficulty": 1,
+  "dataset": "gap_modern",
+  "scale": {
+   "half": 25
+  }
+ },
+ {
+  "id": "q4261",
+  "text": "Berlin ile Moskova arası kuş uçuşu kaç kilometredir?",
+  "answer": 1610,
+  "unit": "km",
+  "kind": "magnitude",
+  "category": "coğrafya",
+  "source": "https://www.wikidata.org/wiki/Q64, https://www.wikidata.org/wiki/Q649",
+  "data_year": 2026,
+  "fun_fact": "Mesafe, iki şehrin Wikidata koordinatlarından hesaplandı.",
+  "difficulty": 2,
+  "dataset": "distance_world",
+  "scale": {
+   "factor": 2
+  }
+ },
+ {
+  "id": "q4262",
+  "text": "Hicret'in gerçekleşmesinden İstanbul'un fethine kadar kaç yıl geçmiştir?",
+  "answer": 831,
+  "unit": "yıl",
+  "kind": "magnitude",
+  "category": "tarih",
+  "source": "https://en.wikipedia.org/wiki/Hijrah, https://en.wikipedia.org/wiki/Fall_of_Constantinople",
+  "data_year": 2026,
+  "fun_fact": "Hicret: 622. İstanbul'un fethi: 1453.",
+  "difficulty": 2,
+  "dataset": "gap_history",
+  "scale": {
+   "half": 100
+  }
+ },
+ {
+  "id": "q4263",
+  "text": "Fransa'nın yüzölçümü, Belçika'nın yüzölçümünün yaklaşık kaç katıdır?",
+  "answer": 21,
+  "unit": "kat",
+  "kind": "magnitude",
+  "category": "coğrafya",
+  "source": "https://www.wikidata.org/wiki/Q142, https://www.wikidata.org/wiki/Q31",
+  "data_year": 2026,
+  "fun_fact": "Fransa: 643.801 km². Belçika: 30.688 km².",
+  "difficulty": 2,
+  "dataset": "ratio_area",
+  "scale": {
+   "factor": 2
+  }
+ },
+ {
+  "id": "q4264",
+  "text": "Edison'un ampul için patent başvurusundan ilk iPhone'un tanıtılmasına kadar kaç yıl geçmiştir?",
+  "answer": 128,
+  "unit": "yıl",
+  "kind": "magnitude",
+  "category": "tarih",
+  "source": "https://en.wikipedia.org/wiki/Incandescent_light_bulb, https://en.wikipedia.org/wiki/IPhone_(1st_generation)",
+  "data_year": 2026,
+  "fun_fact": "Ampulün patent başvurusu: 1879. İlk iPhone: 2007.",
+  "difficulty": 2,
+  "dataset": "gap_modern",
+  "scale": {
+   "half": 25
+  }
+ },
+ {
+  "id": "q4265",
+  "text": "Ankara ile Erzurum arası kuş uçuşu kaç kilometredir?",
+  "answer": 719,
+  "unit": "km",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://www.wikidata.org/wiki/Q3640, https://www.wikidata.org/wiki/Q122803",
+  "data_year": 2026,
+  "fun_fact": "Mesafe, iki şehrin Wikidata koordinatlarından hesaplandı.",
+  "difficulty": 2,
+  "dataset": "distance_tr",
+  "scale": {
+   "factor": 1.8
+  }
+ },
+ {
+  "id": "q4266",
+  "text": "Wright kardeşlerin ilk motorlu uçuşundan Gagarin'in uzaya çıkışına kadar kaç yıl geçmiştir?",
+  "answer": 58,
+  "unit": "yıl",
+  "kind": "magnitude",
+  "category": "tarih",
+  "source": "https://en.wikipedia.org/wiki/Wright_Flyer, https://en.wikipedia.org/wiki/Vostok_1",
+  "data_year": 2026,
+  "fun_fact": "İlk motorlu uçuş: 1903. Gagarin'in uçuşu: 1961.",
+  "difficulty": 2,
+  "dataset": "gap_modern",
+  "scale": {
+   "half": 25
+  }
+ },
+ {
+  "id": "q4267",
+  "text": "Beşiktaş'ın kuruluşundan Trabzonspor'un kuruluşuna kadar kaç yıl geçmiştir?",
+  "answer": 64,
+  "unit": "yıl",
+  "kind": "magnitude",
+  "category": "tarih",
+  "source": "https://www.wikidata.org/wiki/Q172567, https://www.wikidata.org/wiki/Q192641",
+  "data_year": 2026,
+  "fun_fact": "Beşiktaş: 1903. Trabzonspor: 1967.",
+  "difficulty": 2,
+  "dataset": "gap_modern",
+  "scale": {
+   "half": 25
+  }
+ },
+ {
+  "id": "q4268",
+  "text": "Lizbon ile Moskova arası kuş uçuşu kaç kilometredir?",
+  "answer": 3907,
+  "unit": "km",
+  "kind": "magnitude",
+  "category": "coğrafya",
+  "source": "https://www.wikidata.org/wiki/Q597, https://www.wikidata.org/wiki/Q649",
+  "data_year": 2026,
+  "fun_fact": "Mesafe, iki şehrin Wikidata koordinatlarından hesaplandı.",
+  "difficulty": 2,
+  "dataset": "distance_world",
+  "scale": {
+   "factor": 2
+  }
+ },
+ {
+  "id": "q4269",
+  "text": "Meksika'nın yüzölçümü, Küba'nın yüzölçümünün yaklaşık kaç katıdır?",
+  "answer": 18,
+  "unit": "kat",
+  "kind": "magnitude",
+  "category": "coğrafya",
+  "source": "https://www.wikidata.org/wiki/Q96, https://www.wikidata.org/wiki/Q241",
+  "data_year": 2026,
+  "fun_fact": "Meksika: 1.964.375 km². Küba: 109.884 km².",
+  "difficulty": 3,
+  "dataset": "ratio_area",
+  "scale": {
+   "factor": 2
+  }
+ },
+ {
+  "id": "q4270",
+  "text": "Rusya'nın yüzölçümü, Fransa'nın yüzölçümünün yaklaşık kaç katıdır?",
+  "answer": 27,
+  "unit": "kat",
+  "kind": "magnitude",
+  "category": "coğrafya",
+  "source": "https://www.wikidata.org/wiki/Q159, https://www.wikidata.org/wiki/Q142",
+  "data_year": 2026,
+  "fun_fact": "Rusya: 17.075.400 km². Fransa: 643.801 km².",
+  "difficulty": 2,
+  "dataset": "ratio_area",
+  "scale": {
+   "factor": 2
+  }
+ },
+ {
+  "id": "q4271",
+  "text": "Mona Lisa'nın yapımına başlanmasından Eyfel Kulesi'nin açılışına kadar kaç yıl geçmiştir?",
+  "answer": 386,
+  "unit": "yıl",
+  "kind": "magnitude",
+  "category": "tarih",
+  "source": "https://en.wikipedia.org/wiki/Mona_Lisa, https://www.wikidata.org/wiki/Q243",
+  "data_year": 2026,
+  "fun_fact": "Mona Lisa: 1503. Eyfel Kulesi: 1889.",
+  "difficulty": 3,
+  "dataset": "gap_history",
+  "scale": {
+   "half": 100
+  }
+ },
+ {
+  "id": "q4272",
+  "text": "Pakistan'ın nüfusu, Afganistan'ın nüfusunun yaklaşık kaç katıdır?",
+  "answer": 5.4,
+  "unit": "kat",
+  "kind": "magnitude",
+  "category": "coğrafya",
+  "source": "https://www.wikidata.org/wiki/Q843, https://www.wikidata.org/wiki/Q889",
+  "data_year": 2023,
+  "fun_fact": "Pakistan: 223.773.700 kişi (2021). Afganistan: 41.454.761 kişi (2023).",
+  "difficulty": 2,
+  "dataset": "ratio_population",
+  "scale": {
+   "factor": 2
+  }
+ },
+ {
+  "id": "q4273",
+  "text": "İran'ın nüfusu, Birleşik Arap Emirlikleri'nin nüfusunun yaklaşık kaç katıdır?",
+  "answer": 9.2,
+  "unit": "kat",
+  "kind": "magnitude",
+  "category": "coğrafya",
+  "source": "https://www.wikidata.org/wiki/Q794, https://www.wikidata.org/wiki/Q878",
+  "data_year": 2026,
+  "fun_fact": "İran: 92.417.700 kişi (2025). Birleşik Arap Emirlikleri: 10.100.000 kişi (2026).",
+  "difficulty": 3,
+  "dataset": "ratio_population",
+  "scale": {
+   "factor": 2
+  }
+ },
+ {
+  "id": "q4274",
+  "text": "Mısır'ın nüfusu, Lübnan'ın nüfusunun yaklaşık kaç katıdır?",
+  "answer": 22,
+  "unit": "kat",
+  "kind": "magnitude",
+  "category": "coğrafya",
+  "source": "https://www.wikidata.org/wiki/Q79, https://www.wikidata.org/wiki/Q822",
+  "data_year": 2026,
+  "fun_fact": "Mısır: 114.500.000 kişi (2026). Lübnan: 5.300.000 kişi (2026).",
+  "difficulty": 2,
+  "dataset": "ratio_population",
+  "scale": {
+   "factor": 2
+  }
+ },
+ {
+  "id": "q4275",
+  "text": "İtalya'nın nüfusu, Arnavutluk'un nüfusunun yaklaşık kaç katıdır?",
+  "answer": 21,
+  "unit": "kat",
+  "kind": "magnitude",
+  "category": "coğrafya",
+  "source": "https://www.wikidata.org/wiki/Q38, https://www.wikidata.org/wiki/Q222",
+  "data_year": 2023,
+  "fun_fact": "İtalya: 58.850.717 kişi (2023). Arnavutluk: 2.811.655 kişi (2023).",
+  "difficulty": 2,
+  "dataset": "ratio_population",
+  "scale": {
+   "factor": 2
+  }
+ },
+ {
+  "id": "q4276",
+  "text": "Cumhuriyet'in ilanından İstanbul'daki ilk Boğaz köprüsünün açılışına kadar kaç yıl geçmiştir?",
+  "answer": 50,
+  "unit": "yıl",
+  "kind": "magnitude",
+  "category": "tarih",
+  "source": "https://tr.wikipedia.org/wiki/T%C3%BCrkiye%27de_cumhuriyetin_ilan%C4%B1, https://www.wikidata.org/wiki/Q4484",
+  "data_year": 2026,
+  "fun_fact": "Cumhuriyet'in ilanı: 1923. İlk köprü: 1973.",
+  "difficulty": 2,
+  "dataset": "gap_modern",
+  "scale": {
+   "half": 25
+  }
+ },
+ {
+  "id": "q4277",
+  "text": "İstanbul ile Tokyo arası kuş uçuşu kaç kilometredir?",
+  "answer": 8946,
+  "unit": "km",
+  "kind": "magnitude",
+  "category": "coğrafya",
+  "source": "https://www.wikidata.org/wiki/Q406, https://www.wikidata.org/wiki/Q1490",
+  "data_year": 2026,
+  "fun_fact": "Mesafe, iki şehrin Wikidata koordinatlarından hesaplandı.",
+  "difficulty": 2,
+  "dataset": "distance_world",
+  "scale": {
+   "factor": 2
+  }
+ },
+ {
+  "id": "q4278",
+  "text": "Paris ile Berlin arası kuş uçuşu kaç kilometredir?",
+  "answer": 876,
+  "unit": "km",
+  "kind": "magnitude",
+  "category": "coğrafya",
+  "source": "https://www.wikidata.org/wiki/Q90, https://www.wikidata.org/wiki/Q64",
+  "data_year": 2026,
+  "fun_fact": "Mesafe, iki şehrin Wikidata koordinatlarından hesaplandı.",
+  "difficulty": 2,
+  "dataset": "distance_world",
+  "scale": {
+   "factor": 2
+  }
+ },
+ {
+  "id": "q4279",
+  "text": "İstanbul ile Berlin arası kuş uçuşu kaç kilometredir?",
+  "answer": 1738,
+  "unit": "km",
+  "kind": "magnitude",
+  "category": "coğrafya",
+  "source": "https://www.wikidata.org/wiki/Q406, https://www.wikidata.org/wiki/Q64",
+  "data_year": 2026,
+  "fun_fact": "Mesafe, iki şehrin Wikidata koordinatlarından hesaplandı.",
+  "difficulty": 1,
+  "dataset": "distance_world",
+  "scale": {
+   "factor": 2
+  }
+ },
+ {
+  "id": "q4280",
+  "text": "Londra ile Washington arası kuş uçuşu kaç kilometredir?",
+  "answer": 5899,
+  "unit": "km",
+  "kind": "magnitude",
+  "category": "coğrafya",
+  "source": "https://www.wikidata.org/wiki/Q84, https://www.wikidata.org/wiki/Q61",
+  "data_year": 2026,
+  "fun_fact": "Mesafe, iki şehrin Wikidata koordinatlarından hesaplandı.",
+  "difficulty": 2,
+  "dataset": "distance_world",
+  "scale": {
+   "factor": 2
+  }
+ },
+ {
+  "id": "q4281",
+  "text": "Sputnik 1'in fırlatılışından James Webb Uzay Teleskobu'nun fırlatılışına kadar kaç yıl geçmiştir?",
+  "answer": 64,
+  "unit": "yıl",
+  "kind": "magnitude",
+  "category": "tarih",
+  "source": "https://en.wikipedia.org/wiki/Sputnik_1, https://en.wikipedia.org/wiki/James_Webb_Space_Telescope",
+  "data_year": 2026,
+  "fun_fact": "Sputnik 1: 1957. James Webb: 2021.",
+  "difficulty": 2,
+  "dataset": "gap_modern",
+  "scale": {
+   "half": 25
+  }
+ },
+ {
+  "id": "q4282",
+  "text": "Panama Kanalı'nın açılışından Manş Tüneli'nin açılışına kadar kaç yıl geçmiştir?",
+  "answer": 80,
+  "unit": "yıl",
+  "kind": "magnitude",
+  "category": "tarih",
+  "source": "https://en.wikipedia.org/wiki/Panama_Canal, https://en.wikipedia.org/wiki/Channel_Tunnel",
+  "data_year": 2026,
+  "fun_fact": "Panama Kanalı: 1914. Manş Tüneli: 1994.",
+  "difficulty": 2,
+  "dataset": "gap_modern",
+  "scale": {
+   "half": 25
+  }
+ },
+ {
+  "id": "q4283",
+  "text": "ABD'nin nüfusu, Fransa'nın nüfusunun yaklaşık kaç katıdır?",
+  "answer": 5,
+  "unit": "kat",
+  "kind": "magnitude",
+  "category": "coğrafya",
+  "source": "https://www.wikidata.org/wiki/Q30, https://www.wikidata.org/wiki/Q142",
+  "data_year": 2025,
+  "fun_fact": "ABD: 340.110.988 kişi (2024). Fransa: 68.605.616 kişi (2025).",
+  "difficulty": 2,
+  "dataset": "ratio_population",
+  "scale": {
+   "factor": 2
+  }
+ },
+ {
+  "id": "q4284",
+  "text": "Atatürk'ün vefatından İstanbul'daki ilk Boğaz köprüsünün açılışına kadar kaç yıl geçmiştir?",
+  "answer": 35,
+  "unit": "yıl",
+  "kind": "magnitude",
+  "category": "tarih",
+  "source": "https://en.wikipedia.org/wiki/Death_and_state_funeral_of_Mustafa_Kemal_Atat%C3%BCrk, https://www.wikidata.org/wiki/Q4484",
+  "data_year": 2026,
+  "fun_fact": "Atatürk'ün vefatı: 1938. İlk köprü: 1973.",
+  "difficulty": 2,
+  "dataset": "gap_modern",
+  "scale": {
+   "half": 25
+  }
+ },
+ {
+  "id": "q4285",
+  "text": "II. Dünya Savaşı'nın başlamasından Ay'a ilk kez ayak basılmasına kadar kaç yıl geçmiştir?",
+  "answer": 30,
+  "unit": "yıl",
+  "kind": "magnitude",
+  "category": "tarih",
+  "source": "https://en.wikipedia.org/wiki/World_War_II, https://en.wikipedia.org/wiki/Apollo_11",
+  "data_year": 2026,
+  "fun_fact": "II. Dünya Savaşı: 1939. Ay'a ilk ayak basış: 1969.",
+  "difficulty": 1,
+  "dataset": "gap_modern",
+  "scale": {
+   "half": 25
+  }
+ },
+ {
+  "id": "q4286",
+  "text": "Çin'in nüfusu, Türkiye'nin nüfusunun yaklaşık kaç katıdır?",
+  "answer": 16,
+  "unit": "kat",
+  "kind": "magnitude",
+  "category": "coğrafya",
+  "source": "https://www.wikidata.org/wiki/Q148, https://www.wikidata.org/wiki/Q43",
+  "data_year": 2025,
+  "fun_fact": "Çin: 1.404.890.000 kişi (2025). Türkiye: 85.372.377 kişi (2023).",
+  "difficulty": 2,
+  "dataset": "ratio_population",
+  "scale": {
+   "factor": 2
+  }
+ },
+ {
+  "id": "q4287",
+  "text": "Fransız İhtilali'nin başlamasından Cumhuriyet'in ilanına kadar kaç yıl geçmiştir?",
+  "answer": 134,
+  "unit": "yıl",
+  "kind": "magnitude",
+  "category": "tarih",
+  "source": "https://en.wikipedia.org/wiki/French_Revolution, https://tr.wikipedia.org/wiki/T%C3%BCrkiye%27de_cumhuriyetin_ilan%C4%B1",
+  "data_year": 2026,
+  "fun_fact": "Fransız İhtilali: 1789. Cumhuriyet'in ilanı: 1923.",
+  "difficulty": 2,
+  "dataset": "gap_history",
+  "scale": {
+   "half": 100
+  }
+ },
+ {
+  "id": "q4288",
+  "text": "Tokyo ile Cakarta arası kuş uçuşu kaç kilometredir?",
+  "answer": 5784,
+  "unit": "km",
+  "kind": "magnitude",
+  "category": "coğrafya",
+  "source": "https://www.wikidata.org/wiki/Q1490, https://www.wikidata.org/wiki/Q3630",
+  "data_year": 2026,
+  "fun_fact": "Mesafe, iki şehrin Wikidata koordinatlarından hesaplandı.",
+  "difficulty": 3,
+  "dataset": "distance_world",
+  "scale": {
+   "factor": 2
+  }
+ },
+ {
+  "id": "q4289",
+  "text": "Ankara ile Bakü arası kuş uçuşu kaç kilometredir?",
+  "answer": 1443,
+  "unit": "km",
+  "kind": "magnitude",
+  "category": "coğrafya",
+  "source": "https://www.wikidata.org/wiki/Q3640, https://www.wikidata.org/wiki/Q9248",
+  "data_year": 2026,
+  "fun_fact": "Mesafe, iki şehrin Wikidata koordinatlarından hesaplandı.",
+  "difficulty": 2,
+  "dataset": "distance_world",
+  "scale": {
+   "factor": 2
+  }
+ },
+ {
+  "id": "q4290",
+  "text": "Ankara ile Konya arası kuş uçuşu kaç kilometredir?",
+  "answer": 234,
+  "unit": "km",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://www.wikidata.org/wiki/Q3640, https://www.wikidata.org/wiki/Q79857",
+  "data_year": 2026,
+  "fun_fact": "Mesafe, iki şehrin Wikidata koordinatlarından hesaplandı.",
+  "difficulty": 1,
+  "dataset": "distance_tr",
+  "scale": {
+   "factor": 1.8
+  }
+ },
+ {
+  "id": "q4291",
+  "text": "Japonya'nın nüfusu, Avustralya'nın nüfusunun yaklaşık kaç katıdır?",
+  "answer": 4.5,
+  "unit": "kat",
+  "kind": "magnitude",
+  "category": "coğrafya",
+  "source": "https://www.wikidata.org/wiki/Q17, https://www.wikidata.org/wiki/Q408",
+  "data_year": 2025,
+  "fun_fact": "Japonya: 123.802.000 kişi (2024). Avustralya: 27.614.411 kişi (2025).",
+  "difficulty": 2,
+  "dataset": "ratio_population",
+  "scale": {
+   "factor": 2
+  }
+ },
+ {
+  "id": "q4292",
+  "text": "Malazgirt Meydan Muharebesi'nden Ankara Muharebesi'ne kadar kaç yıl geçmiştir?",
+  "answer": 331,
+  "unit": "yıl",
+  "kind": "magnitude",
+  "category": "tarih",
+  "source": "https://en.wikipedia.org/wiki/Battle_of_Manzikert, https://www.wikidata.org/wiki/Q209387",
+  "data_year": 2026,
+  "fun_fact": "Malazgirt: 1071. Ankara Muharebesi: 1402.",
+  "difficulty": 3,
+  "dataset": "gap_history",
+  "scale": {
+   "half": 100
+  }
+ },
+ {
+  "id": "q4293",
+  "text": "İzmir ile Amsterdam arası kuş uçuşu kaç kilometredir?",
+  "answer": 2312,
+  "unit": "km",
+  "kind": "magnitude",
+  "category": "coğrafya",
+  "source": "https://www.wikidata.org/wiki/Q35997, https://www.wikidata.org/wiki/Q727",
+  "data_year": 2026,
+  "fun_fact": "Mesafe, iki şehrin Wikidata koordinatlarından hesaplandı.",
+  "difficulty": 2,
+  "dataset": "distance_world",
+  "scale": {
+   "factor": 2
+  }
+ },
+ {
+  "id": "q4294",
+  "text": "Türkiye'nin yüzölçümü, Birleşik Krallık'ın yüzölçümünün yaklaşık kaç katıdır?",
+  "answer": 3.2,
+  "unit": "kat",
+  "kind": "magnitude",
+  "category": "coğrafya",
+  "source": "https://www.wikidata.org/wiki/Q43, https://www.wikidata.org/wiki/Q145",
+  "data_year": 2026,
+  "fun_fact": "Türkiye: 783.562 km². Birleşik Krallık: 242.495 km².",
+  "difficulty": 2,
+  "dataset": "ratio_area",
+  "scale": {
+   "factor": 2
+  }
+ },
+ {
+  "id": "q4295",
+  "text": "TBMM'nin açılışından İstanbul'daki ilk Boğaz köprüsünün açılışına kadar kaç yıl geçmiştir?",
+  "answer": 53,
+  "unit": "yıl",
+  "kind": "magnitude",
+  "category": "tarih",
+  "source": "https://en.wikipedia.org/wiki/Grand_National_Assembly_of_Turkey, https://www.wikidata.org/wiki/Q4484",
+  "data_year": 2026,
+  "fun_fact": "TBMM'nin açılışı: 1920. İlk köprü: 1973.",
+  "difficulty": 2,
+  "dataset": "gap_modern",
+  "scale": {
+   "half": 25
+  }
+ },
+ {
+  "id": "q4296",
+  "text": "Cumhuriyet'in ilanından Türkiye'nin Dünya Kupası'nda üçüncü olmasına kadar kaç yıl geçmiştir?",
+  "answer": 79,
+  "unit": "yıl",
+  "kind": "magnitude",
+  "category": "tarih",
+  "source": "https://tr.wikipedia.org/wiki/T%C3%BCrkiye%27de_cumhuriyetin_ilan%C4%B1, https://en.wikipedia.org/wiki/Turkey_national_football_team",
+  "data_year": 2026,
+  "fun_fact": "Cumhuriyet'in ilanı: 1923. Türkiye'nin üçüncülüğü: 2002.",
+  "difficulty": 2,
+  "dataset": "gap_modern",
+  "scale": {
+   "half": 25
+  }
+ },
+ {
+  "id": "q4297",
+  "text": "Penisilinin keşfinden DNA'nın çift sarmal yapısının açıklanmasına kadar kaç yıl geçmiştir?",
+  "answer": 25,
+  "unit": "yıl",
+  "kind": "magnitude",
+  "category": "tarih",
+  "source": "https://en.wikipedia.org/wiki/Penicillin, https://en.wikipedia.org/wiki/Nucleic_acid_double_helix",
+  "data_year": 2026,
+  "fun_fact": "Penisilinin keşfi: 1928. DNA'nın yapısı: 1953.",
+  "difficulty": 2,
+  "dataset": "gap_modern",
+  "scale": {
+   "half": 25
+  }
+ },
+ {
+  "id": "q4298",
+  "text": "İzmir ile Antalya arası kuş uçuşu kaç kilometredir?",
+  "answer": 355,
+  "unit": "km",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://www.wikidata.org/wiki/Q35997, https://www.wikidata.org/wiki/Q6487",
+  "data_year": 2026,
+  "fun_fact": "Mesafe, iki şehrin Wikidata koordinatlarından hesaplandı.",
+  "difficulty": 1,
+  "dataset": "distance_tr",
+  "scale": {
+   "factor": 1.8
+  }
+ },
+ {
+  "id": "q4299",
+  "text": "İlk Star Wars filminin vizyona girmesinden Matrix filminin vizyona girmesine kadar kaç yıl geçmiştir?",
+  "answer": 22,
+  "unit": "yıl",
+  "kind": "magnitude",
+  "category": "tarih",
+  "source": "https://en.wikipedia.org/wiki/Star_Wars_(film), https://en.wikipedia.org/wiki/The_Matrix",
+  "data_year": 2026,
+  "fun_fact": "İlk Star Wars: 1977. Matrix: 1999.",
+  "difficulty": 2,
+  "dataset": "gap_modern",
+  "scale": {
+   "half": 25
+  }
+ },
+ {
+  "id": "q4300",
+  "text": "Antalya ile Trabzon arası kuş uçuşu kaç kilometredir?",
+  "answer": 903,
+  "unit": "km",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://www.wikidata.org/wiki/Q6487, https://www.wikidata.org/wiki/Q45301",
+  "data_year": 2026,
+  "fun_fact": "Mesafe, iki şehrin Wikidata koordinatlarından hesaplandı.",
+  "difficulty": 2,
+  "dataset": "distance_tr",
+  "scale": {
+   "factor": 1.8
+  }
+ },
+ {
+  "id": "q4301",
+  "text": "Bursa ile Kayseri arası kuş uçuşu kaç kilometredir?",
+  "answer": 574,
+  "unit": "km",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://www.wikidata.org/wiki/Q40738, https://www.wikidata.org/wiki/Q48338",
+  "data_year": 2026,
+  "fun_fact": "Mesafe, iki şehrin Wikidata koordinatlarından hesaplandı.",
+  "difficulty": 2,
+  "dataset": "distance_tr",
+  "scale": {
+   "factor": 1.8
+  }
+ },
+ {
+  "id": "q4302",
+  "text": "Galata Kulesi'nin yapılışından Dolmabahçe Sarayı'nın tamamlanmasına kadar kaç yıl geçmiştir?",
+  "answer": 508,
+  "unit": "yıl",
+  "kind": "magnitude",
+  "category": "tarih",
+  "source": "https://tr.wikipedia.org/wiki/Galata_Kulesi, https://tr.wikipedia.org/wiki/Dolmabah%C3%A7e_Saray%C4%B1",
+  "data_year": 2026,
+  "fun_fact": "Galata Kulesi: 1348. Dolmabahçe Sarayı: 1856.",
+  "difficulty": 3,
+  "dataset": "gap_history",
+  "scale": {
+   "half": 100
+  }
+ },
+ {
+  "id": "q4303",
+  "text": "Google'ın kuruluşundan James Webb Uzay Teleskobu'nun fırlatılışına kadar kaç yıl geçmiştir?",
+  "answer": 23,
+  "unit": "yıl",
+  "kind": "magnitude",
+  "category": "tarih",
+  "source": "https://en.wikipedia.org/wiki/Google, https://en.wikipedia.org/wiki/James_Webb_Space_Telescope",
+  "data_year": 2026,
+  "fun_fact": "Google: 1998. James Webb: 2021.",
+  "difficulty": 2,
+  "dataset": "gap_modern",
+  "scale": {
+   "half": 25
+  }
+ },
+ {
+  "id": "q4304",
+  "text": "NATO'nun kuruluşundan Berlin Duvarı'nın yıkılışına kadar kaç yıl geçmiştir?",
+  "answer": 40,
+  "unit": "yıl",
+  "kind": "magnitude",
+  "category": "tarih",
+  "source": "https://en.wikipedia.org/wiki/NATO, https://en.wikipedia.org/wiki/Fall_of_the_Berlin_Wall",
+  "data_year": 2026,
+  "fun_fact": "NATO: 1949. Berlin Duvarı'nın yıkılışı: 1989.",
+  "difficulty": 2,
+  "dataset": "gap_modern",
+  "scale": {
+   "half": 25
+  }
+ },
+ {
+  "id": "q4305",
+  "text": "Hubble Uzay Teleskobu'nun fırlatılışından James Webb Uzay Teleskobu'nun fırlatılışına kadar kaç yıl geçmiştir?",
+  "answer": 31,
+  "unit": "yıl",
+  "kind": "magnitude",
+  "category": "tarih",
+  "source": "https://en.wikipedia.org/wiki/Hubble_Space_Telescope, https://en.wikipedia.org/wiki/James_Webb_Space_Telescope",
+  "data_year": 2026,
+  "fun_fact": "Hubble: 1990. James Webb: 2021.",
+  "difficulty": 2,
+  "dataset": "gap_modern",
+  "scale": {
+   "half": 25
+  }
+ },
+ {
+  "id": "q4306",
+  "text": "Türkiye'nin yüzölçümü, Güney Kore'nin yüzölçümünün yaklaşık kaç katıdır?",
+  "answer": 7.8,
+  "unit": "kat",
+  "kind": "magnitude",
+  "category": "coğrafya",
+  "source": "https://www.wikidata.org/wiki/Q43, https://www.wikidata.org/wiki/Q884",
+  "data_year": 2026,
+  "fun_fact": "Türkiye: 783.562 km². Güney Kore: 100.295 km².",
+  "difficulty": 2,
+  "dataset": "ratio_area",
+  "scale": {
+   "factor": 2
+  }
+ },
+ {
+  "id": "q4307",
+  "text": "Rusya'nın yüzölçümü, Almanya'nın yüzölçümünün yaklaşık kaç katıdır?",
+  "answer": 48,
+  "unit": "kat",
+  "kind": "magnitude",
+  "category": "coğrafya",
+  "source": "https://www.wikidata.org/wiki/Q159, https://www.wikidata.org/wiki/Q183",
+  "data_year": 2026,
+  "fun_fact": "Rusya: 17.075.400 km². Almanya: 357.588 km².",
+  "difficulty": 2,
+  "dataset": "ratio_area",
+  "scale": {
+   "factor": 2
+  }
+ },
+ {
+  "id": "q4308",
+  "text": "İsveç'in yüzölçümü, Belçika'nın yüzölçümünün yaklaşık kaç katıdır?",
+  "answer": 15,
+  "unit": "kat",
+  "kind": "magnitude",
+  "category": "coğrafya",
+  "source": "https://www.wikidata.org/wiki/Q34, https://www.wikidata.org/wiki/Q31",
+  "data_year": 2026,
+  "fun_fact": "İsveç: 447.425 km². Belçika: 30.688 km².",
+  "difficulty": 3,
+  "dataset": "ratio_area",
+  "scale": {
+   "factor": 2
+  }
+ },
+ {
+  "id": "q4309",
+  "text": "İstanbul ile Washington arası kuş uçuşu kaç kilometredir?",
+  "answer": 8397,
+  "unit": "km",
+  "kind": "magnitude",
+  "category": "coğrafya",
+  "source": "https://www.wikidata.org/wiki/Q406, https://www.wikidata.org/wiki/Q61",
+  "data_year": 2026,
+  "fun_fact": "Mesafe, iki şehrin Wikidata koordinatlarından hesaplandı.",
+  "difficulty": 2,
+  "dataset": "distance_world",
+  "scale": {
+   "factor": 2
+  }
+ },
+ {
+  "id": "q4310",
+  "text": "Titanic'in batışından Ay'a ilk kez ayak basılmasına kadar kaç yıl geçmiştir?",
+  "answer": 57,
+  "unit": "yıl",
+  "kind": "magnitude",
+  "category": "tarih",
+  "source": "https://en.wikipedia.org/wiki/Titanic, https://en.wikipedia.org/wiki/Apollo_11",
+  "data_year": 2026,
+  "fun_fact": "Titanic'in batışı: 1912. Ay'a ilk ayak basış: 1969.",
+  "difficulty": 1,
+  "dataset": "gap_modern",
+  "scale": {
+   "half": 25
+  }
+ },
+ {
+  "id": "q4311",
+  "text": "Eyfel Kulesi'nin açılışından Ay'a ilk kez ayak basılmasına kadar kaç yıl geçmiştir?",
+  "answer": 80,
+  "unit": "yıl",
+  "kind": "magnitude",
+  "category": "tarih",
+  "source": "https://www.wikidata.org/wiki/Q243, https://en.wikipedia.org/wiki/Apollo_11",
+  "data_year": 2026,
+  "fun_fact": "Eyfel Kulesi: 1889. Ay'a ilk ayak basış: 1969.",
+  "difficulty": 2,
+  "dataset": "gap_modern",
+  "scale": {
+   "half": 25
+  }
+ },
+ {
+  "id": "q4312",
+  "text": "İstanbul ile Atina arası kuş uçuşu kaç kilometredir?",
+  "answer": 561,
+  "unit": "km",
+  "kind": "magnitude",
+  "category": "coğrafya",
+  "source": "https://www.wikidata.org/wiki/Q406, https://www.wikidata.org/wiki/Q1524",
+  "data_year": 2026,
+  "fun_fact": "Mesafe, iki şehrin Wikidata koordinatlarından hesaplandı.",
+  "difficulty": 1,
+  "dataset": "distance_world",
+  "scale": {
+   "factor": 2
+  }
+ },
+ {
+  "id": "q4313",
+  "text": "Washington ile Moskova arası kuş uçuşu kaç kilometredir?",
+  "answer": 7822,
+  "unit": "km",
+  "kind": "magnitude",
+  "category": "coğrafya",
+  "source": "https://www.wikidata.org/wiki/Q61, https://www.wikidata.org/wiki/Q649",
+  "data_year": 2026,
+  "fun_fact": "Mesafe, iki şehrin Wikidata koordinatlarından hesaplandı.",
+  "difficulty": 3,
+  "dataset": "distance_world",
+  "scale": {
+   "factor": 2
+  }
+ },
+ {
+  "id": "q4314",
+  "text": "Wright kardeşlerin ilk motorlu uçuşundan Ay'a ilk kez ayak basılmasına kadar kaç yıl geçmiştir?",
+  "answer": 66,
+  "unit": "yıl",
+  "kind": "magnitude",
+  "category": "tarih",
+  "source": "https://en.wikipedia.org/wiki/Wright_Flyer, https://en.wikipedia.org/wiki/Apollo_11",
+  "data_year": 2026,
+  "fun_fact": "İlk motorlu uçuş: 1903. Ay'a ilk ayak basış: 1969.",
+  "difficulty": 1,
+  "dataset": "gap_modern",
+  "scale": {
+   "half": 25
+  }
+ },
+ {
+  "id": "q4315",
+  "text": "İstanbul'daki Tünel'in hizmete girmesinden Marmaray'ın açılışına kadar kaç yıl geçmiştir?",
+  "answer": 138,
+  "unit": "yıl",
+  "kind": "magnitude",
+  "category": "tarih",
+  "source": "https://tr.wikipedia.org/wiki/T%C3%BCnel_(%C4%B0stanbul), https://en.wikipedia.org/wiki/Marmaray",
+  "data_year": 2026,
+  "fun_fact": "Tünel: 1875. Marmaray: 2013.",
+  "difficulty": 2,
+  "dataset": "gap_modern",
+  "scale": {
+   "half": 25
+  }
+ },
+ {
+  "id": "q4316",
+  "text": "İstanbul ile Gaziantep arası kuş uçuşu kaç kilometredir?",
+  "answer": 849,
+  "unit": "km",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://www.wikidata.org/wiki/Q406, https://www.wikidata.org/wiki/Q93338",
+  "data_year": 2026,
+  "fun_fact": "Mesafe, iki şehrin Wikidata koordinatlarından hesaplandı.",
+  "difficulty": 2,
+  "dataset": "distance_tr",
+  "scale": {
+   "factor": 1.8
+  }
+ },
+ {
+  "id": "q4317",
+  "text": "Samsun ile Mersin arası kuş uçuşu kaç kilometredir?",
+  "answer": 520,
+  "unit": "km",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://www.wikidata.org/wiki/Q160450, https://www.wikidata.org/wiki/Q134291",
+  "data_year": 2026,
+  "fun_fact": "Mesafe, iki şehrin Wikidata koordinatlarından hesaplandı.",
+  "difficulty": 2,
+  "dataset": "distance_tr",
+  "scale": {
+   "factor": 1.8
+  }
+ },
+ {
+  "id": "q4318",
+  "text": "İstanbul'daki ilk Boğaz köprüsünün açılışından Marmaray'ın açılışına kadar kaç yıl geçmiştir?",
+  "answer": 40,
+  "unit": "yıl",
+  "kind": "magnitude",
+  "category": "tarih",
+  "source": "https://www.wikidata.org/wiki/Q4484, https://en.wikipedia.org/wiki/Marmaray",
+  "data_year": 2026,
+  "fun_fact": "İlk köprü: 1973. Marmaray: 2013.",
+  "difficulty": 2,
+  "dataset": "gap_modern",
+  "scale": {
+   "half": 25
+  }
+ },
+ {
+  "id": "q4319",
+  "text": "ABD'nin nüfusu, Almanya'nın nüfusunun yaklaşık kaç katıdır?",
+  "answer": 4.1,
+  "unit": "kat",
+  "kind": "magnitude",
+  "category": "coğrafya",
+  "source": "https://www.wikidata.org/wiki/Q30, https://www.wikidata.org/wiki/Q183",
+  "data_year": 2025,
+  "fun_fact": "ABD: 340.110.988 kişi (2024). Almanya: 83.467.117 kişi (2025).",
+  "difficulty": 2,
+  "dataset": "ratio_population",
+  "scale": {
+   "factor": 2
+  }
+ },
+ {
+  "id": "q4320",
+  "text": "İstanbul ile Singapur arası kuş uçuşu kaç kilometredir?",
+  "answer": 8645,
+  "unit": "km",
+  "kind": "magnitude",
+  "category": "coğrafya",
+  "source": "https://www.wikidata.org/wiki/Q406, https://www.wikidata.org/wiki/Q334",
+  "data_year": 2026,
+  "fun_fact": "Mesafe, iki şehrin Wikidata koordinatlarından hesaplandı.",
+  "difficulty": 2,
+  "dataset": "distance_world",
+  "scale": {
+   "factor": 2
+  }
+ },
+ {
+  "id": "q4321",
+  "text": "Fransız İhtilali'nin başlamasından Sovyetler Birliği'nin kuruluşuna kadar kaç yıl geçmiştir?",
+  "answer": 133,
+  "unit": "yıl",
+  "kind": "magnitude",
+  "category": "tarih",
+  "source": "https://en.wikipedia.org/wiki/French_Revolution, https://en.wikipedia.org/wiki/Soviet_Union",
+  "data_year": 2026,
+  "fun_fact": "Fransız İhtilali: 1789. Sovyetler Birliği'nin kuruluşu: 1922.",
+  "difficulty": 2,
+  "dataset": "gap_history",
+  "scale": {
+   "half": 100
+  }
+ },
+ {
+  "id": "q4322",
+  "text": "İstanbul'un fethinden Titanic'in batışına kadar kaç yıl geçmiştir?",
+  "answer": 459,
+  "unit": "yıl",
+  "kind": "magnitude",
+  "category": "tarih",
+  "source": "https://en.wikipedia.org/wiki/Fall_of_Constantinople, https://en.wikipedia.org/wiki/Titanic",
+  "data_year": 2026,
+  "fun_fact": "İstanbul'un fethi: 1453. Titanic'in batışı: 1912.",
+  "difficulty": 2,
+  "dataset": "gap_history",
+  "scale": {
+   "half": 100
+  }
+ },
+ {
+  "id": "q4323",
+  "text": "Türkiye'nin yüzölçümü, Belçika'nın yüzölçümünün yaklaşık kaç katıdır?",
+  "answer": 26,
+  "unit": "kat",
+  "kind": "magnitude",
+  "category": "coğrafya",
+  "source": "https://www.wikidata.org/wiki/Q43, https://www.wikidata.org/wiki/Q31",
+  "data_year": 2026,
+  "fun_fact": "Türkiye: 783.562 km². Belçika: 30.688 km².",
+  "difficulty": 2,
+  "dataset": "ratio_area",
+  "scale": {
+   "factor": 2
+  }
+ },
+ {
+  "id": "q4324",
+  "text": "Darwin'in Türlerin Kökeni'ni yayımlamasından DNA'nın çift sarmal yapısının açıklanmasına kadar kaç yıl geçmiştir?",
+  "answer": 94,
+  "unit": "yıl",
+  "kind": "magnitude",
+  "category": "tarih",
+  "source": "https://en.wikipedia.org/wiki/On_the_Origin_of_Species, https://en.wikipedia.org/wiki/Nucleic_acid_double_helix",
+  "data_year": 2026,
+  "fun_fact": "Türlerin Kökeni: 1859. DNA'nın yapısı: 1953.",
+  "difficulty": 2,
+  "dataset": "gap_modern",
+  "scale": {
+   "half": 25
+  }
+ },
+ {
+  "id": "q4325",
+  "text": "Galileo'nun Jüpiter'in uydularını keşfinden Hubble Uzay Teleskobu'nun fırlatılışına kadar kaç yıl geçmiştir?",
+  "answer": 380,
+  "unit": "yıl",
+  "kind": "magnitude",
+  "category": "tarih",
+  "source": "https://en.wikipedia.org/wiki/Galilean_moons, https://en.wikipedia.org/wiki/Hubble_Space_Telescope",
+  "data_year": 2026,
+  "fun_fact": "Galileo'nun keşfi: 1610. Hubble: 1990.",
+  "difficulty": 3,
+  "dataset": "gap_history",
+  "scale": {
+   "half": 100
+  }
+ },
+ {
+  "id": "q4326",
+  "text": "ABD'nin yüzölçümü, Almanya'nın yüzölçümünün yaklaşık kaç katıdır?",
+  "answer": 27,
+  "unit": "kat",
+  "kind": "magnitude",
+  "category": "coğrafya",
+  "source": "https://www.wikidata.org/wiki/Q30, https://www.wikidata.org/wiki/Q183",
+  "data_year": 2026,
+  "fun_fact": "ABD: 9.826.675 km². Almanya: 357.588 km².",
+  "difficulty": 2,
+  "dataset": "ratio_area",
+  "scale": {
+   "factor": 2
+  }
+ },
+ {
+  "id": "q4327",
+  "text": "Almanya'nın nüfusu, Çekya'nın nüfusunun yaklaşık kaç katıdır?",
+  "answer": 7.7,
+  "unit": "kat",
+  "kind": "magnitude",
+  "category": "coğrafya",
+  "source": "https://www.wikidata.org/wiki/Q183, https://www.wikidata.org/wiki/Q213",
+  "data_year": 2025,
+  "fun_fact": "Almanya: 83.467.117 kişi (2025). Çekya: 10.909.500 kişi (2025).",
+  "difficulty": 2,
+  "dataset": "ratio_population",
+  "scale": {
+   "factor": 2
+  }
+ },
+ {
+  "id": "q4328",
+  "text": "Çin'in nüfusu, Japonya'nın nüfusunun yaklaşık kaç katıdır?",
+  "answer": 11,
+  "unit": "kat",
+  "kind": "magnitude",
+  "category": "coğrafya",
+  "source": "https://www.wikidata.org/wiki/Q148, https://www.wikidata.org/wiki/Q17",
+  "data_year": 2025,
+  "fun_fact": "Çin: 1.404.890.000 kişi (2025). Japonya: 123.802.000 kişi (2024).",
+  "difficulty": 2,
+  "dataset": "ratio_population",
+  "scale": {
+   "factor": 2
+  }
+ },
+ {
+  "id": "q4329",
+  "text": "Paris ile Roma arası kuş uçuşu kaç kilometredir?",
+  "answer": 1105,
+  "unit": "km",
+  "kind": "magnitude",
+  "category": "coğrafya",
+  "source": "https://www.wikidata.org/wiki/Q90, https://www.wikidata.org/wiki/Q220",
+  "data_year": 2026,
+  "fun_fact": "Mesafe, iki şehrin Wikidata koordinatlarından hesaplandı.",
+  "difficulty": 2,
+  "dataset": "distance_world",
+  "scale": {
+   "factor": 2
+  }
+ },
+ {
+  "id": "q4330",
+  "text": "Kanada'nın yüzölçümü, Norveç'in yüzölçümünün yaklaşık kaç katıdır?",
+  "answer": 26,
+  "unit": "kat",
+  "kind": "magnitude",
+  "category": "coğrafya",
+  "source": "https://www.wikidata.org/wiki/Q16, https://www.wikidata.org/wiki/Q20",
+  "data_year": 2026,
+  "fun_fact": "Kanada: 9.984.670 km². Norveç: 385.207 km².",
+  "difficulty": 3,
+  "dataset": "ratio_area",
+  "scale": {
+   "factor": 2
+  }
+ },
+ {
+  "id": "q4331",
+  "text": "Ankara ile Antalya arası kuş uçuşu kaç kilometredir?",
+  "answer": 385,
+  "unit": "km",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://www.wikidata.org/wiki/Q3640, https://www.wikidata.org/wiki/Q6487",
+  "data_year": 2026,
+  "fun_fact": "Mesafe, iki şehrin Wikidata koordinatlarından hesaplandı.",
+  "difficulty": 1,
+  "dataset": "distance_tr",
+  "scale": {
+   "factor": 1.8
+  }
+ },
+ {
+  "id": "q4332",
+  "text": "İlk modern Olimpiyat Oyunları'ndan ilk FIFA Dünya Kupası'na kadar kaç yıl geçmiştir?",
+  "answer": 34,
+  "unit": "yıl",
+  "kind": "magnitude",
+  "category": "tarih",
+  "source": "https://en.wikipedia.org/wiki/1896_Summer_Olympics, https://en.wikipedia.org/wiki/1930_FIFA_World_Cup",
+  "data_year": 2026,
+  "fun_fact": "İlk modern Olimpiyatlar: 1896. İlk Dünya Kupası: 1930.",
+  "difficulty": 2,
+  "dataset": "gap_modern",
+  "scale": {
+   "half": 25
+  }
+ },
+ {
+  "id": "q4333",
+  "text": "Londra ile Tokyo arası kuş uçuşu kaç kilometredir?",
+  "answer": 9559,
+  "unit": "km",
+  "kind": "magnitude",
+  "category": "coğrafya",
+  "source": "https://www.wikidata.org/wiki/Q84, https://www.wikidata.org/wiki/Q1490",
+  "data_year": 2026,
+  "fun_fact": "Mesafe, iki şehrin Wikidata koordinatlarından hesaplandı.",
+  "difficulty": 2,
+  "dataset": "distance_world",
+  "scale": {
+   "factor": 2
+  }
+ },
+ {
+  "id": "q4334",
+  "text": "Fenerbahçe'nin kuruluşundan Trabzonspor'un kuruluşuna kadar kaç yıl geçmiştir?",
+  "answer": 60,
+  "unit": "yıl",
+  "kind": "magnitude",
+  "category": "tarih",
+  "source": "https://www.wikidata.org/wiki/Q6601875, https://www.wikidata.org/wiki/Q192641",
+  "data_year": 2026,
+  "fun_fact": "Fenerbahçe: 1907. Trabzonspor: 1967.",
+  "difficulty": 2,
+  "dataset": "gap_modern",
+  "scale": {
+   "half": 25
+  }
+ },
+ {
+  "id": "q4335",
+  "text": "Eyfel Kulesi'nin açılışından II. Dünya Savaşı'nın başlamasına kadar kaç yıl geçmiştir?",
+  "answer": 50,
+  "unit": "yıl",
+  "kind": "magnitude",
+  "category": "tarih",
+  "source": "https://www.wikidata.org/wiki/Q243, https://en.wikipedia.org/wiki/World_War_II",
+  "data_year": 2026,
+  "fun_fact": "Eyfel Kulesi: 1889. II. Dünya Savaşı: 1939.",
+  "difficulty": 2,
+  "dataset": "gap_modern",
+  "scale": {
+   "half": 25
+  }
+ },
+ {
+  "id": "q4336",
+  "text": "Ay'a ilk kez ayak basılmasından Alper Gezeravcı'nın uzaya gidişine kadar kaç yıl geçmiştir?",
+  "answer": 55,
+  "unit": "yıl",
+  "kind": "magnitude",
+  "category": "tarih",
+  "source": "https://en.wikipedia.org/wiki/Apollo_11, https://en.wikipedia.org/wiki/Alper_Gezeravc%C4%B1",
+  "data_year": 2026,
+  "fun_fact": "Ay'a ilk ayak basış: 1969. Gezeravcı'nın uçuşu: 2024.",
+  "difficulty": 1,
+  "dataset": "gap_modern",
+  "scale": {
+   "half": 25
+  }
+ },
+ {
+  "id": "q4337",
+  "text": "II. Viyana Kuşatması'ndan I. Dünya Savaşı'nın başlamasına kadar kaç yıl geçmiştir?",
+  "answer": 231,
+  "unit": "yıl",
+  "kind": "magnitude",
+  "category": "tarih",
+  "source": "https://www.wikidata.org/wiki/Q200855, https://en.wikipedia.org/wiki/World_War_I",
+  "data_year": 2026,
+  "fun_fact": "II. Viyana Kuşatması: 1683. I. Dünya Savaşı: 1914.",
+  "difficulty": 3,
+  "dataset": "gap_history",
+  "scale": {
+   "half": 100
+  }
+ },
+ {
+  "id": "q4338",
+  "text": "Atina ile Kahire arası kuş uçuşu kaç kilometredir?",
+  "answer": 1121,
+  "unit": "km",
+  "kind": "magnitude",
+  "category": "coğrafya",
+  "source": "https://www.wikidata.org/wiki/Q1524, https://www.wikidata.org/wiki/Q85",
+  "data_year": 2026,
+  "fun_fact": "Mesafe, iki şehrin Wikidata koordinatlarından hesaplandı.",
+  "difficulty": 2,
+  "dataset": "distance_world",
+  "scale": {
+   "factor": 2
+  }
+ },
+ {
+  "id": "q4339",
+  "text": "Venezuela'nın yüzölçümü, Küba'nın yüzölçümünün yaklaşık kaç katıdır?",
+  "answer": 8.3,
+  "unit": "kat",
+  "kind": "magnitude",
+  "category": "coğrafya",
+  "source": "https://www.wikidata.org/wiki/Q717, https://www.wikidata.org/wiki/Q241",
+  "data_year": 2026,
+  "fun_fact": "Venezuela: 912.050 km². Küba: 109.884 km².",
+  "difficulty": 3,
+  "dataset": "ratio_area",
+  "scale": {
+   "factor": 2
+  }
+ },
+ {
+  "id": "q4340",
+  "text": "Madrid ile Moskova arası kuş uçuşu kaç kilometredir?",
+  "answer": 3440,
+  "unit": "km",
+  "kind": "magnitude",
+  "category": "coğrafya",
+  "source": "https://www.wikidata.org/wiki/Q2807, https://www.wikidata.org/wiki/Q649",
+  "data_year": 2026,
+  "fun_fact": "Mesafe, iki şehrin Wikidata koordinatlarından hesaplandı.",
+  "difficulty": 2,
+  "dataset": "distance_world",
+  "scale": {
+   "factor": 2
+  }
+ },
+ {
+  "id": "q4341",
+  "text": "Çin'in yüzölçümü, Vietnam'ın yüzölçümünün yaklaşık kaç katıdır?",
+  "answer": 29,
+  "unit": "kat",
+  "kind": "magnitude",
+  "category": "coğrafya",
+  "source": "https://www.wikidata.org/wiki/Q148, https://www.wikidata.org/wiki/Q881",
+  "data_year": 2026,
+  "fun_fact": "Çin: 9.596.961 km². Vietnam: 331.690 km².",
+  "difficulty": 3,
+  "dataset": "ratio_area",
+  "scale": {
+   "factor": 2
+  }
+ },
+ {
+  "id": "q4342",
+  "text": "Malazgirt Meydan Muharebesi'nden Cumhuriyet'in ilanına kadar kaç yıl geçmiştir?",
+  "answer": 852,
+  "unit": "yıl",
+  "kind": "magnitude",
+  "category": "tarih",
+  "source": "https://en.wikipedia.org/wiki/Battle_of_Manzikert, https://tr.wikipedia.org/wiki/T%C3%BCrkiye%27de_cumhuriyetin_ilan%C4%B1",
+  "data_year": 2026,
+  "fun_fact": "Malazgirt: 1071. Cumhuriyet'in ilanı: 1923.",
+  "difficulty": 2,
+  "dataset": "gap_history",
+  "scale": {
+   "half": 100
+  }
+ },
+ {
+  "id": "q4343",
+  "text": "Muğla ile Artvin arası kuş uçuşu kaç kilometredir?",
+  "answer": 1239,
+  "unit": "km",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://www.wikidata.org/wiki/Q216912, https://www.wikidata.org/wiki/Q193445",
+  "data_year": 2026,
+  "fun_fact": "Mesafe, iki şehrin Wikidata koordinatlarından hesaplandı.",
+  "difficulty": 2,
+  "dataset": "distance_tr",
+  "scale": {
+   "factor": 1.8
+  }
+ },
+ {
+  "id": "q4344",
+  "text": "DNA'nın çift sarmal yapısının açıklanmasından koyun Dolly'nin doğumuna kadar kaç yıl geçmiştir?",
+  "answer": 43,
+  "unit": "yıl",
+  "kind": "magnitude",
+  "category": "tarih",
+  "source": "https://en.wikipedia.org/wiki/Nucleic_acid_double_helix, https://en.wikipedia.org/wiki/Dolly_(sheep)",
+  "data_year": 2026,
+  "fun_fact": "DNA'nın yapısı: 1953. Dolly'nin doğumu: 1996.",
+  "difficulty": 2,
+  "dataset": "gap_modern",
+  "scale": {
+   "half": 25
+  }
+ },
+ {
+  "id": "q4345",
+  "text": "İlk FIFA Dünya Kupası'ndan Türkiye'nin Dünya Kupası'nda üçüncü olmasına kadar kaç yıl geçmiştir?",
+  "answer": 72,
+  "unit": "yıl",
+  "kind": "magnitude",
+  "category": "tarih",
+  "source": "https://en.wikipedia.org/wiki/1930_FIFA_World_Cup, https://en.wikipedia.org/wiki/Turkey_national_football_team",
+  "data_year": 2026,
+  "fun_fact": "İlk Dünya Kupası: 1930. Türkiye'nin üçüncülüğü: 2002.",
+  "difficulty": 1,
+  "dataset": "gap_modern",
+  "scale": {
+   "half": 25
+  }
+ },
+ {
+  "id": "q4346",
+  "text": "Ford Model T'nin piyasaya çıkmasından ilk yerli otomobil Devrim'in üretilmesine kadar kaç yıl geçmiştir?",
+  "answer": 53,
+  "unit": "yıl",
+  "kind": "magnitude",
+  "category": "tarih",
+  "source": "https://en.wikipedia.org/wiki/Ford_Model_T, https://en.wikipedia.org/wiki/Devrim_(automobile)",
+  "data_year": 2026,
+  "fun_fact": "Ford Model T: 1908. Devrim: 1961.",
+  "difficulty": 2,
+  "dataset": "gap_modern",
+  "scale": {
+   "half": 25
+  }
+ },
+ {
+  "id": "q4347",
+  "text": "İstanbul ile Ankara arası kuş uçuşu kaç kilometredir?",
+  "answer": 349,
+  "unit": "km",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://www.wikidata.org/wiki/Q406, https://www.wikidata.org/wiki/Q3640",
+  "data_year": 2026,
+  "fun_fact": "Mesafe, iki şehrin Wikidata koordinatlarından hesaplandı.",
+  "difficulty": 1,
+  "dataset": "distance_tr",
+  "scale": {
+   "factor": 1.8
+  }
+ },
+ {
+  "id": "q4348",
+  "text": "Türkiye'nin nüfusu, Bulgaristan'ın nüfusunun yaklaşık kaç katıdır?",
+  "answer": 13,
+  "unit": "kat",
+  "kind": "magnitude",
+  "category": "coğrafya",
+  "source": "https://www.wikidata.org/wiki/Q43, https://www.wikidata.org/wiki/Q219",
+  "data_year": 2025,
+  "fun_fact": "Türkiye: 85.372.377 kişi (2023). Bulgaristan: 6.423.207 kişi (2025).",
+  "difficulty": 2,
+  "dataset": "ratio_population",
+  "scale": {
+   "factor": 2
+  }
+ },
+ {
+  "id": "q4349",
+  "text": "Ankara Muharebesi'nden İstanbul'un fethine kadar kaç yıl geçmiştir?",
+  "answer": 51,
+  "unit": "yıl",
+  "kind": "magnitude",
+  "category": "tarih",
+  "source": "https://www.wikidata.org/wiki/Q209387, https://en.wikipedia.org/wiki/Fall_of_Constantinople",
+  "data_year": 2026,
+  "fun_fact": "Ankara Muharebesi: 1402. İstanbul'un fethi: 1453.",
+  "difficulty": 2,
+  "dataset": "gap_history",
+  "scale": {
+   "half": 100
+  }
+ },
+ {
+  "id": "q4350",
+  "text": "ABD'nin yüzölçümü, Birleşik Krallık'ın yüzölçümünün yaklaşık kaç katıdır?",
+  "answer": 41,
+  "unit": "kat",
+  "kind": "magnitude",
+  "category": "coğrafya",
+  "source": "https://www.wikidata.org/wiki/Q30, https://www.wikidata.org/wiki/Q145",
+  "data_year": 2026,
+  "fun_fact": "ABD: 9.826.675 km². Birleşik Krallık: 242.495 km².",
+  "difficulty": 2,
+  "dataset": "ratio_area",
+  "scale": {
+   "factor": 2
+  }
+ },
+ {
+  "id": "q4351",
+  "text": "I. Dünya Savaşı'nın başlamasından II. Dünya Savaşı'nın başlamasına kadar kaç yıl geçmiştir?",
+  "answer": 25,
+  "unit": "yıl",
+  "kind": "magnitude",
+  "category": "tarih",
+  "source": "https://en.wikipedia.org/wiki/World_War_I, https://en.wikipedia.org/wiki/World_War_II",
+  "data_year": 2026,
+  "fun_fact": "I. Dünya Savaşı: 1914. II. Dünya Savaşı: 1939.",
+  "difficulty": 1,
+  "dataset": "gap_modern",
+  "scale": {
+   "half": 25
+  }
+ },
+ {
+  "id": "q4352",
+  "text": "Çanakkale ile Iğdır arası kuş uçuşu kaç kilometredir?",
+  "answer": 1500,
+  "unit": "km",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://www.wikidata.org/wiki/Q199712, https://www.wikidata.org/wiki/Q483331",
+  "data_year": 2026,
+  "fun_fact": "Mesafe, iki şehrin Wikidata koordinatlarından hesaplandı.",
+  "difficulty": 2,
+  "dataset": "distance_tr",
+  "scale": {
+   "factor": 1.8
+  }
+ },
+ {
+  "id": "q4353",
+  "text": "Türkiye'nin nüfusu, Arnavutluk'un nüfusunun yaklaşık kaç katıdır?",
+  "answer": 30,
+  "unit": "kat",
+  "kind": "magnitude",
+  "category": "coğrafya",
+  "source": "https://www.wikidata.org/wiki/Q43, https://www.wikidata.org/wiki/Q222",
+  "data_year": 2023,
+  "fun_fact": "Türkiye: 85.372.377 kişi (2023). Arnavutluk: 2.811.655 kişi (2023).",
+  "difficulty": 2,
+  "dataset": "ratio_population",
+  "scale": {
+   "factor": 2
+  }
+ },
+ {
+  "id": "q4354",
+  "text": "Brezilya'nın nüfusu, Venezuela'nın nüfusunun yaklaşık kaç katıdır?",
+  "answer": 6.9,
+  "unit": "kat",
+  "kind": "magnitude",
+  "category": "coğrafya",
+  "source": "https://www.wikidata.org/wiki/Q155, https://www.wikidata.org/wiki/Q717",
+  "data_year": 2026,
+  "fun_fact": "Brezilya: 214.211.951 kişi (2026). Venezuela: 31.250.306 kişi (2024).",
+  "difficulty": 3,
+  "dataset": "ratio_population",
+  "scale": {
+   "factor": 2
+  }
+ },
+ {
+  "id": "q4355",
+  "text": "Titanic'in batışından II. Dünya Savaşı'nın başlamasına kadar kaç yıl geçmiştir?",
+  "answer": 27,
+  "unit": "yıl",
+  "kind": "magnitude",
+  "category": "tarih",
+  "source": "https://en.wikipedia.org/wiki/Titanic, https://en.wikipedia.org/wiki/World_War_II",
+  "data_year": 2026,
+  "fun_fact": "Titanic'in batışı: 1912. II. Dünya Savaşı: 1939.",
+  "difficulty": 2,
+  "dataset": "gap_modern",
+  "scale": {
+   "half": 25
+  }
+ },
+ {
+  "id": "q4356",
+  "text": "İstanbul ile Viyana arası kuş uçuşu kaç kilometredir?",
+  "answer": 1275,
+  "unit": "km",
+  "kind": "magnitude",
+  "category": "coğrafya",
+  "source": "https://www.wikidata.org/wiki/Q406, https://www.wikidata.org/wiki/Q1741",
+  "data_year": 2026,
+  "fun_fact": "Mesafe, iki şehrin Wikidata koordinatlarından hesaplandı.",
+  "difficulty": 2,
+  "dataset": "distance_world",
+  "scale": {
+   "factor": 2
+  }
+ },
+ {
+  "id": "q4357",
+  "text": "İstanbul'un fethinden Fransız İhtilali'nin başlamasına kadar kaç yıl geçmiştir?",
+  "answer": 336,
+  "unit": "yıl",
+  "kind": "magnitude",
+  "category": "tarih",
+  "source": "https://en.wikipedia.org/wiki/Fall_of_Constantinople, https://en.wikipedia.org/wiki/French_Revolution",
+  "data_year": 2026,
+  "fun_fact": "İstanbul'un fethi: 1453. Fransız İhtilali: 1789.",
+  "difficulty": 2,
+  "dataset": "gap_history",
+  "scale": {
+   "half": 100
+  }
+ },
+ {
+  "id": "q4358",
+  "text": "Konya ile Şanlıurfa arası kuş uçuşu kaç kilometredir?",
+  "answer": 559,
+  "unit": "km",
+  "kind": "magnitude",
+  "category": "türkiye",
+  "source": "https://www.wikidata.org/wiki/Q79857, https://www.wikidata.org/wiki/Q133118",
+  "data_year": 2026,
+  "fun_fact": "Mesafe, iki şehrin Wikidata koordinatlarından hesaplandı.",
+  "difficulty": 2,
+  "dataset": "distance_tr",
+  "scale": {
+   "factor": 1.8
+  }
+ },
+ {
+  "id": "q4359",
+  "text": "Gagarin'in uzaya çıkışından Alper Gezeravcı'nın uzaya gidişine kadar kaç yıl geçmiştir?",
+  "answer": 63,
+  "unit": "yıl",
+  "kind": "magnitude",
+  "category": "tarih",
+  "source": "https://en.wikipedia.org/wiki/Vostok_1, https://en.wikipedia.org/wiki/Alper_Gezeravc%C4%B1",
+  "data_year": 2026,
+  "fun_fact": "Gagarin'in uçuşu: 1961. Gezeravcı'nın uçuşu: 2024.",
+  "difficulty": 2,
+  "dataset": "gap_modern",
+  "scale": {
+   "half": 25
+  }
  }
 ]

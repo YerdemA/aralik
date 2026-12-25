@@ -2,10 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../core/mascot_look.dart';
+import '../core/math_look.dart';
 import '../core/nickname.dart' as nick;
+import '../core/reminder.dart';
 
-/// User settings (shared_preferences): the theme, sound effects and the
-/// player's one name.
+/// User settings (shared_preferences): the theme, sound effects, the
+/// daily reminder and the player's one name.
 class SettingsStore extends ChangeNotifier {
   SettingsStore(this._prefs)
     : _themeMode =
@@ -21,6 +23,10 @@ class SettingsStore extends ChangeNotifier {
   static const _nameAskedKey = 'name_asked';
   static const _nameChangedKey = 'name_changed_at';
   static const _soundKey = 'sound_on';
+  static const _mathLookKey = 'math_look';
+  static const _reminderKey = 'reminder_on';
+  static const _reminderTimeKey = 'reminder_minutes';
+  static const _reminderAskedKey = 'reminder_asked';
   static const _mascotKey = 'mascot_look';
   static const _mascotChangedKey = 'mascot_changed_at';
 
@@ -35,6 +41,17 @@ class SettingsStore extends ChangeNotifier {
     _themeMode = mode;
     notifyListeners();
     await _prefs.setString(_themeKey, mode.name);
+  }
+
+  /// How math mode looks; the chalkboard until chosen.
+  MathLook get mathLook =>
+      MathLook.values.asNameMap()[_prefs.getString(_mathLookKey)] ??
+      MathLook.chalkboard;
+
+  Future<void> setMathLook(MathLook look) async {
+    if (look == mathLook) return;
+    await _prefs.setString(_mathLookKey, look.name);
+    notifyListeners();
   }
 
   /// Sound effects on (default) or off.
@@ -58,6 +75,31 @@ class SettingsStore extends ChangeNotifier {
     await _prefs.setBool(_soundKey, on);
     notifyListeners();
   }
+
+  /// The daily reminder (core/reminder.dart): on by default, though the
+  /// phone may still need to allow notifications (data/reminders.dart).
+  bool get reminderOn => _prefs.getBool(_reminderKey) ?? true;
+
+  Future<void> setReminderOn(bool on) async {
+    if (on == reminderOn) return;
+    await _prefs.setBool(_reminderKey, on);
+    notifyListeners();
+  }
+
+  /// The reminder's time, in minutes after midnight.
+  int get reminderMinutes =>
+      _prefs.getInt(_reminderTimeKey) ?? defaultReminderMinutes;
+
+  Future<void> setReminderMinutes(int minutes) async {
+    if (minutes == reminderMinutes) return;
+    await _prefs.setInt(_reminderTimeKey, minutes);
+    notifyListeners();
+  }
+
+  /// Whether the app offered the reminder (it does so once).
+  bool get reminderAsked => _prefs.getBool(_reminderAskedKey) ?? false;
+
+  Future<void> markReminderAsked() => _prefs.setBool(_reminderAskedKey, true);
 
   /// The player's one name: on the leaderboard, in duels and tournaments.
   /// Null until chosen. It is only typed in the name sheet

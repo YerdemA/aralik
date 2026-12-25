@@ -65,15 +65,55 @@ void main() {
     }
   });
 
-  test('at most two generated questions in total', () {
-    final round = buildFreeRound(
-      bankPool: bank(50),
-      generators: [endless('a:'), endless('b:'), endless('c:')],
-      seen: const {},
-      rng: math.Random(1),
+  test('one or two generated questions in total, each kind in turn', () {
+    const rounds = 600;
+    final counts = <int, int>{}, kinds = <String, int>{};
+    for (var seed = 0; seed < rounds; seed++) {
+      final round = buildFreeRound(
+        bankPool: bank(50),
+        generators: [endless('a:'), endless('b:'), endless('c:')],
+        seen: const {},
+        rng: math.Random(seed),
+      );
+      expect(round, hasLength(5));
+      final n = generatedIn(round);
+      counts[n] = (counts[n] ?? 0) + 1;
+      for (final q in round.where((q) => !q.id.startsWith('q'))) {
+        final kind = q.id.split(':').first;
+        kinds[kind] = (kinds[kind] ?? 0) + 1;
+      }
+    }
+    expect(counts.keys.toSet(), {1, maxGeneratedPerRound});
+    expect(counts[2]! / rounds, closeTo(secondGeneratedChance, 0.08));
+    for (final kind in ['a', 'b', 'c']) {
+      expect(kinds[kind]! / rounds, closeTo(0.5, 0.08));
+    }
+  });
+
+  test('a bank generator keeps to its family and stops when it is used up', () {
+    Question of(String id, String dataset) => Question(
+      id: id,
+      text: '$id?',
+      answer: 1,
+      unit: 'yıl',
+      kind: QuestionKind.magnitude,
+      category: QuestionCategory.history,
+      source: 'https://example.org/$id',
+      dataYear: 2026,
+      dataset: dataset,
     );
-    expect(generatedIn(round), maxGeneratedPerRound);
-    expect(round, hasLength(5));
+    final generate = bankGenerator([
+      of('q1', 'gap_modern'),
+      of('q2', 'gap_history'),
+      of('q3', 'ratio_area'),
+    ], 'gap');
+    final rng = math.Random(1);
+    expect(
+      {for (var i = 0; i < 40; i++) generate(rng, (_) => true)!.id},
+      {'q1', 'q2'},
+    );
+    expect(generate(rng, (q) => q.id != 'q1')!.id, 'q2');
+    expect(generate(rng, (_) => false), isNull);
   });
 
   test('a short bank pool makes a short round, not more generated', () {

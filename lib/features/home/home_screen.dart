@@ -3,6 +3,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../../widgets/math_skin.dart';
 import '../math/math_mode_screen.dart';
 import '../../widgets/coach_tour.dart';
 import '../../core/math/math_question.dart';
@@ -18,12 +19,14 @@ import '../../core/strings.dart';
 import '../../core/theme.dart';
 import '../../core/answer_scale.dart';
 import '../../core/app_update.dart';
+import '../../data/distance_questions.dart';
 import '../../data/duel_client.dart';
 import '../../data/store_link.dart';
 import '../../data/leaderboard.dart';
 import '../../data/ranked_client.dart';
 import '../../data/pending_match.dart';
 import '../../data/question_repository.dart';
+import '../../data/reminders.dart';
 import '../../data/settings_store.dart';
 import '../../data/sound.dart';
 import '../../data/stats_store.dart';
@@ -355,7 +358,49 @@ class _HomeScreenState extends State<HomeScreen> {
     _leaderboard?.submit(day).ignore();
     Sounds.play(Sfx.done);
     await _showDaySummary(day);
+    await _offerReminder();
   });
+
+  /// After the first finished set, once: explains the daily reminder
+  /// before the phone's own permission question. Not needed where
+  /// notifications are allowed already (Android 12 and older).
+  Future<void> _offerReminder() async {
+    final reminders = Reminders.instance;
+    final settings = widget.settings;
+    if (reminders == null || !settings.reminderOn || settings.reminderAsked) {
+      return;
+    }
+    if (await reminders.checkAllowed()) return;
+    // The leaderboard or another screen is on top: after the next set.
+    if (!mounted || !(ModalRoute.of(context)?.isCurrent ?? false)) return;
+    await settings.markReminderAsked();
+    if (!mounted) return;
+    final yes = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        icon: const Icon(Icons.notifications_active_rounded),
+        title: const Text(AppStrings.reminderOfferTitle),
+        content: Text(
+          AppStrings.reminderOffer(AppStrings.clock(settings.reminderMinutes)),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: const Text(AppStrings.reminderOfferNo),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(context).pop(true),
+            child: const Text(AppStrings.reminderOfferYes),
+          ),
+        ],
+      ),
+    );
+    if (yes == true) {
+      await reminders.requestOrOpenSettings();
+    } else if (yes == false) {
+      await settings.setReminderOn(false);
+    }
+  }
 
   Future<void> _showDaySummary(int day) => Navigator.of(context).push(
     MaterialPageRoute<SummaryAction>(
@@ -388,10 +433,17 @@ class _HomeScreenState extends State<HomeScreen> {
     // Free play loops: round → summary → new round, until "Ana ekran".
     while (mounted) {
       final distance = await _repository.distanceQuestions();
+      final pool = await _repository.freePlayPool(_today);
+      final inBank = DistanceQuestions.pairIdsIn(pool);
       final round = buildFreeRound(
-        bankPool: await _repository.freePlayPool(_today),
+        bankPool: pool,
         generators: [
-          (rng, accept) => distance.pick(rng, accept: (q, _, _) => accept(q)),
+          (rng, accept) => distance.pick(
+            rng,
+            accept: (q, _, _) => !inBank.contains(q.id) && accept(q),
+          ),
+          for (final family in computedBankFamilies)
+            bankGenerator(pool, family),
         ],
         seen: _stats.seenIds,
         rng: _rng,
@@ -439,9 +491,11 @@ class _HomeScreenState extends State<HomeScreen> {
   /// questions, 30 s each, until "Ana ekran". Answers count in math's own
   /// calibration only and may come again.
   Future<void> _playMath() => _guarded(() async {
-    final tier = await Navigator.of(
-      context,
-    ).push<MathTier>(MaterialPageRoute(builder: (_) => const MathModeScreen()));
+    final tier = await Navigator.of(context).push<MathTier>(
+      MaterialPageRoute(
+        builder: (_) => MathModeScreen(look: widget.settings.mathLook),
+      ),
+    );
     if (tier == null) return;
     while (mounted) {
       final round = [
@@ -451,14 +505,17 @@ class _HomeScreenState extends State<HomeScreen> {
       if (!mounted) return;
       final answers = await Navigator.of(context).push<List<RoundAnswer>>(
         MaterialPageRoute(
-          builder: (_) => GameScreen(
-            settings: widget.settings,
-            questions: round,
-            startQuestion: (_) => DateTime.now(),
-            timeLimit: mathTimeLimit,
-            scale: mathScaleOf,
-            minPoints: mathMinPoints,
-            onLocked: (a) => _stats.recordMathAnswer(hit: a.hit),
+          builder: (_) => MathThemed(
+            look: widget.settings.mathLook,
+            child: GameScreen(
+              settings: widget.settings,
+              questions: round,
+              startQuestion: (_) => DateTime.now(),
+              timeLimit: mathTimeLimit,
+              scale: mathScaleOf,
+              minPoints: mathMinPoints,
+              onLocked: (a) => _stats.recordMathAnswer(hit: a.hit),
+            ),
           ),
         ),
       );
@@ -466,14 +523,19 @@ class _HomeScreenState extends State<HomeScreen> {
       Sounds.play(Sfx.done);
       final action = await Navigator.of(context).push<SummaryAction>(
         MaterialPageRoute(
-          builder: (_) => SummaryScreen(
-            mascot: widget.settings.mascot,
-            results: [for (final a in answers) (points: a.points, hit: a.hit)],
-            hits: _stats.mathHits,
-            answered: _stats.mathAnswered,
-            roundLabel: AppStrings.mathRoundLabel,
-            calibrationTitle: AppStrings.mathCalibration,
-            math: true,
+          builder: (_) => MathThemed(
+            look: widget.settings.mathLook,
+            child: SummaryScreen(
+              mascot: widget.settings.mascot,
+              results: [
+                for (final a in answers) (points: a.points, hit: a.hit),
+              ],
+              hits: _stats.mathHits,
+              answered: _stats.mathAnswered,
+              roundLabel: AppStrings.mathRoundLabel,
+              calibrationTitle: AppStrings.mathCalibration,
+              math: true,
+            ),
           ),
         ),
       );

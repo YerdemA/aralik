@@ -1,4 +1,6 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'app.dart';
@@ -9,13 +11,28 @@ import 'data/leaderboard.dart';
 import 'data/moderation.dart';
 import 'data/pending_match.dart';
 import 'data/question_repository.dart';
+import 'data/reminders.dart';
 import 'data/settings_store.dart';
 import 'data/sound.dart';
 import 'data/stats_store.dart';
 import 'data/store_link.dart';
 
+/// The math themes' fonts, on the open-source licenses page.
+Stream<LicenseEntry> _fontLicenses() async* {
+  for (final (file, font) in const [
+    ('patrickhand', 'Patrick Hand'),
+    ('kalam', 'Kalam'),
+    ('alegreya', 'Alegreya'),
+  ]) {
+    yield LicenseEntryWithLineBreaks([
+      font,
+    ], await rootBundle.loadString('assets/fonts/OFL-$file.txt'));
+  }
+}
+
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  LicenseRegistry.addLicense(_fontLicenses);
   final prefs = await SharedPreferences.getInstance();
   final content = ContentSync(prefs);
   final repository = QuestionRepository(remote: content);
@@ -43,10 +60,18 @@ Future<void> main() async {
   );
   // Invite links (kabaca.app/d/KOD) the app was opened with.
   InviteLinks.instance.start().ignore();
+  // The daily reminder, planned on the phone (no server).
+  final stats = StatsStore(prefs);
+  final reminders = Reminders.instance = Reminders(
+    settings: settings,
+    stats: stats,
+    leaderboard: leaderboard,
+  );
+  reminders.start().ignore();
   runApp(
     KabacaApp(
       repository: repository,
-      stats: StatsStore(prefs),
+      stats: stats,
       settings: settings,
       leaderboard: leaderboard,
       ranked: ranked,
@@ -71,6 +96,7 @@ Future<void> main() async {
   // A first launch without network: look again when the app comes back.
   AppLifecycleListener(
     onResume: () {
+      reminders.refresh().ignore();
       if (!leaderboard.isAvailable) syncContent().ignore();
     },
   );
