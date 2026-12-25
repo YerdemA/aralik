@@ -8,6 +8,8 @@ import '../../core/strings.dart';
 import '../../core/theme.dart';
 import '../../data/question.dart';
 import '../../widgets/category_chip.dart';
+import '../../widgets/math_art.dart';
+import '../../widgets/math_skin.dart';
 import '../../widgets/number_pad.dart';
 import 'game_controller.dart';
 
@@ -28,6 +30,28 @@ class Countdown extends StatelessWidget {
     final urgent = left <= timeWarning;
     final color = urgent ? scheme.error : scheme.primary;
     final seconds = secondsShown(left);
+    final skin = MathSkin.of(context);
+    if (skin != null) {
+      return Semantics(
+        label: AppStrings.secondsLeft(seconds),
+        excludeSemantics: true,
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            MathClockFace(
+              skin: skin,
+              left: left.inMilliseconds / limit.inMilliseconds,
+              color: urgent ? scheme.error : skin.accent,
+            ),
+            const SizedBox(width: 8),
+            Text(
+              AppStrings.secondsLeft(seconds),
+              style: skin.style(18, color: urgent ? scheme.error : null),
+            ),
+          ],
+        ),
+      );
+    }
     return Semantics(
       label: AppStrings.secondsLeft(seconds),
       excludeSemantics: true,
@@ -105,12 +129,19 @@ class QuestionCard extends StatelessWidget {
                   (compact ? _compactInputReserve : _inputReserve))
               .clamp(_minHeight, double.infinity)
         : double.infinity;
+    final skin = MathSkin.of(context);
     final content = Padding(
       padding: const EdgeInsets.fromLTRB(20, 16, 20, 20),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          CategoryChip(category: question.category),
+          if (skin == null)
+            CategoryChip(category: question.category)
+          else
+            Text(
+              categoryName(question.category),
+              style: skin.style(16, color: skin.second),
+            ),
           const SizedBox(height: 12),
           AnimatedSwitcher(
             duration: const Duration(milliseconds: 250),
@@ -128,7 +159,7 @@ class QuestionCard extends StatelessWidget {
         ],
       ),
     );
-    return Card(
+    final card = Card(
       child: maxHeight.isFinite
           ? ConstrainedBox(
               constraints: BoxConstraints(maxHeight: maxHeight),
@@ -136,6 +167,7 @@ class QuestionCard extends StatelessWidget {
             )
           : content,
     );
+    return skin == null ? card : MathMargin(skin: skin, child: card);
   }
 }
 
@@ -218,28 +250,36 @@ class _Display extends StatelessWidget {
     required this.active,
     required this.child,
     this.compact = false,
+    this.framed = true,
   });
 
   final bool active;
   final Widget child;
   final bool compact;
 
+  /// False for the interval in math mode, which stands on its ruler.
+  final bool framed;
+
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
+    final skin = MathSkin.of(context);
+    if (skin != null && !framed) return child;
     return AnimatedContainer(
       duration: const Duration(milliseconds: 200),
       padding: EdgeInsets.symmetric(horizontal: 16, vertical: compact ? 8 : 14),
-      decoration: BoxDecoration(
-        color: active
-            ? Theme.of(context).cardTheme.color
-            : scheme.surfaceContainerHigh,
-        borderRadius: BorderRadius.circular(22),
-        border: Border.all(
-          color: active ? scheme.primary : Colors.transparent,
-          width: 2,
-        ),
-      ),
+      decoration:
+          skin?.display(active: active) ??
+          BoxDecoration(
+            color: active
+                ? Theme.of(context).cardTheme.color
+                : scheme.surfaceContainerHigh,
+            borderRadius: BorderRadius.circular(22),
+            border: Border.all(
+              color: active ? scheme.primary : Colors.transparent,
+              width: 2,
+            ),
+          ),
       child: child,
     );
   }
@@ -356,6 +396,9 @@ class GuessStep extends StatelessWidget {
   }
 }
 
+/// Everything in [WidthStep] but the ruler, in dp, with a little to spare.
+const double _widthOthers = 380;
+
 class WidthStep extends StatelessWidget {
   const WidthStep({
     super.key,
@@ -390,6 +433,30 @@ class WidthStep extends StatelessWidget {
       unit: game.question.unit,
       isYear: game.isYear,
     );
+    final skin = MathSkin.of(context);
+    // Math mode draws the interval on a ruler, where there is room: a long
+    // question or large text leaves it out.
+    return LayoutBuilder(
+      builder: (context, box) {
+        final needed =
+            MediaQuery.textScalerOf(context).scale(_widthOthers) +
+            MathRuler.height;
+        return _column(
+          context,
+          theme,
+          range,
+          skin != null && box.maxHeight >= needed ? skin : null,
+        );
+      },
+    );
+  }
+
+  Widget _column(
+    BuildContext context,
+    ThemeData theme,
+    String range,
+    MathSkin? ruler,
+  ) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -421,6 +488,7 @@ class WidthStep extends StatelessWidget {
         _Display(
           active: true,
           compact: compact,
+          framed: false,
           child: FittedBox(
             fit: BoxFit.scaleDown,
             child: Text(
@@ -431,6 +499,16 @@ class WidthStep extends StatelessWidget {
             ),
           ),
         ),
+        if (ruler != null) ...[
+          const SizedBox(height: 8),
+          MathRuler(
+            skin: ruler,
+            guess: game.guess!,
+            low: game.interval.low,
+            high: game.interval.high,
+            widest: game.widestInterval,
+          ),
+        ],
         SizedBox(height: compact ? 8 : 14),
         Center(child: _PotentialPill(points: game.potentialPoints)),
         const Spacer(),

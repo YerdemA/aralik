@@ -27,3 +27,19 @@ flutter:
     - assets/data/attributions.json
     - assets/sounds/
     - assets/sounds/ios/
+    # The math themes' fonts (SIL OFL 1.1, cut down to Latin and Turkish).
+    - assets/fonts/OFL-patrickhand.txt
+    - assets/fonts/OFL-kalam.txt
+    - assets/fonts/OFL-alegreya.txt
+  fonts:
+    - family: PatrickHand
+      fonts:
+        - asset: assets/fonts/PatrickHand.ttf
+    - family: Kalam
+      fonts:
+        - asset: assets/fonts/Kalam-Bold.ttf
+          weight: 700
+    - family: Alegreya
+      fonts:
+        - asset: assets/fonts/Alegreya-ExtraBold.ttf
+          weight: 800

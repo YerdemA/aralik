@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../core/mascot_look.dart';
+import '../core/math_look.dart';
 import '../core/nickname.dart' as nick;
 import '../core/reminder.dart';
 
@@ -21,6 +22,7 @@ class SettingsStore extends ChangeNotifier {
   static const _nameKey = 'duel_name';
   static const _nameChangedKey = 'name_changed_at';
   static const _soundKey = 'sound_on';
+  static const _mathLookKey = 'math_look';
   static const _reminderKey = 'reminder_on';
   static const _reminderTimeKey = 'reminder_minutes';
   static const _reminderAskedKey = 'reminder_asked';
@@ -38,6 +40,17 @@ class SettingsStore extends ChangeNotifier {
     _themeMode = mode;
     notifyListeners();
     await _prefs.setString(_themeKey, mode.name);
+  }
+
+  /// How math mode looks; the chalkboard until chosen.
+  MathLook get mathLook =>
+      MathLook.values.asNameMap()[_prefs.getString(_mathLookKey)] ??
+      MathLook.chalkboard;
+
+  Future<void> setMathLook(MathLook look) async {
+    if (look == mathLook) return;
+    await _prefs.setString(_mathLookKey, look.name);
+    notifyListeners();
   }
 
   /// Sound effects on (default) or off.

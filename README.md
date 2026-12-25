@@ -25,7 +25,7 @@ başıma geliştirdiğim, Google Play ve App Store'da yayında olan bir uygulama
 - **Düello:** Rastgele bir rakiple ya da oda koduyla gerçek zamanlı 1v1; bilgi ya da matematik, rövanş. Rastgele aramada kısa sürede gerçek rakip çıkmazsa karşına bir bot gelebilir; botlar aylık düello sıralamasında da yer alır. Oda koduyla açılan düelloda bot yoktur.
 - **Turnuva:** 3–8 kişilik odalar, herkes aynı soruları aynı anda.
 - **Sıralamalar:** İsteğe bağlı günün liderleri tablosu ve Elo tabanlı **aylık düello sıralaması**; ay sonunda indirilebilir kişisel istatistik kartı.
-- **Matematik modu:** 27 konuda algoritmayla üretilen, hiç tükenmeyen sorular.
+- **Matematik modu:** 27 konuda algoritmayla üretilen, hiç tükenmeyen sorular; ayarlardan seçilen üç tema (kara tahta, kareli defter, kumda geometri).
 - **Maskot editörü:** Cinsiyet, ten, saç, saç rengi, sakal, bıyık, göz, gözlük ve şapka; 288.000 kombinasyon, düelloda ve paylaşım kartlarında görünür.
 - **Hazır tepkiler:** Düello ve turnuvada basılı tut, kaydır, bırak: maskotun hareketli yüzleri ve kısa mesajlar. Yazı olmadığı için moderasyon gerektirmez.
 - **İstatistikler:** Zaman içindeki kalibrasyon grafiği, ıskaların yönü, kategori bazında isabet.
