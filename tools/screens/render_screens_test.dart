@@ -20,6 +20,7 @@ import 'package:aralik/features/duel/duel_screen.dart';
 import 'package:aralik/core/strings.dart';
 import 'package:aralik/features/duel/duel_search_view.dart';
 import 'package:aralik/data/tournament_client.dart';
+import 'package:aralik/features/tournament/tournament_entry_screen.dart';
 import 'package:aralik/features/tournament/tournament_screen.dart';
 import 'package:aralik/features/leaderboard/leaderboard_screen.dart';
 import 'package:aralik/data/ranked_client.dart';
@@ -341,37 +342,127 @@ void main() {
     await snap(tester, 'maskot');
   });
 
-  testWidgets('render duel lobby', (tester) async {
-    phone(tester);
+  testWidgets('render duel lobby and tournament entry', (tester) async {
     await tester.runAsync(_loadRoboto);
-    for (final (name, prefs) in [
-      ('duello-lobi', {'duel_name': 'Ayşe'}),
-      ('duello-lobi-adsiz', <String, Object>{}),
+    const named = {'duel_name': 'Ayşe', 'mascot_look': '110030010'};
+    for (final (suffix, prefs, theme, size) in [
+      ('', named, AppTheme.light, const Size(360, 780)),
+      ('-koyu', named, AppTheme.dark, const Size(360, 780)),
+      ('-kucuk', named, AppTheme.light, const Size(320, 568)),
+      ('-adsiz', <String, Object>{}, AppTheme.light, const Size(360, 780)),
     ]) {
+      tester.view.physicalSize = size * 3;
+      tester.view.devicePixelRatio = 3;
+      addTearDown(tester.view.reset);
       // ignore: invalid_use_of_visible_for_testing_member
       SharedPreferences.setMockInitialValues(prefs);
       final settings = await SettingsStore.open();
       final stats = await StatsStore.open();
+      final uri = Uri.parse('https://lb.example/');
+      for (final (name, screen) in [
+        (
+          'duello-lobi',
+          DuelLobbyScreen(
+            service: DuelService(serviceUri: () => uri),
+            repository: QuestionRepository(),
+            stats: stats,
+            settings: settings,
+          ),
+        ),
+        (
+          'turnuva-giris',
+          TournamentEntryScreen(
+            service: TournamentService(serviceUri: () => uri),
+            repository: QuestionRepository(),
+            stats: stats,
+            settings: settings,
+          ),
+        ),
+      ]) {
+        await tester.pumpWidget(
+          RepaintBoundary(
+            key: boundary,
+            child: MaterialApp(
+              key: UniqueKey(),
+              debugShowCheckedModeBanner: false,
+              theme: _withRoboto(theme),
+              home: screen,
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        await snap(tester, '$name$suffix');
+      }
+    }
+  });
+
+  testWidgets('render tournament rooms', (tester) async {
+    await tester.runAsync(_loadRoboto);
+    final repository = QuestionRepository();
+    await tester.runAsync(repository.load);
+    const people = [
+      ('Ayşe', '110030010'),
+      ('Bora', '011211101'),
+      ('Cem', '014110303'),
+      ('Deniz', '120010004'),
+      ('Ece', '100020022'),
+      ('Kartal', '013300211'),
+      ('Pars', '022400131'),
+      ('Baykuş', '010000040'),
+    ];
+    for (final (name, theme, size, count, you) in [
+      ('uc', AppTheme.light, const Size(360, 780), 3, 1),
+      ('sekiz', AppTheme.light, const Size(360, 780), 8, 1),
+      ('sekiz-koyu', AppTheme.dark, const Size(360, 780), 8, 2),
+      ('kucuk', AppTheme.light, const Size(320, 568), 5, 1),
+    ]) {
+      tester.view.physicalSize = size * 3;
+      tester.view.devicePixelRatio = 3;
+      addTearDown(tester.view.reset);
+      // ignore: invalid_use_of_visible_for_testing_member
+      SharedPreferences.setMockInitialValues({});
+      final stats = await StatsStore.open();
+      final channel = _Channel();
+      void say(Map<String, Object?> m) => channel.incoming.add(jsonEncode(m));
       await tester.pumpWidget(
         RepaintBoundary(
           key: boundary,
           child: MaterialApp(
             key: UniqueKey(),
             debugShowCheckedModeBanner: false,
-            theme: _withRoboto(AppTheme.light),
-            home: DuelLobbyScreen(
-              service: DuelService(
+            theme: _withRoboto(theme),
+            home: TournamentScreen(
+              service: TournamentService(
                 serviceUri: () => Uri.parse('https://lb.example/'),
+                connect: (_) async => channel,
               ),
-              repository: QuestionRepository(),
+              repository: repository,
               stats: stats,
-              settings: settings,
+              code: 'K7M2P',
+              name: people[you - 1].$1,
             ),
           ),
         ),
       );
-      await tester.pumpAndSettle();
-      await snap(tester, name);
+      await tester.runAsync(() => Future<void>.delayed(Duration.zero));
+      await tester.pump();
+      say({'t': 'welcome', 'you': you});
+      say({
+        't': 'room',
+        'code': 'K7M2P',
+        'host': 1,
+        'count': 5,
+        'players': [
+          for (final (k, (n, look)) in people.take(count).indexed)
+            {'id': k + 1, 'name': n, 'look': look, 'results': k == 3},
+        ],
+        'min': 3,
+        'max': 8,
+      });
+      for (var i = 0; i < 4; i++) {
+        await tester.pump(const Duration(milliseconds: 250));
+      }
+      await snap(tester, 'turnuva-oda-$name');
     }
   });
 

@@ -39,7 +39,6 @@ abstract final class AppStrings {
   static const mathAdvancedHint =
       'Trigonometri, limit, türev, integral, matris…';
   static const mathRoundLabel = 'Matematik turu';
-  static const duelWhich = 'Hangi düello?';
   static const duelKindBank = 'Bilgi';
   static const duelKindMath = 'Matematik';
   static const duelKindBankHint = 'Bilgi soruları, soru başına 15 saniye.';
@@ -1034,6 +1033,9 @@ abstract final class AppStrings {
   static const duelIntro =
       'Aynı 5 soru, aynı anda. Kim daha iyi aralık verirse kazanır.';
   static const duelFindOpponent = 'Rakip bul';
+
+  /// The hidden opponent's name on the lobby's stage.
+  static const duelYourOpponent = 'Rakibin';
   static const duelWithFriend = 'Arkadaşınla oyna';
   static const duelSearching = 'Rakip aranıyor…';
   static const duelSearchingHint = 'Biri aradığı anda düello başlar.';
@@ -1193,6 +1195,8 @@ abstract final class AppStrings {
   // Tournament
   static const tournament = 'Turnuva';
   static const tournamentHomeHint = '3–8 kişi, aynı sorular';
+  static const tournamentTableSize = '3–8 kişi';
+  static const tournamentTableQuestions = 'aynı sorular';
   static const tournamentIntro =
       'Arkadaşlarınla aynı anda aynı soruları çöz. En az 3, en fazla 8 kişi.';
   static const tournamentCreate = 'Turnuva kur';
