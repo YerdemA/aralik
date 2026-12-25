@@ -30,6 +30,14 @@ class DistanceQuestions {
   final List<Place> _major;
   final List<Place> _abroad;
 
+  /// Data sets and slider scales of the same questions in the bank
+  /// (tools/import_computed.py, tools/scales.json): one family, so a round
+  /// never has a generated and a bank distance together.
+  static const turkeyDataset = 'distance_tr';
+  static const worldDataset = 'distance_world';
+  static const turkeyScale = QuestionScale.log(1.8);
+  static const worldScale = QuestionScale.log(2);
+
   static int _pairs(int n) => n * (n - 1) ~/ 2;
 
   int get _turkeyPairs => _pairs(data.turkey.length);
@@ -39,13 +47,25 @@ class DistanceQuestions {
   int get pairCount => _turkeyPairs + _worldPairs + _mixedPairs;
 
   /// Stable id, independent of the order of the two places.
-  static String idFor(Place a, Place b) {
-    final ids = [a.id, b.id]..sort();
-    return 'dist:${ids[0]}:${ids[1]}';
-  }
+  static String idFor(Place a, Place b) => _idOf([a.id, b.id]);
+
+  /// The pairs [bank] already asks, as [idFor] ids: free play leaves them
+  /// to the bank, so nobody gets the same two cities twice.
+  static Set<String> pairIdsIn(Iterable<Question> bank) => {
+    for (final q in bank)
+      if (q.dataset == turkeyDataset || q.dataset == worldDataset)
+        _idOf([
+          for (final m in RegExp(r'/wiki/(Q\d+)').allMatches(q.source))
+            m.group(1)!,
+        ]),
+  };
+
+  static String _idOf(List<String> placeIds) =>
+      'dist:${(placeIds..sort()).join(':')}';
 
   Question build(Place from, Place to, {required QuestionCategory category}) {
     final km = greatCircleKm(from.lat, from.lon, to.lat, to.lon);
+    final inTurkey = category == QuestionCategory.turkey;
     return Question(
       id: idFor(from, to),
       text: AppStrings.distanceQuestion(from.displayName, to.displayName),
@@ -56,6 +76,8 @@ class DistanceQuestions {
       source: '${from.source}, ${to.source}',
       dataYear: data.dataYear,
       funFact: AppStrings.distanceFunFact,
+      dataset: inTurkey ? turkeyDataset : worldDataset,
+      scale: inTurkey ? turkeyScale : worldScale,
     );
   }
 

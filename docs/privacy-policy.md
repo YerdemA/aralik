@@ -91,7 +91,9 @@ Reklam gösterebilmek için Google'ın uygulamaya eklenmiş yazılımı, cihazı
 Google'ın bu verileri nasıl kullandığını [Google'ın iş ortaklarının sitelerini ya da uygulamalarını kullandığınızda Google'ın verileri nasıl kullandığı](https://policies.google.com/technologies/partner-sites) ve [Google Gizlilik Politikası](https://policies.google.com/privacy) sayfalarında okuyabilirsin.
 
 ## Telefonunda kalanlar
-Son 500 cevabın ("Cevapların" ekranı için), rozetlerin ve seri korumanın durumu, oynadığın düello ve turnuva sayısı, matematik modundaki cevapların ayrı bir kalibrasyon olarak, tanıtımı görüp görmediğin bilgisi, engellediğin adlar, ayarların ve tam ekran reklamların ne zaman gösterildiği (sıklık sınırı için) yalnızca telefonunda saklanır.
+Son 500 cevabın ("Cevapların" ekranı için), rozetlerin ve seri korumanın durumu, oynadığın düello ve turnuva sayısı, matematik modundaki cevapların ayrı bir kalibrasyon olarak, tanıtımı görüp görmediğin bilgisi, engellediğin adlar, ayarların (hatırlatma saatin dahil) ve tam ekran reklamların ne zaman gösterildiği (sıklık sınırı için) yalnızca telefonunda saklanır.
+
+**Günün soruları hatırlatması:** Günün setini bitirmediysen günde bir kez gelen bildirimi telefonunun kendisi kurar. Bunun için sunucuya hiçbir şey gönderilmez. Saatini Ayarlar'dan değiştirebilir ya da kapatabilirsin.
 
 ## Web sitesi
 [kabaca.app](https://kabaca.app) oyunu tanıtan statik bir sayfadır: çerez, analiz ya da takip aracı kullanmaz, form içermez. Seçtiğin dil (TR / EN) yalnızca tarayıcında hatırlanır. Sayfayı Cloudflare sunar; bağlantı bilgileri için yukarıdaki Cloudflare politikası geçerlidir.

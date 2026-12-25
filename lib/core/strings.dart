@@ -931,6 +931,35 @@ abstract final class AppStrings {
   static const themeDark = 'Koyu';
   static const soundEffects = 'Ses efektleri';
   static const soundEffectsHint = 'Telefon sessizdeyken çalmaz.';
+
+  // The daily reminder (core/reminder.dart)
+  static const reminderTitle = 'Günün sorularını çözdün mü?';
+  static const reminderBody = 'Bugünün 5 sorusu seni bekliyor.';
+  static String reminderLeft(int n) => 'Günün setinde $n sorun kaldı.';
+  static String reminderStreak(int days) =>
+      '$days günlük serini sürdürmek için bugünün 5 sorusu seni bekliyor.';
+  static const reminderSection = 'Bildirimler';
+  static const reminderSetting = 'Günün soruları hatırlatması';
+  static const reminderSettingHint =
+      'Günde bir kez, yalnızca o günün setini bitirmediysen gelir.';
+  static const reminderTime = 'Hatırlatma saati';
+  static const reminderHour = 'Saat';
+  static const reminderMinute = 'Dakika';
+  static const reminderTimeInvalid = 'Geçerli bir saat gir';
+  static const reminderBlocked = 'Telefonun bildirimlere izin vermiyor';
+  static const reminderBlockedHint = 'İzin vermek için dokun.';
+  static const reminderOfferTitle = 'Yarın da hatırlatalım mı?';
+  static String reminderOffer(String time) =>
+      'Günün sorularını çözmediğin günlerde saat $time için tek bir bildirim '
+      'kurarız. Saatini Ayarlar\'dan değiştirebilir ya da kapatabilirsin.';
+  static const reminderOfferYes = 'Hatırlat';
+  static const reminderOfferNo = 'Hayır, teşekkürler';
+
+  /// `20:00` from minutes after midnight.
+  static String clock(int minutes) =>
+      '${'${minutes ~/ 60}'.padLeft(2, '0')}:'
+      '${'${minutes % 60}'.padLeft(2, '0')}';
+
   static const howToPlay = 'Nasıl oynanır?';
   static const privacy = 'Gizlilik';
   static const about = 'Hakkında';

@@ -4,6 +4,7 @@ import Flutter
 import Security
 import StoreKit
 import UIKit
+import UserNotifications
 
 @main
 @objc class AppDelegate: FlutterAppDelegate, FlutterImplicitEngineDelegate {
@@ -25,7 +26,8 @@ import UIKit
 /// The app's own platform side, the iOS twin of MainActivity.kt: sound
 /// effects (lib/data/sound.dart), invite links (lib/data/invite_links.dart),
 /// the store page (lib/data/store_link.dart), the leaderboard's device key
-/// (lib/data/device_key.dart) and the system proxy (lib/data/net.dart).
+/// (lib/data/device_key.dart), the system proxy (lib/data/net.dart) and the
+/// daily reminder (lib/data/reminders.dart).
 /// Small method channels, so no package is needed.
 final class KabacaPlugin: NSObject, FlutterPlugin, FlutterSceneLifeCycleDelegate {
   private var links: FlutterMethodChannel?
@@ -96,6 +98,24 @@ final class KabacaPlugin: NSObject, FlutterPlugin, FlutterSceneLifeCycleDelegate
       .setMethodCallHandler { call, result in
         guard call.method == "proxy" else { return result(FlutterMethodNotImplemented) }
         result(systemProxy())
+      }
+
+    FlutterMethodChannel(name: "com.yerdema.kabaca/reminders", binaryMessenger: messenger)
+      .setMethodCallHandler { call, result in
+        switch call.method {
+        case "allowed":
+          remindersAllowed(result)
+        case "request":
+          requestReminders(result)
+        case "schedule":
+          scheduleReminders(call.arguments as? [[String: String]] ?? [])
+          result(nil)
+        case "openSettings":
+          openReminderSettings()
+          result(nil)
+        default:
+          result(FlutterMethodNotImplemented)
+        }
       }
 
     registrar.addSceneDelegate(plugin)
@@ -224,6 +244,72 @@ final class KabacaPlugin: NSObject, FlutterPlugin, FlutterSceneLifeCycleDelegate
     }
     let digest = SHA256.hash(data: Data("kabaca-device:\(id!)".utf8))
     return digest.map { String(format: "%02x", $0) }.joined()
+  }
+
+  // MARK: Daily reminder (local notifications)
+
+  private static func remindersAllowed(_ result: @escaping FlutterResult) {
+    UNUserNotificationCenter.current().getNotificationSettings { settings in
+      let status = settings.authorizationStatus
+      DispatchQueue.main.async {
+        result(status != .notDetermined && status != .denied)
+      }
+    }
+  }
+
+  /// "granted", "denied" (just now) or "blocked" (iOS asks only once).
+  private static func requestReminders(_ result: @escaping FlutterResult) {
+    let center = UNUserNotificationCenter.current()
+    center.getNotificationSettings { settings in
+      if settings.authorizationStatus == .denied {
+        DispatchQueue.main.async { result("blocked") }
+        return
+      }
+      center.requestAuthorization(options: [.alert, .sound]) { granted, _ in
+        DispatchQueue.main.async { result(granted ? "granted" : "denied") }
+      }
+    }
+  }
+
+  /// Replaces every planned reminder and takes away one still showing.
+  /// iOS keeps the plan through restarts, and the times follow the phone's
+  /// time zone. While the app is open iOS does not show them.
+  private static func scheduleReminders(_ items: [[String: String]]) {
+    let center = UNUserNotificationCenter.current()
+    center.removeAllPendingNotificationRequests()
+    center.removeAllDeliveredNotifications()
+    for item in items {
+      guard let at = item["at"], let title = item["title"], let body = item["body"] else {
+        continue
+      }
+      // "2026-12-25T20:00"
+      let parts = at.split(whereSeparator: { "-T:".contains($0) }).compactMap { Int($0) }
+      guard parts.count == 5 else { continue }
+      var when = DateComponents()
+      when.calendar = Calendar(identifier: .gregorian)
+      when.year = parts[0]
+      when.month = parts[1]
+      when.day = parts[2]
+      when.hour = parts[3]
+      when.minute = parts[4]
+      let content = UNMutableNotificationContent()
+      content.title = title
+      content.body = body
+      content.sound = .default
+      center.add(
+        UNNotificationRequest(
+          identifier: "daily-\(at)",
+          content: content,
+          trigger: UNCalendarNotificationTrigger(dateMatching: when, repeats: false)
+        )
+      )
+    }
+  }
+
+  private static func openReminderSettings() {
+    var page = UIApplication.openSettingsURLString
+    if #available(iOS 16.0, *) { page = UIApplication.openNotificationSettingsURLString }
+    if let url = URL(string: page) { UIApplication.shared.open(url) }
   }
 
   // MARK: System proxy (dart:io does not read it)

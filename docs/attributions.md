@@ -2,7 +2,7 @@
 layout: page
 title: Veri kaynakları ve lisanslar
 lead: Kabaca'daki soruların cevapları bu açık kaynaklara dayanır.
-updated: 2026-12-18
+updated: 2026-12-25
 ---
 
 Kabaca'daki sorular ve cevapları aşağıdaki kaynaklara dayanır. Her soruda, cevabın

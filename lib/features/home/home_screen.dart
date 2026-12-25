@@ -20,12 +20,14 @@ import '../../core/strings.dart';
 import '../../core/theme.dart';
 import '../../core/answer_scale.dart';
 import '../../core/app_update.dart';
+import '../../data/distance_questions.dart';
 import '../../data/duel_client.dart';
 import '../../data/store_link.dart';
 import '../../data/leaderboard.dart';
 import '../../data/ranked_client.dart';
 import '../../data/pending_match.dart';
 import '../../data/question_repository.dart';
+import '../../data/reminders.dart';
 import '../../data/settings_store.dart';
 import '../../data/sound.dart';
 import '../../data/answer_history.dart';
@@ -449,9 +451,54 @@ class _HomeScreenState extends State<HomeScreen> {
     if (!mounted || answers == null || !_stats.isDayComplete(day)) return;
     Sounds.play(Sfx.done);
     await _showDaySummary(day);
-    // One thing at a time: new badges, or else the rating.
-    if (!await _showNewBadges()) _maybeAskReview(day);
+    final badges = await _showNewBadges();
+    final reminder = await _offerReminder();
+    // The rating waits for a day with nothing else to say.
+    if (!badges && !reminder) _maybeAskReview(day);
   });
+
+  /// After the first finished set, once: explains the daily reminder
+  /// before the phone's own permission question. Not needed where
+  /// notifications are allowed already (Android 12 and older). True when
+  /// it was shown.
+  Future<bool> _offerReminder() async {
+    final reminders = Reminders.instance;
+    final settings = widget.settings;
+    if (reminders == null || !settings.reminderOn || settings.reminderAsked) {
+      return false;
+    }
+    if (await reminders.checkAllowed()) return false;
+    // The leaderboard or another screen is on top: after the next set.
+    if (!mounted || !(ModalRoute.of(context)?.isCurrent ?? false)) return false;
+    await settings.markReminderAsked();
+    if (!mounted) return true;
+    final yes = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        icon: const Icon(Icons.notifications_active_rounded),
+        title: const Text(AppStrings.reminderOfferTitle),
+        content: Text(
+          AppStrings.reminderOffer(AppStrings.clock(settings.reminderMinutes)),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: const Text(AppStrings.reminderOfferNo),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(context).pop(true),
+            child: const Text(AppStrings.reminderOfferYes),
+          ),
+        ],
+      ),
+    );
+    if (yes == true) {
+      await reminders.requestOrOpenSettings();
+    } else if (yes == false) {
+      await settings.setReminderOn(false);
+    }
+    return true;
+  }
 
   Future<void> _showDaySummary(int day) async {
     // Sends the score too, whatever becomes of the summary.
@@ -498,10 +545,17 @@ class _HomeScreenState extends State<HomeScreen> {
     // Free play loops: round → summary → new round, until "Ana ekran".
     while (mounted) {
       final distance = await _repository.distanceQuestions();
+      final pool = await _repository.freePlayPool(_today);
+      final inBank = DistanceQuestions.pairIdsIn(pool);
       final round = buildFreeRound(
-        bankPool: await _repository.freePlayPool(_today),
+        bankPool: pool,
         generators: [
-          (rng, accept) => distance.pick(rng, accept: (q, _, _) => accept(q)),
+          (rng, accept) => distance.pick(
+            rng,
+            accept: (q, _, _) => !inBank.contains(q.id) && accept(q),
+          ),
+          for (final family in computedBankFamilies)
+            bankGenerator(pool, family),
         ],
         seen: _stats.seenIds,
         rng: _rng,
