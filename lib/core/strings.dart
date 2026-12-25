@@ -239,7 +239,7 @@ abstract final class AppStrings {
   static const rankedRule =
       'Rastgele rakiple oynanan düellolar aylık sıralamaya sayılır. '
       'Herkes ayın başında 0 puanla başlar. Güçlü rakibi yenmek ve '
-      'farkla kazanmak daha çok puan getirir. Rövanşlar sayılmaz.';
+      'farkla kazanmak daha çok puan getirir. Rövanşlar da sayılır.';
   static const rankedJoinFirst =
       'Sıralamaya girmek için günün liderleri tablosuna katıl. '
       'Rakibin de katılmış olmalı.';
@@ -971,6 +971,11 @@ abstract final class AppStrings {
   static const howToPlay = 'Nasıl oynanır?';
   static const privacy = 'Gizlilik';
   static const about = 'Hakkında';
+  static const duelBots = 'Düello botları';
+  static const duelBotsHint =
+      'Rastgele rakip araması uzun sürerse karşına bir bot çıkabilir. '
+      'Botları, gerçekçi bir deneyim için kendine özgü karakterlerle '
+      'tasarladık.';
   static const dataSources = 'Veri kaynakları ve lisanslar';
   static const dataSourcesHint = 'Soruların ve cevapların kaynakları';
 
