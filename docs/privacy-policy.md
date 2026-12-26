@@ -3,13 +3,13 @@ layout: page
 title: Gizlilik Politikası
 lead: Kabaca hangi verileri nasıl kullanır? Kısa cevap, neredeyse hiçbirini.
 description: Kabaca kişisel veri toplamaz. Oyun verileri cihazda kalır; istisnalar isteğe bağlı liderlik tablosu, düello ve turnuva ile Android'deki Google AdMob reklamlarıdır.
-updated: 25 Aralık 2026
+updated: 26 Aralık 2026
 ---
 
 Kabaca, Yusuf Erdem Aykaç tarafından geliştirilen bir tahmin oyunudur. Bu politika uygulamanın hangi verileri nasıl kullandığını açıklar.
 
 ## Kısaca
-- **Kişisel veri toplamayız.** Hesap, giriş, analiz ya da takip aracı yoktur.
+- **Kişisel veri toplamayız.** Hesap, giriş ya da üçüncü taraf analiz ve takip aracı yoktur.
 - **Android'de reklam var, Google AdMob ile.** Reklamları Google gösterir ve bunun için cihazından bazı bilgileri (reklam kimliği gibi) kendisi toplar. Biz bu bilgileri görmeyiz. iPhone sürümünde reklam yoktur. Ayrıntılar aşağıda.
 - **Oyun verilerin cihazında kalır.** Skorların, serin, kalibrasyonun ve cevapladığın soruların listesi yalnızca telefonunda saklanır.
 - **İstisnalar isteğe bağlı: liderlik tablosu, aylık düello sıralaması, düello ve turnuva.** Yalnızca sen katılırsan, seçtiğin ad, maskotun ve cevapların gönderilir. Katılmazsan hiçbir şey gönderilmez.
@@ -34,6 +34,7 @@ Katıldığında şunlar Cloudflare üzerinde çalışan sunucumuza gönderilir 
 - **Kullanıcı adın** (tablodaki takma adın),
 - Uygulamanın ürettiği **rastgele bir kimlik** ve gizli bir anahtar (anahtarın yalnızca özeti saklanır), hesabın senin olduğunu kanıtlamak için,
 - Bitirdiğin her günlük set için **5 cevabın (aralıkların)**, bunlardan hesaplanan **puanın, isabet sayın ve hangi sorularda isabet ettiğin**, gönderim zamanı ve tasarladıysan **maskotunun görünümü** (9 haneli kod).
+- Uygulamanın hangi mağazadan geldiği (**App Store ya da Google Play**) ve uygulama sürümü. Hataları bulmak ve iki uygulamanın kullanımını toplu olarak görmek içindir.
 - Kullanıcı adını en son ne zaman değiştirdiğin. Ad 3 günde bir değiştirilebilir; bu, adların kötüye kullanılmasını önlemek içindir.
 - **Cihazının tek yönlü özeti.** Android'de, Android'in her uygulamaya ayrı verdiği cihaz kimliğinden; iPhone'da, uygulamanın ilk kez gerektiğinde ürettiği ve telefonun anahtar zincirinde (Keychain) yalnızca o cihazda sakladığı rastgele bir kimlikten telefonunda üretilen bir özet (hash). Kimliğin kendisi telefondan çıkmaz; sunucu bu özeti bir kez daha özetleyerek saklar. Amacı hileyi önlemek: her cihazda tek hesap olur ve aynı günün puanı ikinci kez gönderilemez. Uygulamayı silip yeniden kurduğunda ya da verilerini temizlediğinde hesabın bu sayede geri gelir.
 
@@ -47,7 +48,7 @@ Hileyi ayıklamak için olağanüstü yüksek günlük puanlar (500 üzerinden 4
 
 Aynı cihazdan çok sayıda hesap açılmasını önlemek için, katılma isteğinin geldiği IP adresinin tek yönlü özeti (hash) en fazla 24 saat saklanır. IP adresinin kendisi saklanmaz. Sunucuyu işleten Cloudflare, her internet isteğinde olduğu gibi bağlantı bilgilerini kendi teknik kayıtlarında tutabilir; ayrıntılar için [Cloudflare Gizlilik Politikası](https://www.cloudflare.com/privacypolicy/)'na bakabilirsin.
 
-Bu veriler yalnızca liderlik tablosu için kullanılır; satılmaz, reklam ya da analiz için kullanılmaz, başka kimseyle paylaşılmaz.
+Geliştirici bu verileri bir yönetim panelinde görür: tabloyu yönetmek, hileyi ve uygunsuz adları ayıklamak ve oyunu geliştirmek için toplu sayılara (günde kaç kişi oynadı, kaçı geri döndü gibi) bakmak üzere. Veriler satılmaz, reklam için kullanılmaz, başka şirketlerle paylaşılmaz. Uygunsuz bir ad geliştirici tarafından yasaklanabilir ya da nötr bir adla değiştirilebilir; bu işlemlerin kaydı en fazla 180 gün tutulur ve tablodan ayrıldığında adınla ilgili kayıtlar silinir.
 
 **Tablodan ayrılmak ve verilerini silmek için:** Ayarlar → Liderlik tablosu → Tablodan ayrıl. Sunucudaki hesabın (takma adın ve cihaz özetinle bağı), gönderdiğin tüm puanlar ve aylık düello sıralamasındaki satırların hemen silinir. Kullanıcı adın telefonunda kalır; düello ve turnuvada kullanılmaya devam eder, yeniden katılırsan tabloya yine bu adla girersin (ad o arada başkası tarafından alınmadıysa). Yalnızca cihaz özetinin hangi günler için puan gönderdiği bilgisi, adınla bağlantısız olarak en fazla 3 gün kalır; böylece aynı gün yeniden katılıp puan gönderilemez. Uygulamayı kaldırmışsan yeniden kurup tabloya katıldığında hesabın geri gelir, oradan ayrılabilirsin; istersen silinmesini aşağıdaki iletişim adresinden de isteyebilirsin.
 {: .callout}
@@ -61,7 +62,7 @@ Bağlantın koparsa kaldığın yerden devam edebilmen için oda sana rastgele, 
 
 Düello bittiğinde ikiniz de isterseniz aynı odada **rövanş** oynanır; bunun için yeni bir şey gönderilmez, yalnızca "rövanş istiyorum" ya da "istemiyorum" bilgisi rakibine iletilir. Maç sırasında bir **hazır tepki** (8 sabit yüz ya da kısa mesajdan biri; yazı yazılamaz) seçersen, yalnızca seçtiğin tepkinin kimliği odadaki diğer oyunculara iletilir ve saklanmaz. Matematik düellosunun soruları cihazlarda ve sunucuda hesapla üretilir; aynı veriler (adın ve aralıkların) kullanılır.
 
-Oda bittikten (ya da boş kaldıktan) en geç birkaç dakika sonra sunucudan tamamen silinir. Düello ya da turnuva verisi, aşağıdaki aylık sıralama dışında saklanmaz. Oynamazsan hiçbir şey gönderilmez.
+Oda bittikten (ya da boş kaldıktan) en geç birkaç dakika sonra sunucudan tamamen silinir. Düello ya da turnuva verisi, aşağıdaki aylık sıralama dışında saklanmaz. Yalnızca günde kaç oda açıldığı ve kaç kez rakip arandığı, kimseyle ilişkilendirilemeyen toplam sayılar olarak (mağazaya göre) tutulur. Oynamazsan hiçbir şey gönderilmez.
 
 Odaların kötüye kullanılmasını (örneğin binlerce oda açılmasını) önlemek için oda açma ve odaya bağlanma istekleri IP adresi başına dakikalık bir sınırla sayılır. Bu sayımı Cloudflare kısa süreliğine yapar; IP adresini biz saklamayız.
 
@@ -75,8 +76,9 @@ Kullanıcı adın, maskotun ve bu sayılar o ayın sıralamasında diğer oyuncu
 ## Bildirme ve engelleme
 Tabloda, düelloda ya da turnuvada gördüğün başka bir oyuncunun adına dokunarak onu **bildirebilir** ya da **engelleyebilirsin**.
 
-- **Bildir:** Sunucuya yalnızca bildirilen ad ve nerede görüldüğü (tablo, düello, turnuva) gider. Aynı kişinin aynı adı iki kez saymaması için IP adresinin tek yönlü özeti en fazla 7 gün saklanır; IP adresinin kendisi saklanmaz, senin adın gönderilmez. Birkaç farklı kişinin bildirdiği bir ad, geliştirici inceleyene kadar tabloda gizlenir. Uygunsuz bulunan ad kaldırılır ve tabloda, düelloda ve turnuvada bir daha kullanılamaz.
-- **Bu soruda hata var:** Bir cevabın altındaki bu düğmeyle bir soruyu bildirirsen sunucuya yalnızca sorunun kimliği ve seçtiğin neden (dört hazır seçenekten biri) gider. Aynı kişinin aynı soruyu iki kez saymaması için IP adresinin tek yönlü özeti en fazla 30 gün saklanır; adın ve cevabın gönderilmez.
+- **Bildir:** Sunucuya yalnızca bildirilen ad, nerede görüldüğü (tablo, düello, turnuva) ve uygulamanın mağazası ile sürümü gider. Aynı kişinin aynı adı iki kez saymaması için IP adresinin tek yönlü özeti en fazla 30 gün saklanır; IP adresinin kendisi saklanmaz, senin adın gönderilmez. Birkaç farklı kişinin bildirdiği bir ad, geliştirici inceleyene kadar tabloda gizlenir. Uygunsuz bulunan ad kaldırılır ve tabloda, düelloda ve turnuvada bir daha kullanılamaz.
+- **Bu soruda hata var:** Bir cevabın altındaki bu düğmeyle bir soruyu bildirirsen sunucuya yalnızca sorunun kimliği, seçtiğin neden (dört hazır seçenekten biri) ve uygulamanın mağazası ile sürümü gider. Aynı kişinin aynı soruyu iki kez saymaması için IP adresinin tek yönlü özeti en fazla 30 gün saklanır; adın ve cevabın gönderilmez.
+- **Kötüye kullanım:** Sürekli asılsız bildirim gönderen bir kaynağın bildirimleri yok sayılabilir. Bunun için o tek yönlü özet, bu karar kaldırılana kadar saklanır.
 - **Engelle:** Yalnızca telefonunda tutulur; engellediğin ad sana "Engellenen oyuncu" olarak gösterilir. Ayarlar → Engellenen oyuncular'dan engeli kaldırabilirsin.
 
 ## Reklamlar (yalnızca Android)
