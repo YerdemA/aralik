@@ -747,10 +747,12 @@ test('three reporters hide a name from the board; a report needs a name and plac
   board = (await call('GET', `/v1/day/${DAY}`)).body;
   assert.deepEqual(board.top, []);
 
-  // Reports older than a week are cleaned up.
-  await cleanUp(env, NOW + 8 * 24 * 60 * 60 * 1000);
-  const left = env.DB.raw.prepare('SELECT COUNT(*) AS n FROM reports').get();
-  assert.equal(left.n, 0);
+  // Reports are kept 30 days, for the fortnightly review.
+  const left = () => env.DB.raw.prepare('SELECT COUNT(*) AS n FROM reports').get().n;
+  await cleanUp(env, NOW + 29 * 24 * 60 * 60 * 1000);
+  assert.equal(left(), 3);
+  await cleanUp(env, NOW + 31 * 24 * 60 * 60 * 1000);
+  assert.equal(left(), 0);
 });
 
 const ADMIN = 'a'.repeat(32);

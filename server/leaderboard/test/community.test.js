@@ -98,10 +98,13 @@ test('a reported question reaches the panel once per reporter and can be dismiss
   const list = async () =>
     (await call('GET', '/v1/admin/questions', undefined, { token: ADMIN })).body.questions;
   const [first, second] = await list();
-  assert.deepEqual(first, {
-    id: 'a', text: 'a kaçtır?', answer: '100 km', reports: 2,
-    reasons: { answer: 1, typo: 1 }, last: NOW,
-  });
+  assert.equal(first.id, 'a');
+  assert.equal(first.text, 'a kaçtır?');
+  assert.equal(first.answer, '100 km');
+  assert.equal(first.reports, 2);
+  assert.deepEqual(first.reasons, { answer: 1, typo: 1 });
+  assert.equal(first.last, NOW);
+  assert.equal(first.open, true);
   assert.equal(second.id, 'dist:Q1:Q2');
   assert.equal(second.text, null);
 

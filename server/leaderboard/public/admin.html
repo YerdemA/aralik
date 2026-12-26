@@ -2,344 +2,984 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>Kabaca Moderasyon</title>
+<title>Kabaca yönetim</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232C209E'/%3E%3Cpath d='M6 10v12M26 10v12M6 16h20' stroke='%23FFC53D' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='19' cy='16' r='4' fill='%23fff'/%3E%3C/svg%3E">
 <style>
+  /* The app's own colours (lib/core/theme.dart). --ios and --android are
+     the two series of every chart; checked for colour blindness. */
   :root {
-    --bg: #FFF9F1; --panel: #FFFFFF; --soft: #F3EEFF; --text: #1C1B22;
-    --muted: #625E70; --line: #E4DEF0; --primary: #2A1BB5; --on-primary: #FFFFFF;
-    --danger: #B3261E; --ok: #1E7B3A; --warn: #8A5A00;
+    color-scheme: light dark;
+    --rail: #2C209E; --rail-on: #FFFFFF; --rail-dim: #C9C3FF; --sun: #FFC53D; --on-sun: #2B2100;
+    --bg: #FFFFFF; --soft: #F5F3FC; --ink: #1B1640; --muted: #5B5675; --line: #E3DFF0;
+    --primary: #2A1BB5; --on-primary: #FFFFFF;
+    --ios: #4338CA; --android: #0E8A6A; --none: #A9A4BD; --wash: #DAD6F6;
+    --bad: #B3261E; --bad-soft: #FBE9E7; --ok: #1E7B3A; --warn: #8A5A00; --warn-soft: #FFF3D6;
+    --shade: rgba(27, 22, 64, .38);
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #14131A; --panel: #1E1D26; --soft: #26233A; --text: #ECE9F5;
-      --muted: #A9A4BA; --line: #34313F; --primary: #A9A0FF; --on-primary: #14131A;
-      --danger: #FFB4AB; --ok: #7DDB95; --warn: #F2C063;
+      --rail: #1E1670; --bg: #17182F; --soft: #202241; --ink: #F1EEFF; --muted: #B6B2D6; --line: #33365F;
+      --primary: #B3AAFF; --on-primary: #17182F;
+      --ios: #8B7FF5; --android: #1FA37F; --none: #6D6A8C; --wash: #3A3872;
+      --bad: #FFB4AB; --bad-soft: #43232A; --ok: #7DDB95; --warn: #F2C063; --warn-soft: #3B3220;
+      --shade: rgba(0, 0, 0, .55);
     }
   }
-  * { box-sizing: border-box; }
+  * { box-sizing: border-box; min-width: 0; }
+  html, body { height: 100%; }
   body {
-    margin: 0; background: var(--bg); color: var(--text);
-    font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 15px/1.5 Roboto, system-ui, -apple-system, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
   }
-  main { max-width: 960px; margin: 0 auto; padding: 16px; }
-  h1 { font-size: 20px; margin: 8px 0 16px; display: flex; align-items: center; gap: 12px; }
-  h1 .grow { flex: 1; }
-  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
-  .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
-  .tabs button { background: var(--soft); color: var(--text); }
-  .tabs button[aria-selected="true"] { background: var(--primary); color: var(--on-primary); }
-  button {
-    border: 0; border-radius: 999px; padding: 8px 14px; font: inherit; font-weight: 600;
-    background: var(--primary); color: var(--on-primary); cursor: pointer; min-height: 36px;
-  }
-  button.ghost { background: transparent; color: var(--primary); border: 1px solid var(--line); }
-  button.danger { background: var(--danger); color: var(--bg); }
-  button:disabled { opacity: .5; cursor: default; }
-  input {
-    font: inherit; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--line);
-    background: var(--bg); color: var(--text); min-height: 36px;
-  }
-  form { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-  form input { flex: 1; min-width: 180px; }
-  .scroll { overflow-x: auto; }
-  table { width: 100%; border-collapse: collapse; }
-  th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); vertical-align: middle; }
-  th { color: var(--muted); font-weight: 600; font-size: 13px; }
-  td.actions { white-space: nowrap; }
-  td.actions button { padding: 6px 10px; min-height: 30px; font-size: 13px; margin: 2px 0; }
-  .tag { display: inline-block; font-size: 12px; padding: 1px 8px; border-radius: 999px; background: var(--soft); margin-right: 4px; }
-  .tag.bad { color: var(--danger); } .tag.warn { color: var(--warn); }
-  .muted { color: var(--muted); }
-  .note { margin: 12px 0 0; min-height: 1.4em; }
-  .note.err { color: var(--danger); } .note.ok { color: var(--ok); }
   [hidden] { display: none !important; }
+  h1, h2, h3, p { margin: 0; }
+  h1 { font-size: 30px; line-height: 1.1; font-weight: 800; letter-spacing: -.6px; }
+  h2 { font-size: 18px; line-height: 1.25; font-weight: 700; letter-spacing: -.1px; }
+  h3 { font-size: 15px; font-weight: 700; }
+  .muted { color: var(--muted); } .small { font-size: 13px; }
+  a { color: var(--primary); }
+
+  button, input, select, textarea { font: inherit; color: inherit; }
+  :focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
+  .btn {
+    border: 1px solid var(--line); background: var(--bg); border-radius: 8px; padding: 0 14px;
+    min-height: 38px; font-weight: 600; cursor: pointer; white-space: nowrap;
+  }
+  .btn:hover { background: var(--soft); }
+  .btn.main { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+  .btn.bad { color: var(--bad); }
+  .btn.bad.main { background: var(--bad); border-color: var(--bad); color: var(--bg); }
+  .btn:disabled { opacity: .45; cursor: default; }
+  .link {
+    border: 0; background: none; padding: 0; color: var(--primary); font-weight: 600; cursor: pointer;
+    text-align: left; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px;
+  }
+  .link:hover { text-decoration-color: currentColor; }
+  input, select, textarea {
+    border: 1px solid var(--line); border-radius: 8px; background: var(--bg); padding: 8px 12px;
+    min-height: 40px; width: 100%;
+  }
+  textarea { min-height: 76px; resize: vertical; }
+  label { display: block; font-weight: 600; font-size: 14px; }
+  label > :is(input, select, textarea) { margin-top: 6px; font-weight: 400; font-size: 15px; }
+
+  /* Sign in */
+  #login { min-height: 100%; display: grid; place-items: center; background: var(--rail); padding: 24px; }
+  #login form { width: min(380px, 100%); color: var(--rail-on); display: grid; gap: 14px; }
+  #login h1 { font-size: 40px; }
+  #login input { background: #fff; color: #1B1640; border-color: transparent; min-height: 48px; }
+  #login .btn { background: var(--sun); color: var(--on-sun); border-color: var(--sun); min-height: 48px; }
+  #login p { color: var(--rail-dim); }
+
+  /* Frame */
+  #app { display: grid; grid-template-columns: 208px minmax(0, 1fr); min-height: 100%; }
+  .rail {
+    background: var(--rail); color: var(--rail-on); padding: 24px 12px; display: flex; flex-direction: column;
+    gap: 2px; position: sticky; top: 0; height: 100vh; height: 100dvh;
+  }
+  .brand { font-size: 24px; font-weight: 900; letter-spacing: -.5px; padding: 0 12px 24px; display: flex; gap: 10px; align-items: center; }
+  .brand svg { width: 34px; height: 18px; }
+  .rail button {
+    border: 0; background: none; color: var(--rail-dim); text-align: left; padding: 10px 12px; border-radius: 8px;
+    cursor: pointer; font-weight: 600; display: flex; justify-content: space-between; align-items: center; min-height: 42px;
+  }
+  .rail button:hover { color: var(--rail-on); }
+  .rail button[aria-current] { background: rgba(255, 255, 255, .14); color: var(--rail-on); }
+  .rail b { background: var(--sun); color: var(--on-sun); font-size: 12px; line-height: 20px; border-radius: 10px; padding: 0 7px; }
+  .rail .out { margin-top: auto; }
+  main { padding: 28px clamp(16px, 3.2vw, 44px) 64px; max-width: 1240px; width: 100%; }
+  .top { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; margin-bottom: 24px; }
+  .top h1 { margin-right: auto; }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .seg button {
+    border: 0; background: none; padding: 0 13px; min-height: 38px; cursor: pointer; font-weight: 600; font-size: 14px;
+    color: var(--muted); border-right: 1px solid var(--line); white-space: nowrap;
+  }
+  .seg button:last-child { border-right: 0; }
+  .seg button:hover { color: var(--ink); }
+  .seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+  .seg button:focus-visible { outline-offset: -3px; }
+  .bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
+  .bar .grow { flex: 1 1 220px; }
+  .bar select { width: auto; }
+  #busy { height: 3px; position: fixed; inset: 0 0 auto 0; background: var(--sun); z-index: 60; opacity: 0; transition: opacity .15s .25s; }
+  #busy.on { opacity: 1; }
+
+  /* Overview */
+  .todo { font-size: 19px; line-height: 1.45; margin-bottom: 26px; max-width: 60ch; }
+  .figures { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-block: 1px solid var(--line); margin-bottom: 36px; }
+  .figures > div { padding: 16px 16px 16px 0; }
+  .figures > div + div { padding-left: 16px; border-left: 1px solid var(--line); }
+  .figures strong { display: block; font-size: 34px; line-height: 1.15; font-weight: 800; letter-spacing: -1px; }
+  .figures .small { display: block; }
+  .up { color: var(--ok); } .down { color: var(--bad); }
+  .block { margin-bottom: 44px; }
+  .block > header { margin-bottom: 12px; display: flex; flex-wrap: wrap; gap: 4px 20px; align-items: baseline; }
+  .block > header h2 { margin-right: auto; }
+  .block > header p { flex-basis: 100%; }
+  .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; }
+  .key { display: inline-flex; gap: 6px; align-items: center; font-size: 13px; color: var(--muted); }
+  .key i { width: 10px; height: 10px; border-radius: 3px; background: var(--none); }
+  .key .ios, .cell.ios { background: var(--ios); } .key .android { background: var(--android); }
+  .chart { position: relative; }
+  .chart svg { display: block; width: 100%; overflow: visible; }
+  .chart text { fill: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+  .chart .grid { stroke: var(--line); }
+  .chart .hit { fill: transparent; } .chart .hit:hover, .chart .hit.on { fill: var(--ink); fill-opacity: .06; }
+  .tip {
+    position: absolute; top: 0; pointer-events: none; background: var(--ink); color: var(--bg); border-radius: 8px;
+    padding: 8px 11px; font-size: 13px; line-height: 1.45; white-space: pre; z-index: 5;
+  }
+  details.data { margin-top: 10px; } details.data summary { cursor: pointer; color: var(--muted); font-size: 13px; }
+  details.data .scroll { max-height: 320px; margin-top: 8px; }
+  .split { display: flex; gap: 2px; height: 28px; margin-bottom: 10px; }
+  .split i { border-radius: 4px; min-width: 3px; }
+  .rate { display: grid; grid-template-columns: minmax(0, 1fr) 96px 44px; gap: 4px 14px; align-items: center; padding: 9px 0; border-top: 1px solid var(--line); }
+  .rate:first-of-type { border-top: 0; }
+  .rate .track { height: 8px; border-radius: 4px; background: var(--wash); overflow: hidden; }
+  .rate .track i { display: block; height: 100%; background: var(--ios); }
+  .rate b { text-align: right; font-variant-numeric: tabular-nums; }
+
+  /* Tables and lists */
+  .scroll { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  th { text-align: left; font-size: 13px; font-weight: 600; color: var(--muted); padding: 8px 14px 8px 0; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  th button { border: 0; background: none; padding: 4px 0; font: inherit; color: inherit; cursor: pointer; }
+  th button:hover, th[aria-sort] button { color: var(--ink); }
+  td { padding: 10px 14px 10px 0; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  .num { text-align: right; } .num + :not(.num) { padding-left: 26px; }
+  tbody tr.go { cursor: pointer; } tbody tr.go:hover { background: var(--soft); }
+  .cohort td { text-align: center; padding: 3px; border: 0; } .cohort th { text-align: center; padding: 6px 3px; border: 0; }
+  .cohort :is(td, th):first-child { text-align: left; white-space: nowrap; padding-right: 14px; }
+  .cohort span { display: block; border-radius: 4px; padding: 7px 0; min-width: 44px; }
+  .tag { display: inline-block; font-size: 12px; font-weight: 600; line-height: 20px; padding: 0 7px; border-radius: 5px; background: var(--soft); color: var(--muted); margin-right: 5px; white-space: nowrap; }
+  .tag.bad { background: var(--bad-soft); color: var(--bad); } .tag.warn { background: var(--warn-soft); color: var(--warn); }
+  .tabs { display: flex; gap: 22px; border-bottom: 1px solid var(--line); margin-bottom: 8px; overflow-x: auto; }
+  .tabs button { border: 0; background: none; padding: 10px 0; font-weight: 600; color: var(--muted); cursor: pointer; border-bottom: 3px solid transparent; white-space: nowrap; }
+  .tabs button[aria-selected="true"] { color: var(--ink); border-color: var(--primary); }
+  .item { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 24px; padding: 16px 0; border-bottom: 1px solid var(--line); align-items: center; }
+  .item .name { font-size: 17px; font-weight: 700; }
+  .item .acts, .acts { display: flex; flex-wrap: wrap; gap: 8px; }
+  .item.done { opacity: .62; }
+  .empty { padding: 40px 0; color: var(--muted); max-width: 52ch; }
+  .pager { display: flex; gap: 10px; align-items: center; justify-content: flex-end; padding-top: 14px; }
+  .note { background: var(--soft); border-radius: 8px; padding: 10px 14px; margin-bottom: 18px; color: var(--muted); font-size: 14px; }
+
+  /* The side sheet */
+  #shade { position: fixed; inset: 0; background: var(--shade); z-index: 20; }
+  #sheet {
+    position: fixed; inset: 0 0 0 auto; width: min(560px, 100%); background: var(--bg); z-index: 21; overflow-y: auto;
+    padding: 24px clamp(16px, 4vw, 32px) 48px; box-shadow: -12px 0 40px rgba(27, 22, 64, .18);
+  }
+  #sheet .head { display: flex; gap: 16px; align-items: flex-start; margin-bottom: 14px; }
+  #sheet .head h1 { font-size: 25px; margin-right: auto; overflow-wrap: anywhere; letter-spacing: -.4px; line-height: 1.2; }
+  #sheet .head .btn { flex: none; }
+  #sheet section { margin-top: 30px; }
+  #sheet section > h2 { margin-bottom: 8px; }
+  dl { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 7px 14px; margin: 0; }
+  dt { color: var(--muted); } dd { margin: 0; overflow-wrap: anywhere; }
+  .dots { display: inline-flex; gap: 3px; vertical-align: middle; }
+  .dots i { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--none); } .dots i.y { background: var(--ios); border-color: var(--ios); }
+  .form { display: grid; gap: 14px; }
+
+  dialog { border: 0; border-radius: 14px; padding: 24px; width: min(460px, calc(100% - 32px)); background: var(--bg); color: var(--ink); }
+  dialog::backdrop { background: var(--shade); }
+  dialog .form { margin-top: 12px; } dialog .acts { justify-content: flex-end; }
+  .secret { font: 14px/1.5 ui-monospace, Consolas, monospace; overflow-wrap: anywhere; background: var(--soft); padding: 12px; border-radius: 8px; }
+  #toast {
+    position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--ink); color: var(--bg);
+    padding: 11px 18px; border-radius: 8px; z-index: 70; max-width: calc(100% - 32px); font-weight: 600;
+  }
+  #toast.err { background: var(--bad); }
+  ol.steps { padding-left: 20px; margin: 0; display: grid; gap: 8px; max-width: 64ch; }
+
+  @media (max-width: 900px) {
+    #app { display: block; }
+    .rail { position: sticky; height: auto; flex-direction: row; overflow-x: auto; padding: 8px 10px; z-index: 10; gap: 4px; scrollbar-width: none; }
+    .brand { display: none; }
+    .rail button { flex: none; gap: 7px; } .rail .out { margin: 0 0 0 auto; }
+    main { padding-top: 20px; }
+    .two { grid-template-columns: minmax(0, 1fr); }
+    .figures { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .figures > div, .figures > div + div { padding: 12px 12px 12px 0; border-left: 0; }
+    .figures strong { font-size: 28px; }
+    input, select, textarea, label > :is(input, select, textarea) { font-size: 16px; }
+    .item { grid-template-columns: minmax(0, 1fr); }
+    /* Player rows become cards: every value keeps its label. */
+    .stack thead { display: none; }
+    .stack tr { display: grid; grid-template-columns: 1fr 1fr; padding: 12px 0; border-bottom: 1px solid var(--line); }
+    .stack td, .stack .num + :not(.num) { border: 0; padding: 2px 8px 2px 0; text-align: left; }
+    .stack td:first-child { grid-column: 1 / -1; font-size: 17px; }
+    .stack td:not(:first-child)::before { content: attr(data-l) " "; color: var(--muted); font-size: 13px; }
+    .stack td:empty { display: none; }
+    dl { grid-template-columns: 118px minmax(0, 1fr); }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
 <body>
-<main>
-  <h1><span class="grow">Kabaca · Moderasyon</span><button id="logout" class="ghost" hidden>Çıkış</button></h1>
+<div id="busy"></div>
 
-  <section id="login" class="panel">
-    <form id="login-form">
-      <input id="token" type="password" autocomplete="current-password" placeholder="Yönetici anahtarı" required>
-      <button type="submit">Giriş</button>
-    </form>
-    <p class="note muted">Anahtar yalnızca bu sekmede tutulur.</p>
-  </section>
+<section id="login" hidden>
+  <form id="login-form">
+    <h1>Kabaca yönetim</h1>
+    <input id="token" type="password" autocomplete="current-password" placeholder="Yönetici anahtarı" aria-label="Yönetici anahtarı" required>
+    <button class="btn" type="submit">Giriş yap</button>
+    <p id="login-note" class="small">Anahtar yalnızca bu sekmede tutulur, sekmeyi kapatınca silinir.</p>
+  </form>
+</section>
 
-  <section id="app" hidden>
-    <nav class="tabs" role="tablist">
-      <button data-tab="reports" aria-selected="true">Bildirimler</button>
-      <button data-tab="questions" aria-selected="false">Hatalı sorular</button>
-      <button data-tab="suspects" aria-selected="false">Kuşkulu puanlar</button>
-      <button data-tab="players" aria-selected="false">Oyuncu ara</button>
-      <button data-tab="banned" aria-selected="false">Yasaklı adlar</button>
-    </nav>
-    <div class="panel">
-      <form id="search" hidden>
-        <input id="q" placeholder="Adın başı" autocomplete="off">
-        <button type="submit">Ara</button>
-      </form>
-      <form id="days-form" hidden>
-        <label class="muted" for="days">Son</label>
-        <input id="days" type="number" min="1" max="30" value="3" style="flex:0;width:90px">
-        <span class="muted">gün</span>
-        <button type="submit">Göster</button>
-      </form>
-      <div class="scroll"><table id="table"></table></div>
-      <p id="empty" class="muted" hidden></p>
-      <p id="note" class="note"></p>
+<div id="app" hidden>
+  <nav class="rail" id="rail" aria-label="Bölümler">
+    <div class="brand">
+      <svg viewBox="0 0 34 18" aria-hidden="true"><path d="M2 2v14M32 2v14M2 9h30" stroke="#FFC53D" stroke-width="3.4" stroke-linecap="round"/><circle cx="22" cy="9" r="5" fill="#fff"/></svg>
+      Kabaca
     </div>
-  </section>
-</main>
+  </nav>
+  <main id="main" tabindex="-1"></main>
+</div>
+
+<div id="shade" hidden></div>
+<aside id="sheet" role="dialog" aria-modal="true" aria-label="Ayrıntı" tabindex="-1" hidden></aside>
+<dialog id="ask"></dialog>
+<div id="toast" role="status" hidden></div>
+
 <script>
-(() => {
+{
   'use strict';
   const KEY = 'kabaca-admin-token';
   const $ = (id) => document.getElementById(id);
   let token = null;
-  let tab = 'reports';
   try { token = sessionStorage.getItem(KEY); } catch {}
 
+  // --- Words ---
+  const STORES = { ios: 'App Store', android: 'Google Play', unknown: 'Bilinmiyor' };
   const PLACES = { board: 'tablo', duel: 'düello', tournament: 'turnuva' };
-  const REASONS = {
-    answer: 'cevap yanlış', unclear: 'soru anlaşılmıyor', outdated: 'bilgi eski', typo: 'yazım hatası',
+  const REASONS = { answer: 'Cevap yanlış', unclear: 'Soru anlaşılmıyor', outdated: 'Bilgi eski', typo: 'Yazım hatası' };
+  const DIFFICULTY = { 1: 'kolay', 2: 'orta', 3: 'zor' };
+  const LOGGED = {
+    hide: 'tablodan gizlendi', unhide: 'yeniden gösterildi', ban: 'yasaklandı', unban: 'yasağı kaldırıldı',
+    dismiss: 'bildirimleri kapatıldı, sorun yok', reset_name: 'adı sıfırlandı', clear_wait: 'ad değiştirme beklemesi kaldırıldı',
+    delete_score: 'bir günlük puanı silindi', clear_suspect: 'puanı onaylandı', delete_player: 'hesap silindi',
+    dismiss_question: 'incelendi, bildirimler kapatıldı', fix_question: 'için düzeltme istendi', close_fix: 'için istenen düzeltme kapatıldı',
+    mute: 'artık dikkate alınmıyor', unmute: 'yeniden dikkate alınıyor',
   };
-  const LABELS = {
-    hide: 'Gizle', unhide: 'Göster', ban: 'Yasakla', unban: 'Yasağı kaldır', dismiss: 'Bildirimleri sil',
+  const ERRORS = {
+    no_player: 'Bu adla bir oyuncu yok.', nothing_to_fix: 'Bir değişiklik ya da not yaz.', is_bot: 'Botlar silinemez.',
+    not_in_bank: 'Bu soru bankada değil, hesapla üretiliyor.', bad_answer: 'Cevap tam sayı olmalı.', bad_name: 'Bu ad kurallara uymuyor.',
+    bad_text: 'Soru metni 300 karakteri geçemez.', server_error: 'Sunucuda bir hata oldu.',
   };
-  const CONFIRM = {
-    ban: (n) => `"${n}" yasaklansın mı? Ad tabloda gizlenir, düello ve turnuvaya giremez, kimse alamaz.`,
-    unban: (n) => `"${n}" yasağı kalksın mı? Bildirimleri de silinir.`,
-    dismiss: (n) => `"${n}" için bildirimler silinsin ve ad yeniden görünsün mü?`,
+  /** What each action asks before it runs. */
+  const ACTIONS = {
+    hide: { label: 'Gizle', title: (n) => `${n} gizlensin mi?`, text: 'Diğer oyuncular onu tabloda görmez. Kendisi hiçbir değişiklik fark etmez, oynamaya devam eder.' },
+    unhide: { label: 'Göster', now: true },
+    ban: { label: 'Yasakla', bad: true, title: (n) => `${n} adı yasaklansın mı?`, text: 'Bu adı kimse alamaz; düello ve turnuvaya bu adla girilemez, oyuncusu tablodan gizlenir.' },
+    unban: { label: 'Yasağı kaldır', title: (n) => `${n} yasağı kalksın mı?`, text: 'Ad yeniden kullanılabilir, oyuncusu tabloda görünür. Bildirimleri de silinir.' },
+    dismiss: { label: 'Sorun yok', title: (n) => `${n} için sorun yok mu?`, text: 'Bildirimler silinir. Ad otomatik gizlendiyse yeniden görünür.' },
+    reset_name: { label: 'Adı sıfırla', bad: true, title: (n) => `${n} adı sıfırlansın mı?`, text: 'Bu ad yasaklanır, oyuncuya “Oyuncu 4821” gibi nötr bir ad verilir. Puanları kalır, tabloda görünür ve hemen yeni bir ad seçebilir.' },
+    clear_wait: { label: 'Ad beklemesini kaldır', now: true },
+    delete_score: { label: 'Puanı sil', bad: true, title: () => 'Bu günün puanı silinsin mi?', text: 'Geri alınamaz. Oyuncu aynı günü yeniden gönderemez.' },
+    clear_suspect: { label: 'Puan gerçek', now: true },
+    delete_player: { label: 'Hesabı sil', bad: true, typed: true, title: (n) => `${n} hesabı tamamen silinsin mi?`, text: 'Puanları, düello sıralaması ve adı silinir. Geri alınamaz. Oyuncu uygulamadan yeniden katılabilir.' },
+    mute: { label: 'Yok say', title: () => 'Bu kişinin bildirimleri yok sayılsın mı?', text: 'Aynı ağdan gelen bundan sonraki bildirimler kaydedilmez. Kendisine söylenmez.' },
+    unmute: { label: 'Dikkate al', now: true },
+    dismiss_question: { label: 'İncelendi', now: true },
+    drop_key: { label: 'Anahtarı iptal et', bad: true, title: () => 'Claude’un anahtarı iptal edilsin mi?', text: 'Yeni bir anahtar oluşturana kadar iki haftalık kontrol panele bağlanamaz.' },
   };
 
-  function note(text, kind = '') {
-    const el = $('note');
-    el.textContent = text;
-    el.className = 'note ' + kind;
+  const nf = new Intl.NumberFormat('tr-TR');
+  const num = (n, digits) => (n === null || n === undefined ? '–' : digits === undefined ? nf.format(n) : n.toLocaleString('tr-TR', { maximumFractionDigits: digits }));
+  const TZ = 'Europe/Istanbul';
+  const time = (ms) => (ms ? new Date(ms).toLocaleString('tr-TR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: TZ }) : '–');
+  const date = (ms) => (ms ? new Date(ms).toLocaleDateString('tr-TR', { day: 'numeric', month: 'short', year: 'numeric', timeZone: TZ }) : '–');
+  const dayDate = (day) => new Date(Date.UTC(2026, 10, 1 + day));
+  const dayLabel = (day, weekday) => dayDate(day).toLocaleDateString('tr-TR', { day: 'numeric', month: 'short', ...(weekday ? { weekday: 'long' } : {}), timeZone: 'UTC' });
+  const monthLabel = (m) => new Date(Date.UTC(Math.floor(m / 100), (m % 100) - 1, 1)).toLocaleDateString('tr-TR', { month: 'long', timeZone: 'UTC' });
+  function ago(ms) {
+    if (!ms) return 'hiç';
+    const min = Math.round((Date.now() - ms) / 60000);
+    if (min < 1) return 'şimdi';
+    if (min < 60) return `${min} dk önce`;
+    if (min < 1440) return `${Math.round(min / 60)} sa önce`;
+    if (min < 43200) return `${Math.round(min / 1440)} gün önce`;
+    return date(ms);
   }
 
-  function when(ms) {
-    if (!ms) return '';
-    const d = new Date(ms);
-    return d.toLocaleString('tr-TR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+  // --- Building blocks. Everything from the server is text, never markup. ---
+  function add(el, children) {
+    for (const c of children.flat(9)) {
+      // A function is drawn last, when the counts are there too.
+      if (typeof c === 'function') add(el, [c()]);
+      else if (c !== null && c !== undefined && c !== false) el.append(c);
+    }
+    return el;
+  }
+  function h(tag, props, ...children) {
+    const [name, ...classes] = tag.split('.');
+    const el = document.createElement(name || 'div');
+    if (classes.length) el.className = classes.join(' ');
+    for (const [k, v] of Object.entries(props ?? {})) {
+      if (v === null || v === undefined || v === false) continue;
+      if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+      else if (k === 'style') el.style.cssText = v;
+      else if (k === 'value') el.value = v;
+      else el.setAttribute(k, v === true ? '' : v);
+    }
+    return add(el, children);
+  }
+  function s(tag, attrs, ...children) {
+    const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    for (const [k, v] of Object.entries(attrs ?? {})) el.setAttribute(k, v);
+    return add(el, children);
+  }
+  const store = (platform) => h('span.key', null, h(`i.${platform ?? 'unknown'}`), STORES[platform ?? 'unknown']);
+  const tags = (r) => [
+    r.banned && h('span.tag.bad', null, 'yasaklı'),
+    r.hidden && h('span.tag.warn', null, 'gizli'),
+    r.bot && h('span.tag', null, 'bot'),
+    r.player === false && h('span.tag', null, 'hesabı yok'),
+  ];
+  const table = (head, rows, cls = '') =>
+    h('div.scroll', null, h(`table${cls}`, null,
+      h('thead', null, h('tr', null, head.map((c) => (c instanceof Node ? c : h('th', null, c))))),
+      h('tbody', null, rows)));
+  const block = (title, text, aside, ...body) =>
+    h('section.block', null, h('header', null, h('h2', null, title), aside, text && h('p.muted', null, text)), body);
+  const safeLinks = (source) =>
+    String(source || '').split(/,\s+(?=https?:)/).filter((u) => /^https:\/\//.test(u))
+      .map((u) => h('div', null, h('a', { href: u, target: '_blank', rel: 'noreferrer noopener' }, decode(u))));
+  function decode(u) { try { return decodeURI(u); } catch { return u; } }
+
+  let toastTimer;
+  function toast(text, bad) {
+    const t = $('toast');
+    t.textContent = text; t.className = bad ? 'err' : ''; t.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { t.hidden = true; }, bad ? 6000 : 3000);
   }
 
-  function dayLabel(day) {
-    const d = new Date(Date.UTC(2026, 10, 1 + day));
-    return d.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', timeZone: 'UTC' });
-  }
-
+  // --- Server ---
+  let running = 0;
   async function api(path, body) {
-    const res = await fetch(path, {
-      method: body ? 'POST' : 'GET',
-      headers: { authorization: 'Bearer ' + token, ...(body ? { 'content-type': 'application/json' } : {}) },
-      body: body ? JSON.stringify(body) : undefined,
-      cache: 'no-store',
+    $('busy').className = ++running ? 'on' : '';
+    try {
+      const res = await fetch('/v1/admin/' + path, {
+        method: body ? 'POST' : 'GET',
+        headers: { authorization: 'Bearer ' + token, ...(body ? { 'content-type': 'application/json' } : {}) },
+        body: body ? JSON.stringify(body) : undefined,
+        cache: 'no-store',
+      });
+      if (res.status === 401) { logout('Anahtar geçersiz.'); throw new Error(''); }
+      if (res.status === 429) throw new Error('Çok fazla deneme. Bir dakika sonra yeniden dene.');
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(ERRORS[data.error] || `İşlem yapılamadı (${data.error || res.status}).`);
+      return data;
+    } catch (e) {
+      throw e instanceof TypeError ? new Error('Sunucuya ulaşılamadı. Bağlantını kontrol et.') : e;
+    } finally { $('busy').className = --running ? 'on' : ''; }
+  }
+  const query = (o) => new URLSearchParams(Object.entries(o).filter(([, v]) => v !== '' && v !== null && v !== undefined)).toString();
+
+  /** Asks (unless the action is harmless), runs, says so, refreshes. */
+  async function run(action, body, name = '') {
+    const a = ACTIONS[action];
+    const note = a.now ? '' : await ask(a, name);
+    if (note === null) return null;
+    try {
+      const r = await api('action', { action, ...body, ...(note ? { note } : {}) });
+      toast(action === 'reset_name' ? `Yeni adı: ${r.name}` : `${a.label}: tamam.`);
+      if (action === 'reset_name') sheetOf = () => playerSheet(r.name);
+      if (action === 'delete_player') closeSheet();
+      refresh();
+      return r;
+    } catch (e) { if (e.message) toast(e.message, true); return null; }
+  }
+  const act = (action, body, name) =>
+    h(`button.btn${ACTIONS[action].bad ? '.bad' : ''}`, { type: 'button', onclick: (e) => { e.stopPropagation(); run(action, body, name); } }, ACTIONS[action].label);
+
+  /** The confirmation; resolves to the note ('' for none) or null. */
+  function ask(a, name) {
+    const d = $('ask');
+    return new Promise((done) => {
+      const note = h('input', { id: 'ask-note', maxlength: 500, autocomplete: 'off', placeholder: 'İsteğe bağlı, geçmişte görünür' });
+      const typed = a.typed && h('input', { id: 'ask-typed', autocomplete: 'off' });
+      const ok = h(`button.btn.main${a.bad ? '.bad' : ''}`, { type: 'submit', disabled: a.typed }, a.label);
+      typed?.addEventListener('input', () => { ok.disabled = typed.value.trim() !== name; });
+      let result = null;
+      d.replaceChildren(
+        h('h2', null, a.title(name)), h('p.muted', { style: 'margin-top:8px' }, a.text),
+        h('form.form', { onsubmit: (e) => { e.preventDefault(); result = note.value.trim(); d.close(); } },
+          typed && h('label', null, `Onaylamak için “${name}” yaz`, typed),
+          h('label', null, 'Neden', note),
+          h('div.acts', null, h('button.btn', { type: 'button', onclick: () => d.close() }, 'Vazgeç'), ok)));
+      d.onclose = () => done(result);
+      d.showModal();
     });
-    if (res.status === 401) { logout('Anahtar geçersiz.'); throw new Error('unauthorized'); }
-    if (res.status === 429) throw new Error('Çok fazla deneme, bir dakika bekle.');
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(data.error || ('HTTP ' + res.status));
-    return data;
   }
 
-  function tags(row) {
+  // --- Charts ---
+  const watch = new ResizeObserver((list) => { for (const e of list) e.target.draw?.(); });
+  function ticksFor(max) {
+    const rough = Math.max(1, max) / 3;
+    const unit = 10 ** Math.floor(Math.log10(rough));
+    const step = Math.max(1, [1, 2, 5, 10].map((m) => m * unit).find((v) => v >= rough));
     const out = [];
-    if (row.banned) out.push(['yasaklı', 'bad']);
-    if (row.hidden) out.push(['gizli', 'warn']);
-    if (row.player === false) out.push(['hesap yok', '']);
+    for (let v = 0; v < max + step; v += step) out.push(v);
     return out;
   }
-
-  function cell(tr, content) {
-    const td = document.createElement('td');
-    if (content instanceof Node) td.append(content); else td.textContent = content ?? '';
-    tr.append(td);
-    return td;
-  }
-
-  function tagCell(tr, row) {
-    const td = cell(tr, '');
-    for (const [text, kind] of tags(row)) {
-      const s = document.createElement('span');
-      s.className = 'tag ' + kind;
-      s.textContent = text;
-      td.append(s);
-    }
-  }
-
-  function actionsFor(row, extra = []) {
-    const list = [...extra];
-    if (row.banned) list.push('unban');
-    else {
-      list.push('ban');
-      if (row.player !== false) list.push(row.hidden ? 'unhide' : 'hide');
-    }
-    return list;
-  }
-
-  function actionCell(tr, row, list) {
-    const td = cell(tr, '');
-    td.className = 'actions';
-    for (const action of list) {
-      const b = document.createElement('button');
-      b.textContent = LABELS[action];
-      b.className = action === 'ban' ? 'danger' : 'ghost';
-      b.addEventListener('click', () => act(action, row.name, b));
-      td.append(b, ' ');
-    }
-  }
-
-  function render(head, rows, build, emptyText) {
-    const table = $('table');
-    table.replaceChildren();
-    $('empty').hidden = rows.length > 0;
-    $('empty').textContent = emptyText;
-    if (rows.length === 0) return;
-    const thead = document.createElement('thead');
-    const tr = document.createElement('tr');
-    for (const h of head) { const th = document.createElement('th'); th.textContent = h; tr.append(th); }
-    thead.append(tr);
-    const tbody = document.createElement('tbody');
-    for (const row of rows) { const r = document.createElement('tr'); build(r, row); tbody.append(r); }
-    table.append(thead, tbody);
-  }
-
-  const VIEWS = {
-    async reports() {
-      const { reports } = await api('/v1/admin/reports');
-      render(['Ad', 'Bildiren', 'Yer', 'Son', 'Durum', ''], reports, (tr, r) => {
-        cell(tr, r.name);
-        cell(tr, String(r.reports));
-        cell(tr, r.places.map((p) => PLACES[p] || p).join(', '));
-        cell(tr, when(r.last));
-        tagCell(tr, r);
-        actionCell(tr, r, actionsFor(r, r.banned ? [] : ['dismiss']));
-      }, 'Son 7 günde bildirim yok.');
-    },
-    async questions() {
-      const { questions } = await api('/v1/admin/questions');
-      render(['Soru', 'Cevap', 'Bildiren', 'Neden', 'Son', ''], questions, (tr, r) => {
-        cell(tr, r.text ? `${r.text} (${r.id})` : r.id);
-        cell(tr, r.answer || '');
-        cell(tr, String(r.reports));
-        cell(tr, Object.entries(r.reasons).map(([k, n]) => `${REASONS[k] || k} (${n})`).join(', '));
-        cell(tr, when(r.last));
-        const td = cell(tr, '');
-        td.className = 'actions';
-        const b = document.createElement('button');
-        b.textContent = 'İncelendi';
-        b.className = 'ghost';
-        b.addEventListener('click', async () => {
-          b.disabled = true;
-          try {
-            await api('/v1/admin/action', { action: 'dismiss_question', question: r.id });
-            await VIEWS.questions();
-          } catch (e) {
-            if (e.message !== 'unauthorized') note(e.message, 'err');
-            b.disabled = false;
-          }
+  /**
+   * A row of columns: [items] with {label, tip, parts: [[value, colour]]} for
+   * stacks from zero, or {range: [low, median, high]} for a day's spread.
+   */
+  function chart(items, { height = 200, top, every, name }) {
+    const box = h('div.chart', { role: 'img', 'aria-label': name });
+    box.draw = () => {
+      const w = box.clientWidth;
+      if (!w || box.drawn === w) return;
+      box.drawn = w;
+      const max = top ?? Math.max(1, ...items.map((i) => i.parts?.reduce((t, [v]) => t + v, 0) ?? 0));
+      const ticks = top ? [0, top / 5, (top * 2) / 5, (top * 3) / 5, (top * 4) / 5, top] : ticksFor(max);
+      const left = 36, right = 4, head = 10, foot = 24, inner = height - head - foot;
+      const slot = (w - left - right) / items.length;
+      const bw = Math.max(2, Math.min(24, slot - 2));
+      const y = (v) => head + inner - (v / ticks.at(-1)) * inner;
+      const svg = s('svg', { height, viewBox: `0 0 ${w} ${height}` });
+      for (const t of ticks) {
+        svg.append(s('line', { class: 'grid', x1: left, x2: w - right, y1: y(t), y2: y(t) }),
+          s('text', { x: left - 8, y: y(t) + 4, 'text-anchor': 'end' }, num(t)));
+      }
+      const tip = h('div.tip', { hidden: true });
+      const step = every ?? Math.max(1, Math.ceil(items.length / Math.max(2, Math.floor((w - left) / 74))));
+      items.forEach((item, i) => {
+        const x = left + slot * i + slot / 2;
+        let base = 0;
+        const parts = (item.parts ?? []).filter(([v]) => v > 0);
+        parts.forEach(([v, colour], k) => {
+          const y1 = y(base + v), y0 = y(base) - (base ? 2 : 0);
+          const r = k === parts.length - 1 ? Math.min(4, bw / 2, Math.max(0, y0 - y1)) : 0;
+          const bh = Math.max(1, y0 - y1);
+          svg.append(s('path', { fill: `var(--${colour})`, d: `M${x - bw / 2} ${y1 + bh}V${y1 + r}q0 ${-r} ${r} ${-r}h${bw - 2 * r}q${r} 0 ${r} ${r}V${y1 + bh}z` }));
+          base += v;
         });
-        td.append(b);
-      }, 'Son 30 günde bildirilen soru yok.');
-    },
-    async suspects() {
-      const days = Number($('days').value) || 3;
-      const { suspects } = await api('/v1/admin/suspects?days=' + days);
-      render(['Gün', 'Ad', 'Puan', 'İsabet', 'Durum', ''], suspects, (tr, r) => {
-        cell(tr, dayLabel(r.day));
-        cell(tr, r.name);
-        cell(tr, String(r.points));
-        cell(tr, r.hits + ' / 5');
-        tagCell(tr, r);
-        actionCell(tr, r, [r.hidden ? 'unhide' : 'hide']);
-      }, 'Kuşkulu puan yok.');
-    },
-    async players() {
-      const q = $('q').value.trim();
-      if (!q) { render([], [], null, 'Aramak için bir adın başını yaz.'); return; }
-      const { players } = await api('/v1/admin/players?q=' + encodeURIComponent(q));
-      render(['Ad', 'Katıldı', 'Gün', 'Durum', ''], players, (tr, r) => {
-        cell(tr, r.name);
-        cell(tr, when(r.joined));
-        cell(tr, String(r.days));
-        tagCell(tr, r);
-        actionCell(tr, r, actionsFor(r));
-      }, 'Bu adla başlayan oyuncu yok.');
-    },
-    async banned() {
-      const { banned } = await api('/v1/admin/banned');
-      render(['Ad', 'Yasaklandı', ''], banned, (tr, r) => {
-        cell(tr, r.name);
-        cell(tr, when(r.at));
-        actionCell(tr, r, ['unban']);
-      }, 'Yasaklı ad yok.');
-    },
+        if (item.range && item.range[1] !== null) {
+          const [lo, mid, hi] = item.range;
+          const bar = Math.min(bw, 14);
+          svg.append(s('rect', { x: x - bar / 2, width: bar, y: y(hi), height: Math.max(3, y(lo) - y(hi)), rx: Math.min(4, bar / 2), fill: 'var(--wash)' }),
+            s('rect', { x: x - bar / 2 - 1, width: bar + 2, y: y(mid) - 1.5, height: 3, rx: 1.5, fill: 'var(--ios)' }));
+        }
+        if ((every ? i : items.length - 1 - i) % step === 0) svg.append(s('text', { x, y: height - 6, 'text-anchor': 'middle' }, item.label));
+        const hit = s('rect', { class: 'hit', x: left + slot * i, width: slot, y: head, height: inner, rx: 3 });
+        const show = () => {
+          tip.textContent = item.tip; tip.hidden = false;
+          tip.style.left = Math.max(0, Math.min(w - tip.offsetWidth, x - tip.offsetWidth / 2)) + 'px';
+          tip.style.top = -tip.offsetHeight + 4 + 'px';
+        };
+        hit.addEventListener('pointerenter', show);
+        hit.addEventListener('pointerleave', () => { tip.hidden = true; });
+        svg.append(hit);
+      });
+      box.replaceChildren(svg, tip);
+    };
+    watch.observe(box);
+    return box;
+  }
+  const asTable = (head, rows) =>
+    h('details.data', null, h('summary', null, 'Tablo olarak göster'),
+      table(head, rows.map((r) => h('tr', null, r.map((c) => h('td', null, c))))));
+
+  // --- State ---
+  const state = {
+    view: 'ozet', platform: '', range: 30, tab: 'adlar', days: 30, bankQuery: '',
+    players: { q: '', status: 'all', sort: 'last', dir: 'desc', offset: 0 },
   };
+  let counts = {};
+  let sheetOf = null;
+  let turn = 0;
 
-  async function show(name) {
-    tab = name;
-    for (const b of document.querySelectorAll('[data-tab]')) {
-      b.setAttribute('aria-selected', String(b.dataset.tab === name));
-    }
-    $('search').hidden = name !== 'players';
-    $('days-form').hidden = name !== 'suspects';
-    note('');
-    try { await VIEWS[name](); } catch (e) { if (e.message !== 'unauthorized') note(e.message, 'err'); }
+  const seg = (options, value, pick, label) =>
+    h('div.seg', { role: 'group', 'aria-label': label }, options.map(([v, text]) =>
+      h('button', { type: 'button', 'aria-pressed': String(v === value), onclick: () => pick(v) }, text)));
+  const storeFilter = () =>
+    seg([['', 'Tümü'], ['ios', 'App Store'], ['android', 'Google Play']], state.platform,
+      (v) => { state.platform = v; state.players.offset = 0; show(); }, 'Mağaza');
+  const top = (title, ...controls) => h('div.top', null, h('h1', null, title), controls);
+
+  // --- Overview ---
+  function change(now, before, unit = '') {
+    if (before === null || before === undefined || now === null) return null;
+    const d = Math.round((now - before) * 10) / 10;
+    if (d === 0) return h('span.small.muted', null, 'öncekiyle aynı');
+    return h('span.small', null, h(`span.${d > 0 ? 'up' : 'down'}`, null, `${d > 0 ? '+' : '−'}${num(Math.abs(d))}${unit}`), h('span.muted', null, ' önceki döneme göre'));
+  }
+  const figure = (label, value, extra) =>
+    h('div', null, h('span.muted.small', null, label), h('strong', null, value), extra);
+
+  function waiting() {
+    const parts = [
+      [counts.reports, 'ad bildirimi', () => go('bildirimler', { tab: 'adlar' })],
+      [counts.questions, 'bildirilen soru', () => go('sorular')],
+      [counts.suspects, 'kuşkulu puan', () => go('bildirimler', { tab: 'puanlar' })],
+    ].filter(([n]) => n > 0);
+    if (!parts.length) return h('p.todo', null, 'Bekleyen bildirim yok.');
+    const out = [];
+    parts.forEach(([n, text, open], i) => {
+      if (i) out.push(i === parts.length - 1 ? ' ve ' : ', ');
+      out.push(h('button.link', { type: 'button', onclick: open }, `${n} ${text}`));
+    });
+    return h('p.todo', null, out, ' bakmanı bekliyor.');
   }
 
-  async function act(action, name, button) {
-    const ask = CONFIRM[action];
-    if (ask && !confirm(ask(name))) return;
-    button.disabled = true;
+  const legend = (o) => state.platform ? null : [store('ios'), store('android'), o && store(null)];
+
+  async function overviewView() {
+    const o = await api('overview?' + query({ range: state.range, platform: state.platform }));
+    const p = o.period, b = o.previous;
+    const stack = (all, ios, android) => state.platform
+      ? [[all, state.platform]]
+      : [[ios, 'ios'], [android, 'android'], [all - ios - android, 'none']];
+    const tipOf = (d, all, ios, android, word) =>
+      `${dayLabel(d.day, true)}\n${num(all)} ${word}` +
+      (state.platform ? '' : `\nApp Store ${num(ios)}, Google Play ${num(android)}` + (all - ios - android ? `\nbilinmiyor ${num(all - ios - android)}` : ''));
+    const unknown = o.stores.unknown?.players ?? 0;
+    const other = o.days.some((d) => d.players > d.ios + d.android || d.joined > d.joinedIos + d.joinedAndroid);
+
+    const cohort = () => {
+      const width = Math.max(1, ...o.cohorts.map((c) => c.weeks.length));
+      return h('div.scroll', null, h('table.cohort', null,
+        h('thead', null, h('tr', null, h('th', null, 'Katıldığı hafta'), h('th', null, 'Kişi'),
+          Array.from({ length: width }, (_, k) => h('th', null, k ? `${k}. hafta` : 'İlk hafta')))),
+        h('tbody', null, o.cohorts.map((c) => h('tr', null,
+          h('td', null, `${dayLabel(c.from)} – ${dayLabel(Math.min(c.from + 6, o.today))}`), h('td', null, num(c.players)),
+          c.weeks.map((n) => {
+            const share = Math.round((100 * n) / c.players);
+            return h('td', { title: `${n} / ${c.players} oyuncu` },
+              h('span', { style: `background:color-mix(in srgb, var(--ios) ${share}%, var(--soft));color:${share > 52 ? 'var(--bg)' : 'var(--ink)'}` }, `%${share}`));
+          }))))));
+    };
+    const rates = (list) => list.map((q) => h('div.rate', { title: `${dayLabel(q.day)}, ${q.players} oyuncu` },
+      h('button.link', { type: 'button', onclick: () => openSheet(() => questionSheet(q.id)) }, q.text),
+      h('div.track', null, h('i', { style: `width:${q.rate}%` })), h('b', null, `%${q.rate}`)));
+
+    const known = ['ios', 'android', 'unknown'].filter((k) => o.stores[k]);
+    const everyone = known.reduce((t, k) => t + o.stores[k].players, 0);
+    const u = o.usage;
+    const rooms = [
+      ['Rastgele rakip arama, bilgi', u.random], ['Rastgele rakip arama, matematik', u.random_math],
+      ['Arkadaşla düello odası, bilgi', u.friend], ['Arkadaşla düello odası, matematik', u.friend_math],
+      ['Turnuva odası', u.tournament], ['Tablodan ayrılan', u.leave],
+    ];
+
+    return [
+      top('Özet', seg([[7, '7 gün'], [30, '30 gün'], [90, '90 gün'], [0, 'Tümü']], state.range, (v) => { state.range = v; show(); }, 'Dönem'), storeFilter()),
+      waiting,
+      h('div.figures', null,
+        figure('Bugün oynayan', num(o.totals.playedToday), h('span.small.muted', null, `son 7 günde ${num(o.totals.active7)} kişi`)),
+        figure('Dönemde oynayan', num(p.active), change(p.active, b?.active)),
+        figure('Yeni katılan', num(p.joined), change(p.joined, b?.joined) ?? h('span.small.muted', null, `toplam ${num(o.totals.players)}`)),
+        figure('Ortalama puan', num(p.average, 0), change(p.average, b?.average)),
+        figure('İsabet', p.hitRate === null ? '–' : `%${p.hitRate}`, change(p.hitRate, b?.hitRate, ' puan'))),
+      state.platform && unknown > 0 && h('p.note', null, `${num(unknown)} oyuncunun mağazası henüz bilinmiyor ve bu filtrede görünmüyor. Uygulamayı kullandıkça kendiliğinden belli olur.`),
+      block('Günün setini oynayanlar', null, legend(other),
+        chart(o.days.map((d) => ({ label: dayLabel(d.day), tip: tipOf(d, d.players, d.ios, d.android, 'oyuncu'), parts: stack(d.players, d.ios, d.android) })), { height: 230, name: 'Gün gün oynayan sayısı' }),
+        asTable(['Gün', 'Oynayan', 'App Store', 'Google Play', 'Yeni katılan', 'Ortanca puan'],
+          [...o.days].reverse().map((d) => [dayLabel(d.day), num(d.players), num(d.ios), num(d.android), num(d.joined), num(d.median)]))),
+      h('div.two', null,
+        block('Yeni katılanlar', 'Tabloya ilk kez katılan oyuncular.', null,
+          chart(o.days.map((d) => ({ label: dayLabel(d.day), tip: tipOf(d, d.joined, d.joinedIos, d.joinedAndroid, 'yeni oyuncu'), parts: stack(d.joined, d.joinedIos, d.joinedAndroid) })), { name: 'Gün gün yeni katılan sayısı' })),
+        block('Günün puan aralığı', 'Oyuncuların ortadaki yarısı bu aralıkta, çizgi ortanca. Çok aşağıdaysa set zordu.', null,
+          chart(o.days.map((d) => ({ label: dayLabel(d.day), tip: d.median === null ? `${dayLabel(d.day, true)}\noynayan yok` : `${dayLabel(d.day, true)}\n${d.low} – ${d.high} puan, ortanca ${d.median}`, range: [d.low, d.median, d.high] })), { top: 500, name: 'Gün gün puan aralığı' }))),
+      h('div.two', null,
+        block('Puan dağılımı', '500 üzerinden, dönemdeki bütün setler.', null,
+          chart(o.spread.map((n, i) => ({ label: String(i * 50), tip: `${i * 50}–${i === 9 ? 500 : i * 50 + 49} puan\n${num(n)} set`, parts: [[n, state.platform || 'ios']] })), { every: 1, name: 'Puan dağılımı' })),
+        block('Günün hangi saatinde', 'Setin bitirildiği saat, Türkiye saatiyle.', null,
+          chart(o.hours.map((n, i) => ({ label: String(i).padStart(2, '0'), tip: `${String(i).padStart(2, '0')}.00 – ${String(i).padStart(2, '0')}.59\n${num(n)} set`, parts: [[n, state.platform || 'ios']] })), { every: 3, name: 'Saatlere göre oynama' }))),
+      block('Geri dönenler', 'Her hafta katılanların yüzde kaçı sonraki haftalarda en az bir set oynadı.', null,
+        o.cohorts.length ? cohort() : h('p.muted', null, 'Henüz katılan yok.')),
+      o.hardest.length > 0 && h('div.two', null,
+        block('En zorlanılan sorular', 'Dönemdeki günlük setlerde isabet oranı.', null, rates(o.hardest)),
+        o.easiest.length > 0 && block('En kolay gelenler', 'En az 5 oyuncunun cevapladıkları.', null, rates(o.easiest))),
+      h('div.two', null,
+        block('Mağazalar', 'Tabloya katılmış bütün oyuncular.', null,
+          h('div.split', { role: 'img', 'aria-label': 'Mağaza payları' }, known.map((k) =>
+            h('i', { style: `flex:${o.stores[k].players};background:var(--${k === 'unknown' ? 'none' : k})`, title: `${STORES[k]}: ${o.stores[k].players}` }))),
+          table(['Mağaza', h('th.num', null, 'Oyuncu'), h('th.num', null, 'Pay'), h('th.num', null, 'Son 7 gün')], known.map((k) => h('tr', null,
+            h('td', null, store(k === 'unknown' ? null : k)), h('td.num', null, num(o.stores[k].players)),
+            h('td.num', null, `%${Math.round((100 * o.stores[k].players) / everyone)}`), h('td.num', null, num(o.stores[k].active))))),
+          o.builds.length > 0 && h('p.small.muted', { style: 'margin-top:12px' }, 'Sürümler: ' + o.builds.map((v) => `${STORES[v.platform]} ${v.build} (${num(v.n)})`).join(', '))),
+        block('Düello ve turnuva', o.usageSince === null ? 'Oda sayıları bu sürümle birlikte tutulmaya başladı.' : 'Aylık sıralamaya sayılan düellolar ve açılan odalar.', null,
+          o.duels.length > 0 && table(['Sıralama düellosu', h('th.num', null, 'Oyuncu'), h('th.num', null, state.platform ? 'Katılım' : 'Maç'), h('th.num', null, 'Bota karşı')], o.duels.map((d) => h('tr', null,
+            h('td', null, `${monthLabel(d.month)}, ${d.mode === 'math' ? 'matematik' : 'bilgi'}`), h('td.num', null, num(d.players)),
+            h('td.num', null, num(d.matches ?? d.played)), h('td.num', null, num(d.bots))))),
+          o.usageSince !== null && h('div', { style: 'margin-top:16px' }, table([`Dönemdeki sayılar`, h('th.num', null, 'Adet')], rooms.map(([t, n]) => h('tr', null, h('td', null, t), h('td.num', null, num(n ?? 0)))))))),
+      h('p.muted.small', null, `Sayılar yalnızca tabloya katılmış oyuncuları kapsar; katılmayanların uygulaması sunucuya bir şey göndermez. İndirme sayıları için App Store Connect ve Play Console'a bak. ${num(o.totals.hidden)} oyuncu gizli, ${num(o.totals.never)} oyuncu hiç set göndermemiş. Soru bankası sürümü ${o.contentVersion}.`),
+    ];
+  }
+
+  // --- Reports ---
+  async function reportsView() {
+    const tab = (id, text, n) => h('button', { type: 'button', role: 'tab', 'aria-selected': String(state.tab === id), onclick: () => { state.tab = id; show(); } }, n ? `${text} (${n})` : text);
+    const head = [
+      top('Bildirimler', state.tab !== 'yasakli' && storeFilter()),
+      () => h('div.tabs', { role: 'tablist' }, tab('adlar', 'Bildirilen adlar', counts.reports), tab('puanlar', 'Kuşkulu puanlar', counts.suspects), tab('yasakli', 'Yasaklı adlar')),
+    ];
+    if (state.tab === 'puanlar') {
+      const { suspects } = await api('suspects?' + query({ days: state.days, platform: state.platform }));
+      return [...head,
+        h('div.bar', { style: 'margin-top:14px' }, h('p.muted.grow', null, '470 ve üzeri puanlar. Her zamanki ortalamasından çok yüksekse hileyi düşün.'),
+          h('select', { id: 'suspect-days', 'aria-label': 'Dönem', onchange: (e) => { state.days = Number(e.target.value); show(); } },
+            [[3, 'Son 3 gün'], [30, 'Son 30 gün'], [400, 'Tümü']].map(([v, t]) => h('option', { value: v, selected: v === state.days }, t)))),
+        suspects.length === 0 ? h('p.empty', null, 'Bu dönemde kuşkulu puan yok.') : suspects.map((r) => h('div.item', null,
+          h('div', null, h('button.link.name', { type: 'button', onclick: () => openSheet(() => playerSheet(r.name)) }, r.name), ' ', tags(r),
+            h('div.muted', null, `${dayLabel(r.day)} günü ${r.points} puan, ${r.hits}/5 isabet. `, r.usual === null ? 'Başka günü yok.' : `Diğer ${r.days - 1} gününün ortalaması ${num(r.usual)}.`),
+            store(r.platform)),
+          h('div.acts', null, act('clear_suspect', { name: r.name, day: r.day }, r.name), act(r.hidden ? 'unhide' : 'hide', { name: r.name }, r.name), act('delete_score', { name: r.name, day: r.day }, r.name))))];
+    }
+    if (state.tab === 'yasakli') {
+      const { banned } = await api('banned');
+      return [...head,
+        h('form.bar', { style: 'margin-top:14px', onsubmit: (e) => { e.preventDefault(); const n = e.target.elements[0].value.trim(); if (n) run('ban', { name: n }, n); } },
+          h('input.grow', { id: 'ban-name', placeholder: 'Yasaklanacak ad', 'aria-label': 'Yasaklanacak ad', autocomplete: 'off', maxlength: 16 }), h('button.btn', { type: 'submit' }, 'Yasakla')),
+        banned.length === 0 ? h('p.empty', null, 'Yasaklı ad yok.') : banned.map((r) => h('div.item', null,
+          h('div', null, h('button.link.name', { type: 'button', onclick: () => openSheet(() => playerSheet(r.name)) }, r.name), ' ', !r.player && h('span.tag', null, 'hesabı yok'),
+            h('div.muted', null, date(r.at) + (r.note ? `: ${r.note}` : ''))),
+          h('div.acts', null, act('unban', { name: r.name }, r.name))))];
+    }
+    const { reports } = await api('reports?' + query({ platform: state.platform }));
+    return [...head,
+      state.platform && h('p.note', { style: 'margin-top:14px' }, `Yalnızca ${STORES[state.platform]} uygulamasından gelen bildirimler.`),
+      reports.length === 0 ? h('p.empty', null, 'Son 30 günde bildirilen ad yok. 7 gün içinde 3 farklı kişinin bildirdiği bir ad, sen bakana kadar kendiliğinden gizlenir.')
+        : reports.map((r) => h(`div.item${r.open ? '' : '.done'}`, null,
+          h('div', null, h('button.link.name', { type: 'button', onclick: () => openSheet(() => playerSheet(r.name)) }, r.name), ' ', tags(r), !r.open && h('span.tag', null, 'karar verildi'),
+            h('div', null, `${r.reports} kişi bildirdi, son bildirim ${ago(r.last)}. Görüldüğü yer: ${r.places.map((x) => PLACES[x] ?? x).join(', ')}.`),
+            h('div.muted.small', null, r.player ? `${date(r.joined)} tarihinde katıldı, ${r.days} gün oynadı. ` : 'Tabloda böyle bir oyuncu yok, ad yalnızca düello ya da turnuvada kullanılmış. ',
+              r.items.some((i) => i.reporterTotal >= 10) && 'Bildirenlerden biri çok sayıda bildirim göndermiş, ayrıntıya bak.')),
+          h('div.acts', null,
+            r.open && act('dismiss', { name: r.name }, r.name),
+            r.player && !r.banned && act(r.hidden ? 'unhide' : 'hide', { name: r.name }, r.name),
+            act(r.banned ? 'unban' : 'ban', { name: r.name }, r.name))))];
+  }
+
+  const reporterRows = (items, first, firstLabel) => table([firstLabel, 'Zaman', 'Uygulama', 'Bildiren', ''], items.map((i) => h('tr', null,
+    h('td', null, first(i)), h('td', null, time(i.at)), h('td', null, store(i.platform), i.build ? h('span.small.muted', null, ` ${i.build}`) : null),
+    h('td', { title: 'Kimliği bilinmez; aynı kod aynı ağdan gelen bildirimlerdir.' }, i.reporter.slice(0, 6), h('div.small.muted', null, i.muted ? 'dikkate alınmıyor' : `toplam ${i.reporterTotal} bildirim`)),
+    h('td', null, act(i.muted ? 'unmute' : 'mute', { reporter: i.reporter })))));
+
+  // --- Questions ---
+  const reasonText = (reasons) => Object.entries(reasons).map(([k, n]) => `${REASONS[k] ?? k}${n > 1 ? ` (${n})` : ''}`).join(', ');
+  async function questionsView() {
+    const found = state.bankQuery ? await api('question-search?' + query({ q: state.bankQuery })) : null;
+    const { questions } = found ? { questions: [] } : await api('questions?' + query({ platform: state.platform }));
+    const open = (id) => () => openSheet(() => questionSheet(id));
+    return [
+      top('Sorular', !found && storeFilter()),
+      h('form.bar', { onsubmit: (e) => { e.preventDefault(); state.bankQuery = e.target.elements[0].value.trim(); show(); } },
+        h('input.grow', { id: 'bank-q', type: 'search', placeholder: 'Bütün bankada ara: kelime ya da soru numarası', 'aria-label': 'Soru ara', value: state.bankQuery }),
+        h('button.btn', { type: 'submit' }, 'Ara'),
+        found && h('button.btn', { type: 'button', onclick: () => { state.bankQuery = ''; show(); } }, 'Bildirilenlere dön')),
+      found && [
+        h('p.muted', null, found.total ? `${num(found.bank)} sorudan ${num(found.total)} tanesi uyuyor${found.total > 50 ? ', ilk 50 tanesi görünüyor' : ''}.` : 'Bu aramaya uyan soru yok.'),
+        found.questions.map((q) => h('div.item', null,
+          h('div', null, h('button.link', { type: 'button', onclick: open(q.id) }, q.text ?? q.id), h('div.muted.small', null, `${q.id}, ${q.category ?? ''}`, q.retired && ', kullanımdan kalktı')), h('strong', null, q.answer))),
+      ],
+      !found && (questions.length === 0 ? h('p.empty', null, 'Son 30 günde bildirilen soru yok. Oyuncular bir cevabın altındaki “Bu soruda hata var” düğmesiyle bildirir.')
+        : questions.map((q) => h(`div.item${q.open || q.fix ? '' : '.done'}`, null,
+          h('div', null, h('button.link.name', { type: 'button', onclick: open(q.id) }, q.text ?? q.id),
+            h('div', null, 'Cevap: ', h('strong', null, q.answer ?? 'bilinmiyor')),
+            h('div.muted', null, `${reasonText(q.reasons)}. ${q.reports} kişi, son bildirim ${ago(q.last)}.`),
+            q.fix && h('span.tag.warn', null, 'düzeltme Claude’u bekliyor'), !q.open && h('span.tag', null, 'karar verildi')),
+          h('div.acts', null, q.kind === 'bank' && h('button.btn', { type: 'button', onclick: open(q.id) }, 'Düzelt'), act('dismiss_question', { question: q.id }))))),
+    ];
+  }
+
+  async function questionSheet(id) {
+    const q = await api('question?' + query({ id }));
+    const pending = q.fixes.find((f) => f.status === 'open');
+    const facts = [
+      ['Cevap', h('strong', null, q.answer ?? 'bilinmiyor')], ['Numara', q.id],
+      q.category && ['Konu', `${q.category}, ${DIFFICULTY[q.difficulty] ?? ''}`], q.dataYear && ['Veri yılı', String(q.dataYear)],
+      q.fact && ['Ek bilgi', q.fact], q.source && ['Kaynak', safeLinks(q.source)],
+      q.kind !== 'bank' && ['Tür', 'Hesapla üretilen soru. Metni ve cevabı uygulamanın içinde oluşur, buradan düzeltilemez.'],
+      q.retired && ['Durum', 'Kullanımdan kalktı, yeni oyunlarda çıkmaz.'],
+    ].filter(Boolean);
+    const form = () => {
+      const text = h('textarea', { id: 'fix-text', maxlength: 300, value: pending?.text ?? q.text ?? '' });
+      const answer = h('input', { id: 'fix-answer', inputmode: 'numeric', value: String(pending?.answer ?? q.value) });
+      const note = h('textarea', { id: 'fix-note', maxlength: 500, placeholder: 'Neyin yanlış olduğunu ya da doğru kaynağı yaz', value: pending?.note ?? '' });
+      return h('form.form', { onsubmit: async (e) => {
+        e.preventDefault();
+        const n = Number(answer.value.replace(/[\s.]/g, ''));
+        if (!answer.value.trim() || !Number.isSafeInteger(n)) return toast(ERRORS.bad_answer, true);
+        try {
+          await api('action', { action: 'fix_question', question: q.id, text: text.value, answer: n, note: note.value });
+          toast('Düzeltme sıraya alındı.'); refresh();
+        } catch (err) { if (err.message) toast(err.message, true); }
+      } },
+        h('label', null, 'Soru metni', text), h('label', null, `Cevap${q.unit ? ` (${q.unit})` : ''}`, answer), h('label', null, 'Not', note),
+        h('p.small.muted', null, 'Düzeltme oyunculara hemen gitmez. Claude iki haftalık kontrolde kaynağıyla karşılaştırır, sonra soru bankasını günceller.'),
+        h('div.acts', null, h('button.btn.main', { type: 'submit' }, pending ? 'Düzeltmeyi güncelle' : 'Düzeltmeyi sıraya al'),
+          pending && h('button.btn', { type: 'button', onclick: async () => {
+            try { await api('action', { action: 'close_fix', fix: pending.fix, dropped: true }); toast('Düzeltmeden vazgeçildi.'); refresh(); } catch (err) { if (err.message) toast(err.message, true); }
+          } }, 'Vazgeç')));
+    };
+    return [
+      sheetHead(q.text ?? q.id), h('dl', null, facts.map(([k, v]) => [h('dt', null, k), h('dd', null, v)])),
+      q.reports.length > 0 && h('section', null, h('h2', null, 'Bildirimler'), reporterRows(q.reports, (i) => REASONS[i.reason] ?? i.reason, 'Neden'),
+        h('div.acts', { style: 'margin-top:12px' }, act('dismiss_question', { question: q.id }))),
+      q.days.length > 0 && h('section', null, h('h2', null, 'Günlük setlerde'), table(['Gün', 'Sıra', 'Cevaplayan', 'İsabet'], q.days.map((d) => h('tr', null,
+        h('td', null, dayLabel(d.day)), h('td', null, `${d.place}. soru`), h('td', null, d.future ? 'henüz çıkmadı' : num(d.players)), h('td', null, d.players ? `%${Math.round((100 * d.hits) / d.players)}` : '–'))))),
+      q.kind === 'bank' && h('section', null, h('h2', null, 'Düzelt'), form()),
+      logSection(q.log),
+    ];
+  }
+
+  // --- Players ---
+  async function playersView() {
+    const f = state.players;
+    const size = 50;
+    const { total, players } = await api('players?' + query({ ...f, platform: state.platform, limit: size }));
+    const set = (patch) => { Object.assign(f, { offset: 0 }, patch); show(); };
+    const col = (key, text, cls = '') => h(`th${cls}`, { 'aria-sort': f.sort === key ? (f.dir === 'asc' ? 'ascending' : 'descending') : null },
+      h('button', { type: 'button', onclick: () => set(f.sort === key ? { dir: f.dir === 'asc' ? 'desc' : 'asc' } : { sort: key, dir: key === 'name' ? 'asc' : 'desc' }) }, text + (f.sort === key ? (f.dir === 'asc' ? ' ↑' : ' ↓') : '')));
+    let typing;
+    const search = h('input.grow', { id: 'player-q', type: 'search', placeholder: 'Ad ara', 'aria-label': 'Ad ara', value: f.q, oninput: (e) => {
+      clearTimeout(typing); const v = e.target.value.trim(); typing = setTimeout(() => { if (v !== f.q && state.view === 'oyuncular') set({ q: v }); }, 300);
+    } });
+    const L = ['Ad', 'Mağaza', 'Son oynadığı', 'Gün', 'Ortalama', 'En iyi', 'Düello', 'Katıldı'];
+    return [
+      top('Oyuncular', storeFilter()),
+      h('form.bar', { onsubmit: (e) => { e.preventDefault(); clearTimeout(typing); set({ q: search.value.trim() }); } }, search,
+        h('select', { id: 'player-status', 'aria-label': 'Durum', onchange: (e) => set({ status: e.target.value }) },
+          [['all', 'Bütün oyuncular'], ['visible', 'Tabloda görünen'], ['hidden', 'Gizli'], ['banned', 'Adı yasaklı'], ['reported', 'Bildirilmiş'], ['suspect', 'Kuşkulu puanı olan'], ['never', 'Hiç oynamamış'], ['bots', 'Botlar']]
+            .map(([v, t]) => h('option', { value: v, selected: v === f.status }, t)))),
+      players.length === 0 ? h('p.empty', null, 'Bu filtrelere uyan oyuncu yok.') : [
+        table([col('name', L[0]), L[1], col('last', L[2]), col('days', L[3], '.num'), col('average', L[4], '.num'), col('best', L[5], '.num'), col('duels', L[6], '.num'), col('joined', L[7])],
+          players.map((p) => h('tr.go', { onclick: () => openSheet(() => playerSheet(p.name)) },
+            h('td', null, h('button.link', { type: 'button' }, p.name), ' ', tags(p), p.reports > 0 && h('span.tag.warn', null, `${p.reports} bildirim`)),
+            [store(p.platform), p.last ? ago(p.last) : 'hiç', num(p.days), num(p.average), num(p.best), num(p.duels), date(p.joined)]
+              .map((v, i) => h(i >= 2 && i <= 5 ? 'td.num' : 'td', { 'data-l': L[i + 1] }, v)))), '.stack'),
+        h('div.pager', null, h('span.muted', null, `${num(f.offset + 1)}–${num(f.offset + players.length)} / ${num(total)}`),
+          h('button.btn', { type: 'button', disabled: f.offset === 0, onclick: () => { f.offset -= size; show(); } }, 'Önceki'),
+          h('button.btn', { type: 'button', disabled: f.offset + size >= total, onclick: () => { f.offset += size; show(); } }, 'Sonraki')),
+      ],
+    ];
+  }
+
+  async function playerSheet(name) {
+    const p = await api('player?' + query({ name }));
+    const n = { name: p.name };
+    const acts = h('div.acts', null,
+      p.reports.length > 0 && act('dismiss', n, p.name),
+      p.player && !p.banned && act(p.hidden ? 'unhide' : 'hide', n, p.name),
+      p.player && !p.bot && act('reset_name', n, p.name),
+      act(p.banned ? 'unban' : 'ban', n, p.name));
+    if (!p.player) {
+      return [sheetHead(p.name), h('p', null, tags(p)), h('p.muted', { style: 'margin:10px 0 16px' }, 'Tabloda bu adla bir hesap yok. Ad yalnızca düello ya da turnuvada kullanılmış, ya da oyuncu ayrılmış.'), acts, namedReports(p), logSection(p.log)];
+    }
+    const sent = p.scores;
+    const average = sent.length ? Math.round(sent.reduce((t, x) => t + x.points, 0) / sent.length) : null;
+    const hits = sent.length ? Math.round((100 * sent.reduce((t, x) => t + x.hits, 0)) / (sent.length * p.questionsPerDay)) : null;
+    const byDay = new Map(sent.map((x) => [x.day, x]));
+    const last = sent[0]?.day ?? 0;
+    const strip = Array.from({ length: Math.min(30, last + 1) }, (_, i, a) => last - 29 + i + (30 - Math.min(30, last + 1))).map((day) => {
+      const x = byDay.get(day);
+      return { label: dayLabel(day), tip: x ? `${dayLabel(day)}\n${x.points} puan, ${x.hits}/5 isabet` : `${dayLabel(day)}\noynamadı`, parts: x ? [[x.points, p.platform ?? 'ios']] : [] };
+    });
+    return [
+      sheetHead(p.name),
+      h('p', { style: 'margin-bottom:14px' }, store(p.platform), p.build && h('span.muted.small', null, ` sürüm ${p.build}`), ' ', tags(p)),
+      acts,
+      h('section', null, h('dl', null, [
+        ['Katıldı', date(p.joined)], ['Oynadığı gün', num(sent.length)], ['Şimdiki seri', `${p.streak} gün`],
+        ['Ortalama', average === null ? '–' : `${average} puan, %${hits} isabet`],
+        ['En iyi', sent.length ? `${Math.max(...sent.map((x) => x.points))} puan` : '–'],
+        ['Son set', sent.length ? time(sent[0].at) : 'hiç göndermedi'],
+        ['Son ad değişikliği', p.renamed ? time(p.renamed) : '–'],
+      ].map(([k, v]) => [h('dt', null, k), h('dd', null, v)]))),
+      namedReports(p),
+      sent.length > 0 && h('section', null, h('h2', null, 'Puanları'), chart(strip, { height: 150, top: 500, name: 'Son 30 günün puanları' }),
+        table(['Gün', 'Puan', 'İsabet', 'Sıra', ''], sent.slice(0, 60).map((x) => h('tr', null,
+          h('td', null, dayLabel(x.day)), h('td', null, h('strong', null, String(x.points)), x.suspect && [' ', h('span.tag.warn', null, 'kuşkulu')]),
+          h('td', null, x.questions ? h('span.dots', { title: `${x.hits}/5` }, x.questions.map((q) => h(q.hit ? 'i.y' : 'i'))) : `${x.hits}/5`),
+          h('td', null, `${x.rank}.`),
+          h('td.num', null, x.suspect && [act('clear_suspect', { name: p.name, day: x.day }, p.name), ' '], act('delete_score', { name: p.name, day: x.day }, p.name)))))),
+      p.duels.length > 0 && h('section', null, h('h2', null, 'Sıralama düelloları'), table(['Ay', 'Puan', 'Maç', 'Galibiyet', 'İsabet'], p.duels.map((d) => h('tr', null,
+        h('td', null, `${monthLabel(d.month)}, ${d.mode === 'math' ? 'matematik' : 'bilgi'}`), h('td', null, num(d.rating)), h('td', null, num(d.played)), h('td', null, num(d.won)), h('td', null, `%${d.hitRate}`))))),
+      logSection(p.log),
+      !p.bot && h('section', null, h('h2', null, 'Hesap'), h('p.muted.small', { style: 'margin-bottom:10px' }, `Kimlik ${p.id}`),
+        h('div.acts', null, p.renamed && act('clear_wait', n, p.name), act('delete_player', n, p.name))),
+    ];
+  }
+  const namedReports = (p) => p.reports.length > 0 && h('section', null, h('h2', null, 'Bildirimler'),
+    reporterRows(p.reports, (i) => PLACES[i.place] ?? i.place, 'Yer'));
+
+  // --- The log ---
+  const who = (actor) => (actor === 'claude' ? 'Claude' : 'Sen');
+  const logLine = (r) => h('div.item', null, h('div', null, h('strong', null, r.label), ` ${LOGGED[r.action] ?? r.action}`,
+    r.note && h('div', null, `“${r.note}”`), h('div.muted.small', null, `${who(r.actor)}, ${time(r.at)}`)));
+  const logSection = (rows) => rows.length > 0 && h('section', null, h('h2', null, 'Geçmiş'), rows.map(logLine));
+
+  async function logView() {
+    const list = h('div');
+    const more = h('button.btn', { type: 'button', style: 'margin-top:16px' }, 'Daha eskiler');
+    let before = '';
+    const load = async () => {
+      const r = await api('log?' + query({ before }));
+      if (!before && r.log.length === 0) list.append(h('p.empty', null, 'Henüz bir işlem yok. Burada yaptığın her işlem ve Claude’un kontrollerde yaptıkları 180 gün tutulur.'));
+      for (const row of r.log) {
+        const line = logLine(row);
+        const undo = { hide: 'unhide', ban: 'unban' }[row.action];
+        const look = row.kind === 'question' ? () => questionSheet(row.target) : row.kind === 'name' && row.action !== 'delete_player' ? () => playerSheet(row.label) : null;
+        line.append(h('div.acts', null, look && h('button.btn', { type: 'button', onclick: () => openSheet(look) }, 'Aç'), undo && act(undo, { name: row.label }, row.label)));
+        list.append(line);
+      }
+      before = r.log.at(-1)?.id ?? '';
+      more.hidden = !r.more;
+    };
+    more.addEventListener('click', () => load().catch((e) => toast(e.message, true)));
+    await load();
+    return [top('Geçmiş'), list, more];
+  }
+
+  // --- Claude's check ---
+  async function claudeView() {
+    const b = await api('bridge');
+    const make = async () => {
+      if (b.key && (await ask({ label: 'Yenile', title: () => 'Anahtar yenilensin mi?', text: 'Eski anahtar hemen geçersiz olur. Yenisini proje ayarlarına da girmen gerekir.' }, '')) === null) return;
+      try {
+        const { key } = await api('action', { action: 'make_key' });
+        const d = $('ask');
+        d.replaceChildren(h('h2', null, 'Claude’un anahtarı'), h('p.muted', { style: 'margin:8px 0 12px' }, 'Yalnızca şimdi görünür. Kopyalayıp proje ayarlarına gir, sohbete yazma.'),
+          h('p.secret', null, key), h('div.acts', { style: 'margin-top:16px' },
+            h('button.btn', { type: 'button', onclick: async () => { try { await navigator.clipboard.writeText(key); toast('Kopyalandı.'); } catch { toast('Kopyalanamadı, elle seç.', true); } } }, 'Kopyala'),
+            h('button.btn.main', { type: 'button', onclick: () => d.close() }, 'Kaydettim')));
+        d.onclose = () => { d.replaceChildren(); refresh(); };
+        d.showModal();
+      } catch (e) { if (e.message) toast(e.message, true); }
+    };
+    return [
+      top('Claude’un kontrolü'),
+      h('p.todo', null, !b.key ? 'Claude henüz panele bağlı değil. Bir anahtar oluşturunca bildirimleri iki haftada bir kendisi inceleyebilir.'
+        : b.key.used ? `Claude bağlı. En son ${ago(b.key.used)} baktı.` : 'Anahtar hazır, Claude henüz kullanmadı.'),
+      h('div.acts', { style: 'margin-bottom:36px' }, h('button.btn.main', { type: 'button', onclick: make }, b.key ? 'Anahtarı yenile' : 'Anahtar oluştur'), b.key && act('drop_key', {})),
+      h('div.two', null,
+        block('Yapabildikleri', null, null, h('ol.steps', null,
+          h('li', null, 'Bildirilen adlara bakar; uygunsuz olanı yasaklar ya da gizler, olmayanın bildirimini kapatır.'),
+          h('li', null, 'Bildirilen soruları kaynağıyla karşılaştırır, metnini ya da cevabını düzeltir.'),
+          h('li', null, 'Senin “Düzelt” ile sıraya aldıklarını uygular.'),
+          h('li', null, 'Her işlemin nedenini Geçmiş bölümüne yazar. Günde en fazla 60 işlem yapabilir.'))),
+        block('Yapamadıkları', null, null, h('ol.steps', null,
+          h('li', null, 'Hesap ya da puan silemez, ad sıfırlayamaz.'), h('li', null, 'Kendine yeni anahtar üretemez.'),
+          h('li', null, 'Yaptığı yasaklamayı ve gizlemeyi Geçmiş’ten tek dokunuşla geri alabilirsin.')))),
+      b.recent.length > 0 && block('Son yaptıkları', null, null, b.recent.map(logLine)),
+    ];
+  }
+
+  // --- Frame ---
+  const VIEWS = {
+    ozet: ['Özet', overviewView], bildirimler: ['Bildirimler', reportsView], sorular: ['Sorular', questionsView],
+    oyuncular: ['Oyuncular', playersView], gecmis: ['Geçmiş', logView], claude: ['Claude', claudeView],
+  };
+  function rail() {
+    const n = { bildirimler: (counts.reports ?? 0) + (counts.suspects ?? 0), sorular: counts.questions };
+    for (const b of [...$('rail').querySelectorAll('button')]) b.remove();
+    add($('rail'), [Object.entries(VIEWS).map(([id, [text]]) =>
+      h('button', { type: 'button', 'aria-current': state.view === id ? 'page' : null, onclick: () => go(id) }, text, n[id] > 0 && h('b', null, String(n[id])))),
+    h('button.out', { type: 'button', onclick: () => logout() }, 'Çıkış')]);
+    // On a phone the menu is a row that scrolls: keep the open one in sight.
+    const here = $('rail').querySelector('[aria-current]');
+    $('rail').scrollLeft = here.offsetLeft - ($('rail').clientWidth - here.offsetWidth) / 2;
+  }
+  function go(view, patch) {
+    Object.assign(state, patch);
+    if (location.hash === '#' + view) show(); else location.hash = view;
+  }
+
+  /** Draws the current view; an answer that comes after a newer one is dropped. */
+  async function show() {
+    const mine = ++turn;
+    const focus = document.activeElement?.id;
+    const caret = document.activeElement?.selectionStart;
+    rail();
     try {
-      const r = await api('/v1/admin/action', { action, name });
-      note(`${r.name}: ${LABELS[action].toLowerCase()} tamam.`, 'ok');
-      const text = $('note').textContent;
-      await VIEWS[tab]();
-      note(text, 'ok');
+      const [body] = await Promise.all([VIEWS[state.view][1](), api('counts').then((c) => { counts = c; })]);
+      if (mine !== turn) return;
+      rail();
+      const main = $('main');
+      const same = main.dataset.view === state.view;
+      main.dataset.view = state.view;
+      const typed = same && focus === 'player-q' ? $(focus)?.value : undefined;
+      add((main.replaceChildren(), main), [body]);
+      if (!same) window.scrollTo(0, 0);
+      if (same && focus && $(focus)) {
+        if (typed !== undefined) $(focus).value = typed;
+        $(focus).focus({ preventScroll: true });
+        try { $(focus).setSelectionRange(caret, caret); } catch {}
+      }
     } catch (e) {
-      if (e.message !== 'unauthorized') note(e.message, 'err');
-      button.disabled = false;
+      if (mine !== turn || !e.message) return;
+      $('main').replaceChildren(top(VIEWS[state.view][0]), h('p.empty', null, e.message), h('button.btn', { type: 'button', onclick: show }, 'Yeniden dene'));
     }
   }
+
+  const sheetHead = (title) => h('div.head', null, h('h1', null, title), h('button.btn', { type: 'button', onclick: closeSheet }, 'Kapat'));
+  let back = null;
+  async function openSheet(build) {
+    if ($('sheet').hidden) back = document.activeElement;
+    sheetOf = build;
+    await drawSheet();
+    $('sheet').scrollTop = 0;
+    $('sheet').focus();
+  }
+  async function drawSheet() {
+    const build = sheetOf;
+    try {
+      const body = await build();
+      if (build !== sheetOf) return;
+      const y = $('sheet').scrollTop;
+      add(($('sheet').replaceChildren(), $('sheet')), [body]);
+      $('sheet').hidden = $('shade').hidden = false;
+      document.body.style.overflow = 'hidden';
+      $('sheet').scrollTop = y;
+    } catch (e) { if (e.message) toast(e.message, true); }
+  }
+  function closeSheet() {
+    sheetOf = null;
+    $('sheet').hidden = $('shade').hidden = true;
+    document.body.style.overflow = '';
+    back?.focus?.();
+  }
+  function refresh() { show(); if (sheetOf) drawSheet(); }
 
   function enter() {
-    $('login').hidden = true;
-    $('app').hidden = false;
-    $('logout').hidden = false;
-    show(tab);
+    $('login').hidden = true; $('app').hidden = false;
+    const wanted = location.hash.slice(1);
+    state.view = Object.hasOwn(VIEWS, wanted) ? wanted : 'ozet';
+    show();
   }
-
   function logout(message) {
-    token = null;
+    token = null; turn++;
     try { sessionStorage.removeItem(KEY); } catch {}
-    $('app').hidden = true;
-    $('logout').hidden = true;
-    $('login').hidden = false;
-    $('login').querySelector('.note').textContent = message || 'Anahtar yalnızca bu sekmede tutulur.';
+    closeSheet(); if ($('ask').open) $('ask').close();
+    $('main').replaceChildren();
+    $('app').hidden = true; $('login').hidden = false;
+    $('login-note').textContent = message || 'Anahtar yalnızca bu sekmede tutulur, sekmeyi kapatınca silinir.';
   }
 
   $('login-form').addEventListener('submit', (e) => {
     e.preventDefault();
-    token = $('token').value.trim();
-    $('token').value = '';
+    token = $('token').value.trim(); $('token').value = '';
     try { sessionStorage.setItem(KEY, token); } catch {}
     enter();
   });
-  $('logout').addEventListener('click', () => logout());
-  for (const b of document.querySelectorAll('[data-tab]')) {
-    b.addEventListener('click', () => show(b.dataset.tab));
-  }
-  $('search').addEventListener('submit', (e) => { e.preventDefault(); show('players'); });
-  $('days-form').addEventListener('submit', (e) => { e.preventDefault(); show('suspects'); });
+  $('shade').addEventListener('click', closeSheet);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('sheet').hidden && !$('ask').open) closeSheet(); });
+  window.addEventListener('hashchange', () => { if (token) { closeSheet(); enter(); } });
 
-  if (token) enter();
-})();
+  if (token) enter(); else $('login').hidden = false;
+}
 </script>
 </body>
 </html>

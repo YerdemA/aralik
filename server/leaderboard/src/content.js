@@ -48,6 +48,10 @@ export async function loadContent(base, fetchFn, nowMs) {
           unit: q.unit ?? '',
           difficulty: q.difficulty ?? 2,
           retired: q.retired === true,
+          // The rest of the question's card in the panel.
+          source: q.source ?? '',
+          fact: q.fun_fact ?? null,
+          dataYear: q.data_year ?? null,
           dataset: typeof q.dataset === 'string' ? q.dataset : null,
           scale: questionScale(q.kind, q.scale),
         },
