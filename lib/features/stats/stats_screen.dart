@@ -8,11 +8,13 @@ import '../../core/scoring.dart';
 import '../../core/stats.dart';
 import '../../core/strings.dart';
 import '../../core/theme.dart';
+import '../../data/leaderboard.dart';
 import '../../data/question_repository.dart';
 import '../../data/stats_store.dart';
 import '../../widgets/calibration_text.dart';
 import '../../widgets/stat_tile.dart';
 import '../achievements/achievements_screen.dart';
+import '../awards/year_awards_screen.dart';
 import '../history/history_screen.dart';
 import 'calibration_chart.dart';
 
@@ -25,6 +27,7 @@ class StatsScreen extends StatelessWidget {
     required this.today,
     this.repository,
     this.mascotDesigned = false,
+    this.leaderboard,
   });
 
   final StatsStore stats;
@@ -35,6 +38,9 @@ class StatsScreen extends StatelessWidget {
 
   /// For the mascot's badge.
   final bool mascotDesigned;
+
+  /// For the "Yılın Enleri" medals; null leaves them out.
+  final LeaderboardStore? leaderboard;
 
   @override
   Widget build(BuildContext context) {
@@ -56,6 +62,10 @@ class StatsScreen extends StatelessWidget {
                 children: [
                   _links(context),
                   const SizedBox(height: 16),
+                  if (leaderboard case final store? when store.isAvailable) ...[
+                    OwnAwardsCard(store: store),
+                    const SizedBox(height: 16),
+                  ],
                   if (stats.answered > 0) ...[
                     _Section(
                       child: _DailySection(stats: stats, today: today),
@@ -101,6 +111,7 @@ class StatsScreen extends StatelessWidget {
               AchievementsScreen(
                 record: stats.playerRecord(mascotDesigned: mascotDesigned),
                 earned: stats.earnedBadges,
+                leaderboard: leaderboard,
               ),
             ),
           ),

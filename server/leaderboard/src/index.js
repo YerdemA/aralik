@@ -22,6 +22,8 @@
 //      that hit each question (community)
 //   GET  /v1/archive                                 → last week's day
 //      leaders and last month's duel podiums (archive.js)
+//   GET  /v1/awards?year=YYYY&player={id}            → "Yılın Enleri": a
+//      year's winners and the player's own medals (awards.js)
 //   POST /v1/delete    {id, token}                   → {deleted: true}
 //   POST /v1/device    {device}                      → {account, days}
 //      Asked on launch by an app without an account (e.g. its data was
@@ -74,6 +76,7 @@ import { overview } from './admin_stats.js';
 import { appOf, countUse, noteApp } from './platform.js';
 import * as ranked from './ranked.js';
 import { archive } from './archive.js';
+import { awards, settle } from './awards.js';
 import { cleanLook } from './look.js';
 import { REWARD_MAX_AGE_MS, verifyCallback } from './reward.js';
 
@@ -706,6 +709,7 @@ async function remove(request, env, now) {
     env.DB.prepare('DELETE FROM duel_ratings WHERE player_id = ?').bind(
       player.id,
     ),
+    env.DB.prepare('DELETE FROM year_awards WHERE player_id = ?').bind(player.id),
     env.DB.prepare('DELETE FROM players WHERE id = ?').bind(player.id),
     env.DB.prepare("DELETE FROM mod_log WHERE kind = 'name' AND target = ?").bind(
       nicknameKey(player.nickname),
@@ -835,6 +839,21 @@ async function rankedTable(url, env, now) {
     limit,
   );
   return json(200, { ...body, current });
+}
+
+/** The winners of a year (awards.js): ?year=YYYY, by default the latest. */
+async function yearAwards(url, env) {
+  const raw = url.searchParams.get('year');
+  if (raw !== null && !/^\d{4}$/.test(raw)) throw new HttpError(400, 'bad_year');
+  const viewer = url.searchParams.get('player');
+  return json(
+    200,
+    await awards(
+      env.DB,
+      raw === null ? null : Number(raw),
+      viewer && viewer.length <= 64 ? viewer : null,
+    ),
+  );
 }
 
 /** Random opponent: one lobby pairs up whoever is waiting. */
@@ -1006,6 +1025,7 @@ export async function handle(request, env, now = Date.now(), fetchFn = fetch) {
       if (path === '/v1/duel/random') return await findOpponent(request, env, now);
       if (path === '/v1/duel/ranked') return await rankedTable(url, env, now);
       if (path === '/v1/archive') return await archiveOf(env, now);
+      if (path === '/v1/awards') return await yearAwards(url, env);
       const cup = /^\/v1\/tournament\/rooms\/([^/]+)$/.exec(path);
       if (cup) return await connectTournament(request, env, cup[1]);
       if (path === '' || path === '/v1') return json(200, { ok: true });
@@ -1060,6 +1080,8 @@ export async function cleanUp(env, now = Date.now()) {
   await env.DB.prepare('DELETE FROM question_reports WHERE at < ?')
     .bind(now - QUESTION_REPORT_DAYS * 24 * HOUR_MS)
     .run();
+  // First: a year that cannot be settled keeps its duels until it is.
+  await settle(env.DB, now);
   await ranked.cleanUp(env.DB, now);
   // Scores are accepted up to yesterday: older device days are not needed.
   await env.DB.prepare('DELETE FROM device_days WHERE day < ?')

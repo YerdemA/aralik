@@ -85,7 +85,8 @@ CREATE TABLE IF NOT EXISTS banned_names (
 );
 
 -- Monthly ranked duels (src/ranked.js): one row per month, mode and
--- player who joined the leaderboard; two months kept.
+-- player who joined the leaderboard; the year's months are kept for its
+-- awards, and the month before this one.
 CREATE TABLE IF NOT EXISTS duel_ratings (
   month INTEGER NOT NULL,        -- YYYYMM in Turkey time
   mode TEXT NOT NULL,            -- 'bank' (knowledge) or 'math'
@@ -167,3 +168,19 @@ CREATE TABLE IF NOT EXISTS bridge_key (
   created_at INTEGER NOT NULL,
   used_at INTEGER
 );
+
+-- "Yılın Enleri" (src/awards.js): years already settled, and each year's
+-- winner per category. Kept for good; gone when the player leaves.
+CREATE TABLE IF NOT EXISTS award_years (
+  year INTEGER PRIMARY KEY,
+  settled_at INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS year_awards (
+  year INTEGER NOT NULL,
+  kind TEXT NOT NULL,            -- see AWARDS in src/awards.js
+  player_id TEXT NOT NULL,
+  value INTEGER NOT NULL,        -- the number shown: wins, days, points, %
+  look TEXT,                     -- mascot code when settled
+  PRIMARY KEY (year, kind)
+);
+CREATE INDEX IF NOT EXISTS year_awards_player ON year_awards (player_id);

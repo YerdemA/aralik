@@ -443,6 +443,20 @@ abstract final class AppStrings {
   static String badgesMore(int n) => 've $n rozet daha';
   static String badgeProgress(int value, int goal) => '$value / $goal';
   static const badgeEarned = 'Kazanıldı';
+  // "Yılın Enleri" (core/year_awards.dart).
+  static const awards = 'Yılın Enleri';
+  static const awardsHint = 'Her 1 Ocak\'ta sekiz madalya sahibini bulur';
+  static String awardsOwn(int n) => '$n madalyan var';
+  static const awardsIntro = 'Yılın en iyileri belli oldu. Hepsini kutlarız!';
+  static String awardsWon(List<String> titles) => titles.length == 1
+      ? 'Tebrikler, ${titles.single} sensin! Bu madalya artık senin.'
+      : 'Tebrikler, ${titles.length} madalya kazandın! Hepsi artık senin.';
+  static const awardsUpcoming =
+      'İlk madalyalar 1 Ocak\'ta sahibini bulacak. Günün sorularına ve '
+      'rastgele rakiple düellolara tablodaki adınla katılman yeterli.';
+  static const awardsLoadError = 'Yılın Enleri yüklenemedi.';
+  static String awardMedal(String title, int times) =>
+      times > 1 ? '$title madalyası, $times kez' : '$title madalyası';
   // Reporting a question.
   static const questionReport = 'Bu soruda hata var';
   static const questionReportTitle = 'Sorun ne?';
