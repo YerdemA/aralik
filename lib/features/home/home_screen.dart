@@ -1124,12 +1124,15 @@ class _HomeScreenState extends State<HomeScreen> {
                               ),
                               if (hasDuel) ...[
                                 const SizedBox(height: 12),
-                                SizedBox(
-                                  key: _tourDuel,
-                                  height: _ModeTile.height,
-                                  child: _DuelTile(
-                                    onTap: _loading ? null : _openDuel,
-                                  ),
+                                _ModeTileRow(
+                                  children: [
+                                    Expanded(
+                                      key: _tourDuel,
+                                      child: _DuelTile(
+                                        onTap: _loading ? null : _openDuel,
+                                      ),
+                                    ),
+                                  ],
                                 ),
                               ],
                             ] else ...[
@@ -1162,60 +1165,51 @@ class _HomeScreenState extends State<HomeScreen> {
                                   },
                                 ),
                               const SizedBox(height: 12),
-                              SizedBox(
-                                height: _ModeTile.height,
-                                child: Row(
-                                  crossAxisAlignment:
-                                      CrossAxisAlignment.stretch,
-                                  children: [
-                                    if (hasDuel) ...[
-                                      Expanded(
-                                        key: _tourDuel,
-                                        child: _DuelTile(
-                                          onTap: _loading ? null : _openDuel,
-                                        ),
-                                      ),
-                                      const SizedBox(width: 12),
-                                    ],
-                                    Expanded(
-                                      key: _tourFree,
-                                      child: _FreePlayTile(
-                                        onTap: _loading ? null : _playFree,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ],
-                            const SizedBox(height: 12),
-                            // Both tiles as tall as the taller one.
-                            IntrinsicHeight(
-                              child: Row(
-                                crossAxisAlignment: CrossAxisAlignment.stretch,
+                              _ModeTileRow(
                                 children: [
-                                  Expanded(
-                                    key: _tourMath,
-                                    child: _MathTile(
-                                      onTap: _loading ? null : _playMath,
+                                  if (hasDuel) ...[
+                                    Expanded(
+                                      key: _tourDuel,
+                                      child: _DuelTile(
+                                        onTap: _loading ? null : _openDuel,
+                                      ),
                                     ),
-                                  ),
-                                  const SizedBox(width: 12),
+                                    const SizedBox(width: 12),
+                                  ],
                                   Expanded(
-                                    key: _tourCup,
-                                    // Tournaments need the server, like duels.
-                                    child: hasDuel
-                                        ? _TournamentTile(
-                                            onTap: _loading
-                                                ? null
-                                                : _openTournament,
-                                          )
-                                        : const _SoonTile(
-                                            icon: Icons.military_tech_rounded,
-                                            title: AppStrings.modeTournament,
-                                          ),
+                                    key: _tourFree,
+                                    child: _FreePlayTile(
+                                      onTap: _loading ? null : _playFree,
+                                    ),
                                   ),
                                 ],
                               ),
+                            ],
+                            const SizedBox(height: 12),
+                            _ModeTileRow(
+                              children: [
+                                Expanded(
+                                  key: _tourMath,
+                                  child: _MathTile(
+                                    onTap: _loading ? null : _playMath,
+                                  ),
+                                ),
+                                const SizedBox(width: 12),
+                                Expanded(
+                                  key: _tourCup,
+                                  // Tournaments need the server, like duels.
+                                  child: hasDuel
+                                      ? _TournamentTile(
+                                          onTap: _loading
+                                              ? null
+                                              : _openTournament,
+                                        )
+                                      : const _SoonTile(
+                                          icon: Icons.military_tech_rounded,
+                                          title: AppStrings.modeTournament,
+                                        ),
+                                ),
+                              ],
                             ),
                           ],
                         ),
@@ -1784,6 +1778,28 @@ class _PendingMatchCardState extends State<_PendingMatchCard> {
   }
 }
 
+/// A row of mode tiles, all rows of the same height; taller only when large
+/// text needs it.
+class _ModeTileRow extends StatelessWidget {
+  const _ModeTileRow({required this.children});
+
+  static const double _height = 132;
+
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) => ConstrainedBox(
+    constraints: const BoxConstraints(minHeight: _height),
+    child: IntrinsicHeight(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: children,
+      ),
+    ),
+  );
+}
+
+/// A mode as a gradient tile; the whole tile opens it.
 class _ModeTile extends StatelessWidget {
   const _ModeTile({
     required this.colors,
@@ -1792,9 +1808,6 @@ class _ModeTile extends StatelessWidget {
     required this.hint,
     required this.onTap,
   });
-
-  /// Height of a row of tiles.
-  static const double height = 150;
 
   final List<Color> colors;
   final IconData icon;
@@ -1896,14 +1909,14 @@ class _ModeTile extends StatelessWidget {
   }
 }
 
-/// Tournaments: a small gradient tile the size of the [_SoonTile] beside it.
+/// Tournaments with friends.
 class _TournamentTile extends StatelessWidget {
   const _TournamentTile({required this.onTap});
 
   final VoidCallback? onTap;
 
   @override
-  Widget build(BuildContext context) => _SmallModeTile(
+  Widget build(BuildContext context) => _ModeTile(
     onTap: onTap,
     icon: Icons.military_tech_rounded,
     title: AppStrings.tournament,
@@ -1919,95 +1932,13 @@ class _MathTile extends StatelessWidget {
   final VoidCallback? onTap;
 
   @override
-  Widget build(BuildContext context) => _SmallModeTile(
+  Widget build(BuildContext context) => _ModeTile(
     onTap: onTap,
     icon: Icons.calculate_rounded,
     title: AppStrings.categoryMath,
     hint: AppStrings.mathHomeHint,
     colors: const [Palette.mathStart, Palette.mathEnd],
   );
-}
-
-/// A small gradient tile under the main ones (tournament, math).
-class _SmallModeTile extends StatelessWidget {
-  const _SmallModeTile({
-    required this.onTap,
-    required this.icon,
-    required this.title,
-    required this.hint,
-    required this.colors,
-  });
-
-  final VoidCallback? onTap;
-  final IconData icon;
-  final String title;
-  final String hint;
-  final List<Color> colors;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final radius = BorderRadius.circular(20);
-    return Material(
-      type: MaterialType.transparency,
-      child: Ink(
-        decoration: BoxDecoration(
-          borderRadius: radius,
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: colors,
-          ),
-        ),
-        child: InkWell(
-          borderRadius: radius,
-          onTap: onTap,
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(14, 12, 12, 12),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    Icon(icon, size: 22, color: Colors.white),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: FittedBox(
-                        fit: BoxFit.scaleDown,
-                        alignment: Alignment.centerLeft,
-                        child: Text(
-                          title,
-                          maxLines: 1,
-                          style: theme.textTheme.titleSmall?.copyWith(
-                            color: Colors.white,
-                            fontWeight: FontWeight.w800,
-                          ),
-                        ),
-                      ),
-                    ),
-                    const Icon(
-                      Icons.arrow_forward_rounded,
-                      size: 20,
-                      color: Colors.white,
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  hint,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: theme.textTheme.bodySmall?.copyWith(
-                    color: Colors.white.withValues(alpha: .92),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
 }
 
 /// A mode that needs the server while its address is not known yet (a
@@ -2028,41 +1959,44 @@ class _SoonTile extends StatelessWidget {
       label: '$title ${AppStrings.needsInternet}',
       excludeSemantics: true,
       child: Container(
-        padding: const EdgeInsets.fromLTRB(14, 12, 12, 12),
+        padding: const EdgeInsets.fromLTRB(16, 16, 14, 14),
         decoration: BoxDecoration(
           color: scheme.surfaceContainerHighest.withValues(alpha: .45),
-          borderRadius: BorderRadius.circular(20),
+          borderRadius: BorderRadius.circular(24),
           border: Border.all(color: scheme.outlineVariant),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Row(
-              children: [
-                Icon(icon, size: 22, color: muted),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: FittedBox(
-                    fit: BoxFit.scaleDown,
-                    alignment: Alignment.centerLeft,
-                    child: Text(
-                      title,
-                      maxLines: 1,
-                      style: theme.textTheme.titleSmall?.copyWith(
-                        color: muted,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                  ),
-                ),
-              ],
+            CircleAvatar(
+              radius: 20,
+              backgroundColor: muted.withValues(alpha: .14),
+              foregroundColor: muted,
+              child: Icon(icon, size: 22),
             ),
-            const SizedBox(height: 4),
+            const Spacer(),
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: Alignment.centerLeft,
+              child: Text(
+                title,
+                maxLines: 1,
+                style: theme.textTheme.titleLarge?.copyWith(
+                  color: muted,
+                  fontWeight: FontWeight.w800,
+                  height: 1.1,
+                ),
+              ),
+            ),
+            const SizedBox(height: 2),
             Text(
               AppStrings.needsInternet,
-              maxLines: 1,
+              maxLines: 2,
               overflow: TextOverflow.ellipsis,
-              style: theme.textTheme.bodySmall?.copyWith(color: muted),
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: muted,
+                height: 1.25,
+              ),
             ),
           ],
         ),

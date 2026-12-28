@@ -327,6 +327,26 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('the four mode tiles are the same size', (tester) async {
+    await pumpHome(tester, withServer: true);
+    await tester.pumpAndSettle();
+    Size tile(String title) => tester.getSize(
+      find.ancestor(of: find.text(title), matching: find.byType(InkWell)).first,
+    );
+    final duel = tile(AppStrings.duel);
+    expect(tile(AppStrings.freePlay), duel);
+    expect(tile(AppStrings.categoryMath), duel);
+    expect(tile(AppStrings.tournament), duel);
+  });
+
+  testWidgets('large text makes the tiles taller, not cut', (tester) async {
+    tester.platformDispatcher.textScaleFactorTestValue = 1.6;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    await pumpHome(tester, withServer: true);
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('a finished day fits a small phone too', (tester) async {
     await pumpHome(
       tester,
@@ -481,6 +501,8 @@ void main() {
     ) async {
       await pumpHome(tester, withServer: true);
       await tester.pump();
+      await tester.ensureVisible(find.text(label));
+      await tester.pumpAndSettle();
       await tester.tap(find.text(label));
       await tester.pumpAndSettle();
       expect(find.text(AppStrings.userNameNeededTitle), findsOneWidget);
