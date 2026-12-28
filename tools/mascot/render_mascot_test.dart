@@ -82,6 +82,32 @@ void main() {
       }
     }
     await _save('parts', rows);
+    // How hats sit on every hair, and extras next to it.
+    await _save('parts-hats', [
+      for (final h in MascotHair.values)
+        [
+          for (final t in MascotHat.values.skip(1))
+            _bust((h.index.isEven ? man : woman).copyWith(hair: h, hat: t)),
+        ],
+    ]);
+    await _save('parts-extras', [
+      for (final h in MascotHair.values)
+        for (final base in [man, woman])
+          [
+            for (final e in MascotExtra.values.skip(1))
+              _bust(base.copyWith(hair: h, extra: e)),
+          ],
+    ]);
+    await _save('parts-extras-poses', [
+      for (final e in MascotExtra.values.skip(1))
+        for (final base in [MascotLook.philosopher, woman])
+          [
+            for (final m in DayMood.values)
+              _posed(base.copyWith(extra: e), mood: m),
+            for (final p in DuelPose.values)
+              _posed(base.copyWith(extra: e), pose: p),
+          ],
+    ]);
     await _save('parts-poses', [
       for (final look in [
         const MascotLook(

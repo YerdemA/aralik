@@ -1187,7 +1187,18 @@ extension _EarnedParts on Philosopher {
   }
 
   /// What hangs round the neck, over the clothes and under the beard.
-  void _neckwear(Canvas c, _Pen g) {
+  void _neckwear(Canvas c, _Pen g, Path cloth) {
+    // A ribbon and a chain go over the shoulders, not past them.
+    final hangs =
+        look.extra == MascotExtra.medal || look.extra == MascotExtra.chain;
+    if (!hangs) return _hangNeckwear(c, g);
+    c.save();
+    c.clipPath(cloth);
+    _hangNeckwear(c, g);
+    c.restore();
+  }
+
+  void _hangNeckwear(Canvas c, _Pen g) {
     switch (look.extra) {
       case MascotExtra.scarf:
         const red = Color(0xFFD8333F);
@@ -1291,9 +1302,30 @@ extension _EarnedParts on Philosopher {
     }
   }
 
-  /// What is drawn last: the bow under the beard's end, whoever sits on the
-  /// shoulder, the comet by the head.
-  void _companion(Canvas c, _Pen g) {
+  /// Whoever stands on the shoulder: [draw] with its feet on [cloth]'s
+  /// edge at [x], a little in front of it, where the shoulder is still
+  /// nearly level.
+  void _onShoulder(
+    Canvas c,
+    _Pen g,
+    Path cloth,
+    double x,
+    void Function(Canvas c, _Pen feet) draw,
+  ) {
+    var above = 0.2, below = 0.9;
+    for (var i = 0; i < 16; i++) {
+      final y = (above + below) / 2;
+      cloth.contains(g.p(x, y)) ? below = y : above = y;
+    }
+    draw(c, _Pen(g.p(x, below + 0.022), g.k * 0.78));
+  }
+
+  /// What is drawn last: the bow under the beard's end, whoever stands on
+  /// the shoulder, the comet by the head.
+  void _companion(Canvas c, _Pen g, Path cloth, double wide) {
+    // As near the neck as the head leaves room; further out on shoulders
+    // [wide]r than usual (0.2).
+    final x = (look.isWoman ? -0.185 : -0.21) - math.max(0, wide - 0.2) * 0.6;
     switch (look.extra) {
       case MascotExtra.none ||
           MascotExtra.scarf ||
@@ -1329,139 +1361,11 @@ extension _EarnedParts on Philosopher {
         }
         _outlined(c, g.box(-0.022, y - 0.026, 0.022, y + 0.026, 0.012), red);
       case MascotExtra.parrot:
-        const green = Color(0xFF2FB457);
-        const x = -0.285;
-        _outlined(
-          c,
-          g.poly(const [
-            (x - 0.035, 0.27),
-            (x - 0.07, 0.46),
-            (x - 0.02, 0.44),
-            (x + 0.01, 0.3),
-          ]),
-          const Color(0xFF2F7FD8),
-        );
-        _outlined(c, g.oval(x, 0.23, 0.13, 0.2), green);
-        _outlined(
-          c,
-          g.circle(x + 0.012, 0.125, 0.062),
-          const Color(0xFFE23B3B),
-        );
-        _fillPath(c, g.oval(x + 0.028, 0.125, 0.056, 0.062), _white);
-        // A hooked beak, towards the player's face.
-        _outlined(
-          c,
-          g.curve(const [
-            (x + 0.055, 0.095),
-            (x + 0.115, 0.1),
-            (x + 0.095, 0.165),
-            (x + 0.085, 0.14),
-            (x + 0.055, 0.145),
-          ], close: true),
-          const Color(0xFFFFC928),
-        );
-        c.drawCircle(g.p(x + 0.024, 0.115), g.s(0.012), _fill(_ink));
-        _outlined(
-          c,
-          g.curve(const [
-            (x - 0.045, 0.175),
-            (x + 0.05, 0.22),
-            (x - 0.02, 0.325),
-            (x - 0.08, 0.26),
-            (x - 0.045, 0.175),
-          ], close: true),
-          const Color(0xFF1F8A40),
-        );
-        _feet(c, g, x);
+        _onShoulder(c, g, cloth, x, _parrot);
       case MascotExtra.owl:
-        const brown = Color(0xFF9A6B43);
-        const pale = Color(0xFFF1DDBD);
-        const x = -0.285;
-        for (final d in [-1.0, 1.0]) {
-          _outlined(
-            c,
-            g.poly([
-              (x + d * 0.025, 0.08),
-              (x + d * 0.078, 0.025),
-              (x + d * 0.082, 0.12),
-            ]),
-            brown,
-          );
-        }
-        _outlined(c, g.oval(x, 0.2, 0.18, 0.27), brown);
-        _fillPath(c, g.oval(x, 0.26, 0.105, 0.13), pale);
-        for (final (dx, y) in const [
-          (-0.022, 0.235),
-          (0.022, 0.235),
-          (0.0, 0.265),
-          (-0.022, 0.295),
-          (0.022, 0.295),
-        ]) {
-          c.drawPath(
-            g.curve([
-              (x + dx - 0.012, y),
-              (x + dx, y + 0.014),
-              (x + dx + 0.012, y),
-            ]),
-            _line(brown, g.s(0.008)),
-          );
-        }
-        for (final d in [-1.0, 1.0]) {
-          _outlined(c, g.circle(x + d * 0.037, 0.125, 0.033), pale);
-          c.drawCircle(
-            g.p(x + d * 0.037, 0.125),
-            g.s(0.021),
-            _fill(const Color(0xFFFFB81C)),
-          );
-          c.drawCircle(g.p(x + d * 0.037, 0.125), g.s(0.012), _fill(_ink));
-          c.drawCircle(
-            g.p(x + d * 0.037 - 0.006, 0.119),
-            g.s(0.0045),
-            _fill(_white),
-          );
-        }
-        _outlined(
-          c,
-          g.poly(const [(x - 0.012, 0.143), (x + 0.012, 0.143), (x, 0.175)]),
-          const Color(0xFFFFB81C),
-        );
-        _feet(c, g, x);
+        _onShoulder(c, g, cloth, x, _owl);
       case MascotExtra.knight:
-        const ivory = Color(0xFFFFF1D6);
-        const shade = Color(0xFFD9BE8E);
-        const x = -0.285;
-        _outlined(
-          c,
-          g.curve(const [
-            (x - 0.06, 0.29),
-            (x - 0.085, 0.16),
-            (x - 0.01, 0.06),
-            (x - 0.005, 0.045),
-            (x + 0.005, 0.03),
-            (x + 0.02, 0.05),
-            (x + 0.03, 0.065),
-            (x + 0.07, 0.09),
-            (x + 0.095, 0.15),
-            (x + 0.085, 0.185),
-            (x + 0.06, 0.17),
-            (x + 0.03, 0.16),
-            (x + 0.01, 0.17),
-            (x + 0.055, 0.22),
-            (x + 0.06, 0.29),
-          ], close: true),
-          ivory,
-        );
-        c.drawPath(
-          g.curve(const [
-            (x - 0.035, 0.26),
-            (x - 0.055, 0.16),
-            (x - 0.005, 0.09),
-          ]),
-          _line(shade, g.s(0.016)),
-        );
-        c.drawCircle(g.p(x + 0.028, 0.108), g.s(0.01), _fill(_ink));
-        _outlined(c, g.box(x - 0.075, 0.28, x + 0.075, 0.31, 0.01), ivory);
-        _outlined(c, g.box(x - 0.09, 0.31, x + 0.09, 0.345, 0.012), _gold);
+        _onShoulder(c, g, cloth, x, _knight);
       case MascotExtra.comet:
         // Its tail curves away behind the head.
         for (final (pts, color) in const [
@@ -1500,14 +1404,148 @@ extension _EarnedParts on Philosopher {
     }
   }
 
-  /// Claws on the shoulder.
-  void _feet(Canvas c, _Pen g, double x) {
-    for (final dx in [-0.03, 0.025]) {
+  /// A parrot looking at the player; its feet at the origin.
+  void _parrot(Canvas c, _Pen feet) {
+    final g = _Pen(feet.p(0, -0.335), feet.k);
+    const green = Color(0xFF2FB457);
+    _outlined(
+      c,
+      g.poly(const [
+        (0.0 - 0.035, 0.27),
+        (0.0 - 0.07, 0.46),
+        (0.0 - 0.02, 0.44),
+        (0.0 + 0.01, 0.3),
+      ]),
+      const Color(0xFF2F7FD8),
+    );
+    _outlined(c, g.oval(0.0, 0.23, 0.13, 0.2), green);
+    _outlined(c, g.circle(0.0 + 0.012, 0.125, 0.062), const Color(0xFFE23B3B));
+    _fillPath(c, g.oval(0.0 + 0.028, 0.125, 0.056, 0.062), _white);
+    // A hooked beak, towards the player's face.
+    _outlined(
+      c,
+      g.curve(const [
+        (0.0 + 0.055, 0.095),
+        (0.0 + 0.115, 0.1),
+        (0.0 + 0.095, 0.165),
+        (0.0 + 0.085, 0.14),
+        (0.0 + 0.055, 0.145),
+      ], close: true),
+      const Color(0xFFFFC928),
+    );
+    c.drawCircle(g.p(0.0 + 0.024, 0.115), g.s(0.012), _fill(_ink));
+    _outlined(
+      c,
+      g.curve(const [
+        (0.0 - 0.045, 0.175),
+        (0.0 + 0.05, 0.22),
+        (0.0 - 0.02, 0.325),
+        (0.0 - 0.08, 0.26),
+        (0.0 - 0.045, 0.175),
+      ], close: true),
+      const Color(0xFF1F8A40),
+    );
+    _claws(c, g);
+  }
+
+  /// Athena's owl.
+  void _owl(Canvas c, _Pen feet) {
+    final g = _Pen(feet.p(0, -0.335), feet.k);
+    const brown = Color(0xFF9A6B43);
+    const pale = Color(0xFFF1DDBD);
+    for (final d in [-1.0, 1.0]) {
       _outlined(
         c,
-        g.oval(x + dx, 0.335, 0.036, 0.024),
-        const Color(0xFFFFB81C),
+        g.poly([
+          (0.0 + d * 0.025, 0.08),
+          (0.0 + d * 0.078, 0.025),
+          (0.0 + d * 0.082, 0.12),
+        ]),
+        brown,
       );
+    }
+    _outlined(c, g.oval(0.0, 0.2, 0.18, 0.27), brown);
+    _fillPath(c, g.oval(0.0, 0.26, 0.105, 0.13), pale);
+    for (final (dx, y) in const [
+      (-0.022, 0.235),
+      (0.022, 0.235),
+      (0.0, 0.265),
+      (-0.022, 0.295),
+      (0.022, 0.295),
+    ]) {
+      c.drawPath(
+        g.curve([
+          (0.0 + dx - 0.012, y),
+          (0.0 + dx, y + 0.014),
+          (0.0 + dx + 0.012, y),
+        ]),
+        _line(brown, g.s(0.008)),
+      );
+    }
+    for (final d in [-1.0, 1.0]) {
+      _outlined(c, g.circle(0.0 + d * 0.037, 0.125, 0.033), pale);
+      c.drawCircle(
+        g.p(0.0 + d * 0.037, 0.125),
+        g.s(0.021),
+        _fill(const Color(0xFFFFB81C)),
+      );
+      c.drawCircle(g.p(0.0 + d * 0.037, 0.125), g.s(0.012), _fill(_ink));
+      c.drawCircle(
+        g.p(0.0 + d * 0.037 - 0.006, 0.119),
+        g.s(0.0045),
+        _fill(_white),
+      );
+    }
+    _outlined(
+      c,
+      g.poly(const [(0.0 - 0.012, 0.143), (0.0 + 0.012, 0.143), (0.0, 0.175)]),
+      const Color(0xFFFFB81C),
+    );
+    _claws(c, g);
+  }
+
+  /// A chess knight on a gold base.
+  void _knight(Canvas c, _Pen feet) {
+    final g = _Pen(feet.p(0, -0.335), feet.k);
+    const ivory = Color(0xFFFFF1D6);
+    const shade = Color(0xFFD9BE8E);
+    _outlined(
+      c,
+      g.curve(const [
+        (0.0 - 0.06, 0.29),
+        (0.0 - 0.085, 0.16),
+        (0.0 - 0.01, 0.06),
+        (0.0 - 0.005, 0.045),
+        (0.0 + 0.005, 0.03),
+        (0.0 + 0.02, 0.05),
+        (0.0 + 0.03, 0.065),
+        (0.0 + 0.07, 0.09),
+        (0.0 + 0.095, 0.15),
+        (0.0 + 0.085, 0.185),
+        (0.0 + 0.06, 0.17),
+        (0.0 + 0.03, 0.16),
+        (0.0 + 0.01, 0.17),
+        (0.0 + 0.055, 0.22),
+        (0.0 + 0.06, 0.29),
+      ], close: true),
+      ivory,
+    );
+    c.drawPath(
+      g.curve(const [
+        (0.0 - 0.035, 0.26),
+        (0.0 - 0.055, 0.16),
+        (0.0 - 0.005, 0.09),
+      ]),
+      _line(shade, g.s(0.016)),
+    );
+    c.drawCircle(g.p(0.0 + 0.028, 0.108), g.s(0.01), _fill(_ink));
+    _outlined(c, g.box(0.0 - 0.075, 0.28, 0.0 + 0.075, 0.31, 0.01), ivory);
+    _outlined(c, g.box(0.0 - 0.09, 0.31, 0.0 + 0.09, 0.345, 0.012), _gold);
+  }
+
+  void _claws(Canvas c, _Pen g) {
+    for (final x in [-0.032, 0.026]) {
+      _outlined(c, g.oval(x, 0.33, 0.038, 0.028), const Color(0xFFFFB81C));
     }
   }
 }

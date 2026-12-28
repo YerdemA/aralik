@@ -334,7 +334,7 @@ class Philosopher {
       }
     }
 
-    _neckwear(c, _Pen(Offset(hx, bodyY + s(top - 0.27)), k));
+    _neckwear(c, _Pen(Offset(hx, bodyY + s(top - 0.27)), k), togaPath);
 
     // Hair behind the head, the ears (long hair covers them) and the original tufts above them.
     _hairBehind(c, hx, hy, k);
@@ -491,7 +491,7 @@ class Philosopher {
       _laurel(c, hx, hy, k);
     }
     _hat(c, hx, hy, k);
-    _companion(c, _Pen(Offset(hx, bodyY + s(top - 0.27)), k));
+    _companion(c, _Pen(Offset(hx, bodyY + s(top - 0.27)), k), togaPath, wide);
 
     if (mood == DayMood.unsure) {
       // The hand on top of his head.
