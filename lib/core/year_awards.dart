@@ -33,7 +33,7 @@ enum AwardKind {
   marathon(
     'marathon',
     'Yılın Maratoncusu',
-    'Günün sorularını en çok gün oynayan',
+    'Günün sorularını en fazla oynayan',
   );
 
   const AwardKind(this.id, this.title, this.description);

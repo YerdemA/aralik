@@ -3,7 +3,7 @@ layout: page
 title: Gizlilik Politikası
 lead: Kabaca hangi verileri nasıl kullanır? Kısa cevap, neredeyse hiçbirini.
 description: Kabaca kişisel veri toplamaz. Oyun verileri cihazda kalır; istisnalar isteğe bağlı liderlik tablosu, düello ve turnuva ile Android'deki Google AdMob reklamlarıdır.
-updated: 26 Aralık 2026
+updated: 28 Aralık 2026
 ---
 
 Kabaca, Yusuf Erdem Aykaç tarafından geliştirilen bir tahmin oyunudur. Bu politika uygulamanın hangi verileri nasıl kullandığını açıklar.
@@ -71,7 +71,10 @@ Günün liderleri tablosuna katıldıysan, **rastgele bir rakiple** oynadığın
 
 Her ay ve düello türü (bilgi, matematik) için hesabına bağlı olarak şunlar saklanır: **sıralama puanın**, oynadığın, kazandığın ve berabere bitirdiğin düello sayısı, maç puanlarının toplamı (ortalama için), isabet ve cevap sayın, maskotunun görünümü ve son güncelleme zamanı. Tek tek maçlar, rakiplerin ve aralıkların saklanmaz.
 
-Kullanıcı adın, maskotun ve bu sayılar o ayın sıralamasında diğer oyunculara görünür. Ayı bir tabloda ilk üçte bitirirsen adın, maskotun ve sıralama puanın sonraki ay boyunca Arşiv sekmesinde de görünür. Ay bitince biten ayın tablosu ve sana ait özet kart bir kez gösterilir; kartı istersen telefonuna kaydeder ya da paylaşırsın (bu yalnızca telefonunda olur). Sunucu yalnızca içinde bulunulan ayı ve bir önceki ayı tutar; daha eski aylar her gün otomatik silinir. **Tablodan ayrıldığında** sıralama verilerin de hemen silinir.
+Kullanıcı adın, maskotun ve bu sayılar o ayın sıralamasında diğer oyunculara görünür. Ayı bir tabloda ilk üçte bitirirsen adın, maskotun ve sıralama puanın sonraki ay boyunca Arşiv sekmesinde de görünür. Ay bitince biten ayın tablosu ve sana ait özet kart bir kez gösterilir; kartı istersen telefonuna kaydeder ya da paylaşırsın (bu yalnızca telefonunda olur). Sunucu içinde bulunulan yılın aylarını (Yılın Enleri'ni belirlemek için) ve bir önceki ayı tutar; daha eski aylar otomatik silinir. Uygulamada yalnızca bu ay ve bir önceki ay görünür. **Tablodan ayrıldığında** sıralama verilerin de hemen silinir.
+
+## Yılın Enleri (isteğe bağlı)
+Günün liderleri tablosuna katıldıysan, her yıl 1 Ocak'ta biten yılın günlük puanlarından ve sıralamaya sayılan düellolarından sekiz dalda birer oyuncu seçilir (en çok düello kazanan, en çok gün birinci olan gibi). Bunun için senden yeni bir şey istenmez. Bir dalı kazanırsan **kullanıcı adın, maskotun ve o daldaki sayın** (örneğin galibiyet sayın) uygulamayı kullanan herkese gösterilir ve madalyan sonraki yıllarda da görünür kalır. Madalyaların telefonunda da saklanır. **Tablodan ayrıldığında** sunucudaki ve telefonundaki madalyaların hemen silinir.
 
 ## Bildirme ve engelleme
 Tabloda, düelloda ya da turnuvada gördüğün başka bir oyuncunun adına dokunarak onu **bildirebilir** ya da **engelleyebilirsin**.
