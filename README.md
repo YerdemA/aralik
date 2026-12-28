@@ -28,6 +28,7 @@ başıma geliştirdiğim, Google Play ve App Store'da yayında olan bir uygulama
 - **Matematik modu:** 27 konuda algoritmayla üretilen, hiç tükenmeyen sorular; ayarlardan seçilen üç tema (kara tahta, kareli defter, kumda geometri).
 - **Maskot editörü:** Cinsiyet, ten, saç, saç rengi, sakal, bıyık, göz, gözlük ve şapka; 288.000 kombinasyon, düelloda ve paylaşım kartlarında görünür.
 - **Hazır tepkiler:** Düello ve turnuvada basılı tut, kaydır, bırak: maskotun hareketli yüzleri ve kısa mesajlar. Yazı olmadığı için moderasyon gerektirmez.
+- **Profil:** Maskot, kullanıcı adı, "Yılın Enleri" madalyaları ve rozetler tek ekranda.
 - **İstatistikler:** Zaman içindeki kalibrasyon grafiği, ıskaların yönü, kategori bazında isabet.
 
 ## Teknik öne çıkanlar

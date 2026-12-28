@@ -66,6 +66,8 @@ abstract final class AppStrings {
   static String roundTotal(int points, int max) => '$points / $max puan';
   static const stats = 'İstatistikler';
   static const settings = 'Ayarlar';
+  static const profile = 'Profilin';
+  static const profileHint = 'Adın, maskotun, madalyaların ve rozetlerin';
 
   // Game
   static String questionProgress(int current, int total) =>
@@ -168,10 +170,10 @@ abstract final class AppStrings {
       'Tabloda kullanıcı adın ($name) ve günlük puanın görünür. Başka '
       'hiçbir bilgi gönderilmez.';
   static const leaderboardNameTaken =
-      "Bu ad tabloda başka bir oyuncuda. Ayarlar'dan yeni bir ad seçip "
+      'Bu ad tabloda başka bir oyuncuda. Yeni bir ad seçip '
       'tekrar katıl; beklemeden değiştirebilirsin.';
   static const leaderboardNameBlocked =
-      "Bu ad tabloda kullanılamaz. Ayarlar'dan yeni bir ad seçip tekrar "
+      'Bu ad tabloda kullanılamaz. Yeni bir ad seçip tekrar '
       'katıl; beklemeden değiştirebilirsin.';
   static const leaderboardFinishSet =
       'Günün setini bitirince puanın buraya eklenir.';
@@ -215,11 +217,10 @@ abstract final class AppStrings {
   static const leftLeaderboard = 'Tablodan ayrıldın, puanların silindi.';
   static const leaderboardJoined = 'Tabloya katıldın';
 
-  // The player's one name (Settings)
+  // The player's one name (Profilin)
   static const userNameSection = 'Kullanıcı adın';
+  static const changeName = 'Adını değiştir';
   static const userNameUnset = 'Henüz seçmedin';
-  static const userNameSubtitle =
-      'Tabloda, düelloda ve turnuvada bu adla görünürsün';
   static String userNameNextChange(DateTime at) =>
       'Bir sonraki değişiklik: ${dayLabel(at)}';
   static const userNameBody =
@@ -228,10 +229,10 @@ abstract final class AppStrings {
   static const userNameWelcomeTitle = 'Sana ne diyelim?';
   static const userNameWelcomeBody =
       'Düelloda, turnuvada ve liderlik tablosunda bu adla görünürsün. '
-      "Sonra Ayarlar'dan değiştirebilirsin.";
+      'Sonra profilinden değiştirebilirsin.';
   static const userNameNeededTitle = 'Önce bir kullanıcı adı seç';
   static const userNameNeededBody =
-      "Diğer oyuncular seni bu adla görür. Sonra Ayarlar'dan "
+      'Diğer oyuncular seni bu adla görür. Sonra profilinden '
       'değiştirebilirsin.';
   static const userNameLater = 'Şimdi değil';
   static String nameRestored(String name) =>
@@ -315,12 +316,9 @@ abstract final class AppStrings {
       'kabaca-${month ~/ 100}-${(month % 100).toString().padLeft(2, '0')}'
       '-${math ? 'matematik' : 'bilgi'}.png';
 
-  // Mascot (Ayarlar → Maskotun).
-  static const mascotSection = 'Maskotun';
+  // Mascot (Profilin → Maskotunu tasarla).
   static const mascotTitle = 'Maskotun';
   static const mascotEdit = 'Maskotunu tasarla';
-  static const mascotSubtitle =
-      'Düelloda, turnuvada ve paylaşım kartlarında seni temsil eder';
   static const mascotBody =
       'Maskotunu 3 günde bir değiştirebilirsin. İlk seçim serbest.';
   static String mascotNextChange(DateTime at) =>
@@ -1176,7 +1174,6 @@ abstract final class AppStrings {
   static const duelNameNeeded =
       'Oynamak için önce bir kullanıcı adı seç. Rakiplerin bu adı görür.';
   static const duelPickName = 'Kullanıcı adı seç';
-  static const duelNameInSettings = "Değiştirmek için Ayarlar'a git";
   static const duelCreate = 'Oda kur';
   static const duelCodeLabel = 'Oda kodu';
   static const duelJoin = 'Katıl';
@@ -1331,7 +1328,7 @@ abstract final class AppStrings {
     'no_room' || 'expired' => 'Bu kodla açık bir oda yok.',
     'in_progress' => 'Bu odada turnuva sürüyor. Bitince tekrar dene.',
     'room_full' => 'Oda dolu.',
-    'name_taken' => "Odada bu adla biri var. Ayarlar'dan adını değiştir.",
+    'name_taken' => "Odada bu adla biri var. Adını profilinden değiştir.",
     'kicked' => 'Kurucu seni bu odadan çıkardığı için tekrar katılamazsın.',
     'rejoin_over' => 'Turnuva bitti; sonuçlar odadakilerde.',
     'too_few' => tournamentNeedPlayers(3),

@@ -49,7 +49,7 @@ class DuelService {
        _connect = connect ?? webSocketChannel;
 
   /// The server (manifest's `leaderboard` field), or null without one.
-  /// The player's mascot code (Ayarlar → Maskotun), sent along so the
+  /// The player's mascot code (Profilin → Maskotunu tasarla), sent along so the
   /// others draw it; null while never chosen.
   final String? Function()? look;
 

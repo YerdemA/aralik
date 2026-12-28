@@ -1,0 +1,196 @@
+import 'package:aralik/core/achievements.dart';
+import 'package:aralik/core/strings.dart';
+import 'package:aralik/core/theme.dart';
+import 'package:aralik/data/leaderboard.dart';
+import 'package:aralik/data/settings_store.dart';
+import 'package:aralik/data/stats_store.dart';
+import 'package:aralik/features/achievements/achievements_screen.dart';
+import 'package:aralik/features/profile/profile_screen.dart';
+import 'package:aralik/features/settings/mascot_screen.dart';
+import 'package:aralik/widgets/award_medal.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+Widget app(Widget home) => MaterialApp(theme: AppTheme.light, home: home);
+
+Future<SettingsStore> settingsStore([Map<String, Object> prefs = const {}]) {
+  SharedPreferences.setMockInitialValues(prefs);
+  return SettingsStore.open();
+}
+
+void _tall(WidgetTester tester) {
+  tester.view.physicalSize = const Size(400, 1600);
+  tester.view.devicePixelRatio = 1;
+  addTearDown(tester.view.reset);
+}
+
+void main() {
+  testWidgets('the one name is chosen in the profile', (tester) async {
+    final settings = await settingsStore();
+    await tester.pumpWidget(
+      app(ProfileScreen(settings: settings, stats: await StatsStore.open())),
+    );
+    expect(find.text(AppStrings.userNameUnset), findsOneWidget);
+    await tester.tap(find.text(AppStrings.duelPickName));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'x');
+    await tester.tap(find.text(AppStrings.save));
+    await tester.pumpAndSettle();
+    expect(find.text(AppStrings.nicknameTooShort), findsOneWidget);
+    await tester.enterText(find.byType(TextField), '  Ayşe ');
+    await tester.tap(find.text(AppStrings.save));
+    await tester.pumpAndSettle();
+    expect(settings.userName, 'Ayşe');
+    expect(find.text('Ayşe'), findsOneWidget);
+    // The first choice is free; a change then waits three days.
+    expect(settings.nextNameChange(), isNull);
+
+    await tester.tap(find.text(AppStrings.changeName));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'Bora');
+    await tester.tap(find.text(AppStrings.save));
+    await tester.pumpAndSettle();
+    expect(settings.userName, 'Bora');
+    final next = settings.nextNameChange();
+    expect(next, isNotNull);
+    expect(find.text(AppStrings.userNameNextChange(next!)), findsOneWidget);
+
+    await tester.tap(find.text(AppStrings.changeName));
+    await tester.pumpAndSettle();
+    expect(find.text(AppStrings.renameWait(next)), findsOneWidget);
+    final field = tester.widget<TextField>(find.byType(TextField));
+    expect(field.enabled, isFalse);
+  });
+
+  testWidgets('while joined a change renames on the leaderboard too', (
+    tester,
+  ) async {
+    _tall(tester);
+    final settings = await settingsStore({'duel_name': 'Ayşe'});
+    final prefs = await SharedPreferences.getInstance();
+    final sent = <String, Object?>{};
+    var wait = false;
+    final store = LeaderboardStore(
+      prefs,
+      serviceUri: () => Uri.parse('https://lb.example/'),
+      deviceKey: () async => null,
+      request: (method, uri, [body]) async {
+        sent[uri.path] = body;
+        return switch (uri.path) {
+          '/v1/register' => (
+            status: 201,
+            body: {'id': 'p1', 'token': 't', 'nickname': body!['nickname']},
+          ),
+          '/v1/rename' when wait => (
+            status: 429,
+            body: {
+              'error': 'rename_wait',
+              'retry_at': DateTime(2026, 11, 20).millisecondsSinceEpoch,
+            },
+          ),
+          '/v1/rename' => (status: 200, body: {'nickname': body!['nickname']}),
+          _ => (status: 200, body: const <String, Object?>{}),
+        };
+      },
+    );
+    await store.join('Ayşe');
+    await tester.pumpWidget(
+      app(
+        ProfileScreen(
+          settings: settings,
+          stats: await StatsStore.open(),
+          leaderboard: store,
+        ),
+      ),
+    );
+
+    await tester.tap(find.text(AppStrings.changeName));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'Bora');
+    await tester.tap(find.text(AppStrings.save));
+    await tester.pumpAndSettle();
+    expect((sent['/v1/rename']! as Map)['nickname'], 'Bora');
+    expect(store.account?.nickname, 'Bora');
+    expect(settings.userName, 'Bora');
+
+    // The server knows of a later change than the app: its date wins.
+    await settings.freeNameChange();
+    wait = true;
+    await tester.tap(find.text(AppStrings.changeName));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'Cem');
+    await tester.tap(find.text(AppStrings.save));
+    await tester.pumpAndSettle();
+    expect(settings.userName, 'Bora');
+    expect(
+      settings.nextNameChange(DateTime(2026, 11, 19)),
+      DateTime(2026, 11, 20),
+    );
+    expect(
+      find.text(AppStrings.renameWait(DateTime(2026, 11, 20))),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('medals won, known offline too, and the badges', (tester) async {
+    _tall(tester);
+    final badges = [for (final a in achievements.take(12)) a.id];
+    final settings = await settingsStore({
+      'duel_name': 'Ayşe',
+      'lb_id': 'p1',
+      'lb_token': 't',
+      'lb_nickname': 'Ayşe',
+      'lb_awards':
+          '[{"kind":"wolf","year":2026},{"kind":"wolf","year":2027},'
+          '{"kind":"gladiator","year":2027}]',
+      'badges': badges,
+    });
+    final stats = await StatsStore.open();
+    final store = LeaderboardStore(
+      await SharedPreferences.getInstance(),
+      serviceUri: () => Uri.parse('https://lb.example/'),
+      deviceKey: () async => null,
+      request: (method, uri, [body]) async => (status: 500, body: null),
+    );
+    await tester.pumpWidget(
+      app(ProfileScreen(settings: settings, stats: stats, leaderboard: store)),
+    );
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    final medals = tester.widgetList<AwardMedal>(find.byType(AwardMedal));
+    expect(medals.map((m) => m.times), unorderedEquals([2, 1]));
+    // The latest ten of the twelve.
+    final shown = tester
+        .widgetList<AchievementMedal>(find.byType(AchievementMedal))
+        .map((m) => m.achievement.id);
+    expect(shown, badges.reversed.take(10));
+
+    await tester.tap(find.text(AppStrings.badges));
+    await tester.pumpAndSettle();
+    expect(find.byType(AchievementsScreen), findsOneWidget);
+  });
+
+  testWidgets('a new player: no name, no server, large text', (tester) async {
+    _tall(tester);
+    final settings = await settingsStore();
+    final stats = await StatsStore.open();
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.dark,
+        builder: (context, child) => MediaQuery(
+          data: MediaQuery.of(context)
+              .copyWith(textScaler: const TextScaler.linear(1.6)),
+          child: child!,
+        ),
+        home: ProfileScreen(settings: settings, stats: stats),
+      ),
+    );
+    expect(tester.takeException(), isNull);
+    expect(find.text(AppStrings.userNameUnset), findsOneWidget);
+    expect(find.text(AppStrings.awards), findsNothing);
+    await tester.tap(find.text(AppStrings.mascotEdit));
+    await tester.pumpAndSettle();
+    expect(find.byType(MascotScreen), findsOneWidget);
+  });
+}

@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import '../../core/strings.dart';
 import '../../data/leaderboard.dart';
 import '../../data/settings_store.dart';
-import '../settings/settings_screen.dart';
 import '../settings/user_name_sheet.dart';
 
 /// Text for a failed leaderboard request.
@@ -53,19 +52,20 @@ class _JoinSheet extends StatefulWidget {
 }
 
 class _JoinSheetState extends State<_JoinSheet> {
+  late String _name = widget.name;
   String? _error;
   bool _busy = false;
 
-  void _openSettings() {
-    final navigator = Navigator.of(context)..pop(false);
-    navigator.push(
-      MaterialPageRoute<void>(
-        builder: (_) => SettingsScreen(
-          settings: widget.settings,
-          leaderboard: widget.store,
-        ),
-      ),
-    );
+  /// The name sheet on top; this one goes on with the new name.
+  Future<void> _changeName() async {
+    await showUserNameSheet(context, widget.settings, widget.store);
+    if (!mounted) return;
+    // This phone's earlier account came back meanwhile: already joined.
+    if (widget.store.joined) return Navigator.of(context).pop(true);
+    setState(() {
+      _name = widget.settings.userName ?? _name;
+      _error = null;
+    });
   }
 
   Future<void> _join(String name) async {
@@ -106,7 +106,7 @@ class _JoinSheetState extends State<_JoinSheet> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final name = widget.name;
+    final name = _name;
     final error = _error;
     return Padding(
       padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
@@ -144,9 +144,9 @@ class _JoinSheetState extends State<_JoinSheet> {
           ),
           const SizedBox(height: 8),
           OutlinedButton.icon(
-            onPressed: _busy ? null : _openSettings,
-            icon: const Icon(Icons.settings_rounded),
-            label: const Text(AppStrings.duelNameInSettings),
+            onPressed: _busy ? null : _changeName,
+            icon: const Icon(Icons.edit_rounded),
+            label: const Text(AppStrings.changeName),
           ),
         ],
       ),

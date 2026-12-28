@@ -12,20 +12,26 @@ import '../leaderboard/join_sheet.dart';
 import 'attributions_screen.dart';
 import 'connection_test_screen.dart';
 import 'math_look_picker.dart';
-import 'mascot_screen.dart';
-import 'user_name_sheet.dart';
 
-/// Settings: the player's one name (the only place it is typed), the
-/// theme, sound effects, the daily reminder, the leaderboard while joined, and "Hakkında" with
+/// Settings: the way to the profile (name and mascot), the theme, sound effects, the daily reminder, the leaderboard while joined, and "Hakkında" with
 /// data sources and licenses, open-source licenses and the privacy policy.
 class SettingsScreen extends StatelessWidget {
-  const SettingsScreen({super.key, required this.settings, this.leaderboard});
+  const SettingsScreen({
+    super.key,
+    required this.settings,
+    this.leaderboard,
+    this.onProfile,
+  });
 
   final SettingsStore settings;
 
-  /// The leaderboard: a name change goes there too while joined, and its
-  /// section shows then. Null when there is no server.
+  /// The leaderboard: its section shows while joined. Null when there is
+  /// no server.
   final LeaderboardStore? leaderboard;
+
+  /// Opens the profile, where the name and the mascot are changed; null
+  /// leaves its card out.
+  final VoidCallback? onProfile;
 
   @override
   Widget build(BuildContext context) {
@@ -36,56 +42,22 @@ class SettingsScreen extends StatelessWidget {
         child: ListView(
           padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
           children: [
-            const _SectionTitle(AppStrings.userNameSection),
-            Card(
-              clipBehavior: Clip.antiAlias,
-              child: ListenableBuilder(
-                listenable: settings,
-                builder: (context, _) {
-                  final name = settings.userName;
-                  final next = settings.nextNameChange();
-                  return ListTile(
-                    leading: const Icon(Icons.badge_rounded),
-                    title: Text(name ?? AppStrings.userNameUnset),
-                    subtitle: Text(
-                      next == null
-                          ? AppStrings.userNameSubtitle
-                          : AppStrings.userNameNextChange(next),
-                    ),
-                    trailing: const Icon(Icons.edit_rounded),
-                    onTap: () =>
-                        showUserNameSheet(context, settings, leaderboard),
-                  );
-                },
-              ),
-            ),
-            const SizedBox(height: 24),
-            const _SectionTitle(AppStrings.mascotSection),
-            Card(
-              clipBehavior: Clip.antiAlias,
-              child: ListenableBuilder(
-                listenable: settings,
-                builder: (context, _) {
-                  final next = settings.nextMascotChange();
-                  return ListTile(
+            if (onProfile != null) ...[
+              Card(
+                clipBehavior: Clip.antiAlias,
+                child: ListenableBuilder(
+                  listenable: settings,
+                  builder: (context, _) => ListTile(
                     leading: MascotPortrait(look: settings.mascot, size: 44),
-                    title: const Text(AppStrings.mascotEdit),
-                    subtitle: Text(
-                      next == null
-                          ? AppStrings.mascotSubtitle
-                          : AppStrings.mascotNextChange(next),
-                    ),
+                    title: Text(settings.userName ?? AppStrings.profile),
+                    subtitle: const Text(AppStrings.profileHint),
                     trailing: const Icon(Icons.chevron_right_rounded),
-                    onTap: () => Navigator.of(context).push(
-                      MaterialPageRoute<void>(
-                        builder: (_) => MascotScreen(settings: settings),
-                      ),
-                    ),
-                  );
-                },
+                    onTap: onProfile,
+                  ),
+                ),
               ),
-            ),
-            const SizedBox(height: 24),
+              const SizedBox(height: 24),
+            ],
             const _SectionTitle(AppStrings.appearance),
             Card(
               child: Padding(

@@ -79,7 +79,7 @@ class LobbyCard extends StatelessWidget {
   }
 }
 
-/// Who plays, in the app bar: the mascot and the name; opens Settings.
+/// Who plays, in the app bar: the mascot and the name; opens the profile.
 class LobbyPlayer extends StatelessWidget {
   const LobbyPlayer({
     super.key,
@@ -98,7 +98,7 @@ class LobbyPlayer extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(right: 8),
       child: Tooltip(
-        message: AppStrings.duelNameInSettings,
+        message: AppStrings.profile,
         child: InkWell(
           borderRadius: BorderRadius.circular(99),
           onTap: onTap,

@@ -11,8 +11,8 @@ import '../../data/settings_store.dart';
 import '../../data/stats_store.dart';
 import '../../widgets/lobby_cards.dart';
 import '../../widgets/room_code_field.dart';
+import '../profile/profile_screen.dart';
 import '../settings/user_name_sheet.dart';
-import '../settings/settings_screen.dart';
 import 'duel_screen.dart';
 
 /// Start of a duel: find a random opponent (main action), or play a
@@ -47,7 +47,7 @@ class DuelLobbyScreen extends StatefulWidget {
   final StatsStore stats;
   final SettingsStore settings;
 
-  /// Passed on to Settings, where the name is chosen or changed.
+  /// Passed on to the profile, where the name is chosen or changed.
   final LeaderboardStore? leaderboard;
 
   /// Keeps a match in progress for going back to it after leaving.
@@ -86,13 +86,11 @@ class _DuelLobbyScreenState extends State<DuelLobbyScreen> {
 
   void _pickName() => askUserName(context, widget.settings, widget.leaderboard);
 
-  void _openSettings() => Navigator.of(context).push(
-    MaterialPageRoute<void>(
-      builder: (_) => SettingsScreen(
-        settings: widget.settings,
-        leaderboard: widget.leaderboard,
-      ),
-    ),
+  void _openProfile() => openProfile(
+    context,
+    settings: widget.settings,
+    stats: widget.stats,
+    leaderboard: widget.leaderboard,
   );
 
   Future<void> _findOpponent() async {
@@ -181,7 +179,7 @@ class _DuelLobbyScreenState extends State<DuelLobbyScreen> {
             LobbyPlayer(
               look: widget.settings.mascot,
               name: name,
-              onTap: _openSettings,
+              onTap: _openProfile,
             ),
         ],
       ),

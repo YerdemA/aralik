@@ -214,104 +214,14 @@ void main() {
     );
   });
 
-  testWidgets('the one name is chosen in settings', (tester) async {
-    final settings = await settingsStore();
-    await tester.pumpWidget(app(SettingsScreen(settings: settings)));
-    expect(find.text(AppStrings.userNameUnset), findsOneWidget);
-    await tester.tap(find.text(AppStrings.userNameUnset));
-    await tester.pumpAndSettle();
-    await tester.enterText(find.byType(TextField), 'x');
-    await tester.tap(find.text(AppStrings.save));
-    await tester.pumpAndSettle();
-    expect(find.text(AppStrings.nicknameTooShort), findsOneWidget);
-    await tester.enterText(find.byType(TextField), '  Ayşe ');
-    await tester.tap(find.text(AppStrings.save));
-    await tester.pumpAndSettle();
-    expect(settings.userName, 'Ayşe');
-    expect(find.text('Ayşe'), findsOneWidget);
-    // The first choice is free; a change then waits three days.
-    expect(settings.nextNameChange(), isNull);
-
-    await tester.tap(find.text('Ayşe'));
-    await tester.pumpAndSettle();
-    await tester.enterText(find.byType(TextField), 'Bora');
-    await tester.tap(find.text(AppStrings.save));
-    await tester.pumpAndSettle();
-    expect(settings.userName, 'Bora');
-    final next = settings.nextNameChange();
-    expect(next, isNotNull);
-    expect(find.text(AppStrings.userNameNextChange(next!)), findsOneWidget);
-
-    await tester.tap(find.text('Bora'));
-    await tester.pumpAndSettle();
-    expect(find.text(AppStrings.renameWait(next)), findsOneWidget);
-    final field = tester.widget<TextField>(find.byType(TextField));
-    expect(field.enabled, isFalse);
-  });
-
-  testWidgets('while joined a change renames on the leaderboard too', (
-    tester,
-  ) async {
-    _tall(tester);
+  testWidgets('the profile opens from settings', (tester) async {
     final settings = await settingsStore({'duel_name': 'Ayşe'});
-    final prefs = await SharedPreferences.getInstance();
-    final sent = <String, Object?>{};
-    var wait = false;
-    final store = LeaderboardStore(
-      prefs,
-      serviceUri: () => Uri.parse('https://lb.example/'),
-      deviceKey: () async => null,
-      request: (method, uri, [body]) async {
-        sent[uri.path] = body;
-        return switch (uri.path) {
-          '/v1/register' => (
-            status: 201,
-            body: {'id': 'p1', 'token': 't', 'nickname': body!['nickname']},
-          ),
-          '/v1/rename' when wait => (
-            status: 429,
-            body: {
-              'error': 'rename_wait',
-              'retry_at': DateTime(2026, 11, 20).millisecondsSinceEpoch,
-            },
-          ),
-          '/v1/rename' => (status: 200, body: {'nickname': body!['nickname']}),
-          _ => (status: 200, body: const <String, Object?>{}),
-        };
-      },
-    );
-    await store.join('Ayşe');
+    var opened = 0;
     await tester.pumpWidget(
-      app(SettingsScreen(settings: settings, leaderboard: store)),
+      app(SettingsScreen(settings: settings, onProfile: () => opened++)),
     );
-    expect(find.text(AppStrings.leaveLeaderboardHint), findsOneWidget);
-
     await tester.tap(find.text('Ayşe'));
-    await tester.pumpAndSettle();
-    await tester.enterText(find.byType(TextField), 'Bora');
-    await tester.tap(find.text(AppStrings.save));
-    await tester.pumpAndSettle();
-    expect((sent['/v1/rename']! as Map)['nickname'], 'Bora');
-    expect(store.account?.nickname, 'Bora');
-    expect(settings.userName, 'Bora');
-
-    // The server knows of a later change than the app: its date wins.
-    await settings.freeNameChange();
-    wait = true;
-    await tester.tap(find.text('Bora'));
-    await tester.pumpAndSettle();
-    await tester.enterText(find.byType(TextField), 'Cem');
-    await tester.tap(find.text(AppStrings.save));
-    await tester.pumpAndSettle();
-    expect(settings.userName, 'Bora');
-    expect(
-      settings.nextNameChange(DateTime(2026, 11, 19)),
-      DateTime(2026, 11, 20),
-    );
-    expect(
-      find.text(AppStrings.renameWait(DateTime(2026, 11, 20))),
-      findsOneWidget,
-    );
+    expect(opened, 1);
   });
 
   testWidgets('leaving the table keeps the name', (tester) async {

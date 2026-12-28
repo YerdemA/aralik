@@ -6,7 +6,7 @@ import '../../data/settings_store.dart';
 import '../../widgets/mascot_portrait.dart';
 import '../../widgets/reward_button.dart';
 
-/// Ayarlar → Maskotun: the player dresses up their philosopher. One
+/// Profilin → Maskotunu tasarla: the player dresses up their philosopher. One
 /// action, "Kaydet"; the first choice is free, then it waits three days
 /// ([mascotChangeEvery]), like the user name.
 class MascotScreen extends StatefulWidget {
