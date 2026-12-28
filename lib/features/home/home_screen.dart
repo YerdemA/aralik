@@ -993,14 +993,17 @@ class _HomeScreenState extends State<HomeScreen> {
                                                 ),
                                           ),
                                         ),
-                                        Text(
-                                          AppStrings.tagline,
-                                          maxLines: 2,
-                                          overflow: TextOverflow.ellipsis,
-                                          style: textTheme.bodySmall?.copyWith(
-                                            color: theme
-                                                .colorScheme
-                                                .onSurfaceVariant,
+                                        FittedBox(
+                                          fit: BoxFit.scaleDown,
+                                          child: Text(
+                                            AppStrings.taglineHome,
+                                            softWrap: false,
+                                            style: textTheme.bodySmall
+                                                ?.copyWith(
+                                                  color: theme
+                                                      .colorScheme
+                                                      .onSurfaceVariant,
+                                                ),
                                           ),
                                         ),
                                       ],

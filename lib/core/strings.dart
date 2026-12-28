@@ -6,6 +6,9 @@ abstract final class AppStrings {
   static const appName = 'Kabaca';
   static const tagline = '%90 emin olduğun aralığı ver.';
 
+  /// [tagline] on two even lines, beside the home screen's profile button.
+  static const taglineHome = '%90 emin olduğun\naralığı ver.';
+
   // Number formatting
   static const million = 'milyon';
   static const billion = 'milyar';
