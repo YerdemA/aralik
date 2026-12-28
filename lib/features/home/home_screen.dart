@@ -848,6 +848,7 @@ class _HomeScreenState extends State<HomeScreen> {
   final _tourFree = GlobalKey();
   final _tourMath = GlobalKey();
   final _tourCup = GlobalKey();
+  final _tourProfile = GlobalKey();
   final _tourBoard = GlobalKey();
   final _tourStats = GlobalKey();
   final _tourSettings = GlobalKey();
@@ -932,6 +933,11 @@ class _HomeScreenState extends State<HomeScreen> {
         body: AppStrings.tourCup,
       ),
       CoachStep(
+        target: _tourProfile,
+        title: AppStrings.tourProfileTitle,
+        body: AppStrings.tourProfile,
+      ),
+      CoachStep(
         target: _tourBoard,
         title: AppStrings.tourBoardTitle,
         body: AppStrings.tourBoard,
@@ -946,7 +952,7 @@ class _HomeScreenState extends State<HomeScreen> {
         title: AppStrings.tourSettingsTitle,
         body: AppStrings.tourSettings,
       ),
-    ]);
+    ], look: widget.settings.mascot);
     // Left: the parts in the game are not shown either.
     if (outcome == CoachOutcome.skipped) {
       await widget.settings.markAllToursSeen();
@@ -1006,6 +1012,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             Row(
                               children: [
                                 ProfileButton(
+                                  key: _tourProfile,
                                   settings: widget.settings,
                                   onTap: _openProfile,
                                 ),

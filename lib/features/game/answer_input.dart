@@ -512,21 +512,27 @@ class WidthStep extends StatelessWidget {
         SizedBox(height: compact ? 8 : 14),
         Center(child: _PotentialPill(points: game.potentialPoints)),
         const Spacer(),
-        Slider(
+        // The tour lights up the slider with its labels.
+        Column(
           key: rangeKey,
-          value: game.width,
-          onChanged: game.setWidth,
-          semanticFormatterCallback: (_) => range,
-        ),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 24),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(AppStrings.narrower, style: theme.textTheme.labelMedium),
-              Text(AppStrings.wider, style: theme.textTheme.labelMedium),
-            ],
-          ),
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Slider(
+              value: game.width,
+              onChanged: game.setWidth,
+              semanticFormatterCallback: (_) => range,
+            ),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 24),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(AppStrings.narrower, style: theme.textTheme.labelMedium),
+                  Text(AppStrings.wider, style: theme.textTheme.labelMedium),
+                ],
+              ),
+            ),
+          ],
         ),
         SizedBox(height: compact ? 12 : 24),
         FilledButton.icon(

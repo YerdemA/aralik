@@ -454,6 +454,24 @@ void main() {
     expect(prefs.getBool('tour_range_seen'), isTrue);
   });
 
+  testWidgets(
+    'the tour shows the profile, whose name and mascot left Settings',
+    (tester) async {
+      await pumpHome(tester, tour: true, prefs: {'name_asked': true});
+      await tester.pump(const Duration(milliseconds: 800));
+      for (var i = 0; i < 9; i++) {
+        if (find.text(AppStrings.tourProfile).evaluate().isNotEmpty) break;
+        await tester.tap(find.text(AppStrings.tourNext));
+        await tester.pump(const Duration(milliseconds: 400));
+        await tester.pump(const Duration(milliseconds: 400));
+      }
+      expect(find.text(AppStrings.tourProfile), findsOneWidget);
+      await tester.tap(find.text(AppStrings.tourSkip));
+      await tester.pump(const Duration(milliseconds: 400));
+      await tester.pump();
+    },
+  );
+
   testWidgets('a player from before the tour does not get it', (tester) async {
     await pumpHome(tester, tour: true, prefs: {'answered': 12, 'hits': 10});
     await tester.pump(const Duration(milliseconds: 800));
