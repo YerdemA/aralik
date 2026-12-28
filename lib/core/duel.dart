@@ -79,7 +79,7 @@ sealed class DuelEvent {
         'start' => DuelStart(
           you: m['you'] as int,
           names: (m['names'] as List).cast<String>(),
-          looks: _parseLooks(m['looks']),
+          looks: _parseLooks(m['looks2'] ?? m['looks']),
           questionIds: (m['questions'] as List).cast<String>(),
           questionTime: Duration(milliseconds: m['questionMs'] as int),
           rejoin: m['rejoin'] as String?,
@@ -106,7 +106,7 @@ sealed class DuelEvent {
         'resume' => DuelResume(
           you: m['you'] as int,
           names: (m['names'] as List).cast<String>(),
-          looks: _parseLooks(m['looks']),
+          looks: _parseLooks(m['looks2'] ?? m['looks']),
           questionIds: (m['questions'] as List).cast<String>(),
           questionTime: Duration(milliseconds: m['questionMs'] as int),
           rejoin: m['rejoin'] as String?,

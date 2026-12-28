@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import { cleanLook } from '../src/look.js';
+import { cleanLook, lookFields, looksOf } from '../src/look.js';
 
 test('accepts only valid mascot codes', () => {
   assert.equal(cleanLook('011100000'), '011100000'); // the philosopher
@@ -14,4 +14,20 @@ test('accepts only valid mascot codes', () => {
   assert.equal(cleanLook('01110000a'), null);
   assert.equal(cleanLook(null), null);
   assert.equal(cleanLook(undefined), null);
+});
+
+test('a look with newer parts carries the nearest 1.2.0 look first', () => {
+  const code = '01111004401117d0b6b8'; // as in mascot_look_test.dart
+  assert.equal(cleanLook(code), code);
+  assert.equal(cleanLook('01111004401117d0b6b'), null); // too short
+  assert.equal(cleanLook('011110044' + '01117e0b6b8'), null); // no such hat
+  assert.equal(cleanLook('01111004401117D0B6B8'), null);
+  assert.deepEqual(lookFields(code), { look: '011110044', look2: code });
+  assert.deepEqual(lookFields('011110044'), { look: '011110044' });
+  assert.deepEqual(lookFields(null), { look: null });
+  assert.deepEqual(looksOf([code, '011100000']), {
+    looks: ['011110044', '011100000'],
+    looks2: [code, '011100000'],
+  });
+  assert.deepEqual(looksOf([null, '011100000']), { looks: [null, '011100000'] });
 });

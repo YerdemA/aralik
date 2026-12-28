@@ -12,7 +12,8 @@
 // not given. The app draws the medals (lib/core/year_awards.dart) and must
 // know the kinds.
 
-import { dayIndexOf, QUESTIONS_PER_DAY, turkeyDate } from './days.js';
+import { dayIndexOf, QUESTIONS_PER_DAY, turkeyDate, turkeyDayIndex } from './days.js';
+import { lookFields } from './look.js';
 
 /** The game's first year (day 0 is 2026-11-01). */
 export const FIRST_YEAR = 2026;
@@ -152,6 +153,27 @@ export async function yearOf(db, year) {
 }
 
 /**
+ * How many days [playerId] finished first, over all years, counted as the
+ * board ranks them (the app opens mascot parts with it). Only days that no
+ * longer take scores: yesterday's leader can still change.
+ */
+export async function firstsOf(db, playerId, now) {
+  const row = await db
+    .prepare(
+      `SELECT COUNT(*) AS n FROM scores s
+        WHERE s.player_id = ?1 AND s.day < ?2 AND NOT EXISTS (
+          SELECT 1 FROM scores o JOIN players p ON p.id = o.player_id
+           WHERE o.day = s.day AND o.player_id != ?1 AND ${ELIGIBLE}
+             AND (o.points > s.points OR (o.points = s.points
+               AND (o.submitted_at < s.submitted_at
+                 OR (o.submitted_at = s.submitted_at AND o.player_id < ?1)))))`,
+    )
+    .bind(playerId, turkeyDayIndex(now) - 1)
+    .first();
+  return row.n;
+}
+
+/**
  * Settles the year before [now]'s, once. Returns the year, or null when
  * there was nothing to do.
  */
@@ -220,7 +242,7 @@ export async function awards(db, year, viewerId) {
       nickname: w.nickname,
       value: w.value,
       times: w.times,
-      look: w.look ?? null,
+      ...lookFields(w.look),
       me: w.player_id === viewerId,
     })),
     mine: own.sort((a, b) => order(a, b) || a.year - b.year),

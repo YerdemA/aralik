@@ -154,7 +154,7 @@ class SettingsStore extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// The player's own mascot as an eight-digit code (see [MascotLook]),
+  /// The player's own mascot as a code (see [MascotLook]),
   /// or null while never chosen (the default philosopher).
   String? get mascotCode => _prefs.getString(_mascotKey);
 

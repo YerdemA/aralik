@@ -79,7 +79,7 @@
 import { scaleOn, upcomingIds } from './content.js';
 import { turkeyDayIndex } from './days.js';
 import { isHit, MIN_POINTS, scoreFor, validBound } from './scoring.js';
-import { cleanLook } from './look.js';
+import { cleanLook, looksOf } from './look.js';
 import { cleanNickname, isBlocked, nicknameKey } from './nickname.js';
 import { MATH_MIN_POINTS, MATH_VERSION, mathAnswer, mathScale } from './math.js';
 
@@ -377,7 +377,7 @@ function startMessages(state) {
       t: 'start',
       you,
       names: state.players.map((p) => p.name),
-      looks: state.players.map((p) => p.look ?? null),
+      ...looksOf(state.players.map((p) => p.look)),
       questions: state.questions,
       questionMs: questionMs(state),
       rejoin: state.players[you].token,
@@ -695,7 +695,7 @@ function resumeMessage(state, seat, now) {
     t: 'resume',
     you: seat,
     names: state.players.map((p) => p.name),
-      looks: state.players.map((p) => p.look ?? null),
+    ...looksOf(state.players.map((p) => p.look)),
     questions: state.questions,
     questionMs: questionMs(state),
     rejoin: state.players[seat].token,

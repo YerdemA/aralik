@@ -8,6 +8,7 @@
 // mascot stands in, and the app draws the philosopher when there is
 // neither.
 
+import { lookFields } from './look.js';
 import * as ranked from './ranked.js';
 
 export const ARCHIVE_DAYS = 7;
@@ -41,7 +42,7 @@ export async function dayLeaders(db, today) {
     day: r.day,
     nickname: r.nickname,
     points: r.points,
-    look: r.look ?? null,
+    ...lookFields(r.look),
   }));
 }
 
@@ -54,6 +55,7 @@ export async function duelPodiums(db, month) {
         nickname: r.nickname,
         rating: r.rating,
         look: r.look,
+        ...(r.look2 ? { look2: r.look2 } : {}),
       }),
     );
   return { bank: await podium('bank'), math: await podium('math') };

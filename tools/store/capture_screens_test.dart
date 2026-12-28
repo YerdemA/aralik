@@ -29,6 +29,7 @@ import 'package:aralik/data/duel_client.dart';
 import 'package:aralik/data/leaderboard.dart';
 import 'package:aralik/data/question_repository.dart';
 import 'package:aralik/data/settings_store.dart';
+import 'package:aralik/data/stats_store.dart';
 import 'package:aralik/features/achievements/achievements_screen.dart';
 import 'package:aralik/features/duel/duel_screen.dart';
 import 'package:aralik/features/game/game_screen.dart';
@@ -315,7 +316,13 @@ void main() {
     // 10 The mascot editor.
     await prefs.setString('mascot_look', '110021212');
     await tester.pumpWidget(
-      phoneApp(MascotScreen(settings: SettingsStore(prefs))),
+      phoneApp(
+        MascotScreen(
+          settings: SettingsStore(prefs),
+          stats: StatsStore(prefs),
+          leaderboard: null,
+        ),
+      ),
     );
     await tester.pump(const Duration(seconds: 1));
     await snapPhone(tester, _out, '10-maskot');

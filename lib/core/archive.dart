@@ -64,7 +64,7 @@ class LeaderboardArchive {
     if (nickname is! String || at is! int) return null;
     return ArchiveEntry(
       nickname: nickname,
-      look: MascotLook.parse(json['look'] as String?),
+      look: MascotLook.parse(MascotLook.codeIn(json)),
       day: key == 'day' ? at : null,
       rank: key == 'rank' ? at : null,
       value: value is int ? value : null,

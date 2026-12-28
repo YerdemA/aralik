@@ -127,14 +127,14 @@ class AwardWinner {
     if (json is! Map) return null;
     final kind = AwardKind.parse(json['kind']);
     final nickname = json['nickname'], value = json['value'];
-    final times = json['times'], look = json['look'];
+    final times = json['times'];
     if (kind == null || nickname is! String || value is! int) return null;
     return AwardWinner(
       kind: kind,
       nickname: nickname,
       value: value,
       times: times is int ? times : 1,
-      look: MascotLook.parse(look is String ? look : null),
+      look: MascotLook.parse(MascotLook.codeIn(json)),
       isMe: json['me'] == true,
     );
   }

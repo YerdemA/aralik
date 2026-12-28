@@ -3,6 +3,23 @@ import 'package:flutter/material.dart';
 import '../core/mascot_look.dart';
 import 'philosopher.dart';
 
+/// How much of the mascot a portrait shows.
+enum MascotFrame {
+  /// Head and shoulders.
+  portrait(0.5, 1.25),
+
+  /// Close on the face (the editor's option tiles).
+  face(0.5, 1.6),
+
+  /// Down to the chest: clothes and what hangs round the neck.
+  bust(0.42, 0.95);
+
+  const MascotFrame(this.headY, this.scale);
+
+  final double headY;
+  final double scale;
+}
+
 /// A player's mascot, head and shoulders, eyes open: the mascot editor and
 /// the players' faces in duels and tournaments. Decorative, so screen
 /// readers skip it.
@@ -11,14 +28,12 @@ class MascotPortrait extends StatelessWidget {
     super.key,
     required this.look,
     required this.size,
-    this.zoom = false,
+    this.frame = MascotFrame.portrait,
   });
 
   final MascotLook look;
   final double size;
-
-  /// Closer on the face (the editor's option tiles).
-  final bool zoom;
+  final MascotFrame frame;
 
   @override
   Widget build(BuildContext context) {
@@ -26,7 +41,7 @@ class MascotPortrait extends StatelessWidget {
       child: RepaintBoundary(
         child: CustomPaint(
           size: Size.square(size),
-          painter: MascotPortraitPainter(look, zoom: zoom),
+          painter: MascotPortraitPainter(look, frame: frame),
         ),
       ),
     );
@@ -34,10 +49,10 @@ class MascotPortrait extends StatelessWidget {
 }
 
 class MascotPortraitPainter extends CustomPainter {
-  const MascotPortraitPainter(this.look, {this.zoom = false});
+  const MascotPortraitPainter(this.look, {this.frame = MascotFrame.portrait});
 
   final MascotLook look;
-  final bool zoom;
+  final MascotFrame frame;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -47,8 +62,8 @@ class MascotPortraitPainter extends CustomPainter {
     // Long beards and hats need the room: the head a little below centre.
     Philosopher(look: look).paintPhilosopher(
       canvas,
-      const Offset(0.5, 0.5),
-      zoom ? 1.6 : 1.25,
+      Offset(0.5, frame.headY),
+      frame.scale,
       awake: true,
     );
     canvas.restore();
@@ -56,5 +71,5 @@ class MascotPortraitPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(MascotPortraitPainter old) =>
-      old.look != look || old.zoom != zoom;
+      old.look != look || old.frame != frame;
 }

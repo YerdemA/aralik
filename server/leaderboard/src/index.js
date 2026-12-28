@@ -24,6 +24,8 @@
 //      leaders and last month's duel podiums (archive.js)
 //   GET  /v1/awards?year=YYYY&player={id}            → "Yılın Enleri": a
 //      year's winners and the player's own medals (awards.js)
+//   GET  /v1/firsts?player={id}                     → {firsts}: how many
+//      closed days the player finished first (awards.js)
 //   POST /v1/delete    {id, token}                   → {deleted: true}
 //   POST /v1/device    {device}                      → {account, days}
 //      Asked on launch by an app without an account (e.g. its data was
@@ -76,7 +78,7 @@ import { overview } from './admin_stats.js';
 import { appOf, countUse, noteApp } from './platform.js';
 import * as ranked from './ranked.js';
 import { archive } from './archive.js';
-import { awards, settle } from './awards.js';
+import { awards, firstsOf, settle } from './awards.js';
 import { cleanLook } from './look.js';
 import { REWARD_MAX_AGE_MS, verifyCallback } from './reward.js';
 
@@ -856,6 +858,13 @@ async function yearAwards(url, env) {
   );
 }
 
+/** How many days a player finished first (awards.js): ?player={id}. */
+async function dayFirsts(url, env, now) {
+  const player = url.searchParams.get('player');
+  if (!player || player.length > 64) throw new HttpError(400, 'bad_player');
+  return json(200, { firsts: await firstsOf(env.DB, player, now) });
+}
+
 /** Random opponent: one lobby pairs up whoever is waiting. */
 async function findOpponent(request, env, now) {
   requireWebSocket(request, env);
@@ -1026,6 +1035,7 @@ export async function handle(request, env, now = Date.now(), fetchFn = fetch) {
       if (path === '/v1/duel/ranked') return await rankedTable(url, env, now);
       if (path === '/v1/archive') return await archiveOf(env, now);
       if (path === '/v1/awards') return await yearAwards(url, env);
+      if (path === '/v1/firsts') return await dayFirsts(url, env, now);
       const cup = /^\/v1\/tournament\/rooms\/([^/]+)$/.exec(path);
       if (cup) return await connectTournament(request, env, cup[1]);
       if (path === '' || path === '/v1') return json(200, { ok: true });

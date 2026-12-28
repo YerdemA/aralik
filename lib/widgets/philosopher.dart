@@ -4,6 +4,8 @@ import 'dart:ui';
 import '../core/day_mood.dart';
 import '../core/mascot_look.dart';
 
+part 'philosopher_parts.dart';
+
 /// How the philosopher ends a duel: won, lost or drew.
 enum DuelPose { champion, defeated, even }
 
@@ -53,6 +55,10 @@ class Philosopher {
     MascotHairColor.brown => const Color(0xFF7B4A28),
     MascotHairColor.blonde => const Color(0xFFF2C14E),
     MascotHairColor.red => const Color(0xFFC9541F),
+    MascotHairColor.blue => const Color(0xFF3F8CF0),
+    MascotHairColor.pink => const Color(0xFFF27BB5),
+    MascotHairColor.green => const Color(0xFF46B66A),
+    MascotHairColor.purple => const Color(0xFF9A63E0),
   };
 
   Color get _hairShade => switch (look.hairColor) {
@@ -61,12 +67,35 @@ class Philosopher {
     MascotHairColor.brown => const Color(0xFF5A3218),
     MascotHairColor.blonde => const Color(0xFFD69F2C),
     MascotHairColor.red => const Color(0xFFA03A12),
+    MascotHairColor.blue => const Color(0xFF2463B8),
+    MascotHairColor.pink => const Color(0xFFC74F8C),
+    MascotHairColor.green => const Color(0xFF2B8349),
+    MascotHairColor.purple => const Color(0xFF6D3BB0),
   };
 
-  /// A woman wears a plum chiton, a man the terracotta toga.
-  Color get _toga => look.isWoman ? const Color(0xFF9B59B6) : toga;
+  /// The cloth and its folds. The classic one is plum for a woman, and
+  /// the terracotta toga for a man.
+  (Color, Color) get _cloth => switch (look.outfit) {
+    MascotOutfit.classic =>
+      look.isWoman
+          ? (const Color(0xFF9B59B6), const Color(0xFF7A3D93))
+          : (toga, togaShade),
+    MascotOutfit.blue => (const Color(0xFF3E7BD8), const Color(0xFF2A599F)),
+    MascotOutfit.green => (const Color(0xFF4E9F5B), const Color(0xFF357341)),
+    MascotOutfit.black => (const Color(0xFF454A5E), const Color(0xFF2C3040)),
+    MascotOutfit.striped => (const Color(0xFFF6F0E2), const Color(0xFFD8CDB4)),
+    MascotOutfit.starry => (const Color(0xFF2B2A66), const Color(0xFF1B1A48)),
+    MascotOutfit.jersey => (const Color(0xFF19A7A0), const Color(0xFF0E7772)),
+    MascotOutfit.tuxedo => (const Color(0xFF2B2D3A), const Color(0xFF454859)),
+    MascotOutfit.kaftan => (const Color(0xFFA81E3A), const Color(0xFF7C1128)),
+    MascotOutfit.armor => (const Color(0xFFAEB9C9), const Color(0xFF7B8798)),
+    MascotOutfit.formula => (const Color(0xFF23573F), const Color(0xFF173D2C)),
+    MascotOutfit.gold => (const Color(0xFFF4C23A), const Color(0xFFC98F14)),
+  };
 
-  Color get _togaShade => look.isWoman ? const Color(0xFF7A3D93) : togaShade;
+  Color get _toga => _cloth.$1;
+
+  Color get _togaShade => _cloth.$2;
 
   static const lips = Color(0xFFD94A64);
   static const gold = Color(0xFFE8B030);
@@ -258,17 +287,20 @@ class Philosopher {
     if (!monochrome) {
       c.save();
       c.clipPath(togaPath);
-      c.drawPath(
-        Path()
-          ..moveTo(hx - s(waist - 0.09), bodyY + s(top + 0.09))
-          ..quadraticBezierTo(
-            hx + s(0.02),
-            bodyY + s(top + 0.29),
-            hx + s(waist - 0.06),
-            bottom,
-          ),
-        _line(_togaShade, s(0.022)),
-      );
+      if (_draped) {
+        c.drawPath(
+          Path()
+            ..moveTo(hx - s(waist - 0.09), bodyY + s(top + 0.09))
+            ..quadraticBezierTo(
+              hx + s(0.02),
+              bodyY + s(top + 0.29),
+              hx + s(waist - 0.06),
+              bottom,
+            ),
+          _line(_togaShade, s(0.022)),
+        );
+      }
+      _outfit(c, _Pen(Offset(hx, bodyY + s(top - 0.27)), k));
       if (sash != null) {
         // A band from the left shoulder to the right hip.
         final band = Path()
@@ -301,6 +333,8 @@ class Philosopher {
         }
       }
     }
+
+    _neckwear(c, _Pen(Offset(hx, bodyY + s(top - 0.27)), k), togaPath);
 
     // Hair behind the head, the ears (long hair covers them) and the original tufts above them.
     _hairBehind(c, hx, hy, k);
@@ -457,6 +491,7 @@ class Philosopher {
       _laurel(c, hx, hy, k);
     }
     _hat(c, hx, hy, k);
+    _companion(c, _Pen(Offset(hx, bodyY + s(top - 0.27)), k), togaPath, wide);
 
     if (mood == DayMood.unsure) {
       // The hand on top of his head.
@@ -474,8 +509,17 @@ class Philosopher {
     }
     if (mood == DayMood.down) {
       final above = switch (look.hat) {
-        MascotHat.none => 0.33,
-        MascotHat.fez => 0.48,
+        MascotHat.none => switch (look.hair) {
+          MascotHair.mohawk => 0.52,
+          MascotHair.pompadour || MascotHair.spiky => 0.45,
+          _ => 0.33,
+        },
+        MascotHat.laurel || MascotHat.headband => 0.35,
+        MascotHat.party || MascotHat.pirate => 0.55,
+        MascotHat.fez ||
+        MascotHat.chef ||
+        MascotHat.crown ||
+        MascotHat.wolf => 0.5,
         _ => 0.43,
       };
       _rainCloud(c, Offset(hx, hy - s(above)), k);
@@ -545,6 +589,10 @@ class Philosopher {
     }
 
     switch (look.eyes) {
+      case MascotEyes.fierce:
+        _fierceEye(c, _Pen(at, k), rr, side);
+      case MascotEyes.stars:
+        _starEye(c, at, rr);
       case MascotEyes.dots:
         c.drawCircle(at, rr, _fill(ink));
         shine(at, rr * 0.32);
@@ -710,7 +758,12 @@ class Philosopher {
           _line(look.isWoman ? lips : const Color(0xFF3E6FD8), s(0.026))
             ..blendMode = BlendMode.srcOver,
         );
-      case MascotHair.tufts:
+      case MascotHair.braids:
+        _braids(c, _Pen(Offset(hx, hy), k));
+      case MascotHair.tufts ||
+          MascotHair.spiky ||
+          MascotHair.pompadour ||
+          MascotHair.mohawk:
         break;
     }
   }
@@ -777,7 +830,9 @@ class Philosopher {
             );
           }
         }
-      case MascotHair.bun:
+      case MascotHair.spiky || MascotHair.pompadour || MascotHair.mohawk:
+        _tallHair(c, _Pen(Offset(hx, hy), k));
+      case MascotHair.bun || MascotHair.braids:
         // Hair pulled back smooth, parted in the middle.
         final edge = Path()
           ..moveTo(hx - s(0.25), hy + s(0.0))
@@ -874,6 +929,10 @@ class Philosopher {
           )
           ..close();
         _outlined(c, jaw, _hair);
+        strands = const [];
+      case MascotBeard.braided || MascotBeard.curled:
+        _outlined(c, circles(full), _hair);
+        _dressedBeard(c, _Pen(Offset(hx, hy), k));
         strands = const [];
       case MascotBeard.goatee:
         // A pointed tuft on the chin only.
@@ -1041,6 +1100,32 @@ class Philosopher {
             0.026,
           );
         }
+      case MascotMoustache.surreal:
+        // Waxed thin, the tips pointing up at the eyes.
+        for (final d in [-1.0, 1.0]) {
+          stroke(
+            _Pen(Offset(hx, hy), k).curve([
+              (d * 0.008, 0.08),
+              (d * 0.1, 0.105),
+              (d * 0.14, 0.055),
+              (d * 0.165, 0.02),
+              (d * 0.15, -0.015),
+            ]),
+            0.014,
+          );
+        }
+      case MascotMoustache.crescent:
+        // Down past the corners of the mouth to the jaw.
+        stroke(
+          _Pen(Offset(hx, hy), k).curve(const [
+            (-0.078, 0.185),
+            (-0.09, 0.08),
+            (0, 0.077),
+            (0.09, 0.08),
+            (0.078, 0.185),
+          ]),
+          0.03,
+        );
       case MascotMoustache.walrus:
         // Thick and drooping over the mouth, down past its corners.
         _outlined(
@@ -1085,6 +1170,14 @@ class Philosopher {
     switch (look.glasses) {
       case MascotGlasses.none:
         return;
+      case MascotGlasses.heart ||
+          MascotGlasses.threeD ||
+          MascotGlasses.star ||
+          MascotGlasses.eyepatch ||
+          MascotGlasses.pixel ||
+          MascotGlasses.gladiator ||
+          MascotGlasses.scope:
+        _earnedGlasses(c, _Pen(Offset(hx, hy), k));
       case MascotGlasses.round:
         // Thin gold wire.
         final wire = _line(const Color(0xFFB8871A), s(0.009));
@@ -1204,6 +1297,18 @@ class Philosopher {
     switch (look.hat) {
       case MascotHat.none:
         return;
+      case MascotHat.laurel:
+        _laurel(c, hx, hy, k, leafColor: gold, vein: const Color(0xFFB07E12));
+      case MascotHat.cap ||
+          MascotHat.cowboy ||
+          MascotHat.party ||
+          MascotHat.chef ||
+          MascotHat.hardHat ||
+          MascotHat.pirate ||
+          MascotHat.crown ||
+          MascotHat.headband ||
+          MascotHat.wolf:
+        _earnedHat(c, _Pen(Offset(hx, hy), k));
       case MascotHat.fez:
         const red = Color(0xFFC8302E);
         const redShade = Color(0xFF9E2220);
@@ -1924,7 +2029,14 @@ class Philosopher {
   }
 
   /// A laurel wreath around the top of the head, open at the crown.
-  void _laurel(Canvas c, double hx, double hy, double k) {
+  void _laurel(
+    Canvas c,
+    double hx,
+    double hy,
+    double k, {
+    Color leafColor = laurel,
+    Color vein = laurelShade,
+  }) {
     double s(double v) => v * k;
     final centre = Offset(hx, hy - s(0.02));
     for (final side in [-1.0, 1.0]) {
@@ -1945,12 +2057,12 @@ class Philosopher {
               height: s(0.085),
             ),
           );
-        _outlined(c, leaf, laurel);
+        _outlined(c, leaf, leafColor);
         if (!monochrome) {
           c.drawLine(
             Offset(0, -s(0.03)),
             Offset(0, s(0.03)),
-            _line(laurelShade, s(0.008)),
+            _line(vein, s(0.008)),
           );
         }
         c.restore();

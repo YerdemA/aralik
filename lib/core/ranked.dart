@@ -74,7 +74,7 @@ class RankedRow {
       drawn: n('drawn') ?? 0,
       average: n('average') ?? 0,
       hitRate: n('hitRate') ?? 0,
-      look: MascotLook.parse(json['look'] as String?),
+      look: MascotLook.parse(MascotLook.codeIn(json)),
     );
   }
 

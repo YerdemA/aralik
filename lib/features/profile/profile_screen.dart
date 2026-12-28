@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../core/achievements.dart';
+import '../../core/mascot_parts.dart';
 import '../../core/strings.dart';
 import '../../data/leaderboard.dart';
 import '../../data/settings_store.dart';
@@ -36,9 +37,12 @@ class ProfileScreen extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
         children: [
           ListenableBuilder(
-            listenable: settings,
-            builder: (context, _) =>
-                _PlayerCard(settings: settings, leaderboard: leaderboard),
+            listenable: Listenable.merge([settings, stats]),
+            builder: (context, _) => _PlayerCard(
+              settings: settings,
+              stats: stats,
+              leaderboard: leaderboard,
+            ),
           ),
           if (leaderboard case final store? when store.isAvailable) ...[
             const SizedBox(height: 16),
@@ -58,9 +62,14 @@ class ProfileScreen extends StatelessWidget {
 
 /// The mascot, the name, and a button to change each.
 class _PlayerCard extends StatelessWidget {
-  const _PlayerCard({required this.settings, required this.leaderboard});
+  const _PlayerCard({
+    required this.settings,
+    required this.stats,
+    required this.leaderboard,
+  });
 
   final SettingsStore settings;
+  final StatsStore stats;
   final LeaderboardStore? leaderboard;
 
   @override
@@ -77,7 +86,11 @@ class _PlayerCard extends StatelessWidget {
             ClipOval(
               child: ColoredBox(
                 color: theme.colorScheme.primary.withValues(alpha: .14),
-                child: MascotPortrait(look: settings.mascot, size: 140),
+                child: MascotPortrait(
+                  look: settings.mascot,
+                  size: 140,
+                  frame: MascotFrame.bust,
+                ),
               ),
             ),
             const SizedBox(height: 12),
@@ -105,11 +118,18 @@ class _PlayerCard extends StatelessWidget {
               icon: Icons.face_retouching_natural_rounded,
               title: AppStrings.mascotEdit,
               subtitle: nextMascot == null
-                  ? null
+                  ? AppStrings.partsCount(
+                      stats.unlockedParts.length,
+                      mascotParts.length,
+                    )
                   : AppStrings.mascotNextChange(nextMascot),
               onTap: () => Navigator.of(context).push(
                 MaterialPageRoute<void>(
-                  builder: (_) => MascotScreen(settings: settings),
+                  builder: (_) => MascotScreen(
+                    settings: settings,
+                    stats: stats,
+                    leaderboard: leaderboard,
+                  ),
                 ),
               ),
             ),
@@ -131,7 +151,7 @@ class _ChangeTile extends StatelessWidget {
   final IconData icon;
   final String title;
 
-  /// When it may change again, while that waits.
+  /// For one, when it may change again.
   final String? subtitle;
   final VoidCallback onTap;
 
