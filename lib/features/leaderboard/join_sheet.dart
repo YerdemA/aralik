@@ -11,6 +11,7 @@ String leaderboardFailureText(LeaderboardFailure failure) => switch (failure) {
   LeaderboardFailure.nicknameInvalid => AppStrings.nicknameBadCharacters,
   LeaderboardFailure.nicknameBlocked => AppStrings.nicknameBlocked,
   LeaderboardFailure.nicknameTaken => AppStrings.nicknameTaken,
+  LeaderboardFailure.playerGone => AppStrings.profileGone,
   LeaderboardFailure.rateLimited => AppStrings.rateLimited,
   LeaderboardFailure.renameWait => AppStrings.renameRule,
   LeaderboardFailure.unauthorized => AppStrings.leaderboardMissing,

@@ -6,7 +6,7 @@ import '../../core/year_awards.dart';
 import '../../data/leaderboard.dart';
 import '../../data/moderation.dart';
 import '../../widgets/award_medal.dart';
-import '../../widgets/player_actions.dart';
+import '../profile/player_screen.dart';
 import '../ranked/ranked_view.dart' show MascotFace;
 
 /// "Yılın Enleri": the winners of a year, each with their medal and mascot.
@@ -112,7 +112,7 @@ class _YearAwardsScreenState extends State<YearAwardsScreen> {
       ),
     ],
     const SizedBox(height: 12),
-    for (final w in awards.winners) _WinnerTile(winner: w),
+    for (final w in awards.winners) _WinnerTile(winner: w, store: widget.store),
   ];
 }
 
@@ -177,9 +177,10 @@ class _Banner extends StatelessWidget {
 }
 
 class _WinnerTile extends StatelessWidget {
-  const _WinnerTile({required this.winner});
+  const _WinnerTile({required this.winner, required this.store});
 
   final AwardWinner winner;
+  final LeaderboardStore store;
 
   @override
   Widget build(BuildContext context) {
@@ -199,13 +200,7 @@ class _WinnerTile extends StatelessWidget {
             : BorderSide.none,
       ),
       child: InkWell(
-        onTap: w.isMe
-            ? null
-            : () => showPlayerActions(
-                context,
-                name: w.nickname,
-                place: ReportPlace.board,
-              ),
+        onTap: w.isMe ? null : () => openPlayer(context, store, w.nickname),
         child: Padding(
           padding: const EdgeInsets.fromLTRB(10, 10, 14, 10),
           child: Row(
@@ -318,7 +313,6 @@ class _OwnAwardsCardState extends State<OwnAwardsCard> {
   Widget build(BuildContext context) => ListenableBuilder(
     listenable: widget.store,
     builder: (context, _) {
-      final theme = Theme.of(context);
       final own = widget.store.ownAwards;
       return Card(
         clipBehavior: Clip.antiAlias,
@@ -346,39 +340,7 @@ class _OwnAwardsCardState extends State<OwnAwardsCard> {
               if (own.isNotEmpty)
                 Padding(
                   padding: const EdgeInsets.fromLTRB(12, 0, 12, 16),
-                  child: Wrap(
-                    alignment: WrapAlignment.center,
-                    spacing: 4,
-                    runSpacing: 12,
-                    children: [
-                      for (final a in own)
-                        SizedBox(
-                          width: 98,
-                          child: Column(
-                            children: [
-                              AwardMedal(
-                                kind: a.kind,
-                                times: a.years.length,
-                                size: 80,
-                              ),
-                              const SizedBox(height: 4),
-                              Text(
-                                a.kind.title,
-                                textAlign: TextAlign.center,
-                                style: theme.textTheme.labelMedium,
-                              ),
-                              Text(
-                                a.years.join(', '),
-                                textAlign: TextAlign.center,
-                                style: theme.textTheme.labelSmall?.copyWith(
-                                  color: theme.colorScheme.onSurfaceVariant,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                    ],
-                  ),
+                  child: AwardMedals(own),
                 ),
             ],
           ),
@@ -386,4 +348,44 @@ class _OwnAwardsCardState extends State<OwnAwardsCard> {
       );
     },
   );
+}
+
+/// Medals won, each with its name and years.
+class AwardMedals extends StatelessWidget {
+  const AwardMedals(this.awards, {super.key});
+
+  final List<OwnAward> awards;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Wrap(
+      alignment: WrapAlignment.center,
+      runSpacing: 12, // no spacing: three fit beside each other
+      children: [
+        for (final a in awards)
+          SizedBox(
+            width: 98,
+            child: Column(
+              children: [
+                AwardMedal(kind: a.kind, times: a.years.length, size: 80),
+                const SizedBox(height: 4),
+                Text(
+                  a.kind.title,
+                  textAlign: TextAlign.center,
+                  style: theme.textTheme.labelMedium,
+                ),
+                Text(
+                  a.years.join(', '),
+                  textAlign: TextAlign.center,
+                  style: theme.textTheme.labelSmall?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                ),
+              ],
+            ),
+          ),
+      ],
+    );
+  }
 }

@@ -193,4 +193,44 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(MascotScreen), findsOneWidget);
   });
+
+  testWidgets('"Profilimi gizle" for a joined player; offline it stays', (
+    tester,
+  ) async {
+    _tall(tester);
+    final settings = await settingsStore({
+      'lb_id': 'p1',
+      'lb_token': 't',
+      'lb_nickname': 'Kaplan',
+    });
+    final stats = await StatsStore.open();
+    var online = true;
+    final store = LeaderboardStore(
+      await SharedPreferences.getInstance(),
+      serviceUri: () => Uri.parse('https://lb.example/'),
+      request: (_, uri, [body]) async => online
+          ? (status: 200, body: {'hidden': body?['hidden'] == true})
+          : throw Exception('offline'),
+      deviceKey: () async => null,
+      ownProfile: stats.ownProfile,
+    );
+    await tester.pumpWidget(
+      app(ProfileScreen(settings: settings, stats: stats, leaderboard: store)),
+    );
+    await tester.tap(find.text(AppStrings.profileHide));
+    await tester.pumpAndSettle();
+    expect(store.profileHidden, isTrue);
+
+    online = false;
+    await tester.tap(find.text(AppStrings.profileHide));
+    await tester.pumpAndSettle();
+    expect(store.profileHidden, isTrue);
+    expect(find.text(AppStrings.profileHideFailed), findsOneWidget);
+
+    await store.leave().then((_) {}, onError: (_) {});
+    online = true;
+    await store.leave();
+    await tester.pumpAndSettle();
+    expect(find.text(AppStrings.profileHide), findsNothing);
+  });
 }

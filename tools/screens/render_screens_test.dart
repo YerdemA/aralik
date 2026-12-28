@@ -27,6 +27,7 @@ import 'package:aralik/features/tournament/tournament_entry_screen.dart';
 import 'package:aralik/features/tournament/tournament_screen.dart';
 import 'package:aralik/features/leaderboard/leaderboard_screen.dart';
 import 'package:aralik/data/ranked_client.dart';
+import 'package:aralik/features/profile/player_screen.dart';
 import 'package:aralik/features/profile/profile_screen.dart';
 import 'package:aralik/features/settings/mascot_screen.dart';
 import 'package:aralik/features/settings/settings_screen.dart';
@@ -253,6 +254,81 @@ void main() {
     await snap(tester, 'ayarlar');
   });
 
+  // Another player's profile, whole, and the notice about it.
+  for (final (label, theme, hidden) in [
+    ('acik', AppTheme.light, false),
+    ('koyu', AppTheme.dark, false),
+    ('gizli', AppTheme.light, true),
+  ]) {
+    testWidgets('render another player, $label', (tester) async {
+      phone(tester);
+      if (!hidden) {
+        tester.view.physicalSize = Size(
+          tester.view.physicalSize.width,
+          1290 * tester.view.devicePixelRatio,
+        );
+      }
+      await tester.runAsync(_loadRoboto);
+      // ignore: invalid_use_of_visible_for_testing_member
+      SharedPreferences.setMockInitialValues({
+        'lb_id': 'p1',
+        'lb_token': 't',
+        'lb_nickname': 'Ayşe',
+      });
+      final store = LeaderboardStore(
+        await SharedPreferences.getInstance(),
+        serviceUri: () => Uri.parse('https://lb.example/'),
+        deviceKey: () async => null,
+        request: (method, uri, [body]) async => (
+          status: 200,
+          body: {
+            'nickname': 'Kaplan',
+            'look': '012103112',
+            'hidden': hidden,
+            'medals': [
+              {'kind': 'wolf', 'year': 2026},
+              {'kind': 'wolf', 'year': 2027},
+              {'kind': 'gladiator', 'year': 2027},
+            ],
+            'firsts': 7,
+            'badges': [for (final a in achievements.take(12)) a.id],
+            'stats': {
+              'days': 48,
+              'longest_streak': 21,
+              'average': 312,
+              'best': 455,
+              'answered': 412,
+              'hits': 268,
+              'duels': 64,
+              'duels_won': 37,
+              'tournaments_won': 3,
+            },
+          },
+        ),
+      );
+      await tester.pumpWidget(
+        RepaintBoundary(
+          key: boundary,
+          child: MaterialApp(
+            debugShowCheckedModeBanner: false,
+            theme: _withRoboto(theme),
+            home: PlayerScreen(store: store, name: 'Kaplan'),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await snap(tester, 'oyuncu-$label');
+      if (hidden) {
+        showProfileNotice(
+          tester.element(find.byType(ListView)),
+          store,
+        ).ignore();
+        await tester.pumpAndSettle();
+        await snap(tester, 'oyuncu-bilgi');
+      }
+    });
+  }
+
   for (final (label, theme) in [
     ('acik', AppTheme.light),
     ('koyu', AppTheme.dark),
@@ -295,6 +371,11 @@ void main() {
       );
       await tester.pumpAndSettle();
       await snap(tester, 'profil-$label');
+      await tester.drag(find.byType(ListView), const Offset(0, -2000));
+      await tester.pumpAndSettle();
+      await snap(tester, 'profil-alt-$label');
+      await tester.drag(find.byType(ListView), const Offset(0, 2000));
+      await tester.pumpAndSettle();
       await tester.tap(find.text(AppStrings.changeName));
       await tester.pumpAndSettle();
       await snap(tester, 'profil-ad-$label');

@@ -7,6 +7,7 @@ import '../../core/mascot_look.dart';
 import '../../core/ranked.dart';
 import '../../core/strings.dart';
 import '../../data/gallery.dart';
+import '../../data/leaderboard.dart';
 import '../../widgets/share_origin.dart';
 import '../result/share_card.dart';
 import 'ranked_view.dart';
@@ -19,6 +20,7 @@ class MonthEndScreen extends StatelessWidget {
     super.key,
     required this.tables,
     required this.look,
+    this.leaderboard,
     this.render = renderRankedCard,
     this.save = saveImageToGallery,
   });
@@ -26,6 +28,9 @@ class MonthEndScreen extends StatelessWidget {
   /// The tables of the month that ended in which the player has a line.
   final List<RankedTable> tables;
   final MascotLook look;
+
+  /// For the other players' profiles.
+  final LeaderboardStore? leaderboard;
 
   /// Injectable for tests.
   final Future<Uint8List> Function(RankedCardData) render;
@@ -53,6 +58,7 @@ class MonthEndScreen extends StatelessWidget {
                     me: me,
                     look: look,
                   ),
+                  leaderboard: leaderboard,
                   render: render,
                   save: save,
                 ),
@@ -67,12 +73,14 @@ class _TableRecap extends StatefulWidget {
   const _TableRecap({
     required this.table,
     required this.card,
+    required this.leaderboard,
     required this.render,
     required this.save,
   });
 
   final RankedTable table;
   final RankedCardData card;
+  final LeaderboardStore? leaderboard;
   final Future<Uint8List> Function(RankedCardData) render;
   final Future<bool> Function(Uint8List png, String name) save;
 
@@ -180,7 +188,11 @@ class _TableRecapState extends State<_TableRecap> {
         Text(AppStrings.monthEndTop, style: theme.textTheme.titleMedium),
         const SizedBox(height: 8),
         for (final row in widget.table.top.take(10))
-          RankedRowTile(row: row, me: row.rank == me.rank),
+          RankedRowTile(
+            row: row,
+            me: row.rank == me.rank,
+            leaderboard: widget.leaderboard,
+          ),
         const SizedBox(height: 24),
       ],
     );

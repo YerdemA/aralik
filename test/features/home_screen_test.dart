@@ -511,4 +511,20 @@ void main() {
     expect(find.text('K7M3P', skipOffstage: false), findsOneWidget);
     expect(find.text(AppStrings.duelNameNeeded), findsOneWidget);
   });
+
+  testWidgets('a player who joined earlier hears that profiles open now', (
+    tester,
+  ) async {
+    await pumpHome(
+      tester,
+      withServer: true,
+      prefs: {'lb_id': 'p1', 'lb_token': 't', 'lb_nickname': 'Kaplan'},
+    );
+    await tester.pumpAndSettle();
+    expect(find.text(AppStrings.profileNoticeTitle), findsOneWidget);
+    await tester.tap(find.text(AppStrings.profileNoticeOk));
+    await tester.pumpAndSettle();
+    final prefs = await SharedPreferences.getInstance();
+    expect(prefs.getBool('lb_profile_notice'), isTrue);
+  });
 }

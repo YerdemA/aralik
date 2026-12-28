@@ -11,6 +11,7 @@ import '../../data/settings_store.dart';
 import '../../widgets/mascot_portrait.dart';
 import '../../widgets/player_actions.dart';
 import '../leaderboard/join_sheet.dart';
+import '../profile/player_screen.dart';
 import '../leaderboard/leaderboard_screen.dart' show Medal;
 
 /// This month's ranked duel table, a tab of the leaderboard: knowledge or
@@ -141,6 +142,7 @@ class _RankedViewState extends State<RankedView>
                 RankedRowTile(
                   row: row,
                   me: joined && row.rank == table.me?.rank,
+                  leaderboard: widget.leaderboard,
                 ),
             ],
           ],
@@ -292,13 +294,19 @@ class _Stat extends StatelessWidget {
 }
 
 /// A line of the table: place (gold, silver, bronze for the first three),
-/// mascot, name, record and rating. Another player's line opens report /
-/// block.
+/// mascot, name, record and rating. Another player's line opens their
+/// profile, or report / block without a [leaderboard].
 class RankedRowTile extends StatelessWidget {
-  const RankedRowTile({super.key, required this.row, this.me = false});
+  const RankedRowTile({
+    super.key,
+    required this.row,
+    this.me = false,
+    this.leaderboard,
+  });
 
   final RankedRow row;
   final bool me;
+  final LeaderboardStore? leaderboard;
 
   @override
   Widget build(BuildContext context) {
@@ -320,11 +328,13 @@ class RankedRowTile extends StatelessWidget {
       child: InkWell(
         onTap: me
             ? null
-            : () => showPlayerActions(
-                context,
-                name: row.nickname,
-                place: ReportPlace.board,
-              ),
+            : () => leaderboard == null
+                  ? showPlayerActions(
+                      context,
+                      name: row.nickname,
+                      place: ReportPlace.board,
+                    )
+                  : openPlayer(context, leaderboard!, row.nickname),
         child: Padding(
           padding: const EdgeInsets.fromLTRB(12, 10, 16, 10),
           child: Row(

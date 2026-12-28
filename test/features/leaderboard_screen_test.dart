@@ -119,16 +119,24 @@ void main() {
     addTearDown(() => Moderation.instance = Moderation());
     await open(tester);
 
-    await tester.tap(find.text('Pars'));
-    await tester.pumpAndSettle();
+    // Through the profile, whether or not it loads.
+    Future<void> actions() async {
+      await tester.tap(find.text('Pars'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip(AppStrings.profileMore));
+      await tester.pumpAndSettle();
+    }
+
+    await actions();
     await tester.tap(find.text(AppStrings.reportName));
     await tester.pumpAndSettle();
     expect(reports, ['Pars@board']);
     expect(paths, contains('/v1/report'));
     expect(find.text(AppStrings.reportSent), findsOneWidget);
 
-    await tester.tap(find.text('Pars'));
+    await tester.pageBack();
     await tester.pumpAndSettle();
+    await actions();
     await tester.tap(find.text(AppStrings.blockPlayer));
     await tester.pumpAndSettle();
     expect(find.text('Pars'), findsNothing);

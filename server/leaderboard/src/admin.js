@@ -916,6 +916,7 @@ async function act(db, action, body, now) {
         db.prepare('DELETE FROM scores WHERE player_id = ?').bind(id),
         db.prepare('DELETE FROM duel_ratings WHERE player_id = ?').bind(id),
         db.prepare('DELETE FROM year_awards WHERE player_id = ?').bind(id),
+        db.prepare('DELETE FROM profiles WHERE player_id = ?').bind(id),
         db.prepare('DELETE FROM reports WHERE name_key = ?').bind(key),
         db.prepare('DELETE FROM players WHERE id = ?').bind(id),
       ]);
