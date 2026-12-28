@@ -12,8 +12,8 @@ import '../../data/stats_store.dart';
 import '../../data/tournament_client.dart';
 import '../../widgets/lobby_cards.dart';
 import '../../widgets/room_code_field.dart';
+import '../profile/profile_screen.dart';
 import '../settings/user_name_sheet.dart';
-import '../settings/settings_screen.dart';
 import 'tournament_screen.dart';
 
 /// Start of a tournament: open a room (main action) or join one with its
@@ -40,7 +40,7 @@ class TournamentEntryScreen extends StatefulWidget {
   final StatsStore stats;
   final SettingsStore settings;
 
-  /// Passed on to Settings, where the name is chosen or changed.
+  /// Passed on to the profile, where the name is chosen or changed.
   final LeaderboardStore? leaderboard;
 
   /// Keeps a match in progress for going back to it after leaving.
@@ -78,13 +78,11 @@ class _TournamentEntryScreenState extends State<TournamentEntryScreen> {
 
   void _pickName() => askUserName(context, widget.settings, widget.leaderboard);
 
-  void _openSettings() => Navigator.of(context).push(
-    MaterialPageRoute<void>(
-      builder: (_) => SettingsScreen(
-        settings: widget.settings,
-        leaderboard: widget.leaderboard,
-      ),
-    ),
+  void _openProfile() => openProfile(
+    context,
+    settings: widget.settings,
+    stats: widget.stats,
+    leaderboard: widget.leaderboard,
   );
 
   Future<void> _create() async {
@@ -152,7 +150,7 @@ class _TournamentEntryScreenState extends State<TournamentEntryScreen> {
             LobbyPlayer(
               look: widget.settings.mascot,
               name: name,
-              onTap: _openSettings,
+              onTap: _openProfile,
             ),
         ],
       ),

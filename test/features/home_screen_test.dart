@@ -15,6 +15,7 @@ import 'package:aralik/data/settings_store.dart';
 import 'package:aralik/data/stats_store.dart';
 import 'package:aralik/features/duel/duel_lobby_screen.dart';
 import 'package:aralik/features/home/home_screen.dart';
+import 'package:aralik/features/profile/profile_screen.dart';
 import 'package:aralik/features/settings/settings_screen.dart';
 import 'package:aralik/features/stats/stats_screen.dart';
 import 'package:aralik/features/tournament/tournament_entry_screen.dart';
@@ -344,6 +345,20 @@ void main() {
     await tester.tap(find.byTooltip(AppStrings.stats));
     await tester.pumpAndSettle();
     expect(find.byType(StatsScreen), findsOneWidget);
+  });
+
+  testWidgets('the mascot opens the profile, settings too', (tester) async {
+    await pumpHome(tester);
+    await tester.tap(find.byTooltip(AppStrings.profile));
+    await tester.pumpAndSettle();
+    expect(find.byType(ProfileScreen), findsOneWidget);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip(AppStrings.settings));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(AppStrings.profileHint));
+    await tester.pumpAndSettle();
+    expect(find.byType(ProfileScreen), findsOneWidget);
   });
 
   testWidgets('the gear icon opens settings', (tester) async {

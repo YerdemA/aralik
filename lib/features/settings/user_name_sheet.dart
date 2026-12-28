@@ -2,15 +2,14 @@ import 'package:flutter/material.dart';
 
 import '../../core/nickname.dart';
 import '../../core/strings.dart';
-import '../../core/theme.dart';
 import '../../data/leaderboard.dart';
 import '../../data/settings_store.dart';
 import '../../widgets/reward_button.dart';
 import '../leaderboard/join_sheet.dart';
 
 /// The player's one name, used on the leaderboard, in duels and in
-/// tournaments. It is typed only in this sheet: opened from Settings to
-/// choose or change it, or by [askUserName] where a name is needed. It may
+/// tournaments. It is typed only in this sheet: opened from the profile
+/// to choose or change it, or by [askUserName] where a name is needed. It may
 /// change once every three days ([nameChangeEvery]); while joined the
 /// server checks that too and the leaderboard nickname changes with it.
 Future<void> showUserNameSheet(
@@ -298,33 +297,6 @@ class _UserNameSheetState extends State<_UserNameSheet> {
             ),
           ],
         ],
-      ),
-    );
-  }
-}
-
-/// The name opponents will see, and where to change it.
-class PlayingAsCard extends StatelessWidget {
-  const PlayingAsCard({super.key, required this.name, required this.onChange});
-
-  final String name;
-  final VoidCallback onChange;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Card(
-      clipBehavior: Clip.antiAlias,
-      child: ListTile(
-        leading: CircleAvatar(
-          backgroundColor: Palette.duelMe,
-          foregroundColor: Colors.white,
-          child: Text(name.characters.first.toUpperCase()),
-        ),
-        title: Text(name, style: theme.textTheme.titleMedium),
-        subtitle: const Text(AppStrings.duelNameInSettings),
-        trailing: const Icon(Icons.settings_rounded),
-        onTap: onChange,
       ),
     );
   }

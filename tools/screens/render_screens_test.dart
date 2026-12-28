@@ -8,6 +8,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:ui' as ui;
 
+import 'package:aralik/core/achievements.dart';
 import 'package:aralik/core/daily.dart';
 import 'package:aralik/core/theme.dart';
 import 'package:aralik/data/leaderboard.dart';
@@ -24,6 +25,7 @@ import 'package:aralik/features/tournament/tournament_entry_screen.dart';
 import 'package:aralik/features/tournament/tournament_screen.dart';
 import 'package:aralik/features/leaderboard/leaderboard_screen.dart';
 import 'package:aralik/data/ranked_client.dart';
+import 'package:aralik/features/profile/profile_screen.dart';
 import 'package:aralik/features/settings/mascot_screen.dart';
 import 'package:aralik/features/settings/settings_screen.dart';
 import 'package:flutter/material.dart';
@@ -240,16 +242,62 @@ void main() {
           home: SettingsScreen(
             settings: SettingsStore(prefs),
             leaderboard: store,
+            onProfile: () {},
           ),
         ),
       ),
     );
     await tester.pumpAndSettle();
     await snap(tester, 'ayarlar');
-    await tester.tap(find.text('Ayşe'));
-    await tester.pumpAndSettle();
-    await snap(tester, 'ayarlar-ad');
   });
+
+  for (final (label, theme) in [
+    ('acik', AppTheme.light),
+    ('koyu', AppTheme.dark),
+  ]) {
+    testWidgets('render profile, $label', (tester) async {
+      phone(tester);
+      await tester.runAsync(_loadRoboto);
+      // ignore: invalid_use_of_visible_for_testing_member
+      SharedPreferences.setMockInitialValues({
+        'duel_name': 'Ayşe',
+        'mascot_look': '111002024',
+        'lb_id': 'p1',
+        'lb_token': 't',
+        'lb_nickname': 'Ayşe',
+        'lb_awards':
+            '[{"kind":"wolf","year":2026},{"kind":"wolf","year":2027},'
+            '{"kind":"gladiator","year":2027}]',
+        'badges': [for (final a in achievements.take(12)) a.id],
+      });
+      final prefs = await SharedPreferences.getInstance();
+      final store = LeaderboardStore(
+        prefs,
+        serviceUri: () => Uri.parse('https://lb.example/'),
+        deviceKey: () async => null,
+        request: (method, uri, [body]) async => (status: 500, body: null),
+      );
+      await tester.pumpWidget(
+        RepaintBoundary(
+          key: boundary,
+          child: MaterialApp(
+            debugShowCheckedModeBanner: false,
+            theme: _withRoboto(theme),
+            home: ProfileScreen(
+              settings: SettingsStore(prefs),
+              stats: StatsStore(prefs),
+              leaderboard: store,
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await snap(tester, 'profil-$label');
+      await tester.tap(find.text(AppStrings.changeName));
+      await tester.pumpAndSettle();
+      await snap(tester, 'profil-ad-$label');
+    });
+  }
 
   testWidgets('render ranked table', (tester) async {
     phone(tester);

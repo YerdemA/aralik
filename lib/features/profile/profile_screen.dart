@@ -1,0 +1,273 @@
+import 'package:flutter/material.dart';
+
+import '../../core/achievements.dart';
+import '../../core/strings.dart';
+import '../../data/leaderboard.dart';
+import '../../data/settings_store.dart';
+import '../../data/stats_store.dart';
+import '../../widgets/mascot_portrait.dart';
+import '../achievements/achievements_screen.dart';
+import '../awards/year_awards_screen.dart';
+import '../settings/mascot_screen.dart';
+import '../settings/user_name_sheet.dart';
+
+/// "Profilin": who the player is in Kabaca. The mascot and the one name,
+/// each changed from here, the "Yılın Enleri" medals and the badges.
+class ProfileScreen extends StatelessWidget {
+  const ProfileScreen({
+    super.key,
+    required this.settings,
+    required this.stats,
+    this.leaderboard,
+  });
+
+  final SettingsStore settings;
+  final StatsStore stats;
+
+  /// A name change goes there too while joined, and the medals come from
+  /// it. Null when there is no server.
+  final LeaderboardStore? leaderboard;
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(title: const Text(AppStrings.profile)),
+    body: SafeArea(
+      child: ListView(
+        padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
+        children: [
+          ListenableBuilder(
+            listenable: settings,
+            builder: (context, _) =>
+                _PlayerCard(settings: settings, leaderboard: leaderboard),
+          ),
+          if (leaderboard case final store? when store.isAvailable) ...[
+            const SizedBox(height: 16),
+            OwnAwardsCard(store: store),
+          ],
+          const SizedBox(height: 16),
+          ListenableBuilder(
+            listenable: Listenable.merge([stats, settings]),
+            builder: (context, _) =>
+                _BadgesCard(stats: stats, settings: settings),
+          ),
+        ],
+      ),
+    ),
+  );
+}
+
+/// The mascot, the name, and a button to change each.
+class _PlayerCard extends StatelessWidget {
+  const _PlayerCard({required this.settings, required this.leaderboard});
+
+  final SettingsStore settings;
+  final LeaderboardStore? leaderboard;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final name = settings.userName;
+    final nextName = settings.nextNameChange();
+    final nextMascot = settings.nextMascotChange();
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 20, 16, 16),
+        child: Column(
+          children: [
+            ClipOval(
+              child: ColoredBox(
+                color: theme.colorScheme.primary.withValues(alpha: .14),
+                child: MascotPortrait(look: settings.mascot, size: 140),
+              ),
+            ),
+            const SizedBox(height: 12),
+            Text(
+              name ?? AppStrings.userNameUnset,
+              textAlign: TextAlign.center,
+              style: theme.textTheme.headlineSmall?.copyWith(
+                fontWeight: FontWeight.w800,
+                color: name == null ? theme.colorScheme.onSurfaceVariant : null,
+              ),
+            ),
+            const SizedBox(height: 16),
+            _ChangeTile(
+              icon: Icons.badge_rounded,
+              title: name == null
+                  ? AppStrings.duelPickName
+                  : AppStrings.changeName,
+              subtitle: nextName == null
+                  ? null
+                  : AppStrings.userNameNextChange(nextName),
+              onTap: () => showUserNameSheet(context, settings, leaderboard),
+            ),
+            const SizedBox(height: 8),
+            _ChangeTile(
+              icon: Icons.face_retouching_natural_rounded,
+              title: AppStrings.mascotEdit,
+              subtitle: nextMascot == null
+                  ? null
+                  : AppStrings.mascotNextChange(nextMascot),
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => MascotScreen(settings: settings),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _ChangeTile extends StatelessWidget {
+  const _ChangeTile({
+    required this.icon,
+    required this.title,
+    required this.subtitle,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final String title;
+
+  /// When it may change again, while that waits.
+  final String? subtitle;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => Material(
+    color: Theme.of(context).colorScheme.primary.withValues(alpha: .1),
+    borderRadius: BorderRadius.circular(16),
+    clipBehavior: Clip.antiAlias,
+    child: ListTile(
+      leading: Icon(icon),
+      title: Text(title),
+      subtitle: subtitle == null ? null : Text(subtitle!),
+      trailing: const Icon(Icons.chevron_right_rounded),
+      onTap: onTap,
+    ),
+  );
+}
+
+/// How many badges, the latest ones, and the way to all of them.
+class _BadgesCard extends StatelessWidget {
+  const _BadgesCard({required this.stats, required this.settings});
+
+  final StatsStore stats;
+  final SettingsStore settings;
+
+  /// The most medals shown here: two rows on a phone.
+  static const _shown = 10;
+
+  @override
+  Widget build(BuildContext context) {
+    final byId = {for (final a in achievements) a.id: a};
+    // Kept in the order they were earned; the latest first here.
+    final earned = [
+      for (final id in stats.earnedBadges.toList().reversed) ?byId[id],
+    ];
+    return Card(
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: () => Navigator.of(context).push(
+          MaterialPageRoute<void>(
+            builder: (_) => AchievementsScreen(
+              record: stats.playerRecord(
+                mascotDesigned: settings.mascotCode != null,
+              ),
+              earned: stats.earnedBadges,
+            ),
+          ),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            ListTile(
+              leading: const Icon(Icons.workspace_premium_rounded),
+              title: const Text(AppStrings.badges),
+              subtitle: Text(
+                AppStrings.badgesCount(earned.length, achievements.length),
+              ),
+              trailing: const Icon(Icons.chevron_right_rounded),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+              child: LinearProgressIndicator(
+                value: earned.length / achievements.length,
+                minHeight: 8,
+                borderRadius: BorderRadius.circular(4),
+              ),
+            ),
+            if (earned.isNotEmpty)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+                child: Wrap(
+                  alignment: WrapAlignment.center,
+                  spacing: 10,
+                  runSpacing: 10,
+                  children: [
+                    for (final a in earned.take(_shown))
+                      Semantics(
+                        label: a.title,
+                        child: AchievementMedal(achievement: a, earned: true),
+                      ),
+                  ],
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// The player's face on the home screen; opens the profile.
+class ProfileButton extends StatelessWidget {
+  const ProfileButton({super.key, required this.settings, required this.onTap});
+
+  final SettingsStore settings;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Semantics(
+      button: true,
+      child: Tooltip(
+        message: AppStrings.profile,
+        child: Material(
+          color: scheme.primary.withValues(alpha: .14),
+          shape: CircleBorder(
+            side: BorderSide(color: scheme.primary, width: 2),
+          ),
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            onTap: onTap,
+            child: ListenableBuilder(
+              listenable: settings,
+              builder: (context, _) =>
+                  MascotPortrait(look: settings.mascot, size: 48),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// The lobbies' profile: their player opens it to change name or mascot.
+void openProfile(
+  BuildContext context, {
+  required SettingsStore settings,
+  required StatsStore stats,
+  LeaderboardStore? leaderboard,
+}) => Navigator.of(context).push(
+  MaterialPageRoute<void>(
+    builder: (_) => ProfileScreen(
+      settings: settings,
+      stats: stats,
+      leaderboard: leaderboard,
+    ),
+  ),
+);

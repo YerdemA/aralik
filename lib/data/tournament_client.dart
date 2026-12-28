@@ -19,7 +19,7 @@ class TournamentService {
   }) : _request = request ?? defaultJsonRequest,
        _connect = connect ?? webSocketChannel;
 
-  /// The player's mascot code (Ayarlar → Maskotun), sent along so the
+  /// The player's mascot code (Profilin → Maskotunu tasarla), sent along so the
   /// others draw it; null while never chosen.
   final String? Function()? look;
 

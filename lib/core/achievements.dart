@@ -460,7 +460,7 @@ final List<Achievement> achievements = List.unmodifiable([
     id: 'mascot',
     group: AchievementGroup.explore,
     title: 'Kendi tarzın',
-    description: 'Ayarlar’dan maskotunu tasarla.',
+    description: 'Profilinden maskotunu tasarla.',
     icon: Icons.face_rounded,
     goal: 1,
     valueOf: (r) => r.mascotDesigned ? 1 : 0,

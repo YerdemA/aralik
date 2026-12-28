@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../../core/achievements.dart';
 import '../../core/daily.dart';
 import '../../core/rewards.dart';
 import '../../core/number_format.dart';
@@ -8,13 +7,10 @@ import '../../core/scoring.dart';
 import '../../core/stats.dart';
 import '../../core/strings.dart';
 import '../../core/theme.dart';
-import '../../data/leaderboard.dart';
 import '../../data/question_repository.dart';
 import '../../data/stats_store.dart';
 import '../../widgets/calibration_text.dart';
 import '../../widgets/stat_tile.dart';
-import '../achievements/achievements_screen.dart';
-import '../awards/year_awards_screen.dart';
 import '../history/history_screen.dart';
 import 'calibration_chart.dart';
 
@@ -26,8 +22,6 @@ class StatsScreen extends StatelessWidget {
     required this.stats,
     required this.today,
     this.repository,
-    this.mascotDesigned = false,
-    this.leaderboard,
   });
 
   final StatsStore stats;
@@ -35,12 +29,6 @@ class StatsScreen extends StatelessWidget {
 
   /// For the questions in "Cevapların"; null leaves the entry out.
   final QuestionRepository? repository;
-
-  /// For the mascot's badge.
-  final bool mascotDesigned;
-
-  /// For the "Yılın Enleri" medals; null leaves them out.
-  final LeaderboardStore? leaderboard;
 
   @override
   Widget build(BuildContext context) {
@@ -60,10 +48,8 @@ class StatsScreen extends StatelessWidget {
             : ListView(
                 padding: const EdgeInsets.fromLTRB(24, 8, 24, 24),
                 children: [
-                  _links(context),
-                  const SizedBox(height: 16),
-                  if (leaderboard case final store? when store.isAvailable) ...[
-                    OwnAwardsCard(store: store),
+                  if (repository case final repository?) ...[
+                    _historyLink(context, repository),
                     const SizedBox(height: 16),
                   ],
                   if (stats.answered > 0) ...[
@@ -87,47 +73,23 @@ class StatsScreen extends StatelessWidget {
     );
   }
 
-  /// The badges and the answers given so far.
-  Widget _links(BuildContext context) {
-    void open(Widget screen) =>
-        Navigator.of(context)
-            .push(MaterialPageRoute<void>(builder: (_) => screen));
-    final repository = this.repository;
-    return Card(
-      clipBehavior: Clip.antiAlias,
-      child: Column(
-        children: [
-          ListTile(
-            leading: const Icon(Icons.workspace_premium_rounded),
-            title: const Text(AppStrings.badges),
-            subtitle: Text(
-              AppStrings.badgesCount(
-                stats.earnedBadges.length,
-                achievements.length,
-              ),
-            ),
-            trailing: const Icon(Icons.chevron_right_rounded),
-            onTap: () => open(
-              AchievementsScreen(
-                record: stats.playerRecord(mascotDesigned: mascotDesigned),
-                earned: stats.earnedBadges,
-                leaderboard: leaderboard,
-              ),
+  /// The answers given so far.
+  Widget _historyLink(BuildContext context, QuestionRepository repository) =>
+      Card(
+        clipBehavior: Clip.antiAlias,
+        child: ListTile(
+          leading: const Icon(Icons.history_rounded),
+          title: const Text(AppStrings.history),
+          subtitle: const Text(AppStrings.historyHint),
+          trailing: const Icon(Icons.chevron_right_rounded),
+          onTap: () => Navigator.of(context).push(
+            MaterialPageRoute<void>(
+              builder: (_) =>
+                  HistoryScreen(stats: stats, repository: repository),
             ),
           ),
-          if (repository != null)
-            ListTile(
-              leading: const Icon(Icons.history_rounded),
-              title: const Text(AppStrings.history),
-              subtitle: const Text(AppStrings.historyHint),
-              trailing: const Icon(Icons.chevron_right_rounded),
-              onTap: () =>
-                  open(HistoryScreen(stats: stats, repository: repository)),
-            ),
-        ],
-      ),
-    );
-  }
+        ),
+      );
 }
 
 /// Math mode's own calibration (kept apart from the general one).

@@ -48,6 +48,7 @@ import '../tournament/tournament_entry_screen.dart';
 import '../leaderboard/leaderboard_screen.dart';
 import '../ranked/month_end_screen.dart';
 import '../result/summary_screen.dart';
+import '../profile/profile_screen.dart';
 import '../settings/settings_screen.dart';
 import '../settings/user_name_sheet.dart';
 import '../stats/stats_screen.dart';
@@ -184,7 +185,6 @@ class _HomeScreenState extends State<HomeScreen> {
               mascotDesigned: widget.settings.mascotCode != null,
             ),
             earned: _stats.earnedBadges,
-            leaderboard: _leaderboard,
           ),
         ),
       ),
@@ -778,11 +778,29 @@ class _HomeScreenState extends State<HomeScreen> {
         builder: (_) => SettingsScreen(
           settings: widget.settings,
           leaderboard: _leaderboard,
+          onProfile: _openProfile,
         ),
       ),
     );
     // "Tanıtımı yeniden oynat": settings closed itself for it.
     if (replay == true && mounted) await _tour();
+  }
+
+  /// The profile; designing the mascot there may earn its badge.
+  Future<void> _openProfile() async {
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => ProfileScreen(
+          settings: widget.settings,
+          stats: _stats,
+          leaderboard: _leaderboard,
+        ),
+      ),
+    );
+    // Back in Settings, when opened from there: the next time home, then.
+    if (mounted && (ModalRoute.of(context)?.isCurrent ?? false)) {
+      await _showNewBadges();
+    }
   }
 
   final _tourDay = GlobalKey();
@@ -897,13 +915,8 @@ class _HomeScreenState extends State<HomeScreen> {
 
   void _openStats() => Navigator.of(context).push(
     MaterialPageRoute<void>(
-      builder: (_) => StatsScreen(
-        stats: _stats,
-        today: _today,
-        repository: _repository,
-        mascotDesigned: widget.settings.mascotCode != null,
-        leaderboard: _leaderboard,
-      ),
+      builder: (_) =>
+          StatsScreen(stats: _stats, today: _today, repository: _repository),
     ),
   );
 
@@ -952,30 +965,45 @@ class _HomeScreenState extends State<HomeScreen> {
                           children: [
                             Row(
                               children: [
+                                ProfileButton(
+                                  settings: widget.settings,
+                                  onTap: _openProfile,
+                                ),
                                 Expanded(
                                   child: Padding(
-                                    padding: const EdgeInsets.only(left: 4),
+                                    padding: const EdgeInsets.only(
+                                      left: 10,
+                                      right: 4,
+                                    ),
                                     child: Column(
                                       crossAxisAlignment:
                                           CrossAxisAlignment.start,
                                       children: [
-                                        Text(
-                                          AppStrings.appName,
-                                          style: textTheme.headlineMedium
-                                              ?.copyWith(
-                                                color:
-                                                    theme.colorScheme.primary,
-                                                fontWeight: FontWeight.w800,
-                                                letterSpacing: -1,
-                                                height: 1.1,
-                                              ),
+                                        FittedBox(
+                                          fit: BoxFit.scaleDown,
+                                          child: Text(
+                                            AppStrings.appName,
+                                            style: textTheme.headlineMedium
+                                                ?.copyWith(
+                                                  color:
+                                                      theme.colorScheme.primary,
+                                                  fontWeight: FontWeight.w800,
+                                                  letterSpacing: -1,
+                                                  height: 1.1,
+                                                ),
+                                          ),
                                         ),
-                                        Text(
-                                          AppStrings.tagline,
-                                          style: textTheme.bodySmall?.copyWith(
-                                            color: theme
-                                                .colorScheme
-                                                .onSurfaceVariant,
+                                        FittedBox(
+                                          fit: BoxFit.scaleDown,
+                                          child: Text(
+                                            AppStrings.taglineHome,
+                                            softWrap: false,
+                                            style: textTheme.bodySmall
+                                                ?.copyWith(
+                                                  color: theme
+                                                      .colorScheme
+                                                      .onSurfaceVariant,
+                                                ),
                                           ),
                                         ),
                                       ],

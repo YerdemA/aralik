@@ -293,7 +293,7 @@ class _Upcoming extends StatelessWidget {
 }
 
 /// The player's own medals, kept for good, and the way to everyone's: for
-/// the statistics and badges screens (later a profile). Shows the medals
+/// the profile and the archive. Shows the medals
 /// this phone knows at once and asks the server for new ones.
 class OwnAwardsCard extends StatefulWidget {
   const OwnAwardsCard({super.key, required this.store});
