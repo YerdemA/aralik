@@ -119,14 +119,15 @@ ThemeData _withRoboto(ThemeData t) => t.copyWith(
 /// The phone around the app: a clean status bar and the gesture handle (or
 /// the home indicator), drawn over the app edge to edge.
 class _Phone extends StatelessWidget {
-  const _Phone({required this.dark, required this.child});
+  const _Phone({required this.lightChrome, required this.child});
 
-  final bool dark;
+  /// Light clock and icons, for a dark screen.
+  final bool lightChrome;
   final Widget child;
 
   @override
   Widget build(BuildContext context) {
-    final ink = dark ? const Color(0xFFE6E1E9) : const Color(0xFF1D1B20);
+    final ink = lightChrome ? const Color(0xFFE6E1E9) : const Color(0xFF1D1B20);
     return RepaintBoundary(
       key: _boundary,
       child: Directionality(
@@ -212,18 +213,20 @@ List<Widget> _iosChrome(Color ink) => [
   ),
 ];
 
-/// [home] in the app's theme inside the phone.
-Widget phoneApp(Widget home, {bool dark = false}) => _Phone(
-  dark: dark,
-  child: MaterialApp(
-    key: UniqueKey(),
-    debugShowCheckedModeBanner: false,
-    theme: _withRoboto(AppTheme.light),
-    darkTheme: _withRoboto(AppTheme.dark),
-    themeMode: dark ? ThemeMode.dark : ThemeMode.light,
-    home: home,
-  ),
-);
+/// [home] in the app's theme inside the phone. [lightChrome] for a screen
+/// that is dark in the light theme too (the chalkboard).
+Widget phoneApp(Widget home, {bool dark = false, bool lightChrome = false}) =>
+    _Phone(
+      lightChrome: dark || lightChrome,
+      child: MaterialApp(
+        key: UniqueKey(),
+        debugShowCheckedModeBanner: false,
+        theme: _withRoboto(AppTheme.light),
+        darkTheme: _withRoboto(AppTheme.dark),
+        themeMode: dark ? ThemeMode.dark : ThemeMode.light,
+        home: home,
+      ),
+    );
 
 /// Writes the phone as it is now to [out]/[name].png.
 Future<void> snapPhone(WidgetTester tester, Directory out, String name) async {

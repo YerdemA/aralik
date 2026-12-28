@@ -6,9 +6,7 @@ import 'package:aralik/data/settings_store.dart';
 import 'package:aralik/data/stats_store.dart';
 import 'package:aralik/data/tournament_client.dart';
 import 'package:aralik/features/duel/duel_lobby_screen.dart';
-import 'package:aralik/features/duel/duel_stage.dart';
 import 'package:aralik/features/tournament/tournament_entry_screen.dart';
-import 'package:aralik/features/tournament/tournament_table.dart';
 import 'package:aralik/widgets/room_code_field.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -124,23 +122,18 @@ void main() {
     });
   }
 
-  testWidgets('duel: the player faces a hidden opponent', (tester) async {
+  testWidgets('duel: a card for each way to play', (tester) async {
     await open(tester, duel: true);
-    expect(find.byType(DuelStage), findsOneWidget);
     expect(find.text('Ayşe'), findsOneWidget);
-    expect(find.text(AppStrings.duelYourOpponent), findsOneWidget);
+    expect(
+      tester.getTopLeft(find.text(AppStrings.duelRandom)).dy,
+      lessThan(tester.getTopLeft(find.text(AppStrings.duelFriend)).dy),
+    );
   });
 
-  testWidgets('tournament: an empty seat opens a room, like the button', (
-    tester,
-  ) async {
+  testWidgets('tournament: the main card opens a room', (tester) async {
     final calls = await open(tester, duel: false);
-    final seat = find.descendant(
-      of: find.byType(TournamentTable),
-      matching: find.byIcon(Icons.add_rounded),
-    );
-    expect(seat, findsNWidgets(5));
-    await tester.tap(seat.first);
+    await tester.tap(find.text(AppStrings.tournamentCreate));
     await tester.pumpAndSettle();
     expect(calls, hasLength(1));
   });

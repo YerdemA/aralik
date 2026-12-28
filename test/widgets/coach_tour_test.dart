@@ -67,4 +67,63 @@ void main() {
     expect(await done, CoachOutcome.skipped);
     expect(find.text('Merhaba'), findsNothing);
   });
+
+  testWidgets('waits for the screen to slide in before measuring', (
+    tester,
+  ) async {
+    final target = GlobalKey();
+    final navigator = GlobalKey<NavigatorState>();
+    await tester.pumpWidget(
+      MaterialApp(navigatorKey: navigator, home: const Scaffold()),
+    );
+    navigator.currentState!.push(
+      PageRouteBuilder<void>(
+        transitionDuration: const Duration(milliseconds: 300),
+        transitionsBuilder: (_, animation, _, child) => SlideTransition(
+          position: Tween(
+            begin: const Offset(1, 0),
+            end: Offset.zero,
+          ).animate(animation),
+          child: child,
+        ),
+        pageBuilder: (context, _, _) => Scaffold(
+          body: _AfterFirstFrame(
+            run: (context) => showCoachTour(context, [
+              CoachStep(target: target, title: 'Bir', body: 'Burada'),
+            ]),
+            child: SizedBox(key: target, width: 200, height: 80),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Bir'), findsOneWidget);
+    final holes = tester
+        .widgetList<CustomPaint>(find.byType(CustomPaint))
+        .map((w) => w.painter)
+        .where((p) => '${p.runtimeType}' == '_DimPainter')
+        .map((p) => (p as dynamic).hole as Rect);
+    expect(holes.single, tester.getRect(find.byKey(target)).inflate(8));
+  });
+}
+
+class _AfterFirstFrame extends StatefulWidget {
+  const _AfterFirstFrame({required this.run, required this.child});
+
+  final void Function(BuildContext context) run;
+  final Widget child;
+
+  @override
+  State<_AfterFirstFrame> createState() => _AfterFirstFrameState();
+}
+
+class _AfterFirstFrameState extends State<_AfterFirstFrame> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) => widget.run(context));
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
 }

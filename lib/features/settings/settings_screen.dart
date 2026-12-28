@@ -188,6 +188,12 @@ class SettingsScreen extends StatelessWidget {
                     },
                   ),
                   const Divider(height: 1),
+                  const ListTile(
+                    leading: Icon(Icons.smart_toy_rounded),
+                    title: Text(AppStrings.duelBots),
+                    subtitle: Text(AppStrings.duelBotsHint),
+                  ),
+                  const Divider(height: 1),
                   ListTile(
                     leading: const Icon(Icons.dataset_rounded),
                     title: const Text(AppStrings.dataSources),

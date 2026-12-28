@@ -27,7 +27,8 @@ import org.json.JSONObject
 /**
  * The daily reminder. Dart (lib/data/reminders.dart) sends the plan of the
  * coming days; it is kept here, and one alarm is set for the next entry.
- * Inexact alarms need no permission and may come a few minutes late.
+ * Until Android 11 the alarm is exact. From Android 12 on that would need
+ * a permission meant for alarm clocks, so it may come up to an hour late.
  */
 object Reminders {
     /** MainActivity is on screen: no reminder over the game. */
@@ -119,7 +120,12 @@ object Reminders {
         val next = plan.firstOrNull()
         if (next == null) {
             alarms.cancel(wake)
+        } else if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) {
+            // An inexact alarm may be held back for three quarters of the
+            // time left here: a day ahead, that is past midnight.
+            alarms.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, next.at, wake)
         } else {
+            // Held back for an hour at most since Android 12.
             alarms.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, next.at, wake)
         }
     }

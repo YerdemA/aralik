@@ -18,16 +18,19 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-/// Raw shot and headline of each store screenshot, in store order.
+/// Raw shot and headline of each store screenshot, in store order. Google
+/// Play takes eight, the App Store ten: the last two are only there.
 const _shots = [
   ('01-ana-ekran', 'Her gün 5 yeni soru,\ndüello, matematik, turnuva'),
   ('02-aralik', '%90 emin olduğun\naralığı seç'),
   ('03-sonuc', 'Aralık ne kadar darsa\no kadar çok puan'),
   ('04-duello', 'Canlı düello:\naynı soru, iki aralık'),
-  ('05-rovans', 'Kazan, rövanş iste,\nsıralamada yüksel'),
+  ('08-turnuva', 'Arkadaşlarınla turnuva:\n3–8 kişi, aynı sorular'),
   ('09-siralama', 'Aylık düello sıralaması:\nher ay sıfırdan'),
-  ('10-maskot', 'Maskotunu tasarla:\nfes mi, kep mi, bere mi?'),
   ('07-matematik-soru', 'Matematik modu:\nkafadan kabaca tahmin'),
+  ('11-rozetler', 'Serini koru,\nrozetleri topla'),
+  ('05-rovans', 'Kazan, rövanş iste,\nsıralamada yüksel'),
+  ('10-maskot', 'Maskotunu tasarla:\nfes mi, kep mi, bere mi?'),
 ];
 
 const _sun = Palette.sun;
@@ -226,7 +229,8 @@ void main() {
       const raw = _iphone ? 'app-store/screenshots' : 'play-store/screenshots';
       const framed = _iphone ? '$raw/app-store' : '$raw/play';
       Directory(framed).createSync(recursive: true);
-      for (final (i, (name, headline)) in _shots.indexed) {
+      for (final (i, (name, headline))
+          in _shots.take(_iphone ? 10 : 8).indexed) {
         final bytes = File('$raw/$name.png').readAsBytesSync();
         final codec = await ui.instantiateImageCodec(bytes);
         final shot = (await codec.getNextFrame()).image;
