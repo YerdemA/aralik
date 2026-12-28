@@ -19,14 +19,23 @@ String leaderboardFailureText(LeaderboardFailure failure) => switch (failure) {
   LeaderboardFailure.server => AppStrings.leaderboardError,
 };
 
+/// Whether the server refused the name itself: another one is needed.
+bool isNameRefused(LeaderboardFailure failure) => switch (failure) {
+  LeaderboardFailure.nicknameTaken ||
+  LeaderboardFailure.nicknameBlocked ||
+  LeaderboardFailure.nicknameInvalid => true,
+  _ => false,
+};
+
 /// Joins the leaderboard with the player's name; without one it is asked
-/// for first ([askUserName]). Resolves to true once joined.
+/// for first ([askUserName]), and choosing it joins already. Resolves to true once joined.
 Future<bool> showJoinSheet(
   BuildContext context,
   LeaderboardStore store,
   SettingsStore settings,
 ) async {
   final name = await askUserName(context, settings, store);
+  if (store.joined) return true;
   if (name == null || !context.mounted) return false;
   final done = await showModalBottomSheet<bool>(
     context: context,

@@ -123,8 +123,12 @@ class SettingsScreen extends StatelessWidget {
             if (leaderboard != null)
               ListenableBuilder(
                 listenable: leaderboard!,
-                builder: (context, _) => leaderboard!.joined
-                    ? _LeaderboardSection(store: leaderboard!)
+                builder: (context, _) =>
+                    leaderboard!.joined || leaderboard!.joinPending
+                    ? _LeaderboardSection(
+                        store: leaderboard!,
+                        settings: settings,
+                      )
                     : const SizedBox.shrink(),
               ),
             const SizedBox(height: 24),
@@ -388,9 +392,16 @@ class _SectionTitle extends StatelessWidget {
 /// Leaving the leaderboard: the scores on the server are deleted, the name
 /// stays in the app (duels and tournaments keep using it).
 class _LeaderboardSection extends StatelessWidget {
-  const _LeaderboardSection({required this.store});
+  const _LeaderboardSection({required this.store, required this.settings});
 
   final LeaderboardStore store;
+  final SettingsStore settings;
+
+  /// A new player who has not joined yet: nothing is on the server.
+  Future<void> _cancelJoin(BuildContext context) async {
+    final messenger = ScaffoldMessenger.of(context);
+    await _leaveNow(messenger, AppStrings.joinCancelled);
+  }
 
   Future<void> _leave(BuildContext context) async {
     final messenger = ScaffoldMessenger.of(context);
@@ -412,11 +423,13 @@ class _LeaderboardSection extends StatelessWidget {
       ),
     );
     if (confirmed != true) return;
+    await _leaveNow(messenger, AppStrings.leftLeaderboard);
+  }
+
+  Future<void> _leaveNow(ScaffoldMessengerState messenger, String done) async {
     try {
       await store.leave();
-      messenger.showSnackBar(
-        const SnackBar(content: Text(AppStrings.leftLeaderboard)),
-      );
+      messenger.showSnackBar(SnackBar(content: Text(done)));
     } on LeaderboardException catch (e) {
       messenger.showSnackBar(
         SnackBar(content: Text(leaderboardFailureText(e.failure))),
@@ -426,6 +439,8 @@ class _LeaderboardSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final pending = store.joinPending;
+    final refused = pending && store.refusedName == settings.userName;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -435,17 +450,33 @@ class _LeaderboardSection extends StatelessWidget {
           clipBehavior: Clip.antiAlias,
           child: Column(
             children: [
-              const ListTile(
-                leading: Icon(Icons.emoji_events_rounded),
-                title: Text(AppStrings.leaderboardJoined),
-                subtitle: Text(AppStrings.leaderboardResets),
+              ListTile(
+                leading: const Icon(Icons.emoji_events_rounded),
+                title: Text(
+                  pending
+                      ? AppStrings.joinPendingTitle
+                      : AppStrings.leaderboardJoined,
+                ),
+                subtitle: Text(
+                  refused
+                      ? AppStrings.joinNameRefused
+                      : pending
+                      ? AppStrings.joinPendingHint
+                      : AppStrings.leaderboardResets,
+                ),
               ),
               const Divider(height: 1),
               ListTile(
                 leading: const Icon(Icons.logout_rounded),
-                title: const Text(AppStrings.leaveLeaderboard),
-                subtitle: const Text(AppStrings.leaveLeaderboardHint),
-                onTap: () => _leave(context),
+                title: Text(
+                  pending ? AppStrings.joinCancel : AppStrings.leaveLeaderboard,
+                ),
+                subtitle: Text(
+                  pending
+                      ? AppStrings.joinCancelHint
+                      : AppStrings.leaveLeaderboardHint,
+                ),
+                onTap: () => pending ? _cancelJoin(context) : _leave(context),
               ),
             ],
           ),

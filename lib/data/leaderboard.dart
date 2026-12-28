@@ -15,7 +15,9 @@ import 'net.dart';
 
 /// Optional daily leaderboard (server/leaderboard, a Cloudflare Worker).
 ///
-/// Nothing is sent until the player joins with a nickname. After that the
+/// Nothing is sent until the player joins with a nickname: a new player by
+/// choosing their name (the name sheet says so), others from the board.
+/// After that the
 /// five locked intervals of each finished daily set are sent; the server
 /// computes the score itself. The badges and statistics of the profile
 /// others can open are sent too, unless the player hides it. Each day has its own board, so it starts
@@ -170,6 +172,8 @@ class LeaderboardStore extends ChangeNotifier {
   static const _idKey = 'lb_id';
   static const _tokenKey = 'lb_token';
   static const _nicknameKey = 'lb_nickname';
+  static const _joinLaterKey = 'lb_join_later';
+  static const _joinRefusedKey = 'lb_join_refused';
   static const _daysKey = 'lb_days';
   static String _answersKey(int day) => 'lb_answers_$day';
   static const _awardsKey = 'lb_awards';
@@ -284,7 +288,26 @@ class LeaderboardStore extends ChangeNotifier {
   /// gets the account back (returns true) and the days the device already
   /// sent. The server stores nothing for a device that never joined.
   /// Never throws; offline it tries again on the next launch.
-  Future<bool> checkDevice(int today) async {
+  Future<bool> checkDevice(int today) =>
+      _inAccountTurn(() => _checkDevice(today));
+
+  /// Asking for this device's account, joining and leaving go one at a
+  /// time: the server gives a new token each time, so two at once could
+  /// leave the older one here.
+  Future<void>? _accountTurn;
+
+  Future<T> _inAccountTurn<T>(Future<T> Function() act) {
+    final before = _accountTurn;
+    final turn = before == null ? act() : before.then((_) => act());
+    late final Future<void> done;
+    done = turn.then<void>((_) {}, onError: (_) {}).whenComplete(() {
+      if (identical(_accountTurn, done)) _accountTurn = null;
+    });
+    _accountTurn = done;
+    return turn;
+  }
+
+  Future<bool> _checkDevice(int today) async {
     if (joined || !isAvailable) return false;
     if (_prefs.getInt(_deviceCheckedKey) == today) return false;
     final key = await _deviceKey();
@@ -317,7 +340,17 @@ class LeaderboardStore extends ChangeNotifier {
   /// Joins with [nickname]. Returns true when the server gave back this
   /// device's earlier account (with its own nickname) instead of making a
   /// new one. Throws [LeaderboardException].
-  Future<bool> join(String nickname) async {
+  Future<bool> join(String nickname) {
+    final before = joined;
+    return _inAccountTurn(() async {
+      // The device's account came back while this waited for its turn.
+      final own = account;
+      if (!before && own != null) return own.nickname != nickname;
+      return _join(nickname);
+    });
+  }
+
+  Future<bool> _join(String nickname) async {
     final reply = await _call('POST', 'v1/register', {
       'nickname': nickname,
       'device': await _deviceKey(),
@@ -326,11 +359,29 @@ class LeaderboardStore extends ChangeNotifier {
     await _prefs.setString(_idKey, body['id'] as String);
     await _prefs.setString(_tokenKey, body['token'] as String);
     await _prefs.setString(_nicknameKey, body['nickname'] as String);
-    // The join sheet says that others can open the profile.
+    await _prefs.remove(_joinLaterKey);
+    await _prefs.remove(_joinRefusedKey);
+    // The join and name sheets say that others can open the profile.
     await _prefs.setBool(_profileNoticeKey, true);
     notifyListeners();
     syncProfile().ignore();
     return body['restored'] == true;
+  }
+
+  /// A new player chose a name but could not join then (offline, or the
+  /// server's address had not arrived yet): the home screen joins with it
+  /// later. Ends when they join or leave.
+  bool get joinPending => !joined && (_prefs.getBool(_joinLaterKey) ?? false);
+
+  /// The name the server refused (taken or blocked) while joining later;
+  /// it is not tried again, another one is.
+  String? get refusedName => _prefs.getString(_joinRefusedKey);
+
+  /// Keeps joining for later, see [joinPending].
+  Future<void> joinLater({String? refused}) async {
+    if (joined) return;
+    await _prefs.setBool(_joinLaterKey, true);
+    if (refused != null) await _prefs.setString(_joinRefusedKey, refused);
   }
 
   /// Changes the nickname. Throws [LeaderboardException].
@@ -344,8 +395,11 @@ class LeaderboardStore extends ChangeNotifier {
   }
 
   /// Deletes the account and its scores on the server, then forgets it
-  /// here. Throws [LeaderboardException] (except when it is already gone).
-  Future<void> leave() async {
+  /// here. Also calls off [joinPending]. Throws [LeaderboardException]
+  /// (except when it is already gone).
+  Future<void> leave() => _inAccountTurn(_leave);
+
+  Future<void> _leave() async {
     try {
       await _authed('v1/delete', const {});
     } on LeaderboardException catch (e) {
@@ -657,6 +711,8 @@ class LeaderboardStore extends ChangeNotifier {
     await _prefs.remove(_idKey);
     await _prefs.remove(_tokenKey);
     await _prefs.remove(_nicknameKey);
+    await _prefs.remove(_joinLaterKey);
+    await _prefs.remove(_joinRefusedKey);
     await _prefs.remove(_awardsKey);
     await _prefs.remove(_firstsKey);
     await _prefs.remove(_profileSentKey);

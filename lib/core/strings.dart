@@ -265,6 +265,18 @@ abstract final class AppStrings {
   static const userNameNeededBody =
       'Diğer oyuncular seni bu adla görür. Sonra profilinden '
       'değiştirebilirsin.';
+  static const userNameJoins =
+      'Kaydedince günün tablosuna da girersin: adın, maskotun, puanların ve '
+      "profilin herkese görünür. İstersen profilini gizle ya da Ayarlar'dan "
+      'tablodan ayrıl.';
+  static const joinNameRefused =
+      'Adın tabloda kullanılamıyor. Tabloya girmek için profilinden yeni bir '
+      'ad seç.';
+  static const joinPendingTitle = 'Tabloya gireceksin';
+  static const joinPendingHint = 'Bağlantı kurulunca adınla eklenirsin.';
+  static const joinCancel = 'Tabloya girme';
+  static const joinCancelHint = 'Sunucuya hiçbir şey gönderilmez.';
+  static const joinCancelled = 'Tabloya eklenmeyeceksin.';
   static const userNameLater = 'Şimdi değil';
   static String nameRestored(String name) =>
       'Bu telefondaki önceki hesabın geri geldi. Adın: $name. '
@@ -1069,8 +1081,8 @@ abstract final class AppStrings {
       'maskotuna yeni parçalar açılır.';
   static const tourBoardTitle = 'Günün liderleri';
   static const tourBoard =
-      'İstersen kullanıcı adınla günün tablosuna gir. İlk üçe altın, '
-      'gümüş, bronz. Bir oyuncuya dokun, profilini gör.';
+      'Kullanıcı adınla günün tablosunda yerini al. İlk üçe altın, gümüş, '
+      'bronz. Bir oyuncuya dokun, profilini gör.';
   static const tourStatsTitle = 'İstatistikler';
   static const tourStats =
       'Kalibrasyonun burada: "%90 eminim" dediğinde gerçekten 10 sorunun '

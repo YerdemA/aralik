@@ -48,6 +48,7 @@ import '../duel/duel_lobby_screen.dart';
 import '../duel/duel_screen.dart';
 import '../tournament/tournament_screen.dart';
 import '../tournament/tournament_entry_screen.dart';
+import '../leaderboard/join_sheet.dart';
 import '../leaderboard/leaderboard_screen.dart';
 import '../ranked/month_end_screen.dart';
 import '../result/summary_screen.dart';
@@ -134,9 +135,15 @@ class _HomeScreenState extends State<HomeScreen> {
     // One name everywhere: an older app kept the leaderboard nickname
     // apart from the duel name; the account's wins.
     syncUserName(widget.settings, _leaderboard);
-    _checkDevice();
+    _checkDevice().then((_) => _joinPending());
+    _leaderboard?.addListener(_joinPending);
     _useShield();
-    _resumed = AppLifecycleListener(onResume: _useShield);
+    _resumed = AppLifecycleListener(
+      onResume: () {
+        _useShield();
+        _joinPending();
+      },
+    );
     _checkPending();
     WidgetsBinding.instance.addPostFrameCallback((_) => _firstLaunchTour());
     _announcements();
@@ -147,6 +154,7 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void dispose() {
     widget.invites?.removeListener(_openInvite);
+    _leaderboard?.removeListener(_joinPending);
     _resumed.dispose();
     super.dispose();
   }
@@ -349,6 +357,46 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
       ),
     );
+  }
+
+  bool _joining = false;
+
+  /// A new player whose name could not be sent when it was chosen joins
+  /// the leaderboard now (see [LeaderboardStore.joinPending]).
+  Future<void> _joinPending() async {
+    final store = _leaderboard;
+    final name = widget.settings.userName;
+    if (_joining ||
+        !mounted ||
+        store == null ||
+        name == null ||
+        !store.isAvailable ||
+        !store.joinPending ||
+        store.refusedName == name) {
+      return;
+    }
+    _joining = true;
+    String? word;
+    try {
+      final restored = await store.join(name);
+      final nickname = store.account?.nickname ?? name;
+      await widget.settings.adoptUserName(nickname);
+      store.submitPending(_today).ignore();
+      if (restored && nickname != name) {
+        word = AppStrings.leaderboardRestored(nickname);
+      }
+    } on LeaderboardException catch (e) {
+      // Offline: the next launch or return to the app tries again.
+      if (isNameRefused(e.failure)) {
+        await store.joinLater(refused: name);
+        await widget.settings.freeNameChange();
+        word = AppStrings.joinNameRefused;
+      }
+    } finally {
+      _joining = false;
+    }
+    if (word == null || !mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(word)));
   }
 
   /// What the new year, then the new month, has to show: one after the
