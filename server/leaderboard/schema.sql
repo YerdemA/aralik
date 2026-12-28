@@ -8,7 +8,9 @@ CREATE TABLE IF NOT EXISTS players (
   created_at INTEGER NOT NULL,   -- ms since epoch
   device_hash TEXT,              -- SHA-256 of the app's device key; null for old apps
   renamed_at INTEGER,            -- last nickname change (ms); null = never
-  hidden INTEGER NOT NULL DEFAULT 0  -- 1: left off the board for everyone else
+  hidden INTEGER NOT NULL DEFAULT 0, -- 1: left off the board for everyone else
+  platform TEXT,                 -- 'ios' or 'android' (src/platform.js); null: not known yet
+  app_build INTEGER              -- the app's build number; null before build 18
 );
 CREATE UNIQUE INDEX IF NOT EXISTS players_device
   ON players (device_hash) WHERE device_hash IS NOT NULL;
@@ -48,13 +50,15 @@ CREATE TABLE IF NOT EXISTS device_days (
 
 -- Reports of names other players see (App Store guideline 1.2). One row
 -- per name and reporter (a salted hash of the IP, not linked to anything
--- else); kept 7 days. Reviewed with scripts/admin.mjs.
+-- else); kept 30 days, the last 7 count towards hiding. Reviewed in /admin.
 CREATE TABLE IF NOT EXISTS reports (
   name_key TEXT NOT NULL,
   nickname TEXT NOT NULL,
   place TEXT NOT NULL,           -- board, duel or tournament
   reporter TEXT NOT NULL,
   at INTEGER NOT NULL,
+  platform TEXT,                 -- of the reporting app, as in players
+  app_build INTEGER,
   PRIMARY KEY (name_key, reporter)
 );
 CREATE INDEX IF NOT EXISTS reports_at ON reports (at);
@@ -67,6 +71,8 @@ CREATE TABLE IF NOT EXISTS question_reports (
   reason TEXT NOT NULL,          -- answer, unclear, outdated or typo
   reporter TEXT NOT NULL,
   at INTEGER NOT NULL,
+  platform TEXT,
+  app_build INTEGER,
   PRIMARY KEY (question_id, reporter)
 );
 CREATE INDEX IF NOT EXISTS question_reports_at ON question_reports (at);
@@ -108,4 +114,56 @@ CREATE TABLE IF NOT EXISTS bots (
   persona TEXT NOT NULL,         -- JSON: hit rate, reactions, rematches
   busy_until INTEGER NOT NULL,   -- ms; in a room until then (0: free)
   created_at INTEGER NOT NULL
+);
+
+-- Anonymous daily counts for the panel: how many rooms were opened, random
+-- opponents looked for, accounts closed. Numbers only, no player.
+CREATE TABLE IF NOT EXISTS usage_days (
+  day INTEGER NOT NULL,
+  kind TEXT NOT NULL,            -- see USAGE in src/platform.js
+  platform TEXT NOT NULL,        -- 'ios', 'android' or 'unknown'
+  n INTEGER NOT NULL,
+  PRIMARY KEY (day, kind, platform)
+);
+
+-- What the moderator, or Claude's check, did; kept 180 days.
+CREATE TABLE IF NOT EXISTS mod_log (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  at INTEGER NOT NULL,
+  actor TEXT NOT NULL,           -- 'panel' or 'claude'
+  action TEXT NOT NULL,
+  kind TEXT NOT NULL,            -- 'name', 'question' or 'reporter'
+  target TEXT NOT NULL,          -- name key, question id or reporter code
+  label TEXT NOT NULL,           -- as shown
+  note TEXT
+);
+CREATE INDEX IF NOT EXISTS mod_log_target ON mod_log (kind, target, at);
+CREATE INDEX IF NOT EXISTS mod_log_at ON mod_log (at);
+
+-- Corrections the moderator asked for. The bank lives in the repository, so
+-- Claude's check applies them there (tools/bridge.py) and closes them here.
+CREATE TABLE IF NOT EXISTS question_fixes (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  question_id TEXT NOT NULL,
+  text TEXT,                     -- null: unchanged
+  answer INTEGER,                -- null: unchanged
+  note TEXT,
+  status TEXT NOT NULL DEFAULT 'open',  -- open, done or dropped
+  result TEXT,                   -- what was done, e.g. the pull request
+  at INTEGER NOT NULL,
+  done_at INTEGER
+);
+
+-- Reporters whose reports are no longer taken.
+CREATE TABLE IF NOT EXISTS muted_reporters (
+  reporter TEXT PRIMARY KEY,
+  at INTEGER NOT NULL
+);
+
+-- The key of Claude's fortnightly check: its SHA-256, made in the panel.
+CREATE TABLE IF NOT EXISTS bridge_key (
+  id INTEGER PRIMARY KEY CHECK (id = 1),
+  hash TEXT NOT NULL,
+  created_at INTEGER NOT NULL,
+  used_at INTEGER
 );
