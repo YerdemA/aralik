@@ -336,7 +336,8 @@ class _TryingCard extends StatelessWidget {
   }
 }
 
-/// A feature's title and its options side by side, each a small portrait
+/// A feature's title, how many of its options are open, and the options side
+/// by side, each a small portrait
 /// wearing it: the free ones, then those to be earned, the easier first.
 class _FeatureRow extends StatelessWidget {
   const _FeatureRow({
@@ -374,14 +375,36 @@ class _FeatureRow extends StatelessWidget {
         if (!parts.any((p) => p.option == i)) (i, null),
       for (final p in parts) (p.option, p),
     ];
+    final usable = options.where((o) {
+      final part = o.$2;
+      return part == null || open.contains(part.id);
+    }).length;
+    final theme = Theme.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Padding(
           padding: const EdgeInsets.fromLTRB(20, 12, 20, 6),
-          child: Text(
-            AppStrings.mascotFeatureTitle(feature),
-            style: Theme.of(context).textTheme.titleMedium,
+          child: Wrap(
+            spacing: 6,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              Text(
+                AppStrings.mascotFeatureTitle(feature),
+                style: theme.textTheme.titleMedium,
+              ),
+              // Says that the row goes on past the screen's edge.
+              Text(
+                AppStrings.optionsCount(usable, options.length),
+                semanticsLabel: AppStrings.optionsCountSpoken(
+                  usable,
+                  options.length,
+                ),
+                style: theme.textTheme.titleSmall?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
+              ),
+            ],
           ),
         ),
         SizedBox(

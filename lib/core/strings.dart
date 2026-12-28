@@ -505,6 +505,11 @@ abstract final class AppStrings {
 
   // Parts to be earned (core/mascot_parts.dart).
   static String partsCount(int n, int total) => '$n / $total özel parça açık';
+
+  /// Beside a feature's title: the options open now, of all of them.
+  static String optionsCount(int n, int total) => '($n / $total)';
+  static String optionsCountSpoken(int n, int total) =>
+      '$total seçenekten $n tanesi açık';
   static const partLocked = 'kilitli';
   static const partNew = 'Yeni';
   static const partTryEnd = 'Denemeyi bitir';
