@@ -54,9 +54,63 @@ class ProfileScreen extends StatelessWidget {
             builder: (context, _) =>
                 _BadgesCard(stats: stats, settings: settings),
           ),
+          if (leaderboard case final store? when store.isAvailable)
+            _HideSwitch(store: store),
         ],
       ),
     ),
+  );
+}
+
+/// "Profilimi gizle", for a player on the leaderboard: nobody else has a
+/// profile others can open.
+class _HideSwitch extends StatefulWidget {
+  const _HideSwitch({required this.store});
+
+  final LeaderboardStore store;
+
+  @override
+  State<_HideSwitch> createState() => _HideSwitchState();
+}
+
+class _HideSwitchState extends State<_HideSwitch> {
+  bool _busy = false;
+
+  Future<void> _set(bool hidden) async {
+    final messenger = ScaffoldMessenger.of(context);
+    setState(() => _busy = true);
+    try {
+      await widget.store.setProfileHidden(hidden);
+    } on LeaderboardException {
+      messenger.showSnackBar(
+        const SnackBar(content: Text(AppStrings.profileHideFailed)),
+      );
+    }
+    if (mounted) setState(() => _busy = false);
+  }
+
+  @override
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: widget.store,
+    builder: (context, _) => !widget.store.joined
+        ? const SizedBox.shrink()
+        : Padding(
+            padding: const EdgeInsets.only(top: 16),
+            child: Card(
+              clipBehavior: Clip.antiAlias,
+              child: SwitchListTile(
+                secondary: Icon(
+                  widget.store.profileHidden
+                      ? Icons.visibility_off_rounded
+                      : Icons.visibility_rounded,
+                ),
+                title: const Text(AppStrings.profileHide),
+                subtitle: const Text(AppStrings.profileHideHint),
+                value: widget.store.profileHidden,
+                onChanged: _busy ? null : _set,
+              ),
+            ),
+          ),
   );
 }
 

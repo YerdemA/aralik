@@ -71,6 +71,32 @@ abstract final class AppStrings {
   static const stats = 'İstatistikler';
   static const settings = 'Ayarlar';
   static const profile = 'Profilin';
+  static const playerProfile = 'Oyuncu profili';
+  static const profileHide = 'Profilimi gizle';
+  static const profileHideHint =
+      'Diğer oyuncular yalnızca adını ve maskotunu görür.';
+  static const profileHideFailed =
+      'Değişiklik kaydedilemedi. İnternet bağlantını kontrol edip tekrar dene.';
+  static const profileHidden = 'Bu oyuncunun profili gizli';
+  static const profileNotShared =
+      'Bu oyuncunun istatistikleri ve rozetleri henüz görünmüyor.';
+  static const profileLoadError = 'Profil yüklenemedi.';
+  static const profileGone = 'Bu oyuncu artık tabloda değil.';
+  static const profileMore = 'Bildir ya da engelle';
+  static const profileNoBadges = 'Henüz rozeti yok.';
+  static const profileNoticeTitle = 'Profilin görünsün mü?';
+  static const profileNoticeBody =
+      'Artık tabloda adına dokunan oyuncular profilini açabilir: maskotunu, '
+      'madalyalarını, rozetlerini ve istatistiklerini görür. İstemezsen '
+      'gizle; o zaman yalnızca adın ve maskotun görünür. Bunu istediğin '
+      'zaman profilinden değiştirebilirsin.';
+  static const profileNoticeOk = 'Görünsün';
+  static const hitRate = 'İsabet oranı';
+  static String percent(int n) => '%$n';
+  static const dayFirsts = 'Gün birinciliği';
+  static const duelsPlayed = 'Düello';
+  static const duelsWon = 'Kazanılan düello';
+  static const tournamentsWon = 'Turnuva galibiyeti';
   static const profileHint = 'Adın, maskotun, madalyaların ve rozetlerin';
 
   // Game
@@ -171,8 +197,9 @@ abstract final class AppStrings {
       'Bu cihazın tablodaki hesabı geri geldi. Kullanıcı adın: $nickname';
   static const leaderboardJoinTitle = 'Liderlere katıl';
   static String leaderboardJoinBody(String name) =>
-      'Tabloda kullanıcı adın ($name) ve günlük puanın görünür. Başka '
-      'hiçbir bilgi gönderilmez.';
+      'Tabloda kullanıcı adın ($name) ve günlük puanın görünür. Adına '
+      'dokunanlar profilini de açabilir: maskotun, madalyaların, rozetlerin '
+      've istatistiklerin. İstersen profilinden gizleyebilirsin.';
   static const leaderboardNameTaken =
       'Bu ad tabloda başka bir oyuncuda. Yeni bir ad seçip '
       'tekrar katıl; beklemeden değiştirebilirsin.';

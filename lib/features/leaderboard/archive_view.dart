@@ -6,8 +6,8 @@ import '../../core/ranked.dart';
 import '../../core/strings.dart';
 import '../../data/leaderboard.dart';
 import '../../data/moderation.dart';
-import '../../widgets/player_actions.dart';
 import '../awards/year_awards_screen.dart';
+import '../profile/player_screen.dart';
 import '../ranked/ranked_view.dart' show MascotFace;
 import 'leaderboard_screen.dart' show Medal;
 
@@ -96,6 +96,7 @@ class _ArchiveViewState extends State<ArchiveView>
               for (final e in archive.days)
                 _ArchiveTile(
                   entry: e,
+                  store: widget.store,
                   mine: e.nickname == widget.store.account?.nickname,
                   label: dayLabel(dateOfDay(e.day!)),
                   medal: Medal.gold,
@@ -128,6 +129,7 @@ class _ArchiveViewState extends State<ArchiveView>
                 for (final e in podium)
                   _ArchiveTile(
                     entry: e,
+                    store: widget.store,
                     mine: e.nickname == widget.store.account?.nickname,
                     label: month,
                     medal: Medal.ofRank(e.rank ?? 0),
@@ -187,10 +189,11 @@ class _Empty extends StatelessWidget {
 }
 
 /// One name of the archive: mascot, name, date (a day or a month), and
-/// the place on a podium. Opens report / block like the board.
+/// the place on a podium. Opens the player's profile like the board.
 class _ArchiveTile extends StatelessWidget {
   const _ArchiveTile({
     required this.entry,
+    required this.store,
     required this.label,
     required this.medal,
     this.mine = false,
@@ -199,10 +202,11 @@ class _ArchiveTile extends StatelessWidget {
   });
 
   final ArchiveEntry entry;
+  final LeaderboardStore store;
   final String label;
   final Medal? medal;
 
-  /// The player's own name: no report / block.
+  /// The player's own name: nothing to open.
   final bool mine;
   final int? rank;
   final String? detail;
@@ -222,13 +226,7 @@ class _ArchiveTile extends StatelessWidget {
               side: BorderSide(color: medal.mid, width: 2),
             ),
       child: InkWell(
-        onTap: mine
-            ? null
-            : () => showPlayerActions(
-                context,
-                name: entry.nickname,
-                place: ReportPlace.board,
-              ),
+        onTap: mine ? null : () => openPlayer(context, store, entry.nickname),
         child: Padding(
           padding: const EdgeInsets.fromLTRB(12, 10, 16, 10),
           child: Row(

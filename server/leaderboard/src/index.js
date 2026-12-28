@@ -26,6 +26,10 @@
 //      year's winners and the player's own medals (awards.js)
 //   GET  /v1/firsts?player={id}                     → {firsts}: how many
 //      closed days the player finished first (awards.js)
+//   GET  /v1/profile?name={nickname}                 → what others see of a
+//      player: mascot, medals, badges and statistics, or only the mascot
+//      when the profile is hidden (profiles.js)
+//   POST /v1/profile   {id, token, look, badges, stats, hidden?} → {hidden}
 //   POST /v1/delete    {id, token}                   → {deleted: true}
 //   POST /v1/device    {device}                      → {account, days}
 //      Asked on launch by an app without an account (e.g. its data was
@@ -79,6 +83,7 @@ import { appOf, countUse, noteApp } from './platform.js';
 import * as ranked from './ranked.js';
 import { archive } from './archive.js';
 import { awards, firstsOf, settle } from './awards.js';
+import { profileOf, saveProfile } from './profiles.js';
 import { cleanLook } from './look.js';
 import { REWARD_MAX_AGE_MS, verifyCallback } from './reward.js';
 
@@ -140,9 +145,14 @@ class HttpError extends Error {
  * local dev) nothing is limited.
  */
 async function limitDuel(request, env) {
+  await limit(request, env, 'duel');
+}
+
+/** The same limit, counted apart for each [kind] of request. */
+async function limit(request, env, kind) {
   if (!env.DUEL_LIMITER) return;
   const ip = request.headers.get('cf-connecting-ip') ?? 'unknown';
-  const { success } = await env.DUEL_LIMITER.limit({ key: `duel:${ip}` });
+  const { success } = await env.DUEL_LIMITER.limit({ key: `${kind}:${ip}` });
   if (!success) throw new HttpError(429, 'rate_limited');
 }
 
@@ -712,6 +722,7 @@ async function remove(request, env, now) {
       player.id,
     ),
     env.DB.prepare('DELETE FROM year_awards WHERE player_id = ?').bind(player.id),
+    env.DB.prepare('DELETE FROM profiles WHERE player_id = ?').bind(player.id),
     env.DB.prepare('DELETE FROM players WHERE id = ?').bind(player.id),
     env.DB.prepare("DELETE FROM mod_log WHERE kind = 'name' AND target = ?").bind(
       nicknameKey(player.nickname),
@@ -863,6 +874,22 @@ async function dayFirsts(url, env, now) {
   const player = url.searchParams.get('player');
   if (!player || player.length > 64) throw new HttpError(400, 'bad_player');
   return json(200, { firsts: await firstsOf(env.DB, player, now) });
+}
+
+async function readProfile(request, url, env, now) {
+  await limit(request, env, 'profile');
+  const name = cleanNickname(url.searchParams.get('name') ?? '');
+  const profile = name && (await profileOf(env.DB, nicknameKey(name), now));
+  if (!profile) throw new HttpError(404, 'no_player');
+  return json(200, profile);
+}
+
+async function writeProfile(request, env, now) {
+  const body = await readBody(request);
+  const player = await authenticate(env.DB, body);
+  const saved = await saveProfile(env.DB, player.id, body, now);
+  if (!saved) throw new HttpError(400, 'bad_profile');
+  return json(200, saved);
 }
 
 /** Random opponent: one lobby pairs up whoever is waiting. */
@@ -1035,6 +1062,7 @@ export async function handle(request, env, now = Date.now(), fetchFn = fetch) {
       if (path === '/v1/duel/ranked') return await rankedTable(url, env, now);
       if (path === '/v1/archive') return await archiveOf(env, now);
       if (path === '/v1/awards') return await yearAwards(url, env);
+      if (path === '/v1/profile') return await readProfile(request, url, env, now);
       if (path === '/v1/firsts') return await dayFirsts(url, env, now);
       const cup = /^\/v1\/tournament\/rooms\/([^/]+)$/.exec(path);
       if (cup) return await connectTournament(request, env, cup[1]);
@@ -1051,6 +1079,8 @@ export async function handle(request, env, now = Date.now(), fetchFn = fetch) {
           return await rename(request, env, now);
         case '/v1/submit':
           return await submit(request, env, now, fetchFn);
+        case '/v1/profile':
+          return await writeProfile(request, env, now);
         case '/v1/delete':
           return await remove(request, env, now);
         case '/v1/device':

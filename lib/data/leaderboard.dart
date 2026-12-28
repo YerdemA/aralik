@@ -8,6 +8,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../core/archive.dart';
 import '../core/community.dart';
 import '../core/daily.dart';
+import '../core/player_profile.dart';
 import '../core/year_awards.dart';
 import 'device_key.dart' as device;
 import 'net.dart';
@@ -16,7 +17,8 @@ import 'net.dart';
 ///
 /// Nothing is sent until the player joins with a nickname. After that the
 /// five locked intervals of each finished daily set are sent; the server
-/// computes the score itself. Each day has its own board, so it starts
+/// computes the score itself. The badges and statistics of the profile
+/// others can open are sent too, unless the player hides it. Each day has its own board, so it starts
 /// empty when the day's questions change.
 ///
 /// Joining and sending also carry the device key (data/device_key.dart):
@@ -122,6 +124,9 @@ enum LeaderboardFailure {
   /// ([LeaderboardException.retryAt] says when it can change again).
   renameWait,
 
+  /// The player whose profile was asked for is not on the server (left).
+  playerGone,
+
   /// The account no longer exists on the server.
   unauthorized,
 
@@ -153,6 +158,7 @@ class LeaderboardStore extends ChangeNotifier {
     JsonRequest? request,
     Future<String?> Function()? deviceKey,
     String? Function()? look,
+    this._ownProfile,
   }) : _look = look ?? _noLook,
        _request = request ?? defaultJsonRequest,
        _deviceKey = deviceKey ?? device.deviceKey;
@@ -169,6 +175,9 @@ class LeaderboardStore extends ChangeNotifier {
   static const _awardsKey = 'lb_awards';
   static const _firstsKey = 'lb_firsts';
   static const _awardsSeenKey = 'lb_awards_seen';
+  static const _profileHiddenKey = 'lb_profile_hidden';
+  static const _profileNoticeKey = 'lb_profile_notice';
+  static const _profileSentKey = 'lb_profile_sent';
   static const _devicePlayedKey = 'lb_device_played';
   static const _deviceCheckedKey = 'lb_device_checked';
   static String _sentKey(int day) => 'lb_sent_$day';
@@ -186,6 +195,9 @@ class LeaderboardStore extends ChangeNotifier {
   final String? Function() _look;
   static String? _noLook() => null;
   final Set<int> _sending = {};
+
+  /// The player's badges and statistics; null (in tests) sends no profile.
+  final ({List<String> badges, ProfileStats stats}) Function()? _ownProfile;
 
   /// The server, or null while the leaderboard is not available.
   Uri? get serviceUri {
@@ -314,7 +326,10 @@ class LeaderboardStore extends ChangeNotifier {
     await _prefs.setString(_idKey, body['id'] as String);
     await _prefs.setString(_tokenKey, body['token'] as String);
     await _prefs.setString(_nicknameKey, body['nickname'] as String);
+    // The join sheet says that others can open the profile.
+    await _prefs.setBool(_profileNoticeKey, true);
     notifyListeners();
+    syncProfile().ignore();
     return body['restored'] == true;
   }
 
@@ -527,6 +542,103 @@ class LeaderboardStore extends ChangeNotifier {
   /// The announcement of [year] was shown.
   Future<void> markAwardsSeen(int year) => _prefs.setInt(_awardsSeenKey, year);
 
+  /// What others see of the player called [name]. Throws
+  /// [LeaderboardException].
+  Future<PlayerProfile> fetchProfile(String name) async {
+    final profile = PlayerProfile.fromJson(
+      await _call('GET', 'v1/profile?name=${Uri.encodeQueryComponent(name)}'),
+    );
+    if (profile == null) {
+      throw const LeaderboardException(LeaderboardFailure.server);
+    }
+    return profile;
+  }
+
+  /// "Profilimi gizle": others see only the name and the mascot. Stays when
+  /// the player leaves, for the next time they join.
+  bool get profileHidden => _prefs.getBool(_profileHiddenKey) ?? false;
+
+  /// Whether to tell the player, once, that others can now open their
+  /// profile: they joined with a version that sent only the scores.
+  bool get profileNoticeDue =>
+      joined && isAvailable && !(_prefs.getBool(_profileNoticeKey) ?? false);
+
+  /// The notice was answered; nothing of the profile was sent before.
+  Future<void> answerProfileNotice({required bool hide}) async {
+    if (hide) await _prefs.setBool(_profileHiddenKey, true);
+    await _prefs.setBool(_profileNoticeKey, true);
+    notifyListeners();
+    await syncProfile();
+  }
+
+  /// One profile request at a time, so that an earlier one's answer cannot
+  /// undo a later choice.
+  Future<void> _profileTurn = Future.value();
+
+  Future<void> _inProfileTurn(Future<void> Function() send) {
+    final turn = _profileTurn.then((_) => send());
+    _profileTurn = turn.then((_) {}, onError: (_) {});
+    return turn;
+  }
+
+  /// The profile as it is sent. A hidden one leaves the phone without the
+  /// badges and the statistics.
+  Map<String, Object?> _profileBody() {
+    final own = profileHidden ? null : _ownProfile!();
+    return {
+      'look': ?_look(),
+      if (own == null) 'hidden': true,
+      if (own != null) ...{'badges': own.badges, 'stats': own.stats.toJson()},
+    };
+  }
+
+  /// Sends the profile when it changed since the last time. Never throws;
+  /// what could not be sent goes on the next call.
+  Future<void> syncProfile() async {
+    if (_ownProfile == null) return;
+    try {
+      await _inProfileTurn(() async {
+        if (!joined || !isAvailable || profileNoticeDue) return;
+        final body = _profileBody();
+        if (_prefs.getString(_profileSentKey) == jsonEncode(body)) return;
+        await _sendProfile(body);
+      });
+    } on Object {
+      // Offline or an older server.
+    }
+  }
+
+  /// Changes "Profilimi gizle". Throws [LeaderboardException] when the
+  /// server could not be told; the setting then stays as it was.
+  Future<void> setProfileHidden(bool hidden) => _inProfileTurn(() async {
+    final before = profileHidden;
+    await _prefs.setBool(_profileHiddenKey, hidden);
+    try {
+      // Showing it again has to be said: without a word the server keeps
+      // a profile hidden.
+      await _sendProfile({..._profileBody(), 'hidden': hidden});
+      await _prefs.setBool(_profileNoticeKey, true); // they know
+    } on Object {
+      await _prefs.setBool(_profileHiddenKey, before);
+      rethrow;
+    } finally {
+      notifyListeners();
+    }
+  });
+
+  Future<void> _sendProfile(Map<String, Object?> body) async {
+    final reply = await _authed('v1/profile', body);
+    // The server remembers a hidden profile after a reinstall.
+    final hidden = (reply as Map)['hidden'] == true;
+    if (hidden != profileHidden) {
+      await _prefs.setBool(_profileHiddenKey, hidden);
+      notifyListeners();
+    }
+    if (joined) {
+      await _prefs.setString(_profileSentKey, jsonEncode(_profileBody()));
+    }
+  }
+
   Future<Object?> _authed(String path, Map<String, Object?> body) async {
     final a = account;
     if (a == null) {
@@ -547,6 +659,7 @@ class LeaderboardStore extends ChangeNotifier {
     await _prefs.remove(_nicknameKey);
     await _prefs.remove(_awardsKey);
     await _prefs.remove(_firstsKey);
+    await _prefs.remove(_profileSentKey);
     for (final d in _days) {
       await _prefs.remove(_sentKey(d));
     }
@@ -580,6 +693,7 @@ class LeaderboardStore extends ChangeNotifier {
     throw LeaderboardException(switch ((reply.status, error)) {
       (_, 'invalid_nickname') => LeaderboardFailure.nicknameInvalid,
       (_, 'blocked_nickname') => LeaderboardFailure.nicknameBlocked,
+      (_, 'no_player') => LeaderboardFailure.playerGone,
       (_, 'nickname_taken') => LeaderboardFailure.nicknameTaken,
       (429, _) => LeaderboardFailure.rateLimited,
       (401, _) => LeaderboardFailure.unauthorized,

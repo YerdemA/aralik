@@ -184,3 +184,14 @@ CREATE TABLE IF NOT EXISTS year_awards (
   PRIMARY KEY (year, kind)
 );
 CREATE INDEX IF NOT EXISTS year_awards_player ON year_awards (player_id);
+
+-- Public profiles (src/profiles.js): badges and statistics the app sent;
+-- gone when the player leaves.
+CREATE TABLE IF NOT EXISTS profiles (
+  player_id TEXT PRIMARY KEY,
+  hidden INTEGER NOT NULL DEFAULT 0, -- 1: "Profilimi gizle"; badges and stats are null
+  look TEXT,                     -- mascot code when last sent
+  badges TEXT,                   -- JSON list of badge ids
+  stats TEXT,                    -- JSON object, see cleanStats in src/profiles.js
+  updated_at INTEGER NOT NULL
+);

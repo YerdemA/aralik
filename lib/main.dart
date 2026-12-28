@@ -38,10 +38,12 @@ Future<void> main() async {
   final content = ContentSync(prefs);
   final repository = QuestionRepository(remote: content);
   final settings = SettingsStore(prefs);
+  final stats = StatsStore(prefs);
   final leaderboard = LeaderboardStore(
     prefs,
     serviceUri: () => content.leaderboardUri,
     look: () => settings.mascotCode,
+    ownProfile: stats.ownProfile,
   );
   // Warm the bank cache. A failure is retried on play.
   repository.load().ignore();
@@ -65,7 +67,6 @@ Future<void> main() async {
   // Invite links (kabaca.app/d/KOD) the app was opened with.
   InviteLinks.instance.start().ignore();
   // The daily reminder, planned on the phone (no server).
-  final stats = StatsStore(prefs);
   final reminders = Reminders.instance = Reminders(
     settings: settings,
     stats: stats,

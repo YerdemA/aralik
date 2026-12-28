@@ -6,7 +6,7 @@ import '../../data/leaderboard.dart';
 import '../../data/moderation.dart';
 import '../../data/ranked_client.dart';
 import '../../data/settings_store.dart';
-import '../../widgets/player_actions.dart';
+import '../profile/player_screen.dart';
 import '../ranked/ranked_view.dart';
 import 'archive_view.dart';
 import 'join_sheet.dart';
@@ -215,14 +215,10 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
           nickname: e.isMe
               ? e.nickname ?? nickname ?? AppStrings.you
               : Moderation.instance.shown(e.nickname ?? ''),
-          // Someone else's name: report or block it.
+          // Someone else's name: their profile.
           onTap: e.isMe || e.nickname == null
               ? null
-              : () => showPlayerActions(
-                  context,
-                  name: e.nickname!,
-                  place: ReportPlace.board,
-                ),
+              : () => openPlayer(context, widget.store, e.nickname!),
         ),
       if (me != null && !board.meInTop) ...[
         const Padding(

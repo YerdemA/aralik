@@ -11,8 +11,8 @@ Kabaca, Yusuf Erdem Aykaç tarafından geliştirilen bir tahmin oyunudur. Bu pol
 ## Kısaca
 - **Kişisel veri toplamayız.** Hesap, giriş ya da üçüncü taraf analiz ve takip aracı yoktur.
 - **Android'de reklam var, Google AdMob ile.** Reklamları Google gösterir ve bunun için cihazından bazı bilgileri (reklam kimliği gibi) kendisi toplar. Biz bu bilgileri görmeyiz. iPhone sürümünde reklam yoktur. Ayrıntılar aşağıda.
-- **Oyun verilerin cihazında kalır.** Skorların, serin, kalibrasyonun ve cevapladığın soruların listesi yalnızca telefonunda saklanır.
-- **İstisnalar isteğe bağlı: liderlik tablosu, aylık düello sıralaması, düello ve turnuva.** Yalnızca sen katılırsan, seçtiğin ad, maskotun ve cevapların gönderilir. Katılmazsan hiçbir şey gönderilmez.
+- **Oyun verilerin cihazında kalır.** Skorların, serin, kalibrasyonun ve cevapladığın soruların listesi telefonunda saklanır. Liderlik tablosuna katılırsan rozetlerin ve özet istatistiklerin profilinde görünmek için sunucuya da gönderilir; profilini gizlersen gönderilmez.
+- **İstisnalar isteğe bağlı: liderlik tablosu, aylık düello sıralaması, düello ve turnuva.** Yalnızca sen katılırsan, seçtiğin ad, maskotun, cevapların ve (tabloya katıldıysan) profilindeki bilgiler gönderilir. Katılmazsan hiçbir şey gönderilmez.
 - **İnternet yalnızca gerektiğinde.** Uygulama yeni soruları indirmek ve (katıldıysan) liderlik tablosu, düello ya da turnuva için bağlanır.
 {: .summary}
 
@@ -50,7 +50,7 @@ Aynı cihazdan çok sayıda hesap açılmasını önlemek için, katılma isteğ
 
 Geliştirici bu verileri bir yönetim panelinde görür: tabloyu yönetmek, hileyi ve uygunsuz adları ayıklamak ve oyunu geliştirmek için toplu sayılara (günde kaç kişi oynadı, kaçı geri döndü gibi) bakmak üzere. Veriler satılmaz, reklam için kullanılmaz, başka şirketlerle paylaşılmaz. Uygunsuz bir ad geliştirici tarafından yasaklanabilir ya da nötr bir adla değiştirilebilir; bu işlemlerin kaydı en fazla 180 gün tutulur ve tablodan ayrıldığında adınla ilgili kayıtlar silinir.
 
-**Tablodan ayrılmak ve verilerini silmek için:** Ayarlar → Liderlik tablosu → Tablodan ayrıl. Sunucudaki hesabın (takma adın ve cihaz özetinle bağı), gönderdiğin tüm puanlar ve aylık düello sıralamasındaki satırların hemen silinir. Kullanıcı adın telefonunda kalır; düello ve turnuvada kullanılmaya devam eder, yeniden katılırsan tabloya yine bu adla girersin (ad o arada başkası tarafından alınmadıysa). Yalnızca cihaz özetinin hangi günler için puan gönderdiği bilgisi, adınla bağlantısız olarak en fazla 3 gün kalır; böylece aynı gün yeniden katılıp puan gönderilemez. Uygulamayı kaldırmışsan yeniden kurup tabloya katıldığında hesabın geri gelir, oradan ayrılabilirsin; istersen silinmesini aşağıdaki iletişim adresinden de isteyebilirsin.
+**Tablodan ayrılmak ve verilerini silmek için:** Ayarlar → Liderlik tablosu → Tablodan ayrıl. Sunucudaki hesabın (takma adın ve cihaz özetinle bağı), gönderdiğin tüm puanlar, aylık düello sıralamasındaki satırların ve profilin hemen silinir. Kullanıcı adın telefonunda kalır; düello ve turnuvada kullanılmaya devam eder, yeniden katılırsan tabloya yine bu adla girersin (ad o arada başkası tarafından alınmadıysa). Yalnızca cihaz özetinin hangi günler için puan gönderdiği bilgisi, adınla bağlantısız olarak en fazla 3 gün kalır; böylece aynı gün yeniden katılıp puan gönderilemez. Uygulamayı kaldırmışsan yeniden kurup tabloya katıldığında hesabın geri gelir, oradan ayrılabilirsin; istersen silinmesini aşağıdaki iletişim adresinden de isteyebilirsin.
 {: .callout}
 
 ## Düello ve turnuva
@@ -76,8 +76,19 @@ Kullanıcı adın, maskotun ve bu sayılar o ayın sıralamasında diğer oyuncu
 ## Yılın Enleri (isteğe bağlı)
 Günün liderleri tablosuna katıldıysan, her yıl 1 Ocak'ta biten yılın günlük puanlarından ve sıralamaya sayılan düellolarından sekiz dalda birer oyuncu seçilir (en çok düello kazanan, en çok gün birinci olan gibi). Bunun için senden yeni bir şey istenmez. Bir dalı kazanırsan **kullanıcı adın, maskotun ve o daldaki sayın** (örneğin galibiyet sayın) uygulamayı kullanan herkese gösterilir ve madalyan sonraki yıllarda da görünür kalır. Madalyaların telefonunda da saklanır. **Tablodan ayrıldığında** sunucudaki ve telefonundaki madalyaların hemen silinir.
 
+## Oyuncu profili (isteğe bağlı)
+Günün liderleri tablosuna katıldıysan, tabloda adına dokunan herkes profilini açabilir. Profilinde şunlar görünür:
+- **kullanıcı adın, maskotun, Yılın Enleri madalyaların ve kaç günü birinci bitirdiğin** (sunucuda zaten bulunan bilgiler),
+- **rozetlerin ve özet istatistiklerin:** oynadığın gün sayısı, en uzun serin, ortalama ve en iyi günlük puanın, cevap ve isabet sayın, oynadığın ve kazandığın düello sayısı, kazandığın turnuva sayısı.
+
+Rozetlerin ve bu sayılar telefonunda tutulduğu için, değiştikçe uygulama tarafından sunucuya gönderilir ve hesabına bağlı olarak saklanır; sunucuda yalnızca son hâlleri durur. Hangi soruya ne cevap verdiğin gönderilmez ve gösterilmez. Tabloya bu özellikten önce katıldıysan uygulama sana önce sorar; sen seçim yapana kadar rozetlerin ve istatistiklerin gönderilmez.
+
+**Profilini gizlemek için:** Ana ekranda maskotuna dokun → Profilimi gizle. Gizlediğinde diğer oyuncular profilinde yalnızca adını, maskotunu ve profilinin gizli olduğunu görür; sunucudaki rozetlerin ve istatistiklerin hemen silinir, yenileri gönderilmez. Günün tablosu, aylık sıralama, Arşiv ve Yılın Enleri listelerindeki satırların görünmeye devam eder. **Tablodan ayrıldığında** profilin tamamen silinir.
+
+Profillerin toplu olarak kopyalanmasını önlemek için profil açma istekleri de IP adresi başına dakikalık bir sınırla sayılır. Bu sayımı Cloudflare kısa süreliğine yapar; IP adresini biz saklamayız.
+
 ## Bildirme ve engelleme
-Tabloda, düelloda ya da turnuvada gördüğün başka bir oyuncunun adına dokunarak onu **bildirebilir** ya da **engelleyebilirsin**.
+Tabloda, düelloda ya da turnuvada gördüğün başka bir oyuncunun adına dokunarak onu **bildirebilir** ya da **engelleyebilirsin** (tabloda profili açılır, bu seçenekler sağ üstteki menüdedir).
 
 - **Bildir:** Sunucuya yalnızca bildirilen ad, nerede görüldüğü (tablo, düello, turnuva) ve uygulamanın mağazası ile sürümü gider. Aynı kişinin aynı adı iki kez saymaması için IP adresinin tek yönlü özeti en fazla 30 gün saklanır; IP adresinin kendisi saklanmaz, senin adın gönderilmez. Birkaç farklı kişinin bildirdiği bir ad, geliştirici inceleyene kadar tabloda gizlenir. Uygunsuz bulunan ad kaldırılır ve tabloda, düelloda ve turnuvada bir daha kullanılamaz.
 - **Bu soruda hata var:** Bir cevabın altındaki bu düğmeyle bir soruyu bildirirsen sunucuya yalnızca sorunun kimliği, seçtiğin neden (dört hazır seçenekten biri) ve uygulamanın mağazası ile sürümü gider. Aynı kişinin aynı soruyu iki kez saymaması için IP adresinin tek yönlü özeti en fazla 30 gün saklanır; adın ve cevabın gönderilmez.
@@ -96,7 +107,7 @@ Reklam gösterebilmek için Google'ın uygulamaya eklenmiş yazılımı, cihazı
 Google'ın bu verileri nasıl kullandığını [Google'ın iş ortaklarının sitelerini ya da uygulamalarını kullandığınızda Google'ın verileri nasıl kullandığı](https://policies.google.com/technologies/partner-sites) ve [Google Gizlilik Politikası](https://policies.google.com/privacy) sayfalarında okuyabilirsin.
 
 ## Telefonunda kalanlar
-Son 500 cevabın ("Cevapların" ekranı için), rozetlerin ve seri korumanın durumu, oynadığın düello ve turnuva sayısı, matematik modundaki cevapların ayrı bir kalibrasyon olarak, tanıtımı görüp görmediğin bilgisi, engellediğin adlar, ayarların (hatırlatma saatin dahil) ve tam ekran reklamların ne zaman gösterildiği (sıklık sınırı için) yalnızca telefonunda saklanır.
+Son 500 cevabın ("Cevapların" ekranı için), seri korumanın durumu, matematik modundaki cevapların ayrı bir kalibrasyon olarak, tanıtımı görüp görmediğin bilgisi, engellediğin adlar, ayarların (hatırlatma saatin dahil) ve tam ekran reklamların ne zaman gösterildiği (sıklık sınırı için) yalnızca telefonunda saklanır. Rozetlerin, oyun istatistiklerin, oynadığın düello ve turnuva sayısı da tabloya katılmadıysan ya da profilini gizlediysen telefonundan çıkmaz (bkz. Oyuncu profili).
 
 **Günün soruları hatırlatması:** Günün setini bitirmediysen günde bir kez gelen bildirimi telefonunun kendisi kurar. Bunun için sunucuya hiçbir şey gönderilmez. Saatini Ayarlar'dan değiştirebilir ya da kapatabilirsin.
 

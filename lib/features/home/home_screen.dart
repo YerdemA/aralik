@@ -51,6 +51,7 @@ import '../tournament/tournament_entry_screen.dart';
 import '../leaderboard/leaderboard_screen.dart';
 import '../ranked/month_end_screen.dart';
 import '../result/summary_screen.dart';
+import '../profile/player_screen.dart';
 import '../profile/profile_screen.dart';
 import '../settings/settings_screen.dart';
 import '../settings/user_name_sheet.dart';
@@ -177,6 +178,7 @@ class _HomeScreenState extends State<HomeScreen> {
     final fresh = await _stats.earnBadges(
       _stats.playerRecord(mascotDesigned: widget.settings.mascotCode != null),
     );
+    _leaderboard?.syncProfile().ignore();
     final parts = onTop
         ? await unlockMascotParts(_stats, _leaderboard)
         : const <MascotPart>[];
@@ -354,6 +356,19 @@ class _HomeScreenState extends State<HomeScreen> {
   Future<void> _announcements() async {
     await _newYear();
     await _monthEnd();
+    await _profileNotice();
+    _leaderboard?.syncProfile().ignore();
+  }
+
+  /// A player who joined before profiles could be opened hears of it once,
+  /// before anything of theirs is sent. Waits for a free screen like
+  /// [_monthEnd].
+  Future<void> _profileNotice() async {
+    final store = _leaderboard;
+    if (store == null || !store.profileNoticeDue || !mounted) return;
+    final onTop = ModalRoute.of(context)?.isCurrent ?? false;
+    if (!onTop || !widget.settings.tourSeen(TourPart.home)) return;
+    await showProfileNotice(context, store);
   }
 
   /// "Yılın Enleri" of the year that just ended, once, to everyone (joined
@@ -390,8 +405,11 @@ class _HomeScreenState extends State<HomeScreen> {
     if (!mounted) return;
     await Navigator.of(context).push(
       MaterialPageRoute<void>(
-        builder: (_) =>
-            MonthEndScreen(tables: tables, look: widget.settings.mascot),
+        builder: (_) => MonthEndScreen(
+          tables: tables,
+          look: widget.settings.mascot,
+          leaderboard: _leaderboard,
+        ),
       ),
     );
   }

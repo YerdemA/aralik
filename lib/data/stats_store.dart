@@ -7,12 +7,15 @@ import '../core/achievements.dart';
 import '../core/daily.dart';
 import '../core/mascot_parts.dart';
 import '../core/rewards.dart' as rewards;
+import '../core/player_profile.dart';
 import '../core/scoring.dart';
 import '../core/stats.dart';
 import 'answer_history.dart';
 import 'question.dart';
 
-/// On-device player history (shared_preferences). Nothing leaves the device.
+/// On-device player history (shared_preferences). Only the totals of the
+/// profile leave the device, for a player on the leaderboard who does not
+/// hide it (LeaderboardStore.syncProfile).
 class StatsStore extends ChangeNotifier {
   StatsStore(this._prefs)
     : _seenIds = {...?_prefs.getStringList(_seenKey)},
@@ -324,6 +327,16 @@ class StatsStore extends ChangeNotifier {
         ? null
         : DateTime.fromMillisecondsSinceEpoch(millis).hour;
   }
+
+  /// What the profile shows others (LeaderboardStore.syncProfile).
+  ({List<String> badges, ProfileStats stats}) ownProfile() => (
+    badges: [...earnedBadges],
+    stats: ProfileStats.of(
+      // Whether the mascot was designed only matters for its badge.
+      playerRecord(mascotDesigned: false),
+      answered: answered,
+    ),
+  );
 
   /// Ids of the badges earned so far.
   Set<String> get earnedBadges => {...?_prefs.getStringList(_badgesKey)};
