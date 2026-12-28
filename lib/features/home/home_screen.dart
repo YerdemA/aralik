@@ -40,6 +40,7 @@ import '../../widgets/reward_button.dart';
 import '../game/game_controller.dart';
 import '../game/game_screen.dart';
 import '../achievements/achievements_screen.dart';
+import '../awards/year_awards_screen.dart';
 import '../duel/duel_lobby_screen.dart';
 import '../duel/duel_screen.dart';
 import '../tournament/tournament_screen.dart';
@@ -132,7 +133,7 @@ class _HomeScreenState extends State<HomeScreen> {
     _resumed = AppLifecycleListener(onResume: _useShield);
     _checkPending();
     WidgetsBinding.instance.addPostFrameCallback((_) => _firstLaunchTour());
-    _monthEnd();
+    _announcements();
     widget.invites?.addListener(_openInvite);
     WidgetsBinding.instance.addPostFrameCallback((_) => _openInvite());
   }
@@ -183,6 +184,7 @@ class _HomeScreenState extends State<HomeScreen> {
               mascotDesigned: widget.settings.mascotCode != null,
             ),
             earned: _stats.earnedBadges,
+            leaderboard: _leaderboard,
           ),
         ),
       ),
@@ -323,6 +325,30 @@ class _HomeScreenState extends State<HomeScreen> {
         content: Text(
           AppStrings.leaderboardRestored(_leaderboard!.account!.nickname),
         ),
+      ),
+    );
+  }
+
+  /// What the new year, then the new month, has to show: one after the
+  /// other on 1 January.
+  Future<void> _announcements() async {
+    await _newYear();
+    await _monthEnd();
+  }
+
+  /// "Yılın Enleri" of the year that just ended, once, to everyone (joined
+  /// or not). Waits for a free screen like [_monthEnd].
+  Future<void> _newYear() async {
+    final store = _leaderboard;
+    final awards = await store?.newAwards(DateTime.now());
+    if (awards == null || !mounted) return;
+    final onTop = ModalRoute.of(context)?.isCurrent ?? false;
+    if (!onTop || !widget.settings.tourSeen(TourPart.home)) return;
+    await store!.markAwardsSeen(awards.year!);
+    if (!mounted) return;
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => YearAwardsScreen(store: store, announcement: awards),
       ),
     );
   }
@@ -876,6 +902,7 @@ class _HomeScreenState extends State<HomeScreen> {
         today: _today,
         repository: _repository,
         mascotDesigned: widget.settings.mascotCode != null,
+        leaderboard: _leaderboard,
       ),
     ),
   );

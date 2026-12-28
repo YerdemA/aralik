@@ -12,6 +12,11 @@ export function turkeyDayIndex(nowMs) {
   return Math.floor((nowMs + TURKEY_OFFSET_MS - EPOCH_UTC) / DAY_MS);
 }
 
+/** The day index of a calendar date (month 1–12); negative before day 0. */
+export function dayIndexOf(year, month, day) {
+  return Math.round((Date.UTC(year, month - 1, day) - EPOCH_UTC) / DAY_MS);
+}
+
 /** Days a score may be sent for: yesterday, today and tomorrow. */
 export function acceptsDay(day, nowMs) {
   const today = turkeyDayIndex(nowMs);

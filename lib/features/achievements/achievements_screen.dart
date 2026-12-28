@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import '../../core/achievements.dart';
 import '../../core/strings.dart';
 import '../../core/theme.dart';
+import '../../data/leaderboard.dart';
+import '../awards/year_awards_screen.dart';
 
 /// "Rozetler": every badge by group, earned ones in colour, the others
 /// with how far the player is.
@@ -11,10 +13,14 @@ class AchievementsScreen extends StatelessWidget {
     super.key,
     required this.record,
     required this.earned,
+    this.leaderboard,
   });
 
   final PlayerRecord record;
   final Set<String> earned;
+
+  /// For the "Yılın Enleri" medals; null leaves them out.
+  final LeaderboardStore? leaderboard;
 
   @override
   Widget build(BuildContext context) {
@@ -36,6 +42,10 @@ class AchievementsScreen extends StatelessWidget {
               minHeight: 10,
               borderRadius: BorderRadius.circular(5),
             ),
+            if (leaderboard case final store? when store.isAvailable) ...[
+              const SizedBox(height: 16),
+              OwnAwardsCard(store: store),
+            ],
             for (final group in AchievementGroup.values) ...[
               const SizedBox(height: 24),
               Text(group.title, style: theme.textTheme.titleLarge),

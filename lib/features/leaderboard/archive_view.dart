@@ -7,6 +7,7 @@ import '../../core/strings.dart';
 import '../../data/leaderboard.dart';
 import '../../data/moderation.dart';
 import '../../widgets/player_actions.dart';
+import '../awards/year_awards_screen.dart';
 import '../ranked/ranked_view.dart' show MascotFace;
 import 'leaderboard_screen.dart' show Medal;
 
@@ -83,6 +84,8 @@ class _ArchiveViewState extends State<ArchiveView>
         return ListView(
           padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
           children: [
+            OwnAwardsCard(store: widget.store),
+            const SizedBox(height: 20),
             _Heading(
               AppStrings.archiveDaysTitle,
               icon: Icons.emoji_events_rounded,

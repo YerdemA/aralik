@@ -18,8 +18,9 @@
 // Kept per month, mode and player: rating, duels played, won, drawn, the
 // sum of the player's match totals (for the average), hits and questions
 // answered (hit rate), and the mascot code last used (for the month-end
-// card). Two months are kept (the one that just ended is shown when the
-// next begins); cleanUp deletes older ones.
+// card). This year's months are kept for the year's awards (awards.js), and
+// the month before this one, shown when the next begins; cleanUp deletes
+// older ones.
 
 import { turkeyDate } from './days.js';
 import { isRanked } from './duel.js';
@@ -277,10 +278,14 @@ export async function table(db, month, mode, viewerId, limit) {
   };
 }
 
-/** Deletes months older than the one before [now]'s. */
+/**
+ * Deletes the months before this year, except the one before [now]'s. The
+ * year that ended must be settled first (awards.js).
+ */
 export async function cleanUp(db, now) {
+  const month = monthOf(now);
   await db
     .prepare('DELETE FROM duel_ratings WHERE month < ?')
-    .bind(previousMonth(monthOf(now)))
+    .bind(Math.min(previousMonth(month), Math.floor(month / 100) * 100 + 1))
     .run();
 }

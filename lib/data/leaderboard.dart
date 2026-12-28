@@ -8,6 +8,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../core/archive.dart';
 import '../core/community.dart';
 import '../core/daily.dart';
+import '../core/year_awards.dart';
 import 'device_key.dart' as device;
 import 'net.dart';
 
@@ -165,6 +166,8 @@ class LeaderboardStore extends ChangeNotifier {
   static const _nicknameKey = 'lb_nickname';
   static const _daysKey = 'lb_days';
   static String _answersKey(int day) => 'lb_answers_$day';
+  static const _awardsKey = 'lb_awards';
+  static const _awardsSeenKey = 'lb_awards_seen';
   static const _devicePlayedKey = 'lb_device_played';
   static const _deviceCheckedKey = 'lb_device_checked';
   static String _sentKey(int day) => 'lb_sent_$day';
@@ -443,6 +446,63 @@ class LeaderboardStore extends ChangeNotifier {
     return archive;
   }
 
+  /// The player's "Yılın Enleri" medals as last heard from the server, so
+  /// they show offline too.
+  List<OwnAward> get ownAwards {
+    final raw = _prefs.getString(_awardsKey);
+    if (raw == null) return const [];
+    try {
+      return OwnAward.listFrom(jsonDecode(raw));
+    } on FormatException {
+      return const [];
+    }
+  }
+
+  /// The winners of [year], by default of the last settled one; also
+  /// refreshes [ownAwards]. Throws [LeaderboardException].
+  Future<YearAwards> fetchAwards({int? year}) async {
+    final id = account?.id;
+    final query = Uri(
+      queryParameters: {'year': ?year?.toString(), 'player': ?id},
+    ).query;
+    final reply = await _call(
+      'GET',
+      query.isEmpty ? 'v1/awards' : 'v1/awards?$query',
+    );
+    final awards = YearAwards.fromJson(reply);
+    if (awards == null) {
+      throw const LeaderboardException(LeaderboardFailure.server);
+    }
+    // Not if the player left or joined meanwhile.
+    if (id != null && account?.id == id) {
+      final mine = jsonEncode((reply as Map)['mine'] ?? const []);
+      if (mine != (_prefs.getString(_awardsKey) ?? '[]')) {
+        await _prefs.setString(_awardsKey, mine);
+        notifyListeners();
+      }
+    }
+    return awards;
+  }
+
+  /// The winners to announce at [now], joined or not: those of the year
+  /// that just ended, until [markAwardsSeen]. Null when there is nothing
+  /// new, also in the first hours of the year, before the server settled
+  /// it. Never throws.
+  Future<YearAwards?> newAwards(DateTime now) async {
+    final year = announcedYear(now);
+    if (year == null || !isAvailable) return null;
+    if ((_prefs.getInt(_awardsSeenKey) ?? 0) >= year) return null;
+    try {
+      final awards = await fetchAwards();
+      return awards.year == year && awards.winners.isNotEmpty ? awards : null;
+    } on Object {
+      return null;
+    }
+  }
+
+  /// The announcement of [year] was shown.
+  Future<void> markAwardsSeen(int year) => _prefs.setInt(_awardsSeenKey, year);
+
   Future<Object?> _authed(String path, Map<String, Object?> body) async {
     final a = account;
     if (a == null) {
@@ -461,6 +521,7 @@ class LeaderboardStore extends ChangeNotifier {
     await _prefs.remove(_idKey);
     await _prefs.remove(_tokenKey);
     await _prefs.remove(_nicknameKey);
+    await _prefs.remove(_awardsKey);
     for (final d in _days) {
       await _prefs.remove(_sentKey(d));
     }
