@@ -161,21 +161,20 @@ void main() {
     expect(find.text(AppStrings.leaderboardJoin), findsOneWidget);
   });
 
-  testWidgets('without a name, joining asks for one, then goes on', (
+  testWidgets('without a name, joining asks for one and is done with it', (
     tester,
   ) async {
     await open(tester);
     await tester.tap(find.text(AppStrings.leaderboardJoin));
     await tester.pumpAndSettle();
     expect(find.text(AppStrings.userNameNeededTitle), findsOneWidget);
+    // What others will see is said before anything is sent.
+    expect(find.text(AppStrings.userNameJoins), findsOneWidget);
+    expect(paths, isNot(contains('/v1/register')));
     await tester.enterText(find.byType(TextField), 'Kaplan');
     await tester.tap(find.text(AppStrings.save));
     await tester.pumpAndSettle();
-    expect(find.text(AppStrings.leaderboardJoinBody('Kaplan')), findsOneWidget);
-    // Nothing is sent before the player agrees to join.
-    expect(paths, isNot(contains('/v1/register')));
-    await tester.tap(find.text(AppStrings.join));
-    await tester.pumpAndSettle();
+    expect(find.text(AppStrings.leaderboardJoinTitle), findsNothing);
     expect(store.account?.nickname, 'Kaplan');
   });
 

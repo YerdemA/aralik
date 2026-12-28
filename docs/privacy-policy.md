@@ -2,7 +2,7 @@
 layout: page
 title: Gizlilik Politikası
 lead: Kabaca hangi verileri nasıl kullanır? Kısa cevap, neredeyse hiçbirini.
-description: Kabaca kişisel veri toplamaz. Oyun verileri cihazda kalır; istisnalar isteğe bağlı liderlik tablosu, düello ve turnuva ile Android'deki Google AdMob reklamlarıdır.
+description: Kabaca kişisel veri toplamaz. Oyun verileri cihazda kalır; istisnalar, kullanıcı adı seçersen girdiğin liderlik tablosu, düello ve turnuva ile Android'deki Google AdMob reklamlarıdır.
 updated: 28 Aralık 2026
 ---
 
@@ -12,7 +12,7 @@ Kabaca, Yusuf Erdem Aykaç tarafından geliştirilen bir tahmin oyunudur. Bu pol
 - **Kişisel veri toplamayız.** Hesap, giriş ya da üçüncü taraf analiz ve takip aracı yoktur.
 - **Android'de reklam var, Google AdMob ile.** Reklamları Google gösterir ve bunun için cihazından bazı bilgileri (reklam kimliği gibi) kendisi toplar. Biz bu bilgileri görmeyiz. iPhone sürümünde reklam yoktur. Ayrıntılar aşağıda.
 - **Oyun verilerin cihazında kalır.** Skorların, serin, kalibrasyonun ve cevapladığın soruların listesi telefonunda saklanır. Liderlik tablosuna katılırsan rozetlerin ve özet istatistiklerin profilinde görünmek için sunucuya da gönderilir; profilini gizlersen gönderilmez.
-- **İstisnalar isteğe bağlı: liderlik tablosu, aylık düello sıralaması, düello ve turnuva.** Yalnızca sen katılırsan, seçtiğin ad, maskotun, cevapların ve (tabloya katıldıysan) profilindeki bilgiler gönderilir. Katılmazsan hiçbir şey gönderilmez.
+- **İstisnalar isteğe bağlı: liderlik tablosu, aylık düello sıralaması, düello ve turnuva.** Uygulamayı ad seçmeden de oynayabilirsin. 1.3.0 sürümünden itibaren yeni oyuncular bir kullanıcı adı seçip kaydettiklerinde tabloya da katılır; ad ekranı bunu kaydetmeden önce söyler. Katıldığında seçtiğin ad, maskotun, cevapların ve (tabloya katıldıysan) profilindeki bilgiler gönderilir. Katılmazsan hiçbir şey gönderilmez.
 - **İnternet yalnızca gerektiğinde.** Uygulama yeni soruları indirmek ve (katıldıysan) liderlik tablosu, düello ya da turnuva için bağlanır.
 {: .summary}
 
@@ -28,7 +28,7 @@ Telefonunun bağlı olduğu ağ bir vekil sunucu (proxy) kullanıyorsa, uygulama
 **Bağlantı testi (Ayarlar → Bağlantı testi):** Yalnızca sen başlatırsan çalışır. Liderlik sunucusuna ve soru dosyalarının durduğu adrese birkaç deneme bağlantısı kurar, düello bağlantısını 15 saniye boyunca içeriksiz sinyallerle yoklar ve sonucu ekranda gösterir. Bu bağlantılarda senin hakkında hiçbir bilgi gönderilmez ve sunucuda hiçbir şey saklanmaz. "Sonucu kopyala" ile aldığın rapor yalnızca senin panonda durur; onu kimseye kendiliğinden göndermeyiz.
 
 ## Günün liderleri (isteğe bağlı)
-Günün liderleri tablosuna katılmak tamamen isteğe bağlıdır. Katılmak için yalnızca seçtiğin **kullanıcı adı** gerekir; e-posta, telefon numarası, gerçek isim ya da giriş istenmez. Uygulamada tek bir kullanıcı adın vardır: tabloda, düelloda ve turnuvada aynı ad görünür. Bu ad, sunucuya gönderilene kadar yalnızca telefonunda durur.
+Günün liderleri tablosuna katılmak isteğe bağlıdır: kullanıcı adı seçmeden günün setini, serbest turları ve matematik modunu oynayabilirsin. **1.3.0 sürümünden itibaren, ilk kez kullanıcı adı seçip kaydettiğinde tabloya da katılırsın.** Ad ekranı, kaydetmeden önce adının, maskotunun, puanlarının ve profilinin diğer oyunculara görüneceğini söyler; ayrıca bir izin sorulmaz. O sırada internet yoksa uygulama bağlantı kurulunca katılır; bundan Ayarlar → Liderlik tablosu bölümünden vazgeçebilirsin. Adını daha önce seçmiş ama tabloya katılmamış oyuncular kendiliğinden eklenmez, tablodan ayrılan da yeniden eklenmez; ikisi de isterse tablo ekranından katılır. Katılmak için yalnızca seçtiğin **kullanıcı adı** gerekir; e-posta, telefon numarası, gerçek isim ya da giriş istenmez. Uygulamada tek bir kullanıcı adın vardır: tabloda, düelloda ve turnuvada aynı ad görünür. Bu ad, sunucuya gönderilene kadar yalnızca telefonunda durur.
 
 Katıldığında şunlar Cloudflare üzerinde çalışan sunucumuza gönderilir ve saklanır:
 - **Kullanıcı adın** (tablodaki takma adın),
