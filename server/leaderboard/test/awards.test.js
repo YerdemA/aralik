@@ -180,3 +180,28 @@ test('leaving the leaderboard takes the medals too', async () => {
   );
   assert.deepEqual((await w.get('/v1/awards')).body.winners, []);
 });
+
+test('days finished first: closed days only, as the board ranks them', async () => {
+  const w = world();
+  w.join('a');
+  w.join('b');
+  w.join('hid', 1);
+  const today = turkeyDayIndex(NEW_YEAR);
+  w.score(1, 'a', 300, 3); // alone
+  w.score(2, 'a', 300, 3, { at: 5 });
+  w.score(2, 'b', 300, 3, { at: 4 }); // the same points, but earlier
+  w.score(3, 'a', 200, 3);
+  w.score(3, 'hid', 400, 3); // not on the board
+  w.score(4, 'a', 200, 3);
+  w.score(4, 'b', 201, 3);
+  w.score(today - 2, 'a', 200, 3);
+  w.score(today - 1, 'a', 200, 3); // scores may still come
+  w.score(today, 'a', 200, 3);
+  assert.deepEqual(await w.get('/v1/firsts?player=a'), {
+    status: 200,
+    body: { firsts: 3 },
+  });
+  assert.equal((await w.get('/v1/firsts?player=b')).body.firsts, 2);
+  assert.equal((await w.get('/v1/firsts?player=nobody')).body.firsts, 0);
+  assert.equal((await w.get('/v1/firsts')).status, 400);
+});

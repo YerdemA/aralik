@@ -781,7 +781,15 @@ void main() {
 
     // --- Mascot, settings, dark theme ---------------------------------------
     await prefs.setString('mascot_look', '110021212');
-    await tester.pumpWidget(phoneApp(MascotScreen(settings: settings)));
+    await tester.pumpWidget(
+      phoneApp(
+        MascotScreen(
+          settings: settings,
+          stats: await StatsStore.open(),
+          leaderboard: null,
+        ),
+      ),
+    );
     await frames();
     await shot('maskot');
     await prefs.setString('mascot_look', _myLook);

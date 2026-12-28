@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../core/achievements.dart';
 import '../core/daily.dart';
+import '../core/mascot_parts.dart';
 import '../core/rewards.dart' as rewards;
 import '../core/scoring.dart';
 import '../core/stats.dart';
@@ -46,6 +47,7 @@ class StatsStore extends ChangeNotifier {
   static const _shieldedKey = 'shielded_days';
   static const _historyKey = 'answer_history';
   static const _badgesKey = 'badges';
+  static const _partsKey = 'mascot_parts';
   static const _reviewAskedKey = 'review_asked_day';
   static const _freeRoundsKey = 'free_rounds';
   static const _duelsPlayedKey = 'duels_played';
@@ -334,6 +336,22 @@ class StatsStore extends ChangeNotifier {
     await _prefs.setStringList(_badgesKey, [
       ...earned,
       for (final a in fresh) a.id,
+    ]);
+    notifyListeners();
+    return fresh;
+  }
+
+  /// Ids of the mascot parts opened so far (core/mascot_parts.dart).
+  Set<String> get unlockedParts => {...?_prefs.getStringList(_partsKey)};
+
+  /// Keeps every mascot part [record] opens; returns the new ones.
+  Future<List<MascotPart>> unlockParts(PartsRecord record) async {
+    final open = unlockedParts;
+    final fresh = newlyUnlocked(record, open);
+    if (fresh.isEmpty) return const [];
+    await _prefs.setStringList(_partsKey, [
+      ...open,
+      for (final p in fresh) p.id,
     ]);
     notifyListeners();
     return fresh;

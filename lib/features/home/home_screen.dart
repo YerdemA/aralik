@@ -6,6 +6,9 @@ import 'package:flutter/material.dart';
 import '../../widgets/math_skin.dart';
 import '../math/math_mode_screen.dart';
 import '../../widgets/coach_tour.dart';
+import '../../core/mascot_parts.dart';
+import '../../data/mascot_unlocks.dart';
+import '../settings/mascot_screen.dart';
 import '../../core/math/math_question.dart';
 import '../../core/math/math_problem.dart';
 import '../../core/community.dart';
@@ -125,6 +128,7 @@ class _HomeScreenState extends State<HomeScreen> {
     super.initState();
     // A finished set that could not be sent earlier (offline) goes now.
     _leaderboard?.submitPending(_today);
+    _leaderboard?.refreshFirsts();
     WidgetsBinding.instance.addPostFrameCallback((_) => _offerUpdate());
     // One name everywhere: an older app kept the leaderboard nickname
     // apart from the duel name; the account's wins.
@@ -163,21 +167,27 @@ class _HomeScreenState extends State<HomeScreen> {
     });
   }
 
-  /// Back on the home screen after playing: shows the badges just earned.
-  /// Returns whether there were any.
+  /// Back on the home screen after playing: shows the badges just earned
+  /// and the mascot parts just opened. Returns whether there were any.
   Future<bool> _showNewBadges() async {
     if (!mounted) return false;
+    // Something else is on top (an invite opened a room): badges stay
+    // earned and are on their screen; parts wait for the next time.
+    final onTop = ModalRoute.of(context)?.isCurrent ?? false;
     final fresh = await _stats.earnBadges(
       _stats.playerRecord(mascotDesigned: widget.settings.mascotCode != null),
     );
-    // Something else is on top (an invite opened a room): the badges stay
-    // earned and are on their screen.
-    if (fresh.isEmpty || !mounted) return false;
+    final parts = onTop
+        ? await unlockMascotParts(_stats, _leaderboard)
+        : const <MascotPart>[];
+    if ((fresh.isEmpty && parts.isEmpty) || !mounted) return false;
     if (!(ModalRoute.of(context)?.isCurrent ?? false)) return false;
     Sounds.play(Sfx.good);
     await showNewAchievements(
       context,
       fresh,
+      parts: parts,
+      look: widget.settings.mascot,
       onSeeAll: () => Navigator.of(context).push(
         MaterialPageRoute<void>(
           builder: (_) => AchievementsScreen(
@@ -185,6 +195,16 @@ class _HomeScreenState extends State<HomeScreen> {
               mascotDesigned: widget.settings.mascotCode != null,
             ),
             earned: _stats.earnedBadges,
+          ),
+        ),
+      ),
+      onWear: () => Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          builder: (_) => MascotScreen(
+            settings: widget.settings,
+            stats: _stats,
+            leaderboard: _leaderboard,
+            fresh: {for (final p in parts) p.id},
           ),
         ),
       ),
@@ -351,6 +371,8 @@ class _HomeScreenState extends State<HomeScreen> {
         builder: (_) => YearAwardsScreen(store: store, announcement: awards),
       ),
     );
+    // A medal opens a part of the mascot.
+    await _showNewBadges();
   }
 
   /// A month just ended in which the player played ranked duels: their

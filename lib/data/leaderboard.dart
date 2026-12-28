@@ -167,6 +167,7 @@ class LeaderboardStore extends ChangeNotifier {
   static const _daysKey = 'lb_days';
   static String _answersKey(int day) => 'lb_answers_$day';
   static const _awardsKey = 'lb_awards';
+  static const _firstsKey = 'lb_firsts';
   static const _awardsSeenKey = 'lb_awards_seen';
   static const _devicePlayedKey = 'lb_device_played';
   static const _deviceCheckedKey = 'lb_device_checked';
@@ -458,6 +459,29 @@ class LeaderboardStore extends ChangeNotifier {
     }
   }
 
+  /// How many days the player finished first, as last heard from the
+  /// server ([refreshFirsts]).
+  int get dayFirsts => _prefs.getInt(_firstsKey) ?? 0;
+
+  /// Asks the server for [dayFirsts]. Never throws.
+  Future<void> refreshFirsts() async {
+    final id = account?.id;
+    if (id == null || !isAvailable) return;
+    try {
+      final reply = await _call(
+        'GET',
+        'v1/firsts?player=${Uri.encodeQueryComponent(id)}',
+      );
+      final firsts = (reply as Map)['firsts'] as int;
+      // Not if the player left or joined meanwhile.
+      if (account?.id != id || firsts == dayFirsts) return;
+      await _prefs.setInt(_firstsKey, firsts);
+      notifyListeners();
+    } on Object {
+      // Offline or an older server: the last count stays.
+    }
+  }
+
   /// The winners of [year], by default of the last settled one; also
   /// refreshes [ownAwards]. Throws [LeaderboardException].
   Future<YearAwards> fetchAwards({int? year}) async {
@@ -522,6 +546,7 @@ class LeaderboardStore extends ChangeNotifier {
     await _prefs.remove(_tokenKey);
     await _prefs.remove(_nicknameKey);
     await _prefs.remove(_awardsKey);
+    await _prefs.remove(_firstsKey);
     for (final d in _days) {
       await _prefs.remove(_sentKey(d));
     }

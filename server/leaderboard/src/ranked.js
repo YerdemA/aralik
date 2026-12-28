@@ -24,6 +24,7 @@
 
 import { turkeyDate } from './days.js';
 import { isRanked } from './duel.js';
+import { lookFields } from './look.js';
 
 export const START = 0;
 export const FLOOR = 0;
@@ -221,7 +222,7 @@ function shown(row, rank) {
     // The average match total, and the share of hit intervals.
     average: row.played ? Math.round(row.points / row.played) : 0,
     hitRate: row.answered ? Math.round((100 * row.hits) / row.answered) : 0,
-    look: row.look ?? null,
+    ...lookFields(row.look),
   };
 }
 

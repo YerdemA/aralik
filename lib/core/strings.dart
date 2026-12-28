@@ -1,4 +1,5 @@
 import '../data/question.dart';
+import 'mascot_look.dart';
 import 'invite_link.dart';
 
 /// Every user-facing Turkish string lives here.
@@ -340,17 +341,58 @@ abstract final class AppStrings {
   static const mascotHat = 'Şapka';
   static const mascotGenderNames = ['Erkek', 'Kadın'];
   static const mascotSkinNames = ['Açık', 'Buğday', 'Esmer'];
-  static const mascotBeardNames = ['Yok', 'Gür', 'Kısa', 'Keçi', 'Büyücü'];
+  static const mascotBeardNames = [
+    'Yok',
+    'Gür',
+    'Kısa',
+    'Keçi',
+    'Büyücü',
+    'Örgülü',
+    'Lüleli',
+  ];
   static const mascotMoustacheNames = [
     'Yok',
     'Klasik',
     'İnce',
     'Burma',
     'Pala',
+    'Sürreal',
+    'Hilal',
   ];
-  static const mascotHairNames = ['Kel', 'Kıvırcık', 'Uzun', 'Topuz'];
-  static const mascotHatNames = ['Yok', 'Fes', 'Kep', 'Bere'];
-  static const mascotEyesNames = ['Nokta', 'İri', 'Sürmeli', 'Uykulu'];
+  static const mascotHairNames = [
+    'Kel',
+    'Kıvırcık',
+    'Uzun',
+    'Topuz',
+    'Dikenli',
+    'Örgü',
+    'Kabarık',
+    'Mohikan',
+  ];
+  static const mascotHatNames = [
+    'Yok',
+    'Fes',
+    'Kep',
+    'Bere',
+    'Kasket',
+    'Kovboy',
+    'Parti',
+    'Aşçı',
+    'Baret',
+    'Korsan',
+    'Defne',
+    'Taç',
+    'Koşu bandı',
+    'Kurt',
+  ];
+  static const mascotEyesNames = [
+    'Nokta',
+    'İri',
+    'Sürmeli',
+    'Uykulu',
+    'Kararlı',
+    'Yıldızlı',
+  ];
   static const mascotGlassesNames = [
     'Yok',
     'Tel',
@@ -358,6 +400,13 @@ abstract final class AppStrings {
     'Okuma',
     'Pilot',
     'Monokl',
+    'Kalp',
+    '3 boyutlu',
+    'Yıldız',
+    'Göz bandı',
+    'Piksel',
+    'Gladyatör',
+    'Nişangâh',
   ];
   static const mascotHairColorNames = [
     'Beyaz',
@@ -365,7 +414,75 @@ abstract final class AppStrings {
     'Kahve',
     'Sarı',
     'Kızıl',
+    'Mavi',
+    'Pembe',
+    'Yeşil',
+    'Mor',
   ];
+  static const mascotOutfit = 'Kıyafet';
+  static const mascotExtra = 'Aksesuar';
+  static const mascotOutfitNames = [
+    'Klasik',
+    'Mavi',
+    'Yeşil',
+    'Siyah',
+    'Çizgili',
+    'Yıldızlı',
+    'Forma',
+    'Smokin',
+    'Kaftan',
+    'Zırh',
+    'Formüllü',
+    'Altın',
+  ];
+  static const mascotExtraNames = [
+    'Yok',
+    'Atkı',
+    'Papyon',
+    'Madalya',
+    'Papağan',
+    'Baykuş',
+    'Altın zincir',
+    'Satranç atı',
+    'Kuyruklu yıldız',
+  ];
+  static String mascotFeatureTitle(MascotFeature f) => switch (f) {
+    MascotFeature.gender => mascotGender,
+    MascotFeature.skin => mascotSkin,
+    MascotFeature.beard => mascotBeard,
+    MascotFeature.moustache => mascotMoustache,
+    MascotFeature.hair => mascotHair,
+    MascotFeature.hat => mascotHat,
+    MascotFeature.eyes => mascotEyes,
+    MascotFeature.glasses => mascotGlasses,
+    MascotFeature.hairColor => mascotHairColor,
+    MascotFeature.outfit => mascotOutfit,
+    MascotFeature.extra => mascotExtra,
+  };
+  static List<String> mascotOptionNames(MascotFeature f) => switch (f) {
+    MascotFeature.gender => mascotGenderNames,
+    MascotFeature.skin => mascotSkinNames,
+    MascotFeature.beard => mascotBeardNames,
+    MascotFeature.moustache => mascotMoustacheNames,
+    MascotFeature.hair => mascotHairNames,
+    MascotFeature.hat => mascotHatNames,
+    MascotFeature.eyes => mascotEyesNames,
+    MascotFeature.glasses => mascotGlassesNames,
+    MascotFeature.hairColor => mascotHairColorNames,
+    MascotFeature.outfit => mascotOutfitNames,
+    MascotFeature.extra => mascotExtraNames,
+  };
+
+  // Parts to be earned (core/mascot_parts.dart).
+  static String partsCount(int n, int total) => '$n / $total özel parça açık';
+  static const partLocked = 'kilitli';
+  static const partNew = 'Yeni';
+  static const partTryEnd = 'Denemeyi bitir';
+  static String partsNew(int n) => n == 1
+      ? 'Maskotuna yeni bir parça açıldı!'
+      : 'Maskotuna $n yeni parça açıldı!';
+  static String partsMore(int n) => 've $n parça daha';
+  static const partsWear = 'Maskotumda dene';
 
   // Calibration feedback
   static const calibrationTooNarrow = 'Aralıkların fazla dar.';

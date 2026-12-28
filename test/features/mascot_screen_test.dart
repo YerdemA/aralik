@@ -2,6 +2,7 @@ import 'package:aralik/core/mascot_look.dart';
 import 'package:aralik/core/strings.dart';
 import 'package:aralik/core/theme.dart';
 import 'package:aralik/data/settings_store.dart';
+import 'package:aralik/data/stats_store.dart';
 import 'package:aralik/features/settings/mascot_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -14,14 +15,19 @@ Future<SettingsStore> _settings([Map<String, Object> prefs = const {}]) {
 
 final _now = DateTime(2026, 11, 10, 12);
 
-Widget _app(SettingsStore settings) => MaterialApp(
+Widget _app(SettingsStore settings, StatsStore stats) => MaterialApp(
   theme: AppTheme.light,
   home: Builder(
     builder: (context) => Scaffold(
       body: TextButton(
         onPressed: () => Navigator.of(context).push(
           MaterialPageRoute<void>(
-            builder: (_) => MascotScreen(settings: settings, now: () => _now),
+            builder: (_) => MascotScreen(
+              settings: settings,
+              stats: stats,
+              leaderboard: null,
+              now: () => _now,
+            ),
           ),
         ),
         child: const Text('open'),
@@ -31,11 +37,11 @@ Widget _app(SettingsStore settings) => MaterialApp(
 );
 
 Future<void> _open(WidgetTester tester, SettingsStore settings) async {
-  // Tall enough for every row of options (the list builds lazily).
-  tester.view.physicalSize = const Size(1080, 5000);
+  // Room for every row and option (the list builds lazily).
+  tester.view.physicalSize = const Size(4400, 6000);
   tester.view.devicePixelRatio = 2.75;
   addTearDown(tester.view.reset);
-  await tester.pumpWidget(_app(settings));
+  await tester.pumpWidget(_app(settings, await StatsStore.open()));
   await tester.tap(find.text('open'));
   await tester.pumpAndSettle();
 }
@@ -69,6 +75,48 @@ void main() {
     await _pick(tester, '${AppStrings.mascotGender}: Kadın');
     expect(find.text(AppStrings.mascotBeard), findsNothing);
     expect(find.text(AppStrings.mascotMoustache), findsNothing);
+  });
+
+  testWidgets('a locked part is tried on, never chosen', (tester) async {
+    final settings = await _settings({
+      'completed_days': ['0', '1', '3', '5', '7'],
+    });
+    await _open(tester, settings);
+    await _pick(tester, '${AppStrings.mascotHat}: Kasket, kilitli');
+    expect(find.text('7 günlük set bitir.'), findsOneWidget);
+    expect(find.text(AppStrings.badgeProgress(5, 7)), findsOneWidget);
+    FilledButton save() => tester.widget<FilledButton>(
+      find.widgetWithText(FilledButton, AppStrings.save),
+    );
+    expect(save().onPressed, isNull);
+
+    await tester.tap(find.byTooltip(AppStrings.partTryEnd));
+    await tester.pumpAndSettle();
+    expect(find.text('7 günlük set bitir.'), findsNothing);
+    await tester.tap(find.text(AppStrings.save));
+    await tester.pumpAndSettle();
+    expect(settings.mascot, MascotLook.philosopher);
+  });
+
+  testWidgets('an earned part is open, marked new, and can be saved', (
+    tester,
+  ) async {
+    final settings = await _settings({
+      'completed_days': ['0', '2', '4', '6', '8', '10', '12'],
+    });
+    await _open(tester, settings);
+    // The striped clothes (3 sets) and the cap (7).
+    expect(find.text(AppStrings.partNew), findsNWidgets(2));
+    await _pick(tester, '${AppStrings.mascotHat}: Kasket');
+    await tester.tap(find.text(AppStrings.save));
+    await tester.pumpAndSettle();
+    expect(settings.mascot.hat, MascotHat.cap);
+    expect(settings.mascot, MascotLook.parse(settings.mascotCode));
+
+    // New only once.
+    await tester.tap(find.text('open'));
+    await tester.pumpAndSettle();
+    expect(find.text(AppStrings.partNew), findsNothing);
   });
 
   testWidgets('a change asks, then waits three days', (tester) async {

@@ -8,6 +8,8 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:ui' as ui;
 
+import 'package:aralik/features/achievements/achievements_screen.dart';
+import 'package:aralik/core/mascot_parts.dart';
 import 'package:aralik/core/achievements.dart';
 import 'package:aralik/core/daily.dart';
 import 'package:aralik/core/theme.dart';
@@ -374,7 +376,14 @@ void main() {
     phone(tester);
     await tester.runAsync(_loadRoboto);
     // ignore: invalid_use_of_visible_for_testing_member
-    SharedPreferences.setMockInitialValues({'mascot_look': '110021212'});
+    SharedPreferences.setMockInitialValues({
+      'mascot_look': '110021212',
+      'completed_days': [for (var d = 0; d < 34; d++) '$d'],
+      'duels_won': 12,
+      'tournaments_played': 4,
+      'tournaments_won': 1,
+      'free_rounds': 18,
+    });
     final prefs = await SharedPreferences.getInstance();
     await tester.pumpWidget(
       RepaintBoundary(
@@ -382,12 +391,72 @@ void main() {
         child: MaterialApp(
           debugShowCheckedModeBanner: false,
           theme: _withRoboto(AppTheme.light),
-          home: MascotScreen(settings: SettingsStore(prefs)),
+          home: MascotScreen(
+            settings: SettingsStore(prefs),
+            stats: StatsStore(prefs),
+            leaderboard: null,
+          ),
         ),
       ),
     );
     await tester.pumpAndSettle();
     await snap(tester, 'maskot');
+    // A locked part tried on, then the rows of clothes further down.
+    final mohawk = find.bySemanticsLabel(RegExp('Mohikan'));
+    await tester.drag(
+      find.text(AppStrings.mascotGender),
+      const Offset(0, -300),
+    );
+    await tester.pumpAndSettle();
+    await tester.drag(find.text('Kıvırcık'), const Offset(-900, 0));
+    await tester.pumpAndSettle();
+    await tester.tap(mohawk);
+    await tester.pumpAndSettle();
+    await snap(tester, 'maskot-deneme');
+    await tester.drag(
+      find.text(AppStrings.mascotHairColor),
+      const Offset(0, -2000),
+    );
+    await tester.pumpAndSettle();
+    await snap(tester, 'maskot-kiyafet');
+  });
+
+  testWidgets('render the sheet of new badges and parts', (tester) async {
+    phone(tester);
+    await tester.runAsync(_loadRoboto);
+    await tester.pumpWidget(
+      RepaintBoundary(
+        key: boundary,
+        child: MaterialApp(
+          debugShowCheckedModeBanner: false,
+          theme: _withRoboto(AppTheme.dark),
+          home: Builder(
+            builder: (context) => Scaffold(
+              body: TextButton(
+                onPressed: () => showNewAchievements(
+                  context,
+                  [achievements.first],
+                  parts: [
+                    for (final id in const [
+                      'hair_mohawk',
+                      'glasses_gladiator',
+                      'extra_owl',
+                    ])
+                      mascotParts.firstWhere((p) => p.id == id),
+                  ],
+                  onSeeAll: () {},
+                  onWear: () {},
+                ),
+                child: const Text('open'),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.text('open'));
+    await tester.pumpAndSettle();
+    await snap(tester, 'yeni-parcalar');
   });
 
   testWidgets('render duel lobby and tournament entry', (tester) async {

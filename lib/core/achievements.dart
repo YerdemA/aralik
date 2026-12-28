@@ -101,10 +101,12 @@ int _total(List<QuestionResult> day) => totalPoints(day);
 int _daysWhere(PlayerRecord r, bool Function(List<QuestionResult> day) test) =>
     r.dayResults.values.where(test).length;
 
-int _bestDay(PlayerRecord r) =>
+/// The best daily set's points.
+int bestDay(PlayerRecord r) =>
     r.dayResults.values.map(_total).fold(0, (a, b) => a > b ? a : b);
 
-int _hitRun(PlayerRecord r) {
+/// The most hits in a row.
+int longestHitRun(PlayerRecord r) {
   var best = 0, run = 0;
   for (final a in r.log) {
     run = a.outcome == Outcome.hit ? run + 1 : 0;
@@ -144,7 +146,17 @@ int _comebacks(PlayerRecord r) => r.dayResults.entries.where((e) {
   return before != null && _total(before) < 200 && _total(e.value) >= 350;
 }).length;
 
-int _hitsIn(PlayerRecord r, QuestionCategory c) =>
+/// Daily sets with every question a hit.
+int perfectDays(PlayerRecord r) =>
+    _daysWhere(r, (d) => d.length == questionsPerDay && d.every((q) => q.hit));
+
+/// Hits worth at least [bullseyePoints].
+int bullseyes(PlayerRecord r) => r.log
+    .where((a) => a.outcome == Outcome.hit && a.points >= bullseyePoints)
+    .length;
+
+/// Hits in category [c].
+int hitsIn(PlayerRecord r, QuestionCategory c) =>
     r.log.where((a) => a.category == c && a.outcome == Outcome.hit).length;
 
 /// The categories with a badge: every one of the bank.
@@ -236,7 +248,7 @@ final List<Achievement> achievements = List.unmodifiable([
       description: 'Bir günlük sette $points puana ulaş.',
       icon: Icons.emoji_events_rounded,
       goal: points,
-      valueOf: _bestDay,
+      valueOf: bestDay,
     ),
   for (final (days, title) in const [
     (1, 'Beşte beş'),
@@ -252,10 +264,7 @@ final List<Achievement> achievements = List.unmodifiable([
           : '$days günün setinde 5’te 5 isabet et.',
       icon: Icons.stars_rounded,
       goal: days,
-      valueOf: (r) => _daysWhere(
-        r,
-        (d) => d.length == questionsPerDay && d.every((q) => q.hit),
-      ),
+      valueOf: perfectDays,
     ),
   Achievement(
     id: 'comeback',
@@ -315,9 +324,7 @@ final List<Achievement> achievements = List.unmodifiable([
           : '$n soruda en az $bullseyePoints puan al.',
       icon: Icons.gps_fixed_rounded,
       goal: n,
-      valueOf: (r) => r.log
-          .where((a) => a.outcome == Outcome.hit && a.points >= bullseyePoints)
-          .length,
+      valueOf: bullseyes,
     ),
   for (final (n, title) in const [(10, 'Durdurulamaz'), (20, 'Kesintisiz')])
     Achievement(
@@ -327,7 +334,7 @@ final List<Achievement> achievements = List.unmodifiable([
       description: 'Üst üste $n soruda isabet et.',
       icon: Icons.bolt_rounded,
       goal: n,
-      valueOf: _hitRun,
+      valueOf: longestHitRun,
     ),
   Achievement(
     id: 'calibrated',
@@ -358,7 +365,7 @@ final List<Achievement> achievements = List.unmodifiable([
       description: '${categoryName(category)} sorularında $goal isabet yap.',
       icon: category.icon,
       goal: goal,
-      valueOf: (r) => _hitsIn(r, category),
+      valueOf: (r) => hitsIn(r, category),
     ),
   Achievement(
     id: 'category_all',
@@ -367,7 +374,7 @@ final List<Achievement> achievements = List.unmodifiable([
     description: '15 kategorinin hepsinde en az bir isabet yap.',
     icon: Icons.interests_rounded,
     goal: _categoryBadges.length,
-    valueOf: (r) => _categoryBadges.where((b) => _hitsIn(r, b.$1) > 0).length,
+    valueOf: (r) => _categoryBadges.where((b) => hitsIn(r, b.$1) > 0).length,
   ),
 
   Achievement(

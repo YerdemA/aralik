@@ -54,7 +54,7 @@ Geliştirici bu verileri bir yönetim panelinde görür: tabloyu yönetmek, hile
 {: .callout}
 
 ## Düello ve turnuva
-Düello (bilgi ya da matematik düellosu; arkadaşınla ya da rastgele bir rakiple) ya da turnuva (3–8 kişilik oda) oynadığında, aynı sunucudaki odaya şunlar gönderilir: seçtiğin **kullanıcı adın**, tasarladıysan **maskotunun görünümü** (seçtiğin saç, gözlük, şapka gibi özellikleri anlatan 9 haneli bir kod), uygulamadaki soru sayısı ve kilitlediğin **aralıklar**. Hesap ya da kimlik gerekmez. Maskotun rakiplerine kendi tasarladığın hâliyle gösterilir.
+Düello (bilgi ya da matematik düellosu; arkadaşınla ya da rastgele bir rakiple) ya da turnuva (3–8 kişilik oda) oynadığında, aynı sunucudaki odaya şunlar gönderilir: seçtiğin **kullanıcı adın**, tasarladıysan **maskotunun görünümü** (seçtiğin saç, gözlük, şapka gibi özellikleri anlatan kısa bir kod), uygulamadaki soru sayısı ve kilitlediğin **aralıklar**. Hesap ya da kimlik gerekmez. Maskotun rakiplerine kendi tasarladığın hâliyle gösterilir.
 
 Rakip ararken de yalnızca kullanıcı adın ve soru sayısı gider. Adın ve aralıkların yalnızca o odadaki oyunculara gösterilir: düelloda rakibine, turnuvada odadaki herkese.
 

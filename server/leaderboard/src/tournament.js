@@ -68,7 +68,7 @@ import {
   REVEAL_MS,
   JOIN_TIMEOUT_MS,
 } from './duel.js';
-import { cleanLook } from './look.js';
+import { cleanLook, lookFields } from './look.js';
 import { cleanNickname, isBlocked, nicknameKey } from './nickname.js';
 import { isHit, MIN_POINTS, scoreFor, validBound } from './scoring.js';
 
@@ -155,7 +155,7 @@ function prune(state, now) {
 
 /** A player as the others see them: id, name and mascot (when sent). */
 function shown({ id, name, look }) {
-  return look ? { id, name, look } : { id, name };
+  return look ? { id, name, ...lookFields(look) } : { id, name };
 }
 
 /** The room as everyone sees it in the lobby. */

@@ -6,6 +6,7 @@ import 'dart:ui' as ui;
 
 import 'package:aralik/core/day_mood.dart';
 import 'package:aralik/core/mascot_look.dart';
+import 'package:aralik/core/mascot_parts.dart';
 import 'package:aralik/widgets/philosopher.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -59,7 +60,63 @@ void Function(Canvas) _posed(
       pose: pose,
     );
 
+void Function(Canvas) _bust(MascotLook look) =>
+    (c) =>
+        Philosopher(look: look)
+            .paintPhilosopher(c, const Offset(0.5, 0.4), 0.85, awake: true);
+
 void main() {
+  test('render the earned parts', () async {
+    const man = MascotLook(
+      beard: MascotBeard.none,
+      hairColor: MascotHairColor.brown,
+    );
+    final woman = MascotLook.woman;
+    final rows = <List<void Function(Canvas)>>[];
+    for (final f in MascotFeature.values) {
+      final parts = mascotParts.where((p) => p.feature == f).toList();
+      if (parts.isEmpty) continue;
+      final face = f == MascotFeature.beard || f == MascotFeature.moustache;
+      for (final base in [man, if (!face) woman]) {
+        rows.add([for (final p in parts) _bust(base.withOption(f, p.option))]);
+      }
+    }
+    await _save('parts', rows);
+    await _save('parts-poses', [
+      for (final look in [
+        const MascotLook(
+          hair: MascotHair.mohawk,
+          hairColor: MascotHairColor.pink,
+          beard: MascotBeard.braided,
+          glasses: MascotGlasses.gladiator,
+          outfit: MascotOutfit.armor,
+          extra: MascotExtra.owl,
+        ),
+        MascotLook.woman.copyWith(
+          hair: MascotHair.braids,
+          hat: MascotHat.wolf,
+          eyes: MascotEyes.fierce,
+          outfit: MascotOutfit.starry,
+          extra: MascotExtra.scarf,
+        ),
+        const MascotLook(
+          hair: MascotHair.pompadour,
+          beard: MascotBeard.curled,
+          moustache: MascotMoustache.surreal,
+          eyes: MascotEyes.stars,
+          hat: MascotHat.crown,
+          outfit: MascotOutfit.kaftan,
+          extra: MascotExtra.parrot,
+        ),
+      ])
+        [
+          _posed(look),
+          for (final m in DayMood.values) _posed(look, mood: m),
+          for (final p in DuelPose.values) _posed(look, pose: p),
+        ],
+    ]);
+  });
+
   test('render mascot options', () async {
     const man = MascotLook.philosopher;
     const woman = MascotLook.woman;

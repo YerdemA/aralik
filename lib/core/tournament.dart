@@ -60,7 +60,7 @@ sealed class TournamentEvent {
           (
             id: p['id'] as int,
             name: p['name'] as String,
-            look: p['look'] as String?,
+            look: MascotLook.codeIn(p),
           ),
       ];
       TournamentRoomState room(Map<String, dynamic> m) => TournamentRoomState(

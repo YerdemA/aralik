@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 
 import '../../core/achievements.dart';
+import '../../core/mascot_look.dart';
+import '../../core/mascot_parts.dart';
 import '../../core/strings.dart';
+import '../../widgets/mascot_portrait.dart';
 import '../../core/theme.dart';
 
 /// "Rozetler": every badge by group, earned ones in colour, the others
@@ -157,22 +160,43 @@ class AchievementMedal extends StatelessWidget {
   }
 }
 
-/// The most badges named in the sheet; the rest are counted.
+/// The most badges, and the most parts, named in the sheet; the rest are
+/// counted.
 const _namedInSheet = 4;
 
-/// Badges just earned, on a sheet over the home screen.
+enum _SheetChoice { badges, mascot }
+
+/// Badges just earned and mascot parts just opened, on a sheet over the
+/// home screen. The parts are shown on the player's own [look].
 Future<void> showNewAchievements(
   BuildContext context,
   List<Achievement> fresh, {
+  List<MascotPart> parts = const [],
+  MascotLook look = MascotLook.philosopher,
   required VoidCallback onSeeAll,
+  VoidCallback? onWear,
 }) async {
-  final seeAll = await showModalBottomSheet<bool>(
+  final choice = await showModalBottomSheet<_SheetChoice>(
     context: context,
     isScrollControlled: true,
     showDragHandle: true,
     builder: (context) {
       final theme = Theme.of(context);
-      final more = fresh.length - _namedInSheet;
+      final moreBadges = fresh.length - _namedInSheet;
+      final moreParts = parts.length - _namedInSheet;
+      Widget title(String text) => Padding(
+        padding: const EdgeInsets.only(bottom: 12),
+        child: Text(
+          text,
+          style: theme.textTheme.titleLarge,
+          textAlign: TextAlign.center,
+        ),
+      );
+      Widget more(String text) => Text(
+        text,
+        style: theme.textTheme.bodyMedium,
+        textAlign: TextAlign.center,
+      );
       return SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
@@ -180,39 +204,64 @@ Future<void> showNewAchievements(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text(
-                AppStrings.badgesNew(fresh.length),
-                style: theme.textTheme.titleLarge,
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: 12),
+              if (fresh.isNotEmpty) title(AppStrings.badgesNew(fresh.length)),
               for (final a in fresh.take(_namedInSheet))
                 ListTile(
                   leading: AchievementMedal(achievement: a, earned: true),
                   title: Text(a.title),
                   subtitle: Text(a.description),
                 ),
-              if (more > 0)
-                Text(
-                  AppStrings.badgesMore(more),
-                  style: theme.textTheme.bodyMedium,
-                  textAlign: TextAlign.center,
+              if (moreBadges > 0) more(AppStrings.badgesMore(moreBadges)),
+              if (fresh.isNotEmpty && parts.isNotEmpty)
+                const SizedBox(height: 20),
+              if (parts.isNotEmpty) title(AppStrings.partsNew(parts.length)),
+              for (final p in parts.take(_namedInSheet))
+                ListTile(
+                  leading: MascotPortrait(
+                    look: p.wornBy(look),
+                    size: 56,
+                    frame: MascotFrame.bust,
+                  ),
+                  title: Text(
+                    '${AppStrings.mascotFeatureTitle(p.feature)}: ${p.name}',
+                  ),
+                  subtitle: Text(p.condition),
                 ),
+              if (moreParts > 0) more(AppStrings.partsMore(moreParts)),
               const SizedBox(height: 16),
               FilledButton(
-                onPressed: () => Navigator.of(context).pop(false),
+                onPressed: () => Navigator.of(context).pop(),
                 child: const Text(AppStrings.badgesClose),
               ),
-              const SizedBox(height: 8),
-              TextButton(
-                onPressed: () => Navigator.of(context).pop(true),
-                child: const Text(AppStrings.badgesSeeAll),
-              ),
+              if (parts.isNotEmpty && onWear != null) ...[
+                const SizedBox(height: 8),
+                TextButton(
+                  onPressed: () =>
+                      Navigator.of(context).pop(_SheetChoice.mascot),
+                  child: const Text(AppStrings.partsWear),
+                ),
+              ],
+              if (fresh.isNotEmpty) ...[
+                const SizedBox(height: 8),
+                TextButton(
+                  onPressed: () =>
+                      Navigator.of(context).pop(_SheetChoice.badges),
+                  child: const Text(AppStrings.badgesSeeAll),
+                ),
+              ],
             ],
           ),
         ),
       );
     },
   );
-  if (seeAll == true && context.mounted) onSeeAll();
+  if (!context.mounted) return;
+  switch (choice) {
+    case _SheetChoice.badges:
+      onSeeAll();
+    case _SheetChoice.mascot:
+      onWear?.call();
+    case null:
+      break;
+  }
 }
