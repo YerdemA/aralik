@@ -43,9 +43,9 @@
 // Reports (App Store guideline 1.2: names other players see):
 //   POST /v1/report    {name, place}                 → {ok: true}
 //      Anyone may report a name seen on the board, in a duel or in a
-//      tournament. One report per reporter (a salted hash of the IP, kept 7
+//      tournament. One report per reporter (a salted hash of the IP, kept 30
 //      days) and name counts; at REPORT_HIDE_AT the name is hidden from the
-//      board for everyone else until reviewed (scripts/admin.mjs: reports,
+//      board for everyone else until reviewed (/admin, or scripts/admin.mjs: reports,
 //      ban, unban). A banned name cannot be taken, nor used in duels or
 //      tournaments.
 //
@@ -70,6 +70,8 @@ import { isHit, scoreFor, validBound } from './scoring.js';
 import { normalizeRoomCode } from './duel.js';
 import { openRoom, roomStub } from './rooms.js';
 import * as admin from './admin.js';
+import { overview } from './admin_stats.js';
+import { appOf, countUse, noteApp } from './platform.js';
 import * as ranked from './ranked.js';
 import { archive } from './archive.js';
 import { cleanLook } from './look.js';
@@ -101,7 +103,12 @@ const DEFAULTS = {
   COMMUNITY_MIN: '10',
 };
 
+/** Reports of the last REPORT_DAYS count towards hiding a name. */
 const REPORT_DAYS = 7;
+/** Reports are kept longer, for the fortnightly review. */
+const REPORT_KEEP_DAYS = 30;
+/** The panel's log of moderation. */
+const LOG_DAYS = 180;
 const REPORT_PLACES = new Set(['board', 'duel', 'tournament']);
 
 const QUESTION_REPORT_DAYS = 30;
@@ -237,6 +244,15 @@ async function refuseBanned(request, env) {
   return new Response(null, { status: 101, webSocket: client });
 }
 
+/** Whether the moderator ignores this reporter; they are not told. */
+async function isMuted(db, reporter) {
+  const row = await db
+    .prepare('SELECT 1 AS m FROM muted_reporters WHERE reporter = ?')
+    .bind(reporter)
+    .first();
+  return row !== null;
+}
+
 async function report(request, env, now) {
   await limitDuel(request, env);
   const body = await readBody(request);
@@ -248,13 +264,16 @@ async function report(request, env, now) {
   const ip = request.headers.get('cf-connecting-ip') ?? 'unknown';
   const reporter = await sha256(`${env.IP_SALT ?? 'kabaca'}:report:${ip}`);
   const db = env.DB;
+  if (await isMuted(db, reporter)) return json(200, { ok: true });
+  const { platform, build } = appOf(request);
   await db
     .prepare(
-      `INSERT INTO reports (name_key, nickname, place, reporter, at)
-         VALUES (?, ?, ?, ?, ?)
-       ON CONFLICT (name_key, reporter) DO UPDATE SET place = excluded.place, at = excluded.at`,
+      `INSERT INTO reports (name_key, nickname, place, reporter, at, platform, app_build)
+         VALUES (?, ?, ?, ?, ?, ?, ?)
+       ON CONFLICT (name_key, reporter) DO UPDATE SET place = excluded.place, at = excluded.at,
+         platform = excluded.platform, app_build = excluded.app_build`,
     )
-    .bind(key, name, body.place, reporter, now)
+    .bind(key, name, body.place, reporter, now, platform, build)
     .run();
   const { n } = await db
     .prepare('SELECT COUNT(*) AS n FROM reports WHERE name_key = ? AND at >= ?')
@@ -282,12 +301,15 @@ async function reportQuestion(request, env, now) {
   }
   const ip = request.headers.get('cf-connecting-ip') ?? 'unknown';
   const reporter = await sha256(`${env.IP_SALT ?? 'kabaca'}:report:${ip}`);
+  if (await isMuted(env.DB, reporter)) return json(200, { ok: true });
+  const { platform, build } = appOf(request);
   await env.DB.prepare(
-    `INSERT INTO question_reports (question_id, reason, reporter, at)
-       VALUES (?, ?, ?, ?)
-     ON CONFLICT (question_id, reporter) DO UPDATE SET reason = excluded.reason, at = excluded.at`,
+    `INSERT INTO question_reports (question_id, reason, reporter, at, platform, app_build)
+       VALUES (?, ?, ?, ?, ?, ?)
+     ON CONFLICT (question_id, reporter) DO UPDATE SET reason = excluded.reason, at = excluded.at,
+       platform = excluded.platform, app_build = excluded.app_build`,
   )
-    .bind(body.question, body.reason, reporter, now)
+    .bind(body.question, body.reason, reporter, now, platform, build)
     .run();
   return json(200, { ok: true });
 }
@@ -328,6 +350,7 @@ async function register(request, env, now) {
         .prepare('UPDATE players SET token_hash = ? WHERE id = ?')
         .bind(await sha256(token), owner.id)
         .run();
+      await noteApp(db, request, owner.id);
       return json(200, {
         id: owner.id,
         token,
@@ -371,6 +394,7 @@ async function register(request, env, now) {
     if (String(e).includes('UNIQUE')) throw new HttpError(409, 'nickname_taken');
     throw e;
   }
+  await noteApp(db, request, id);
   return json(201, { id, token, nickname: name, restored: false });
 }
 
@@ -399,6 +423,7 @@ async function submit(request, env, now, fetchFn) {
   const body = await readBody(request);
   const db = env.DB;
   const player = await authenticate(db, body);
+  await noteApp(db, request, player.id);
 
   const day = body.day;
   if (!acceptsDay(day, now)) throw new HttpError(422, 'day_closed');
@@ -673,7 +698,7 @@ async function community(day, env, now) {
   return json(200, body);
 }
 
-async function remove(request, env) {
+async function remove(request, env, now) {
   const body = await readBody(request);
   const player = await authenticate(env.DB, body);
   await env.DB.batch([
@@ -682,16 +707,21 @@ async function remove(request, env) {
       player.id,
     ),
     env.DB.prepare('DELETE FROM players WHERE id = ?').bind(player.id),
+    env.DB.prepare("DELETE FROM mod_log WHERE kind = 'name' AND target = ?").bind(
+      nicknameKey(player.nickname),
+    ),
   ]);
+  await countUse(env.DB, request, 'leave', now);
   return json(200, { deleted: true });
 }
 
 /** Opens a tournament room for its host and returns the code. */
-async function createTournament(request, env) {
+async function createTournament(request, env, now) {
   if (!env.TOURNAMENT_ROOMS) throw new HttpError(404, 'not_found');
   await limitDuel(request, env);
   const code = await openRoom(env, undefined, env.TOURNAMENT_ROOMS);
   if (!code) throw new HttpError(503, 'busy');
+  await countUse(env.DB, request, 'tournament', now);
   return json(201, { code });
 }
 
@@ -737,12 +767,13 @@ async function echo(request, env) {
   return new Response(null, { status: 101, webSocket: client });
 }
 
-async function createRoom(request, env) {
+async function createRoom(request, env, now) {
   if (!env.DUEL_ROOMS) throw new HttpError(404, 'not_found');
   await limitDuel(request, env);
   const mode = new URL(request.url).searchParams.get('mode');
   const code = await openRoom(env, undefined, undefined, mode ?? 'bank');
   if (!code) throw new HttpError(503, 'busy');
+  await countUse(env.DB, request, mode === 'math' ? 'friend_math' : 'friend', now);
   return json(201, { code });
 }
 
@@ -807,7 +838,7 @@ async function rankedTable(url, env, now) {
 }
 
 /** Random opponent: one lobby pairs up whoever is waiting. */
-async function findOpponent(request, env) {
+async function findOpponent(request, env, now) {
   requireWebSocket(request, env);
   await limitDuel(request, env);
   const banned = await refuseBanned(request, env);
@@ -815,6 +846,7 @@ async function findOpponent(request, env) {
   // Math duels wait in a lobby of their own.
   const mode = new URL(request.url).searchParams.get('mode');
   const name = mode === 'math' ? 'lobby-math' : 'lobby';
+  await countUse(env.DB, request, mode === 'math' ? 'random_math' : 'random', now);
   return env.DUEL_LOBBY.get(env.DUEL_LOBBY.idFromName(name)).fetch(request);
 }
 
@@ -834,6 +866,7 @@ async function deviceStatus(request, env, now) {
       .prepare('UPDATE players SET token_hash = ? WHERE id = ?')
       .bind(await sha256(token), owner.id)
       .run();
+    await noteApp(db, request, owner.id);
     account = { id: owner.id, token, nickname: owner.nickname };
   }
   const { results } = await db
@@ -866,42 +899,64 @@ async function adminPage(request, env) {
   return new Response(response.body, { status: 200, headers });
 }
 
-/** /v1/admin/…: the panel's API. A wrong token is limited per IP. */
+/**
+ * /v1/admin/…: the panel's API, also used by Claude's fortnightly check
+ * with its own key and fewer rights. A wrong token is limited per IP.
+ */
 async function adminApi(request, env, path, url, now, fetchFn) {
   if (!admin.adminEnabled(env)) throw new HttpError(404, 'not_found');
-  if (!(await admin.isAdmin(request, env))) {
+  const actor = await admin.actorOf(request, env, now);
+  if (!actor) {
     await limitDuel(request, env);
     throw new HttpError(401, 'unauthorized');
   }
   const db = env.DB;
+  const q = (name) => url.searchParams.get(name);
+  const content = () =>
+    loadContent(env.CONTENT_BASE ?? DEFAULTS.CONTENT_BASE, fetchFn, now);
+  const places = () =>
+    admin.loadPlaces(env.CONTENT_BASE ?? DEFAULTS.CONTENT_BASE, fetchFn);
+  const platform = q('platform');
   try {
     if (request.method === 'GET') {
       switch (path) {
+        case '/v1/admin/overview':
+          return json(
+            200,
+            await overview(db, await content(), { range: Number(q('range') ?? 30), platform }, now),
+          );
+        case '/v1/admin/counts':
+          return json(200, await admin.counts(db, now));
         case '/v1/admin/reports':
-          return json(200, { reports: await admin.reports(db) });
+          return json(200, { reports: await admin.reports(db, platform) });
         case '/v1/admin/suspects':
           return json(200, {
-            suspects: await admin.suspects(db, Number(url.searchParams.get('days') ?? 3), now),
+            suspects: await admin.suspects(db, Number(q('days') ?? 3), now, platform),
           });
         case '/v1/admin/players':
-          return json(200, { players: await admin.players(db, url.searchParams.get('q')) });
-        case '/v1/admin/questions': {
-          const content = await loadContent(
-            env.CONTENT_BASE ?? DEFAULTS.CONTENT_BASE,
-            fetchFn,
-            now,
-          );
-          return json(200, { questions: await admin.questionReports(db, content) });
-        }
+          return json(200, await admin.players(db, Object.fromEntries(url.searchParams)));
+        case '/v1/admin/player':
+          return json(200, await admin.playerDetail(db, q('name'), await content(), now));
+        case '/v1/admin/questions':
+          return json(200, {
+            questions: await admin.questionReports(db, await content(), places, platform),
+          });
+        case '/v1/admin/question':
+          return json(200, await admin.questionDetail(db, await content(), places, q('id'), now));
+        case '/v1/admin/question-search':
+          return json(200, admin.searchQuestions(await content(), q('q')));
         case '/v1/admin/banned':
           return json(200, { banned: await admin.banned(db) });
+        case '/v1/admin/log':
+          return json(200, await admin.log(db, q('before')));
+        case '/v1/admin/bridge':
+          return json(200, await admin.bridgeState(db));
+        case '/v1/admin/inbox':
+          return json(200, await admin.inbox(db, await content(), places, now));
       }
     } else if (request.method === 'POST' && path === '/v1/admin/action') {
       const body = await readBody(request);
-      if (body.action === 'dismiss_question') {
-        return json(200, await admin.dismissQuestion(db, body.question));
-      }
-      return json(200, await admin.act(db, body.action, body.name, now));
+      return json(200, await admin.perform(db, body, { actor, now, content }));
     }
   } catch (e) {
     if (e instanceof admin.AdminError) throw new HttpError(e.status, e.code);
@@ -948,7 +1003,7 @@ export async function handle(request, env, now = Date.now(), fetchFn = fetch) {
       if (stats) return await community(Number(stats[1]), env, now);
       const room = /^\/v1\/duel\/rooms\/([^/]+)$/.exec(path);
       if (room) return await connectRoom(request, env, room[1]);
-      if (path === '/v1/duel/random') return await findOpponent(request, env);
+      if (path === '/v1/duel/random') return await findOpponent(request, env, now);
       if (path === '/v1/duel/ranked') return await rankedTable(url, env, now);
       if (path === '/v1/archive') return await archiveOf(env, now);
       const cup = /^\/v1\/tournament\/rooms\/([^/]+)$/.exec(path);
@@ -967,13 +1022,13 @@ export async function handle(request, env, now = Date.now(), fetchFn = fetch) {
         case '/v1/submit':
           return await submit(request, env, now, fetchFn);
         case '/v1/delete':
-          return await remove(request, env);
+          return await remove(request, env, now);
         case '/v1/device':
           return await deviceStatus(request, env, now);
         case '/v1/duel/rooms':
-          return await createRoom(request, env);
+          return await createRoom(request, env, now);
         case '/v1/tournament/rooms':
-          return await createTournament(request, env);
+          return await createTournament(request, env, now);
         case '/v1/report':
           return await report(request, env, now);
         case '/v1/question-report':
@@ -997,7 +1052,10 @@ export async function cleanUp(env, now = Date.now()) {
     .bind(now - 24 * HOUR_MS)
     .run();
   await env.DB.prepare('DELETE FROM reports WHERE at < ?')
-    .bind(now - REPORT_DAYS * 24 * HOUR_MS)
+    .bind(now - REPORT_KEEP_DAYS * 24 * HOUR_MS)
+    .run();
+  await env.DB.prepare('DELETE FROM mod_log WHERE at < ?')
+    .bind(now - LOG_DAYS * 24 * HOUR_MS)
     .run();
   await env.DB.prepare('DELETE FROM question_reports WHERE at < ?')
     .bind(now - QUESTION_REPORT_DAYS * 24 * HOUR_MS)

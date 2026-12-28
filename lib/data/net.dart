@@ -3,8 +3,12 @@ import 'dart:io';
 
 import 'package:flutter/services.dart';
 
-/// What every request of the app sends as its User-Agent.
-final String userAgent = Platform.isIOS ? 'Kabaca-iOS' : 'Kabaca-Android';
+import '../core/app_update.dart';
+
+/// What every request of the app sends as its User-Agent: the store and the
+/// build, read by the server (server/leaderboard/src/platform.js).
+final String userAgent =
+    '${Platform.isIOS ? 'Kabaca-iOS' : 'Kabaca-Android'}/$appBuild';
 
 /// The HTTP proxy Android uses on the current network ("host:port"), or
 /// null when there is none. dart:io does not read Android's proxy setting
@@ -43,6 +47,7 @@ Future<WebSocket> connectWebSocket(
   Duration timeout = const Duration(seconds: 10),
 }) async {
   final proxy = await systemProxy();
+  WebSocket.userAgent = userAgent; // for the shared client without a proxy
   final client = proxy == null
       ? null
       : (HttpClient()
