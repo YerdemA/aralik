@@ -1058,17 +1058,21 @@ abstract final class AppStrings {
   static const tourCup =
       'Bir oda kur, kodu paylaş, arkadaşlarınla (3–8 kişi) aynı soruları '
       'birlikte çözün.';
+  static const tourProfileTitle = 'Profilin';
+  static const tourProfile =
+      'Adın, maskotun, madalyaların ve rozetlerin burada. Oynadıkça '
+      'maskotuna yeni parçalar açılır.';
   static const tourBoardTitle = 'Günün liderleri';
   static const tourBoard =
       'İstersen kullanıcı adınla günün tablosuna gir. İlk üçe altın, '
-      'gümüş, bronz.';
+      'gümüş, bronz. Bir oyuncuya dokun, profilini gör.';
   static const tourStatsTitle = 'İstatistikler';
   static const tourStats =
       'Kalibrasyonun burada: "%90 eminim" dediğinde gerçekten 10 sorunun '
       "9'unu tutturuyor musun?";
   static const tourSettingsTitle = 'Ayarlar';
   static const tourSettings =
-      'Kullanıcı adın, tema ve sesler. Bu tanıtımı da buradan yeniden '
+      'Tema, sesler ve günlük hatırlatma. Bu tanıtımı da buradan yeniden '
       'izleyebilirsin.';
   static const tourQuestionTitle = 'Soru';
   static const tourQuestion =
