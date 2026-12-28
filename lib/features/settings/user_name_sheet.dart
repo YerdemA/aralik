@@ -1,5 +1,8 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
+import '../../core/daily.dart';
 import '../../core/nickname.dart';
 import '../../core/strings.dart';
 import '../../data/leaderboard.dart';
@@ -12,6 +15,10 @@ import '../leaderboard/join_sheet.dart';
 /// to choose or change it, or by [askUserName] where a name is needed. It may
 /// change once every three days ([nameChangeEvery]); while joined the
 /// server checks that too and the leaderboard nickname changes with it.
+///
+/// A player's first name also joins the leaderboard; the sheet says so.
+/// Players who already had a name without joining, or who left, are not
+/// joined by changing it.
 Future<void> showUserNameSheet(
   BuildContext context,
   SettingsStore settings,
@@ -109,6 +116,22 @@ class _UserNameSheetState extends State<_UserNameSheet> {
   String? _restored;
   bool _joined = false;
 
+  /// This sheet's own request to join is on its way.
+  bool _joining = false;
+
+  /// Saving also joins the leaderboard: the first name, or a new one while
+  /// joining still waits (see [LeaderboardStore.joinPending]).
+  bool get _joins {
+    final leaderboard = widget.leaderboard;
+    return leaderboard != null &&
+        !leaderboard.joined &&
+        (widget.settings.userName == null || leaderboard.joinPending);
+  }
+
+  /// How long saving waits for the server; after that the player goes on
+  /// and joins later.
+  static const _joinPatience = Duration(seconds: 6);
+
   @override
   void initState() {
     super.initState();
@@ -122,8 +145,10 @@ class _UserNameSheetState extends State<_UserNameSheet> {
   /// choice.
   Future<void> _onLeaderboard() async {
     final account = widget.leaderboard?.account;
-    if (_joined || account == null) return;
+    if (_joined || _joining || account == null) return;
     _joined = true;
+    // Joined in the background with the name already chosen.
+    if (account.nickname == widget.settings.userName) return;
     setState(() {
       _restored = account.nickname;
       _controller.text = account.nickname;
@@ -152,6 +177,7 @@ class _UserNameSheetState extends State<_UserNameSheet> {
       return;
     }
     final leaderboard = widget.leaderboard;
+    if (leaderboard != null && _joins) return _joinAs(leaderboard, name);
     if (leaderboard == null || !leaderboard.joined) {
       await settings.setUserName(name);
       if (mounted) Navigator.of(context).pop();
@@ -197,6 +223,54 @@ class _UserNameSheetState extends State<_UserNameSheet> {
     }
   }
 
+  /// Saves the name and joins the leaderboard with it. Only a name the
+  /// server refuses keeps the sheet open; without a connection joining
+  /// waits.
+  Future<void> _joinAs(LeaderboardStore leaderboard, String name) async {
+    final settings = widget.settings;
+    setState(() {
+      _busy = true;
+      _joining = true;
+      _error = null;
+    });
+    try {
+      final restored = await leaderboard.join(name).timeout(_joinPatience);
+      final nickname = leaderboard.account?.nickname ?? name;
+      await settings.adoptUserName(nickname);
+      _joined = true;
+      // Today's set may be finished already.
+      await leaderboard
+          .submitPending(dayIndexFor(DateTime.now()))
+          .timeout(_joinPatience, onTimeout: () {});
+      if (!mounted) return;
+      if (restored && nickname != name) {
+        // This phone's earlier account, under its own name: say so.
+        setState(() {
+          _busy = false;
+          _restored = nickname;
+          _controller.text = nickname;
+          _waitUntil = settings.nextNameChange();
+        });
+        return;
+      }
+      Navigator.of(context).pop();
+    } on Object catch (e) {
+      if (e is LeaderboardException && isNameRefused(e.failure)) {
+        if (!mounted) return;
+        setState(() {
+          _busy = false;
+          _error = leaderboardFailureText(e.failure);
+        });
+        return;
+      }
+      await settings.setUserName(name);
+      await leaderboard.joinLater();
+      if (mounted) Navigator.of(context).pop();
+    } finally {
+      _joining = false;
+    }
+  }
+
   /// Renames on the server. Right after a rewarded ad the server may not
   /// have AdMob's callback yet: a refusal for the wait is tried again a few
   /// times.
@@ -235,7 +309,8 @@ class _UserNameSheetState extends State<_UserNameSheet> {
     final theme = Theme.of(context);
     final waitUntil = _waitUntil;
     final locked = waitUntil != null;
-    return Padding(
+    // Scrolls when the keyboard leaves too little room (a small phone).
+    return SingleChildScrollView(
       padding: EdgeInsets.fromLTRB(
         24,
         0,
@@ -253,6 +328,15 @@ class _UserNameSheetState extends State<_UserNameSheet> {
             null when locked => AppStrings.renameWait(waitUntil),
             null => widget.ask.body,
           }, style: theme.textTheme.bodyMedium),
+          if (_joins || _joining) ...[
+            const SizedBox(height: 8),
+            Text(
+              AppStrings.userNameJoins,
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
+            ),
+          ],
           const SizedBox(height: 16),
           TextField(
             controller: _controller,

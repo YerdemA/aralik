@@ -33,6 +33,7 @@ Future<StatsStore> pumpHome(
   PendingMatchStore? Function(SharedPreferences prefs)? pending,
   bool tour = false,
   InviteLinks? invites,
+  JsonRequest? request,
 }) async {
   HomeScreen.updateOffered = false;
   tester.view.physicalSize = const Size(1080, 2340);
@@ -65,6 +66,7 @@ Future<StatsStore> pumpHome(
                 await SharedPreferences.getInstance(),
                 serviceUri: () => Uri.parse('https://lb.example/'),
                 deviceKey: () async => null,
+                request: request,
               )
             : null,
       ),
@@ -566,5 +568,73 @@ void main() {
     await tester.pumpAndSettle();
     final prefs = await SharedPreferences.getInstance();
     expect(prefs.getBool('lb_profile_notice'), isTrue);
+  });
+
+  group('a name chosen offline', () {
+    const waiting = {'duel_name': 'Pars', 'lb_join_later': true};
+
+    testWidgets('joins on the next launch', (tester) async {
+      await pumpHome(
+        tester,
+        withServer: true,
+        prefs: waiting,
+        request: (method, uri, [body]) async => uri.path == '/v1/register'
+            ? (
+                status: 201,
+                body: {'id': 'p1', 'token': 't', 'nickname': body!['nickname']},
+              )
+            : (status: 503, body: null),
+      );
+      await tester.pumpAndSettle();
+      final prefs = await SharedPreferences.getInstance();
+      expect(prefs.getString('lb_nickname'), 'Pars');
+      expect(prefs.containsKey('lb_join_later'), isFalse);
+    });
+
+    testWidgets('and taken meanwhile is said once, not tried again', (
+      tester,
+    ) async {
+      var tries = 0;
+      Future<JsonReply> request(
+        String method,
+        Uri uri, [
+        Map<String, Object?>? body,
+      ]) async {
+        if (uri.path != '/v1/register') return (status: 503, body: null);
+        tries++;
+        return (status: 409, body: {'error': 'nickname_taken'});
+      }
+
+      await pumpHome(
+        tester,
+        withServer: true,
+        prefs: waiting,
+        request: request,
+      );
+      await tester.pump();
+      await tester.pump();
+      expect(find.text(AppStrings.joinNameRefused), findsOneWidget);
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      await tester.pumpAndSettle();
+      expect(tries, 1);
+    });
+
+    testWidgets('a name without a wish to join stays off the board', (
+      tester,
+    ) async {
+      final paths = <String>[];
+      await pumpHome(
+        tester,
+        withServer: true,
+        prefs: {'duel_name': 'Pars'},
+        request: (method, uri, [body]) async {
+          paths.add(uri.path);
+          return (status: 503, body: null);
+        },
+      );
+      await tester.pumpAndSettle();
+      expect(paths, isNot(contains('/v1/register')));
+    });
   });
 }
