@@ -105,6 +105,75 @@ void main() {
         .map((p) => (p as dynamic).hole as Rect);
     expect(holes.single, tester.getRect(find.byKey(target)).inflate(8));
   });
+
+  testWidgets('a short phone with large text: the buttons stay in reach', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(320, 568);
+    tester.view.devicePixelRatio = 1;
+    tester.platformDispatcher.textScaleFactorTestValue = 1.6;
+    addTearDown(tester.view.reset);
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    final far = GlobalKey();
+    late BuildContext ctx;
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.light,
+        home: Scaffold(
+          body: SingleChildScrollView(
+            child: Column(
+              children: [
+                SizedBox(key: a, height: 300, width: 300),
+                const SizedBox(height: 700),
+                Builder(
+                  builder: (context) {
+                    ctx = context;
+                    return SizedBox(key: far, height: 80, width: 300);
+                  },
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+    final done = showCoachTour(ctx, [
+      const CoachStep(
+        title: AppStrings.tourWelcomeTitle,
+        body: AppStrings.tourWelcome,
+      ),
+      CoachStep(
+        target: a,
+        title: AppStrings.tourBoardTitle,
+        body: AppStrings.tourBoard,
+      ),
+      // Below the fold: scrolled into view for its step.
+      CoachStep(
+        target: far,
+        title: AppStrings.tourCupTitle,
+        body: AppStrings.tourCup,
+      ),
+    ]);
+    await tester.pumpAndSettle();
+    const screen = Rect.fromLTWH(0, 0, 320, 568);
+    for (final label in [
+      AppStrings.tourNext,
+      AppStrings.tourNext,
+      AppStrings.tourDone,
+    ]) {
+      final button = find.text(label);
+      await tester.ensureVisible(button);
+      await tester.pumpAndSettle();
+      expect(screen.contains(tester.getCenter(button)), isTrue);
+      if (label == AppStrings.tourDone) {
+        expect(screen.contains(tester.getCenter(find.byKey(far))), isTrue);
+      }
+      await tester.tap(button);
+      await tester.pumpAndSettle();
+    }
+    expect(await done, CoachOutcome.finished);
+    expect(tester.takeException(), isNull);
+  });
 }
 
 class _AfterFirstFrame extends StatefulWidget {

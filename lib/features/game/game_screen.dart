@@ -152,7 +152,7 @@ class _GameScreenState extends State<GameScreen> {
           title: AppStrings.tourPadTitle,
           body: AppStrings.tourPad,
         ),
-      ]);
+      ], look: settings.mascot);
       // Left: the interval part is not shown either.
       if (outcome == CoachOutcome.skipped) await settings.markAllToursSeen();
       _touring = false;
@@ -195,7 +195,7 @@ class _GameScreenState extends State<GameScreen> {
         title: AppStrings.tourLockTitle,
         body: AppStrings.tourLock,
       ),
-    ]);
+    ], look: settings.mascot);
     _touring = false;
     if (!mounted || !running || _game.isLocked) return;
     // The time the tour took is given back.
