@@ -1,4 +1,5 @@
 import 'package:aralik/core/mascot_look.dart';
+import 'package:aralik/core/mascot_parts.dart';
 import 'package:aralik/core/strings.dart';
 import 'package:aralik/core/theme.dart';
 import 'package:aralik/data/settings_store.dart';
@@ -75,6 +76,37 @@ void main() {
     await _pick(tester, '${AppStrings.mascotGender}: Kadın');
     expect(find.text(AppStrings.mascotBeard), findsNothing);
     expect(find.text(AppStrings.mascotMoustache), findsNothing);
+  });
+
+  testWidgets('each row says how many of its options are open', (tester) async {
+    int hatsOpen(int parts) =>
+        MascotHat.values.length -
+        mascotParts.where((p) => p.feature == MascotFeature.hat).length +
+        parts;
+    Finder beside(String title, int open, int total) => find.descendant(
+      of: find.ancestor(of: find.text(title), matching: find.byType(Wrap)),
+      matching: find.text(AppStrings.optionsCount(open, total)),
+    );
+
+    await _open(tester, await _settings());
+    expect(beside(AppStrings.mascotGender, 2, 2), findsOneWidget);
+    expect(
+      beside(AppStrings.mascotHat, hatsOpen(0), MascotHat.values.length),
+      findsOneWidget,
+    );
+
+    // Seven sets open the cap.
+    await tester.pumpWidget(const SizedBox());
+    await _open(
+      tester,
+      await _settings({
+        'completed_days': ['0', '2', '4', '6', '8', '10', '12'],
+      }),
+    );
+    expect(
+      beside(AppStrings.mascotHat, hatsOpen(1), MascotHat.values.length),
+      findsOneWidget,
+    );
   });
 
   testWidgets('a locked part is tried on, never chosen', (tester) async {
