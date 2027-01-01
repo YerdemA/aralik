@@ -2,20 +2,25 @@ import 'package:flutter/material.dart';
 
 import '../../core/achievements.dart';
 import '../../core/mascot_parts.dart';
+import '../../core/number_format.dart';
 import '../../core/strings.dart';
+import '../../core/theme.dart';
 import '../../data/leaderboard.dart';
 import '../../data/settings_store.dart';
 import '../../data/stats_store.dart';
 import '../../widgets/mascot_portrait.dart';
+import '../../widgets/stat_tile.dart';
 import '../achievements/achievements_screen.dart';
 import '../awards/year_awards_screen.dart';
 import '../settings/mascot_screen.dart';
 import '../settings/user_name_sheet.dart';
+import '../stats/stats_screen.dart';
 import 'player_screen.dart';
 
 /// "Profilin": who the player is in Kabaca. The mascot and the one name,
-/// each changed from here, and all that others see on [PlayerScreen]: the
-/// "Yılın Enleri" medals, the statistics and the badges.
+/// each changed from here, the "Yılın Enleri" medals, the badges and the
+/// numbers [StatsScreen] does not have. With that screen the player sees all
+/// that others see on [PlayerScreen].
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({
     super.key,
@@ -52,9 +57,6 @@ class ProfileScreen extends StatelessWidget {
           ],
           const SizedBox(height: 16),
           _StatsCard(stats: stats, leaderboard: leaderboard),
-          // Above the badges, which can be many.
-          if (leaderboard case final store? when store.isAvailable)
-            _HideSwitch(store: store),
           const SizedBox(height: 16),
           ListenableBuilder(
             listenable: Listenable.merge([stats, settings]),
@@ -100,8 +102,11 @@ class _HideSwitchState extends State<_HideSwitch> {
     builder: (context, _) => !widget.store.joined
         ? const SizedBox.shrink()
         : Padding(
-            padding: const EdgeInsets.only(top: 16),
-            child: Card(
+            padding: const EdgeInsets.only(top: 8),
+            child: Material(
+              color: Theme.of(context).colorScheme.primary
+                  .withValues(alpha: .1),
+              borderRadius: BorderRadius.circular(16),
               clipBehavior: Clip.antiAlias,
               child: SwitchListTile(
                 secondary: Icon(
@@ -192,6 +197,8 @@ class _PlayerCard extends StatelessWidget {
                 ),
               ),
             ),
+            if (leaderboard case final store? when store.isAvailable)
+              _HideSwitch(store: store),
           ],
         ),
       ),
@@ -229,8 +236,9 @@ class _ChangeTile extends StatelessWidget {
   );
 }
 
-/// The numbers others see on this player's profile, from this phone; the
-/// days finished first come from the server.
+/// The numbers others see on this player's profile that [StatsScreen] does
+/// not show. The days finished first come from the server, the rest from
+/// this phone.
 class _StatsCard extends StatefulWidget {
   const _StatsCard({required this.stats, required this.leaderboard});
 
@@ -261,10 +269,47 @@ class _StatsCardState extends State<_StatsCard> {
           padding: const EdgeInsets.fromLTRB(12, 4, 12, 20),
           child: ListenableBuilder(
             listenable: Listenable.merge([widget.stats, widget.leaderboard]),
-            builder: (context, _) => ProfileStatTiles(
-              widget.stats.ownProfile().stats,
-              dayFirsts: widget.leaderboard?.dayFirsts ?? 0,
-            ),
+            builder: (context, _) {
+              final colors = Theme.of(context).extension<GameColors>()!;
+              final own = widget.stats.ownProfile().stats;
+              return Column(
+                children: [
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      StatTile(
+                        icon: Icons.looks_one_rounded,
+                        color: colors.partial,
+                        label: AppStrings.dayFirsts,
+                        value: formatNumber(widget.leaderboard?.dayFirsts ?? 0),
+                      ),
+                      StatTile(
+                        icon: Icons.groups_rounded,
+                        color: colors.partial,
+                        label: AppStrings.tournamentsWon,
+                        value: formatNumber(own.tournamentsWon),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 20),
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      StatTile(
+                        icon: Icons.sports_kabaddi_rounded,
+                        label: AppStrings.duelsPlayed,
+                        value: formatNumber(own.duels),
+                      ),
+                      StatTile(
+                        icon: Icons.thumb_up_alt_rounded,
+                        label: AppStrings.duelsWon,
+                        value: formatNumber(own.duelsWon),
+                      ),
+                    ],
+                  ),
+                ],
+              );
+            },
           ),
         ),
       ],

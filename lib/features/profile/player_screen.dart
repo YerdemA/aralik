@@ -148,7 +148,7 @@ class _Profile extends StatelessWidget {
             _Section(
               icon: Icons.bar_chart_rounded,
               title: AppStrings.stats,
-              child: ProfileStatTiles(stats, dayFirsts: profile.dayFirsts),
+              child: _Stats(stats, dayFirsts: profile.dayFirsts),
             ),
           if (badges != null)
             _Section(
@@ -269,10 +269,8 @@ class _Section extends StatelessWidget {
   );
 }
 
-/// The numbers of a profile, for the player's own one as well: a player sees
-/// there all that others do.
-class ProfileStatTiles extends StatelessWidget {
-  const ProfileStatTiles(this.stats, {super.key, required this.dayFirsts});
+class _Stats extends StatelessWidget {
+  const _Stats(this.stats, {required this.dayFirsts});
 
   final ProfileStats stats;
   final int dayFirsts;

@@ -337,7 +337,7 @@ void main() {
       phone(tester);
       tester.view.physicalSize = Size(
         tester.view.physicalSize.width,
-        1700 * tester.view.devicePixelRatio,
+        1560 * tester.view.devicePixelRatio,
       );
       await tester.runAsync(_loadRoboto);
       // ignore: invalid_use_of_visible_for_testing_member

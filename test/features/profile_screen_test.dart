@@ -8,6 +8,7 @@ import 'package:aralik/features/achievements/achievements_screen.dart';
 import 'package:aralik/features/profile/player_screen.dart';
 import 'package:aralik/features/profile/profile_screen.dart';
 import 'package:aralik/features/settings/mascot_screen.dart';
+import 'package:aralik/features/stats/stats_screen.dart';
 import 'package:aralik/widgets/award_medal.dart';
 import 'package:aralik/widgets/stat_tile.dart';
 import 'package:flutter/material.dart';
@@ -176,7 +177,9 @@ void main() {
     expect(find.byType(AchievementsScreen), findsOneWidget);
   });
 
-  testWidgets('shows all that others see on the same profile', (tester) async {
+  testWidgets('with the statistics it shows all that others see', (
+    tester,
+  ) async {
     _tall(tester);
     final badges = [for (final a in achievements.take(12)) a.id];
     final settings = await settingsStore({
@@ -216,27 +219,39 @@ void main() {
       },
     );
 
-    Set<String?> texts() => {
-      for (final t in tester.widgetList<Text>(find.byType(Text))) t.data,
+    Set<(String, String)> tiles() => {
+      for (final t in tester.widgetList<StatTile>(find.byType(StatTile)))
+        (t.label, t.value),
     };
     await tester.pumpWidget(app(PlayerScreen(store: store, name: 'Ayşe')));
     await tester.pumpAndSettle();
-    final others = texts()..remove(AppStrings.playerProfile);
-    expect(others, containsAll(['7', '210', '3', '2', AppStrings.percent(67)]));
-    final tiles = [
-      for (final t in tester.widgetList<StatTile>(find.byType(StatTile)))
-        (t.label, t.value),
-    ];
+    final others = tiles();
+    expect(others, hasLength(9));
+
+    await tester.pumpWidget(app(StatsScreen(stats: stats, today: 10)));
+    await tester.pumpAndSettle();
+    final detailed = tiles();
+    // The hit rate is in the calibration there.
+    expect(find.textContaining(AppStrings.calibration), findsWidgets);
 
     await tester.pumpWidget(
       app(ProfileScreen(settings: settings, stats: stats, leaderboard: store)),
     );
     await tester.pumpAndSettle();
-    expect(texts(), containsAll(others));
-    expect([
-      for (final t in tester.widgetList<StatTile>(find.byType(StatTile)))
-        (t.label, t.value),
-    ], tiles);
+    expect(tiles(), {
+      (AppStrings.dayFirsts, '7'),
+      (AppStrings.duelsPlayed, '3'),
+      (AppStrings.duelsWon, '2'),
+      (AppStrings.tournamentsWon, '1'),
+    });
+    expect(others.difference({...detailed, ...tiles()}), {
+      (AppStrings.hitRate, AppStrings.percent(67)),
+    });
+    // "Profilimi gizle" is right under the mascot's button.
+    final mascot = tester.getBottomLeft(find.text(AppStrings.mascotEdit)).dy;
+    final hide = tester.getTopLeft(find.text(AppStrings.profileHide)).dy;
+    expect(hide, greaterThan(mascot));
+    expect(hide, lessThan(tester.getTopLeft(find.text(AppStrings.awards)).dy));
     expect(tester.takeException(), isNull);
   });
 
