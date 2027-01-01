@@ -621,6 +621,22 @@ abstract final class AppStrings {
   static const historyModeDuel = 'Düello';
   static const historyModeTournament = 'Turnuva';
   static const historyModeRamadan = 'Ramazan seti';
+  static const historyModePast = 'Geçmiş gün';
+  // Sets of earlier days, played late (features/past).
+  static const pastDays = 'Geçmiş günler';
+  static String pastDaysLeft(int n) => 'Oynamadığın $n gün var';
+  static const pastDaysAllDone = 'Oynamadığın gün kalmadı.';
+  static const pastDaysRule =
+      'Puanın burada görünür. Serini, sıralamayı ve günlük set rozetlerini '
+      'değiştirmez.';
+  static String pastPlay(DateTime date) => '${dayLabel(date)} setini oyna';
+  static String pastContinue(DateTime date) =>
+      '${dayLabel(date)} setine devam et';
+  static const pastOnTime = 'Gününde oynadın';
+  static const pastLate = 'Sonradan oynadın';
+  static const pastOpen = 'Oynanabilir';
+  static String pastSummary(DateTime date) => '${dayLabel(date)} özeti';
+  static String pastShareLabel(DateTime date) => '${dayLabel(date)}, sonradan';
   static const reviewTitle = 'Soru ve cevabın';
   static const summaryReviewHint = 'Soruyu görmek için karesine dokun.';
   // Everyone's results on the day's summary ("Herkes ne dedi?").
@@ -1591,6 +1607,12 @@ String monthName(int month) => _months[month - 1];
 
 /// "4 Kasım": names a daily set in the share text, card and leaderboard.
 String dayLabel(DateTime date) => '${date.day} ${_months[date.month - 1]}';
+
+/// "Aralık 2026", over a calendar month.
+String monthLabel(DateTime date) => '${_months[date.month - 1]} ${date.year}';
+
+/// "Pzt", "Sal", …: the calendar's columns, from Monday.
+const weekdayShort = ['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt', 'Paz'];
 
 /// "4 Kasım Çarşamba", on today's card.
 String dayLabelWithWeekday(DateTime date) =>

@@ -4,6 +4,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../../widgets/math_skin.dart';
+import '../past/past_days_screen.dart';
 import '../math/math_mode_screen.dart';
 import '../../widgets/coach_tour.dart';
 import '../../core/mascot_parts.dart';
@@ -274,11 +275,13 @@ class _HomeScreenState extends State<HomeScreen> {
     requestStoreReview().ignore();
   }
 
-  /// [day]'s answers from the history, in the set's order.
-  Future<List<RoundAnswer>> _answersOf(int day) async {
+  /// [day]'s answers from the history, in the set's order; [late] adds
+  /// those given after the day.
+  Future<List<RoundAnswer>> _answersOf(int day, {bool late = false}) async {
     final entries = {
       for (final e in _stats.history)
-        if (e.mode == AnswerMode.daily) e.questionId: e,
+        if (e.mode == AnswerMode.daily || late && e.mode == AnswerMode.past)
+          e.questionId: e,
     };
     try {
       return [
@@ -510,10 +513,19 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  /// Today's set was played on this device before its data was cleared.
+  /// [day]'s set was played on this device before its data was cleared, or
+  /// as an earlier day's set (the phone's date was ahead): its answers are
+  /// known, so it cannot count today.
   bool _playedBefore(int day) =>
-      _stats.dailyResults(day).isEmpty &&
-      (_leaderboard?.playedOnDevice(day) ?? false);
+      _stats.playedLate(day) ||
+      (_stats.dailyResults(day).isEmpty &&
+          (_leaderboard?.playedOnDevice(day) ?? false));
+
+  /// Earlier days with a set left to play, newest first.
+  List<int> _openPastSets(int today) => [
+    for (final d in _stats.unplayedDays(today))
+      if (!(_leaderboard?.playedOnDevice(d) ?? false)) d,
+  ];
 
   Future<void> _offerUpdate() async {
     if (HomeScreen.updateOffered || !mounted) return;
@@ -673,6 +685,72 @@ class _HomeScreenState extends State<HomeScreen> {
     Sounds.play(Sfx.done);
     await _showRamadanSummary(day, ramadanDay);
     await _showNewBadges();
+  });
+
+  Future<void> _openPastDays() => Navigator.of(context).push(
+    MaterialPageRoute<void>(
+      builder: (_) => PastDaysScreen(
+        stats: _stats,
+        today: _today,
+        open: _openPastSets,
+        onPlay: _playPast,
+      ),
+    ),
+  );
+
+  /// An earlier [day]'s set: timed, resumed and scored by its day's rule
+  /// like the daily set, but outside its score, streak and leaderboard. A
+  /// finished one shows its summary again.
+  Future<void> _playPast(int day) => _guarded(() async {
+    if (day >= _today || _stats.isDayComplete(day)) return;
+    final set = await _repository.dailySet(day);
+    final done = _stats.pastResults(day).length;
+    if (!mounted || set.isEmpty) return;
+    if (done < set.length) {
+      final answers = await Navigator.of(context).push<List<RoundAnswer>>(
+        MaterialPageRoute(
+          builder: (_) => GameScreen(
+            settings: widget.settings,
+            questions: set.skip(done).toList(),
+            rule: _ruleOn(day),
+            alreadyAnswered: done,
+            startQuestion: (position) =>
+                _stats.startPastQuestion(day, position, DateTime.now()),
+            onLocked: (a) {
+              _stats.recordAnswer(
+                questionId: a.question.id,
+                category: a.question.category,
+                outcome: a.outcome,
+                points: a.points,
+                // Free play or a duel may have shown its answer already.
+                calibrated: !_stats.seenIds.contains(a.question.id),
+              );
+              _stats.recordPastAnswer(day, points: a.points, hit: a.hit);
+              _stats.addHistory(a.toHistory(AnswerMode.past));
+            },
+          ),
+        ),
+      );
+      if (!mounted || answers == null) return;
+      Sounds.play(Sfx.done);
+    }
+    final community = _leaderboard?.fetchCommunity(day);
+    final answers = await _answersOf(day, late: true);
+    if (!mounted) return;
+    await Navigator.of(context).push(
+      MaterialPageRoute<SummaryAction>(
+        builder: (_) => SummaryScreen(
+          mascot: widget.settings.mascot,
+          results: _stats.pastResults(day),
+          answers: answers,
+          community: community,
+          hits: _stats.hits,
+          answered: _stats.answered,
+          pastDay: day,
+          tomorrow: null,
+        ),
+      ),
+    );
   });
 
   Future<void> _showRamadanSummary(int day, int ramadanDay) async {
@@ -1139,12 +1217,19 @@ class _HomeScreenState extends State<HomeScreen> {
     }
   }
 
-  void _openStats() => Navigator.of(context).push(
-    MaterialPageRoute<void>(
-      builder: (_) =>
-          StatsScreen(stats: _stats, today: _today, repository: _repository),
-    ),
-  );
+  Future<void> _openStats() async {
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => StatsScreen(
+          stats: _stats,
+          today: _today,
+          repository: _repository,
+          onPastDays: _openPastDays,
+        ),
+      ),
+    );
+    await _showNewBadges(); // earlier days' sets may have earned some
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -1340,6 +1425,19 @@ class _HomeScreenState extends State<HomeScreen> {
                                       ? null
                                       : () => _showDaySummary(today),
                                 ),
+                              if (_openPastSets(today) case final open
+                                  when open.isNotEmpty) ...[
+                                const SizedBox(height: 12),
+                                _PastDaysRow(
+                                  count: open.length,
+                                  onTap: _loading
+                                      ? null
+                                      : () async {
+                                          await _openPastDays();
+                                          await _showNewBadges();
+                                        },
+                                ),
+                              ],
                               const SizedBox(height: 12),
                               // The next thing to play is the main card now:
                               // Ramazan's set, then free play; the duel sits
@@ -1966,6 +2064,52 @@ class _TodayDoneStrip extends StatelessWidget {
             label: const Text(AppStrings.share),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// The way to the earlier days' sets, once today's is done.
+class _PastDaysRow extends StatelessWidget {
+  const _PastDaysRow({required this.count, required this.onTap});
+
+  final int count;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Material(
+      color: theme.colorScheme.secondaryContainer,
+      borderRadius: BorderRadius.circular(16),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+          child: Row(
+            children: [
+              Icon(
+                Icons.calendar_month_rounded,
+                size: 22,
+                color: theme.colorScheme.onSurface,
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  AppStrings.pastDaysLeft(count),
+                  style: theme.textTheme.titleSmall?.copyWith(
+                    color: theme.colorScheme.onSurface,
+                  ),
+                ),
+              ),
+              Icon(
+                Icons.chevron_right_rounded,
+                color: theme.colorScheme.onSurface,
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }

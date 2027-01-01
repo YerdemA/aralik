@@ -35,6 +35,7 @@ class SummaryScreen extends StatelessWidget {
     this.onLeaderboard,
     this.roundLabel,
     this.ramadanDay,
+    this.pastDay,
     this.tomorrow = AppStrings.comeBackTomorrow,
     this.calibrationTitle,
     this.math = false,
@@ -86,10 +87,15 @@ class SummaryScreen extends StatelessWidget {
   /// set, without its leaderboard.
   final int? ramadanDay;
 
+  /// Set for an earlier day's set played late. Shown like the daily set,
+  /// without its leaderboard; shared as played late.
+  final int? pastDay;
+
   /// Under a set; null on the last day.
   final String? tomorrow;
 
-  bool get _isDaily => dayIndex != null || ramadanDay != null;
+  bool get _isDaily =>
+      dayIndex != null || ramadanDay != null || pastDay != null;
 
   /// The share preview: the day's card, or the round's.
   void _openShare(BuildContext context) => showModalBottomSheet<void>(
@@ -99,9 +105,11 @@ class SummaryScreen extends StatelessWidget {
     builder: (_) => ShareSheet(
       card: ShareCardData(
         dayIndex: dayIndex,
-        label: ramadanDay == null
-            ? roundLabel
-            : AppStrings.ramadanSetOf(ramadanDay!),
+        label: switch ((ramadanDay, pastDay)) {
+          (final day?, _) => AppStrings.ramadanSetOf(day),
+          (_, final day?) => AppStrings.pastShareLabel(dateOfDay(day)),
+          _ => roundLabel,
+        },
         math: math,
         results: results,
         hits: hits,
@@ -174,6 +182,8 @@ class SummaryScreen extends StatelessWidget {
           Text(
             ramadanDay != null
                 ? AppStrings.ramadanSetDone
+                : pastDay != null
+                ? AppStrings.pastSummary(dateOfDay(pastDay!))
                 : _isDaily
                 ? AppStrings.daySummary
                 : AppStrings.roundSummary,
@@ -314,8 +324,15 @@ class SummaryScreen extends StatelessWidget {
           ],
           const SizedBox(height: 8),
           TextButton.icon(
-            icon: const Icon(Icons.home_rounded),
-            label: const Text(AppStrings.backHome),
+            // A past day's set goes back to its calendar.
+            icon: Icon(
+              pastDay == null
+                  ? Icons.home_rounded
+                  : Icons.calendar_month_rounded,
+            ),
+            label: Text(
+              pastDay == null ? AppStrings.backHome : AppStrings.pastDays,
+            ),
             onPressed: () => Navigator.of(context).pop(SummaryAction.home),
           ),
         ],

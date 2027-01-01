@@ -151,6 +151,7 @@ class _Row extends StatelessWidget {
       AnswerMode.duel => AppStrings.historyModeDuel,
       AnswerMode.tournament => AppStrings.historyModeTournament,
       AnswerMode.ramadan => AppStrings.historyModeRamadan,
+      AnswerMode.past => AppStrings.historyModePast,
     };
     final muted = theme.textTheme.bodySmall?.copyWith(
       color: theme.colorScheme.onSurfaceVariant,
