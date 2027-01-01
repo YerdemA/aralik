@@ -38,7 +38,7 @@ void main() {
     await tester.pump(const Duration(seconds: 1));
     SeasonLook look() =>
         SeasonLook.from(tester.element(find.byType(HomeScreen)));
-    expect(look(), SeasonLook.ramadanNight);
+    expect(look(), SeasonLook.ramadan);
     expect(find.text(AppStrings.ramadanDay(1)), findsOneWidget);
     expect(find.byType(SeasonScene), findsOneWidget);
 
@@ -46,7 +46,7 @@ void main() {
     season.refresh();
     await tester.pump();
     await tester.pump(const Duration(seconds: 1));
-    expect(look(), SeasonLook.eidCandy);
+    expect(look(), SeasonLook.eid);
     expect(find.text(AppStrings.eidDay(2)), findsOneWidget);
 
     now = DateTime(2027, 3, 12, 12);
@@ -63,12 +63,7 @@ void main() {
     tester.view.physicalSize = const Size(640, 1136);
     tester.view.devicePixelRatio = 2;
     addTearDown(tester.view.reset);
-    for (final look in const [
-      SeasonLook.ramadanNight,
-      SeasonLook.ramadanTile,
-      SeasonLook.eidCandy,
-      SeasonLook.eidMorning,
-    ]) {
+    for (final look in const [SeasonLook.ramadan, SeasonLook.eid]) {
       await tester.pumpWidget(
         MaterialApp(
           theme: AppTheme.of(Brightness.light, look),

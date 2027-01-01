@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import '../data/question.dart';
 import 'scoring.dart';
 import 'season_look.dart';
+import '../widgets/season_art.dart';
 
 /// Brand colours. The indigo seeds the theme; the terracotta matches the
 /// philosopher's toga. The last group colours the result burst.
@@ -77,8 +78,12 @@ abstract final class AppTheme {
     const tabular = [FontFeature.tabularFigures()];
     final text = base.textTheme;
 
+    final dressed = look.art != SeasonArt.none;
+
     return base.copyWith(
-      scaffoldBackgroundColor: scheme.surface,
+      // A season draws behind every page itself (SeasonBackdrop).
+      scaffoldBackgroundColor: dressed ? Colors.transparent : scheme.surface,
+      pageTransitionsTheme: dressed ? SeasonPageTransitions.theme : null,
       textTheme: text.copyWith(
         // Big numbers (guess, interval, score) use tabular figures so they
         // don't jitter while the slider moves.

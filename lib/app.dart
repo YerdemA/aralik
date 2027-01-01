@@ -17,6 +17,7 @@ import 'data/store_link.dart';
 import 'features/home/home_screen.dart';
 import 'features/intro/intro_screen.dart';
 import 'widgets/ad_banner.dart';
+import 'widgets/season_art.dart';
 import 'widgets/tap_sounds.dart';
 
 class KabacaApp extends StatelessWidget {
@@ -103,19 +104,22 @@ class KabacaApp extends StatelessWidget {
         child: child!,
       ),
       home: IntroScreen(
-        next: HomeScreen(
-          repository: repository,
-          stats: stats,
-          settings: settings,
-          leaderboard: leaderboard,
-          ranked: ranked,
-          pending: pending,
-          latestAppBuild: latestAppBuild,
-          openStore: openStore ?? openStorePage,
-          scoringV2Day: scoringV2Day,
-          scoringV3Day: scoringV3Day,
-          invites: invites,
-          season: season,
+        // Not a themed page route, so it brings its own backdrop.
+        next: SeasonBackdrop(
+          child: HomeScreen(
+            repository: repository,
+            stats: stats,
+            settings: settings,
+            leaderboard: leaderboard,
+            ranked: ranked,
+            pending: pending,
+            latestAppBuild: latestAppBuild,
+            openStore: openStore ?? openStorePage,
+            scoringV2Day: scoringV2Day,
+            scoringV3Day: scoringV3Day,
+            invites: invites,
+            season: season,
+          ),
         ),
       ),
     );

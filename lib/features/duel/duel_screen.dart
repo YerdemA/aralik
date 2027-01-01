@@ -17,6 +17,7 @@ import '../../core/question_timer.dart';
 import '../../core/reaction.dart';
 import '../../core/scoring.dart';
 import '../../core/strings.dart';
+import '../../core/season_look.dart';
 import '../../core/theme.dart';
 import '../../data/answer_history.dart';
 import '../../data/moderation.dart';
@@ -897,10 +898,10 @@ class _WaitingRoom extends StatelessWidget {
           padding: const EdgeInsets.symmetric(vertical: 20),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(24),
-            gradient: const LinearGradient(
+            gradient: LinearGradient(
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
-              colors: [Palette.heroTop, Palette.heroBottom],
+              colors: SeasonLook.from(context).hero,
             ),
           ),
           child: SelectableText(

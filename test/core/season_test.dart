@@ -74,14 +74,10 @@ void main() {
   });
 
   test('white text is readable on every seasonal card', () {
-    for (final look in const [
-      SeasonLook.ramadanNight,
-      SeasonLook.ramadanTile,
-      SeasonLook.eidCandy,
-      SeasonLook.eidMorning,
-    ]) {
+    for (final look in const [SeasonLook.ramadan, SeasonLook.eid]) {
       for (final c in [
         ...look.hero,
+        ...look.event,
         ...look.round,
         ...look.duel,
         ...look.math,
@@ -97,11 +93,8 @@ void main() {
   test('the theme carries its look', () {
     expect(AppTheme.light.extension<SeasonLook>(), SeasonLook.classic);
     expect(
-      AppTheme.of(
-        Brightness.dark,
-        SeasonLook.ramadanNight,
-      ).scaffoldBackgroundColor,
-      SeasonLook.ramadanNight.surfaceDark,
+      AppTheme.of(Brightness.dark, SeasonLook.ramadan).colorScheme.surface,
+      SeasonLook.ramadan.surfaceDark,
     );
   });
 }

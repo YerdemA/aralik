@@ -1,17 +1,22 @@
-// Draws the home screen in each seasonal look, light and dark, before and
-// after the daily set, into build/season/:
+// Draws the home screen and a few others in the seasonal looks into
+// build/season/:
 //
 //   flutter test tools/season/render_season_test.dart
 import 'dart:io';
 
 import 'package:aralik/core/daily.dart';
-import 'package:aralik/core/season.dart';
 import 'package:aralik/core/season_look.dart';
+import 'package:aralik/core/scoring.dart';
+import 'package:aralik/core/strings.dart';
+import 'package:aralik/data/duel_client.dart';
 import 'package:aralik/data/leaderboard.dart';
 import 'package:aralik/data/question_repository.dart';
 import 'package:aralik/data/season_clock.dart';
 import 'package:aralik/data/settings_store.dart';
+import 'package:aralik/features/duel/duel_lobby_screen.dart';
+import 'package:aralik/features/game/game_screen.dart';
 import 'package:aralik/features/home/home_screen.dart';
+import 'package:aralik/features/stats/stats_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -28,48 +33,109 @@ void main() {
     HomeScreen.updateOffered = true;
     final repository = QuestionRepository();
     final bank = (await tester.runAsync(repository.load))!;
-    for (final (name, look, date) in [
-      ('ramazan-gece', SeasonLook.ramadanNight, DateTime(2027, 2, 19)),
-      ('ramazan-cini', SeasonLook.ramadanTile, DateTime(2027, 2, 19)),
-      ('bayram-seker', SeasonLook.eidCandy, DateTime(2027, 3, 9)),
-      ('bayram-sabah', SeasonLook.eidMorning, DateTime(2027, 3, 9)),
-      ('normal', SeasonLook.classic, DateTime(2027, 3, 12)),
-    ]) {
+    const played = [88, 74, 95, 61, 92];
+    List<QuestionResult> event(int n) => [
+      for (final p in played.take(n)) (points: p, hit: true),
+    ];
+
+    Future<void> home(
+      String name,
+      DateTime date, {
+      bool dark = false,
+      bool done = false,
+      int? eventDone,
+    }) async {
       final day = dayIndexFor(date);
-      for (final (suffix, brightness, done) in [
-        ('', Brightness.light, false),
-        ('-koyu', Brightness.dark, false),
-        ('-bitti', Brightness.light, true),
-      ]) {
-        final stats = await seededStats(bank, done ? day + 1 : day);
-        final prefs = await SharedPreferences.getInstance();
-        final season = SeasonClock(
-          calendar: () => SeasonCalendar.bundled,
-          clock: () => date,
-        );
-        await tester.pumpWidget(
-          phoneApp(
-            HomeScreen(
-              key: UniqueKey(),
-              repository: repository,
-              stats: stats,
-              settings: SettingsStore(prefs),
-              season: season,
-              now: () => date,
-              leaderboard: LeaderboardStore(
-                prefs,
-                serviceUri: () => Uri.parse('https://lb.example/'),
-                deviceKey: () async => null,
-              ),
+      final stats = await seededStats(bank, done ? day + 1 : day);
+      final prefs = await SharedPreferences.getInstance();
+      final season = SeasonClock(clock: () => date);
+      await tester.pumpWidget(
+        phoneApp(
+          HomeScreen(
+            key: UniqueKey(),
+            repository: repository,
+            stats: stats,
+            settings: SettingsStore(prefs),
+            season: season,
+            now: () => date,
+            ramadanResults: eventDone == null ? null : event(eventDone),
+            leaderboard: LeaderboardStore(
+              prefs,
+              serviceUri: () => Uri.parse('https://lb.example/'),
+              deviceKey: () async => null,
             ),
-            look: look,
-            dark: brightness == Brightness.dark,
           ),
-        );
-        await tester.pump(const Duration(seconds: 2));
-        await snapPhone(tester, out, '$name$suffix');
-        season.dispose();
+          look: SeasonLook.of(season.value.season),
+          dark: dark,
+        ),
+      );
+      await tester.pump(const Duration(seconds: 2));
+      await snapPhone(tester, out, name);
+      season.dispose();
+    }
+
+    for (final (i, day) in [9, 14, 22, 28].indexed) {
+      await home('mahya-$i', DateTime(2027, 2, day), eventDone: 0);
+    }
+    await home('mahya-4', DateTime(2027, 3, 5), eventDone: 0);
+    await home('mahya-5', DateTime(2027, 3, 7), eventDone: 0);
+    final r = DateTime(2027, 2, 9);
+    await home('r-koyu', r, eventDone: 0, dark: true);
+    await home('r-set', r, eventDone: 0, done: true);
+    await home('r-iki', r, eventDone: 5, done: true);
+    final b = DateTime(2027, 3, 9);
+    await home('b-acik', b);
+    await home('b-koyu', b, dark: true);
+    await home('b-set', b, done: true);
+    await home('normal', DateTime(2027, 3, 12));
+
+    final stats = await seededStats(bank, 101);
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString('duel_name', 'Ayşe');
+    for (final (p, look) in [
+      ('r', SeasonLook.ramadan),
+      ('b', SeasonLook.eid),
+    ]) {
+      final shown = DateTime(2027, 2, 9, 9);
+      await tester.pumpWidget(
+        phoneApp(
+          GameScreen(
+            questions: [questionStarting(bank, 'Ağrı Dağı'), bank[1], bank[2]],
+            alreadyAnswered: 2,
+            startQuestion: (_) => shown,
+            now: () => shown.add(const Duration(seconds: 4)),
+          ),
+          look: look,
+        ),
+      );
+      await tester.pump();
+      for (final key in ['4', '5', '0', '0']) {
+        await tester.tap(find.text(key).last);
+        await tester.pump();
       }
+      await tester.tap(find.text(AppStrings.next));
+      await tester.pump(const Duration(milliseconds: 500));
+      await snapPhone(tester, out, '$p-soru');
+      await tester.pumpWidget(
+        phoneApp(
+          DuelLobbyScreen(
+            service: DuelService(
+              serviceUri: () => Uri.parse('https://lb.example/'),
+            ),
+            repository: repository,
+            stats: stats,
+            settings: SettingsStore(prefs),
+          ),
+          look: look,
+        ),
+      );
+      await tester.pump(const Duration(seconds: 1));
+      await snapPhone(tester, out, '$p-duello');
+      await tester.pumpWidget(
+        phoneApp(StatsScreen(stats: stats, today: 101), look: look),
+      );
+      await tester.pump(const Duration(seconds: 1));
+      await snapPhone(tester, out, '$p-istatistik');
     }
   });
 }

@@ -216,7 +216,7 @@ class _DuelLobbyScreenState extends State<DuelLobbyScreen> {
                 hint: hint,
                 children: [
                   FilledButton.icon(
-                    style: LobbyCard.mainButton,
+                    style: LobbyCard.mainButton(context),
                     onPressed: ready ? _findOpponent : null,
                     icon: const Icon(Icons.person_search_rounded),
                     label: const Text(AppStrings.duelFindOpponent),

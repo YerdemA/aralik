@@ -80,8 +80,13 @@ class HomeScreen extends StatefulWidget {
     this.scoringV3Day,
     this.invites,
     this.season,
+    this.ramadanResults,
     this.now = DateTime.now,
   });
+
+  /// The answers of Ramazan's own five questions today; null hides their
+  /// card. (A preview: the set itself is not built yet.)
+  final List<QuestionResult>? ramadanResults;
 
   /// Picks today's set; replaceable in tests and previews.
   final DateTime Function() now;
@@ -1057,6 +1062,14 @@ class _HomeScreenState extends State<HomeScreen> {
             final hasDuel = _leaderboard?.isAvailable == true;
             final streak = _stats.streak(today);
             final shield = _stats.streakShield(today);
+            final seasonDay = widget.season?.value ?? SeasonDay.none;
+            final mahya = seasonDay.season == Season.ramadan
+                ? AppStrings.mahya(seasonDay.day)
+                : const <String>[];
+            final event = seasonDay.season == Season.ramadan
+                ? widget.ramadanResults
+                : null;
+            final eventDone = event != null && event.length >= questionsPerDay;
             final left = widget.pending?.current;
             final pending = left != null && left.isLive(DateTime.now())
                 ? left
@@ -1065,10 +1078,10 @@ class _HomeScreenState extends State<HomeScreen> {
             // otherwise the main card takes up the spare height.
             return LayoutBuilder(
               builder: (context, constraints) {
-                final mascotSize = (constraints.maxHeight * 0.2).clamp(
-                  96.0,
-                  150.0,
-                );
+                // Smaller beside Ramazan's card, so everything still fits.
+                final mascotSize =
+                    (constraints.maxHeight * (event == null ? 0.2 : 0.15))
+                        .clamp(96.0, 150.0);
                 return SingleChildScrollView(
                   child: ConstrainedBox(
                     constraints: BoxConstraints(
@@ -1182,36 +1195,100 @@ class _HomeScreenState extends State<HomeScreen> {
                                 },
                               ),
                             if (finished) ...[
-                              _TodayDoneStrip(
-                                results: results,
-                                streak: streak,
-                                shield: shield.earned && !shield.used,
-                                onShare: _loading
-                                    ? null
-                                    : () => _showDaySummary(today),
-                              ),
-                              const SizedBox(height: 12),
-                              // Free play is the main card now; the duel
-                              // sits below it.
-                              Expanded(
-                                key: _tourFree,
-                                child: _FreePlayHero(
-                                  mascotSize: mascotSize,
-                                  onPlay: _loading ? null : _playFree,
+                              if (eventDone)
+                                // Both sets done: side by side.
+                                IntrinsicHeight(
+                                  child: Row(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.stretch,
+                                    children: [
+                                      Expanded(
+                                        child: _SetDoneTile(
+                                          title: AppStrings.todayDoneShort,
+                                          results: results,
+                                          colors: SeasonLook.from(context).hero,
+                                          onShare: _loading
+                                              ? null
+                                              : () => _showDaySummary(today),
+                                        ),
+                                      ),
+                                      const SizedBox(width: 12),
+                                      Expanded(
+                                        child: _SetDoneTile(
+                                          title: AppStrings.ramadanSetDone,
+                                          results: event,
+                                          colors: SeasonLook.from(context)
+                                              .event,
+                                          onShare: () {},
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                )
+                              else
+                                _TodayDoneStrip(
+                                  results: results,
+                                  streak: streak,
+                                  shield: shield.earned && !shield.used,
+                                  onShare: _loading
+                                      ? null
+                                      : () => _showDaySummary(today),
                                 ),
-                              ),
-                              if (hasDuel) ...[
+                              const SizedBox(height: 12),
+                              // The next thing to play is the main card now:
+                              // Ramazan's set, then free play; the duel sits
+                              // below it.
+                              if (event != null && !eventDone) ...[
+                                Expanded(
+                                  child: _RamadanHero(
+                                    results: event,
+                                    mahya: mahya,
+                                    mascotSize: mascotSize,
+                                    onPlay: () {},
+                                  ),
+                                ),
                                 const SizedBox(height: 12),
                                 _ModeTileRow(
                                   children: [
+                                    if (hasDuel) ...[
+                                      Expanded(
+                                        key: _tourDuel,
+                                        child: _DuelTile(
+                                          onTap: _loading ? null : _openDuel,
+                                        ),
+                                      ),
+                                      const SizedBox(width: 12),
+                                    ],
                                     Expanded(
-                                      key: _tourDuel,
-                                      child: _DuelTile(
-                                        onTap: _loading ? null : _openDuel,
+                                      key: _tourFree,
+                                      child: _FreePlayTile(
+                                        onTap: _loading ? null : _playFree,
                                       ),
                                     ),
                                   ],
                                 ),
+                              ] else ...[
+                                Expanded(
+                                  key: _tourFree,
+                                  child: _FreePlayHero(
+                                    mahya: mahya,
+                                    mascotSize: mascotSize,
+                                    onPlay: _loading ? null : _playFree,
+                                  ),
+                                ),
+                                if (hasDuel) ...[
+                                  const SizedBox(height: 12),
+                                  _ModeTileRow(
+                                    children: [
+                                      Expanded(
+                                        key: _tourDuel,
+                                        child: _DuelTile(
+                                          onTap: _loading ? null : _openDuel,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ],
                               ],
                             ] else ...[
                               Expanded(
@@ -1222,6 +1299,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                   streak: streak,
                                   mascotSize: mascotSize,
                                   playedBefore: playedBefore,
+                                  mahya: mahya,
                                   onPlay: _loading || playedBefore
                                       ? null
                                       : _playDaily,
@@ -1242,6 +1320,10 @@ class _HomeScreenState extends State<HomeScreen> {
                                     );
                                   },
                                 ),
+                              if (event != null) ...[
+                                const SizedBox(height: 12),
+                                _RamadanCard(results: event, onPlay: () {}),
+                              ],
                               const SizedBox(height: 12),
                               _ModeTileRow(
                                 children: [
@@ -1312,7 +1394,11 @@ class _MascotCard extends StatelessWidget {
     required this.children,
     required this.button,
     this.footer,
+    this.mahya = const [],
   });
+
+  /// Lit on the card in Ramazan.
+  final List<String> mahya;
 
   final List<Color> colors;
   final double mascotSize;
@@ -1357,6 +1443,7 @@ class _MascotCard extends StatelessWidget {
                         look: look,
                         mascotSize: mascotSize,
                         bleed: _padding,
+                        mahya: mahya,
                       ),
                     ),
                   // The toga ends behind the button, painted after it.
@@ -1432,7 +1519,10 @@ class _TodayCard extends StatelessWidget {
     required this.mascotSize,
     required this.onPlay,
     this.playedBefore = false,
+    this.mahya = const [],
   });
+
+  final List<String> mahya;
 
   final List<QuestionResult> results;
   final int today;
@@ -1448,7 +1538,9 @@ class _TodayCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
     final done = results.length;
+    final dressed = SeasonLook.from(context).art != SeasonArt.none;
     return _MascotCard(
+      mahya: mahya,
       colors: SeasonLook.from(context).hero,
       mascotSize: mascotSize,
       footer: _ProgressPips(results: results),
@@ -1482,6 +1574,9 @@ class _TodayCard extends StatelessWidget {
         Text(
           playedBefore
               ? AppStrings.todayPlayedBeforeHint
+              // One line in a season, to leave room for its drawing.
+              : dressed
+              ? AppStrings.timeLimitHint(dailyTimeLimit.inSeconds)
               : '${AppStrings.todayHint} '
                     '${AppStrings.timeLimitHint(dailyTimeLimit.inSeconds)}',
           style: textTheme.bodyMedium?.copyWith(
@@ -1489,6 +1584,213 @@ class _TodayCard extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+}
+
+/// A gradient card with the season's drawing behind its content.
+class _DressedCard extends StatelessWidget {
+  const _DressedCard({
+    required this.colors,
+    required this.padding,
+    required this.child,
+    this.motif = SeasonMotif.none,
+    this.border,
+  });
+
+  final List<Color> colors;
+  final EdgeInsets padding;
+  final Widget child;
+  final SeasonMotif motif;
+  final BoxBorder? border;
+
+  @override
+  Widget build(BuildContext context) {
+    final look = SeasonLook.from(context);
+    final content = Padding(padding: padding, child: child);
+    return Container(
+      clipBehavior: Clip.antiAlias,
+      foregroundDecoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(24),
+        border: border,
+      ),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(24),
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: colors,
+        ),
+      ),
+      child: look.art == SeasonArt.none
+          ? content
+          : Stack(
+              children: [
+                Positioned.fill(
+                  child: SeasonCardArt(look: look, motif: motif),
+                ),
+                content,
+              ],
+            ),
+    );
+  }
+}
+
+/// Ramazan's own five questions while today's set still waits above it.
+class _RamadanCard extends StatelessWidget {
+  const _RamadanCard({required this.results, required this.onPlay});
+
+  final List<QuestionResult> results;
+  final VoidCallback onPlay;
+
+  @override
+  Widget build(BuildContext context) {
+    final textTheme = Theme.of(context).textTheme;
+    final look = SeasonLook.from(context);
+    final done = results.length >= questionsPerDay;
+    return GestureDetector(
+      onTap: onPlay,
+      child: _DressedCard(
+        colors: look.event,
+        motif: SeasonMotif.event,
+        border: Border.all(color: look.glow.withValues(alpha: .55), width: 1.5),
+        padding: const EdgeInsets.fromLTRB(74, 12, 14, 12),
+        child: Row(
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    AppStrings.ramadanSet,
+                    style: textTheme.titleLarge?.copyWith(
+                      color: Colors.white,
+                      fontWeight: FontWeight.w800,
+                      height: 1.15,
+                    ),
+                  ),
+                  Text(
+                    AppStrings.ramadanSetHint,
+                    style: textTheme.bodyMedium?.copyWith(
+                      color: Colors.white.withValues(alpha: .9),
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  _ProgressPips(results: results),
+                ],
+              ),
+            ),
+            CircleAvatar(
+              radius: 24,
+              backgroundColor: look.button,
+              foregroundColor: look.onButton,
+              child: Icon(
+                done ? Icons.check_rounded : Icons.play_arrow_rounded,
+                size: 30,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Ramazan's five questions as the main card, once today's set is done.
+class _RamadanHero extends StatelessWidget {
+  const _RamadanHero({
+    required this.results,
+    required this.mahya,
+    required this.mascotSize,
+    required this.onPlay,
+  });
+
+  final List<QuestionResult> results;
+  final List<String> mahya;
+  final double mascotSize;
+  final VoidCallback onPlay;
+
+  @override
+  Widget build(BuildContext context) {
+    final textTheme = Theme.of(context).textTheme;
+    return _MascotCard(
+      colors: SeasonLook.from(context).event,
+      mahya: mahya,
+      mascotSize: mascotSize,
+      footer: _ProgressPips(results: results),
+      button: _SunButton(
+        onPressed: onPlay,
+        icon: Icons.play_arrow_rounded,
+        label: AppStrings.ramadanSetPlay,
+      ),
+      children: [
+        Text(
+          AppStrings.ramadanSet,
+          style: textTheme.headlineSmall?.copyWith(
+            color: Colors.white,
+            fontWeight: FontWeight.w800,
+          ),
+        ),
+        Text(
+          AppStrings.ramadanSetHint,
+          style: textTheme.bodyMedium?.copyWith(color: Colors.white),
+        ),
+      ],
+    );
+  }
+}
+
+/// A finished set at half width, when two of them share the row.
+class _SetDoneTile extends StatelessWidget {
+  const _SetDoneTile({
+    required this.title,
+    required this.results,
+    required this.colors,
+    required this.onShare,
+  });
+
+  final String title;
+  final List<QuestionResult> results;
+  final List<Color> colors;
+  final VoidCallback? onShare;
+
+  @override
+  Widget build(BuildContext context) {
+    final textTheme = Theme.of(context).textTheme;
+    return _DressedCard(
+      colors: colors,
+      padding: const EdgeInsets.fromLTRB(16, 8, 6, 20),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  title,
+                  style: textTheme.labelLarge?.copyWith(color: Colors.white),
+                ),
+              ),
+              IconButton(
+                onPressed: onShare,
+                tooltip: AppStrings.share,
+                color: Colors.white,
+                icon: const Icon(Icons.share_rounded, size: 20),
+              ),
+            ],
+          ),
+          Text(
+            AppStrings.scoreOutOf(totalPoints(results), maxDailyPoints),
+            style: textTheme.titleLarge?.copyWith(
+              color: Palette.sun,
+              fontWeight: FontWeight.w800,
+            ),
+          ),
+          const SizedBox(height: 8),
+          _ProgressPips(results: results),
+        ],
+      ),
     );
   }
 }
@@ -1512,16 +1814,9 @@ class _TodayDoneStrip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
-    return Container(
+    return _DressedCard(
       padding: const EdgeInsets.fromLTRB(18, 14, 14, 14),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(24),
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: SeasonLook.from(context).hero,
-        ),
-      ),
+      colors: SeasonLook.from(context).hero,
       child: Row(
         children: [
           Expanded(
@@ -1687,8 +1982,13 @@ class _ProgressPips extends StatelessWidget {
 
 /// Free play as the main card, once today's set is done.
 class _FreePlayHero extends StatelessWidget {
-  const _FreePlayHero({required this.mascotSize, required this.onPlay});
+  const _FreePlayHero({
+    required this.mascotSize,
+    required this.onPlay,
+    this.mahya = const [],
+  });
 
+  final List<String> mahya;
   final double mascotSize;
   final VoidCallback? onPlay;
 
@@ -1696,6 +1996,7 @@ class _FreePlayHero extends StatelessWidget {
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
     return _MascotCard(
+      mahya: mahya,
       colors: SeasonLook.from(context).round,
       mascotSize: mascotSize,
       button: _SunButton(
@@ -1730,6 +2031,7 @@ class _FreePlayTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) => _ModeTile(
     colors: SeasonLook.from(context).round,
+    motif: SeasonMotif.free,
     icon: Icons.all_inclusive_rounded,
     title: AppStrings.freePlay,
     hint: AppStrings.freePlayHint,
@@ -1746,6 +2048,7 @@ class _DuelTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) => _ModeTile(
     colors: SeasonLook.from(context).duel,
+    motif: SeasonMotif.duel,
     icon: Icons.bolt_rounded,
     title: AppStrings.duel,
     hint: AppStrings.duelHomeHint,
@@ -1905,7 +2208,11 @@ class _ModeTile extends StatelessWidget {
     required this.title,
     required this.hint,
     required this.onTap,
+    required this.motif,
   });
+
+  /// What the season draws on it.
+  final SeasonMotif motif;
 
   final List<Color> colors;
   final IconData icon;
@@ -1917,6 +2224,7 @@ class _ModeTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
     final radius = BorderRadius.circular(24);
+    final look = SeasonLook.from(context);
     return AnimatedOpacity(
       opacity: onTap == null ? .6 : 1,
       duration: const Duration(milliseconds: 150),
@@ -1938,15 +2246,20 @@ class _ModeTile extends StatelessWidget {
               borderRadius: radius,
               child: Stack(
                 children: [
-                  Positioned(
-                    right: -18,
-                    bottom: -22,
-                    child: Icon(
-                      icon,
-                      size: 100,
-                      color: Colors.white.withValues(alpha: .13),
+                  if (look.art == SeasonArt.none)
+                    Positioned(
+                      right: -18,
+                      bottom: -22,
+                      child: Icon(
+                        icon,
+                        size: 100,
+                        color: Colors.white.withValues(alpha: .13),
+                      ),
+                    )
+                  else
+                    Positioned.fill(
+                      child: SeasonCardArt(look: look, motif: motif),
                     ),
-                  ),
                   Padding(
                     padding: const EdgeInsets.fromLTRB(16, 16, 14, 14),
                     child: Column(
@@ -2016,6 +2329,7 @@ class _TournamentTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) => _ModeTile(
     onTap: onTap,
+    motif: SeasonMotif.cup,
     icon: Icons.military_tech_rounded,
     title: AppStrings.tournament,
     hint: AppStrings.tournamentHomeHint,
@@ -2032,6 +2346,7 @@ class _MathTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) => _ModeTile(
     onTap: onTap,
+    motif: SeasonMotif.math,
     icon: Icons.calculate_rounded,
     title: AppStrings.categoryMath,
     hint: AppStrings.mathHomeHint,

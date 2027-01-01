@@ -4,7 +4,7 @@ import 'season.dart';
 import 'theme.dart';
 
 /// The drawings behind a season's cards (widgets/season_art.dart).
-enum SeasonArt { none, mahya, tile, candy, morning }
+enum SeasonArt { none, mahya, candy }
 
 /// Colours of the home screen's cards and the seeds of the theme in one
 /// season. White text stays readable on both ends of every gradient.
@@ -17,6 +17,7 @@ class SeasonLook extends ThemeExtension<SeasonLook> {
     required this.surfaceDark,
     required this.containerDark,
     required this.hero,
+    this.event = const [Color(0xFF3B2A7A), Color(0xFF6B2A6E)],
     required this.round,
     required this.duel,
     required this.math,
@@ -24,6 +25,8 @@ class SeasonLook extends ThemeExtension<SeasonLook> {
     required this.button,
     required this.onButton,
     required this.glow,
+    this.silhouette = const Color(0xC7071730),
+    this.goldOnLight = const Color(0xFFC08A1E),
   });
 
   final SeasonArt art;
@@ -35,6 +38,9 @@ class SeasonLook extends ThemeExtension<SeasonLook> {
   final Color containerDark;
 
   final List<Color> hero;
+
+  /// Ramazan's own daily set.
+  final List<Color> event;
   final List<Color> round;
   final List<Color> duel;
   final List<Color> math;
@@ -44,6 +50,12 @@ class SeasonLook extends ThemeExtension<SeasonLook> {
 
   /// Lights and stars of the drawings.
   final Color glow;
+
+  /// The mosques against the night.
+  final Color silhouette;
+
+  /// Like [glow], visible on a light background.
+  final Color goldOnLight;
 
   /// The everyday look.
   static const classic = SeasonLook(
@@ -63,7 +75,7 @@ class SeasonLook extends ThemeExtension<SeasonLook> {
   );
 
   /// Ramazan, a night sky: a mahya between two minarets.
-  static const ramadanNight = SeasonLook(
+  static const ramadan = SeasonLook(
     art: SeasonArt.mahya,
     seed: Color(0xFF0B5D5E),
     surfaceLight: Color(0xFFFBF6E9),
@@ -79,25 +91,8 @@ class SeasonLook extends ThemeExtension<SeasonLook> {
     glow: Color(0xFFFFD97A),
   );
 
-  /// Ramazan, İznik tiles: cobalt and turquoise, hanging lanterns.
-  static const ramadanTile = SeasonLook(
-    art: SeasonArt.tile,
-    seed: Color(0xFF0E5FA6),
-    surfaceLight: Color(0xFFF4FAFA),
-    surfaceDark: Color(0xFF0B1B2E),
-    containerDark: Color(0xFF142B45),
-    hero: [Color(0xFF0B6E8C), Color(0xFF123C8A)],
-    round: [Color(0xFFC13A2B), Color(0xFF96243A)],
-    duel: [Color(0xFF1B62B5), Color(0xFFB8323F)],
-    math: [Color(0xFF2B6F9E), Color(0xFF1D3F7E)],
-    cup: [Color(0xFF0B7F78), Color(0xFF0B5B6B)],
-    button: Color(0xFFFFC857),
-    onButton: Color(0xFF2B2100),
-    glow: Color(0xFFFFE0A0),
-  );
-
   /// Bayram: bunting, wrapped sweets and confetti.
-  static const eidCandy = SeasonLook(
+  static const eid = SeasonLook(
     art: SeasonArt.candy,
     seed: Color(0xFFB4236B),
     surfaceLight: Color(0xFFFFF6F8),
@@ -113,27 +108,10 @@ class SeasonLook extends ThemeExtension<SeasonLook> {
     glow: Color(0xFFFFE28A),
   );
 
-  /// Bayram morning: sunrise over the domes, balloons.
-  static const eidMorning = SeasonLook(
-    art: SeasonArt.morning,
-    seed: Color(0xFF0A6C86),
-    surfaceLight: Color(0xFFFFF8EE),
-    surfaceDark: Color(0xFF10202B),
-    containerDark: Color(0xFF1A3342),
-    hero: [Color(0xFF1C6FA8), Color(0xFFC4513F)],
-    round: [Color(0xFFC2412D), Color(0xFFA82B5B)],
-    duel: [Color(0xFF2367C4), Color(0xFFC63D4F)],
-    math: [Color(0xFFB0600F), Color(0xFF8C3A18)],
-    cup: [Color(0xFF1B7A4B), Color(0xFF0B6470)],
-    button: Color(0xFFFFCF5A),
-    onButton: Color(0xFF2B2100),
-    glow: Color(0xFFFFE9B0),
-  );
-
   static SeasonLook of(Season season) => switch (season) {
     Season.none => classic,
-    Season.ramadan => ramadanNight,
-    Season.eid => eidCandy,
+    Season.ramadan => ramadan,
+    Season.eid => eid,
   };
 
   /// The look of the theme around [context].

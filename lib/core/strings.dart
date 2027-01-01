@@ -12,11 +12,26 @@ abstract final class AppStrings {
 
   /// In Ramazan and bayram, in place of [taglineHome].
   static String ramadanDay(int day) => "Ramazan'ın\n$day. günü";
-  static String eidDay(int day) => 'Bayramın kutlu olsun!\nRamazan Bayramı $day. gün';
+  static String eidDay(int day) =>
+      'Bayramın kutlu olsun!\nRamazan Bayramı $day. gün';
 
-  /// The lamps between the minarets on the home screen: capitals drawn in
+  /// The lamps between the minarets on [day] of Ramazan, as the greeting
+  /// gives way to sayings seen on real mahyas. Capitals drawn in
   /// widgets/season_art.dart, which needs every letter used here.
-  static const mahya = ['HOŞ GELDİN', 'RAMAZAN'];
+  static List<String> mahya(int day) => switch (day) {
+    <= 5 => const ['HOŞ GELDİN', 'RAMAZAN'],
+    <= 12 => const ['ON BİR AYIN', 'SULTANI'],
+    <= 19 => const ['SEVELİM', 'SEVİLELİM'],
+    <= 25 => const ['ORUÇ TUT', 'SIHHAT BUL'],
+    26 => const ['KADİR GECEN', 'KUTLU OLSUN'],
+    _ => const ['ELVEDA', 'RAMAZAN'],
+  };
+
+  static const ramadanSet = "Ramazan'ın 5 sorusu";
+  static const ramadanSetHint = 'Bugüne özel, İslam kültüründen';
+  static const ramadanSetPlay = "Ramazan setini oyna";
+  static const ramadanSetDone = 'Ramazan seti';
+  static const todayDoneShort = 'Günün seti';
 
   // Number formatting
   static const million = 'milyon';
