@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/achievements.dart';
 import '../../core/number_format.dart';
 import '../../core/player_profile.dart';
 import '../../core/strings.dart';
@@ -158,29 +159,7 @@ class _Profile extends StatelessWidget {
                       AppStrings.profileNoBadges,
                       textAlign: TextAlign.center,
                     )
-                  : Wrap(
-                      alignment: WrapAlignment.center,
-                      runSpacing: 12,
-                      children: [
-                        for (final a in badges.reversed)
-                          SizedBox(
-                            width: 98,
-                            child: Column(
-                              children: [
-                                AchievementMedal(achievement: a, earned: true),
-                                const SizedBox(height: 4),
-                                Text(
-                                  a.title,
-                                  textAlign: TextAlign.center,
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .labelMedium,
-                                ),
-                              ],
-                            ),
-                          ),
-                      ],
-                    ),
+                  : BadgeMedals(badges),
             ),
         ],
       ],
@@ -418,4 +397,35 @@ Future<void> showProfileNotice(
     },
   );
   if (hide != null) await store.answerProfileNotice(hide: hide);
+}
+
+/// Badges earned, the latest first, each with its name. [badges] is in the
+/// order they were earned.
+class BadgeMedals extends StatelessWidget {
+  const BadgeMedals(this.badges, {super.key});
+
+  final List<Achievement> badges;
+
+  @override
+  Widget build(BuildContext context) => Wrap(
+    alignment: WrapAlignment.center,
+    runSpacing: 12, // no spacing: three fit beside each other
+    children: [
+      for (final a in badges.reversed)
+        SizedBox(
+          width: 98,
+          child: Column(
+            children: [
+              AchievementMedal(achievement: a, earned: true),
+              const SizedBox(height: 4),
+              Text(
+                a.title,
+                textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.labelMedium,
+              ),
+            ],
+          ),
+        ),
+    ],
+  );
 }
