@@ -38,7 +38,8 @@
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
             <!-- Invite links (lib/core/invite_link.dart): kabaca.app/d/KOD
-                 for a duel, /t/KOD for a tournament. Verified App Links:
+                 for a duel, /t/KOD for a tournament; /etkinlik, from the
+                 stores' event cards, only opens the app. Verified App Links:
                  kabaca.app serves /.well-known/assetlinks.json
                  (server/leaderboard/src/landing.js). The rest of the site
                  stays in the browser. -->
@@ -49,6 +50,7 @@
                 <data android:scheme="https" android:host="kabaca.app"/>
                 <data android:pathPrefix="/d/"/>
                 <data android:pathPrefix="/t/"/>
+                <data android:path="/etkinlik"/>
             </intent-filter>
         </activity>
         <!-- The daily reminder (Reminders.kt): its own alarm, and the system

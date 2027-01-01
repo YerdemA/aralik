@@ -40,8 +40,14 @@ export function assetLinks() {
 }
 
 /**
+ * The link of the stores' event cards (Ramazan, bayram): opens the app on
+ * its home screen, where the event is. Without the app: the site.
+ */
+export const EVENT_PATH = '/etkinlik';
+
+/**
  * Universal links for iOS: the App Store app with Team ID [teamId] opens
- * kabaca.app/d/… and /t/… (the rest of the site stays in the browser). iOS
+ * kabaca.app/d/…, /t/… and /etkinlik (the rest of the site stays in the browser). iOS
  * fetches it through Apple's CDN when the app is installed; served as JSON
  * with no redirect. Null without a Team ID (wrangler.toml APPLE_TEAM_ID).
  */
@@ -52,7 +58,7 @@ export function appleAppSiteAssociation(teamId) {
       details: [
         {
           appIDs: [`${teamId}.com.yerdema.kabaca`],
-          components: [{ '/': '/d/*' }, { '/': '/t/*' }],
+          components: [{ '/': '/d/*' }, { '/': '/t/*' }, { '/': EVENT_PATH }],
         },
       ],
     },
@@ -110,6 +116,9 @@ export async function landing(request, env) {
     return new Response('User-agent: *\nAllow: /\n', {
       headers: { 'content-type': 'text/plain; charset=utf-8' },
     });
+  }
+  if (url.pathname === EVENT_PATH) {
+    return Response.redirect('https://kabaca.app/', 302);
   }
   if (!env.ASSETS) return new Response('Not found', { status: 404 });
   // The moderation panel is served only on the API host (index.js).

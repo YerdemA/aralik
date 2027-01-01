@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../core/season_look.dart';
+import 'philosopher.dart';
 
 // The season's drawings: on the mascot cards, on the other cards and
 // behind every screen. All decorative, so screen readers skip them.
@@ -803,4 +804,171 @@ void _gift(Canvas canvas, Offset at, double s, Color color) {
     )
     ..drawRect(const Rect.fromLTRB(-3, -13, 3, 20), ribbon)
     ..restore();
+}
+
+/// A season's picture for the stores' event cards (tools/store/
+/// render_event_test.dart), drawn with the same shapes as the app. No
+/// letters anywhere: both stores refuse text in event images.
+void paintSeasonPoster(Canvas canvas, Size size, SeasonLook look) {
+  final unit = size.shortestSide / 360;
+  final w = size.width / unit;
+  final h = size.height / unit;
+  final tall = h > w * 1.2;
+  canvas
+    ..save()
+    ..clipRect(Offset.zero & size)
+    ..scale(unit);
+  final all = Rect.fromLTWH(0, 0, w, h);
+  canvas.drawRect(
+    all,
+    Paint()
+      ..shader = LinearGradient(
+        begin: Alignment.topLeft,
+        end: Alignment.bottomRight,
+        colors: look.hero,
+      ).createShader(all),
+  );
+  final mid = w / 2;
+  // The mascot's box: his face stays clear of the edges the stores cut and
+  // of the text they lay over the foot.
+  final square = !tall && w < h * 1.2;
+  final m = tall ? 330.0 : (square ? 236.0 : 275.0);
+  final top = tall ? h * .33 : h - m * .93;
+  switch (look.art) {
+    case SeasonArt.none:
+      break;
+    case SeasonArt.mahya:
+      _stars(canvas, all, (w * h / 2600).round());
+      final base = tall ? h * .62 : h * .80;
+      final left = tall ? w * .13 : w * .15;
+      final right = w - left;
+      final path = Path()..addRect(Rect.fromLTRB(0, base, w, h));
+      final r = tall ? w * .33 : w * .17;
+      _dome(path, mid, base, r);
+      for (final side in [-1, 1]) {
+        _dome(path, mid + side * r * 1.35, base, r * .5);
+        _dome(path, mid + side * r * 2.15, base, r * .32);
+      }
+      final tip = tall ? h * .10 : h * .09;
+      for (final x in [left, right]) {
+        _minaret(path, x, tip, h, scale: 1.7);
+      }
+      _silhouette(canvas, path, look.silhouette);
+      final rope = tip + 64;
+      for (final x in [left, right]) {
+        for (final dx in [-10.0, -3.4, 3.4, 10.0]) {
+          _light(canvas, Offset(x + dx, tip + 56), 1.7, look.glow);
+        }
+      }
+      _lampPicture(canvas, left + 14, right - 14, rope, look.glow, tall);
+      for (final (x, drop, s) in [
+        (w * .05, h * .20, 1.0),
+        (w * .95, h * .26, .85),
+      ]) {
+        _lantern(canvas, Offset(x, drop), s, look.glow);
+      }
+    case SeasonArt.candy:
+      _confetti(canvas, all, (w * h / 1500).round());
+      _bunting(canvas, 0, w, 0, sag: 34, flags: (w / 42).round(), drop: 34);
+      for (final (x, y, s, i) in [
+        (.13, .36, 1.7, 3),
+        (.23, .50, 1.3, 2),
+        (.87, .40, 1.7, 0),
+        (.78, .30, 1.2, 1),
+      ]) {
+        _balloon(canvas, Offset(w * x, h * (tall ? y * .6 : y)), s, _party[i]);
+      }
+      for (final (x, y, a, s, i) in [
+        (.12, .78, -.4, 1.2, 1),
+        (.25, .88, .5, .95, 0),
+        (.90, .76, .45, 1.2, 2),
+      ]) {
+        _sweet(canvas, Offset(w * x, h * y), a, s, _party[i]);
+      }
+      _gift(canvas, Offset(w * .78, h * .86), 1.5, _party[1]);
+  }
+  canvas
+    ..translate(mid - m / 2, top)
+    ..scale(m);
+  Philosopher(look: look.mascot).paintPhilosopher(
+    canvas,
+    const Offset(.5, .46),
+    1.25,
+    bottom: (h - top) / m + .1,
+  );
+  canvas.restore();
+}
+
+/// A crescent and stars in lamps, hung between two minarets: a mahya that
+/// shows a picture instead of words.
+void _lampPicture(
+  Canvas canvas,
+  double x0,
+  double x1,
+  double y,
+  Color glow,
+  bool tall,
+) {
+  final line = Paint()
+    ..color = glow.withValues(alpha: .35)
+    ..style = PaintingStyle.stroke
+    ..strokeWidth = 1.2;
+  final mid = (x0 + x1) / 2;
+  canvas.drawPath(
+    Path()
+      ..moveTo(x0, y)
+      ..quadraticBezierTo(mid, y + 28, x1, y),
+    line,
+  );
+  void lamps(Path path) {
+    for (final metric in path.computeMetrics()) {
+      final n = (metric.length / 6.2).round();
+      for (var i = 0; i < n; i++) {
+        final at = metric.getTangentForOffset(metric.length * i / n)!.position;
+        _light(canvas, at, 1.7, glow);
+      }
+    }
+  }
+
+  Path star(Offset at, double r) {
+    final points = [
+      for (var i = 0; i < 10; i++)
+        at +
+            Offset.fromDirection(
+              -math.pi / 2 + math.pi / 5 * i,
+              i.isEven ? r : r * .45,
+            ),
+    ];
+    return Path()..addPolygon(points, true);
+  }
+
+  final span = x1 - x0;
+  final side = span < 300 ? .15 : .19;
+  final c = Offset(tall ? mid : x0 + span * side, y + (tall ? 62 : 46));
+  final r = tall ? 42.0 : (span < 300 ? 24.0 : 30.0);
+  // Strings from the rope down to what hangs on it.
+  void hang(double x, double to) {
+    final t = (x - x0) / span;
+    canvas.drawLine(Offset(x, y + 56 * t * (1 - t)), Offset(x, to), line);
+  }
+
+  hang(c.dx, c.dy - r);
+  lamps(
+    Path.combine(
+      PathOperation.difference,
+      Path()..addOval(Rect.fromCircle(center: c, radius: r)),
+      Path()..addOval(
+        Rect.fromCircle(center: c + Offset(r * .5, -r * .1), radius: r * .8),
+      ),
+    ),
+  );
+  if (tall) {
+    for (final x in [mid - span * .33, mid + span * .33]) {
+      hang(x, y + 26);
+      lamps(star(Offset(x, y + 44), 18));
+    }
+  } else {
+    hang(x1 - span * side, y + 24);
+    lamps(star(Offset(x1 - span * side, y + 46), 22));
+  }
 }
