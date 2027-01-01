@@ -335,6 +335,10 @@ void main() {
   ]) {
     testWidgets('render profile, $label', (tester) async {
       phone(tester);
+      tester.view.physicalSize = Size(
+        tester.view.physicalSize.width,
+        1700 * tester.view.devicePixelRatio,
+      );
       await tester.runAsync(_loadRoboto);
       // ignore: invalid_use_of_visible_for_testing_member
       SharedPreferences.setMockInitialValues({
@@ -347,6 +351,15 @@ void main() {
             '[{"kind":"wolf","year":2026},{"kind":"wolf","year":2027},'
             '{"kind":"gladiator","year":2027}]',
         'badges': [for (final a in achievements.take(12)) a.id],
+        'completed_days': [for (var d = 1; d <= 21; d++) '$d'],
+        for (var d = 1; d <= 21; d++)
+          'daily_results_$d': ['90:1', '${40 + d}:1', '85:1', '0:0', '70:1'],
+        'answered': 412,
+        'hits': 268,
+        'duels_played': 64,
+        'duels_won': 37,
+        'tournaments_won': 3,
+        'lb_firsts': 7,
       });
       final prefs = await SharedPreferences.getInstance();
       final store = LeaderboardStore(

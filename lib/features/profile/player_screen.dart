@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/achievements.dart';
 import '../../core/number_format.dart';
 import '../../core/player_profile.dart';
 import '../../core/strings.dart';
@@ -147,7 +148,7 @@ class _Profile extends StatelessWidget {
             _Section(
               icon: Icons.bar_chart_rounded,
               title: AppStrings.stats,
-              child: _Stats(stats, dayFirsts: profile.dayFirsts),
+              child: ProfileStatTiles(stats, dayFirsts: profile.dayFirsts),
             ),
           if (badges != null)
             _Section(
@@ -158,29 +159,7 @@ class _Profile extends StatelessWidget {
                       AppStrings.profileNoBadges,
                       textAlign: TextAlign.center,
                     )
-                  : Wrap(
-                      alignment: WrapAlignment.center,
-                      runSpacing: 12,
-                      children: [
-                        for (final a in badges.reversed)
-                          SizedBox(
-                            width: 98,
-                            child: Column(
-                              children: [
-                                AchievementMedal(achievement: a, earned: true),
-                                const SizedBox(height: 4),
-                                Text(
-                                  a.title,
-                                  textAlign: TextAlign.center,
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .labelMedium,
-                                ),
-                              ],
-                            ),
-                          ),
-                      ],
-                    ),
+                  : BadgeMedals(badges),
             ),
         ],
       ],
@@ -290,8 +269,10 @@ class _Section extends StatelessWidget {
   );
 }
 
-class _Stats extends StatelessWidget {
-  const _Stats(this.stats, {required this.dayFirsts});
+/// The numbers of a profile, for the player's own one as well: a player sees
+/// there all that others do.
+class ProfileStatTiles extends StatelessWidget {
+  const ProfileStatTiles(this.stats, {super.key, required this.dayFirsts});
 
   final ProfileStats stats;
   final int dayFirsts;
@@ -418,4 +399,35 @@ Future<void> showProfileNotice(
     },
   );
   if (hide != null) await store.answerProfileNotice(hide: hide);
+}
+
+/// Badges earned, the latest first, each with its name. [badges] is in the
+/// order they were earned.
+class BadgeMedals extends StatelessWidget {
+  const BadgeMedals(this.badges, {super.key});
+
+  final List<Achievement> badges;
+
+  @override
+  Widget build(BuildContext context) => Wrap(
+    alignment: WrapAlignment.center,
+    runSpacing: 12, // no spacing: three fit beside each other
+    children: [
+      for (final a in badges.reversed)
+        SizedBox(
+          width: 98,
+          child: Column(
+            children: [
+              AchievementMedal(achievement: a, earned: true),
+              const SizedBox(height: 4),
+              Text(
+                a.title,
+                textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.labelMedium,
+              ),
+            ],
+          ),
+        ),
+    ],
+  );
 }

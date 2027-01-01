@@ -11,9 +11,11 @@ import '../achievements/achievements_screen.dart';
 import '../awards/year_awards_screen.dart';
 import '../settings/mascot_screen.dart';
 import '../settings/user_name_sheet.dart';
+import 'player_screen.dart';
 
 /// "Profilin": who the player is in Kabaca. The mascot and the one name,
-/// each changed from here, the "Yılın Enleri" medals and the badges.
+/// each changed from here, and all that others see on [PlayerScreen]: the
+/// "Yılın Enleri" medals, the statistics and the badges.
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({
     super.key,
@@ -49,13 +51,16 @@ class ProfileScreen extends StatelessWidget {
             OwnAwardsCard(store: store),
           ],
           const SizedBox(height: 16),
+          _StatsCard(stats: stats, leaderboard: leaderboard),
+          // Above the badges, which can be many.
+          if (leaderboard case final store? when store.isAvailable)
+            _HideSwitch(store: store),
+          const SizedBox(height: 16),
           ListenableBuilder(
             listenable: Listenable.merge([stats, settings]),
             builder: (context, _) =>
                 _BadgesCard(stats: stats, settings: settings),
           ),
-          if (leaderboard case final store? when store.isAvailable)
-            _HideSwitch(store: store),
         ],
       ),
     ),
@@ -224,23 +229,60 @@ class _ChangeTile extends StatelessWidget {
   );
 }
 
-/// How many badges, the latest ones, and the way to all of them.
+/// The numbers others see on this player's profile, from this phone; the
+/// days finished first come from the server.
+class _StatsCard extends StatefulWidget {
+  const _StatsCard({required this.stats, required this.leaderboard});
+
+  final StatsStore stats;
+  final LeaderboardStore? leaderboard;
+
+  @override
+  State<_StatsCard> createState() => _StatsCardState();
+}
+
+class _StatsCardState extends State<_StatsCard> {
+  @override
+  void initState() {
+    super.initState();
+    // Offline: the number known already stays.
+    widget.leaderboard?.refreshFirsts().ignore();
+  }
+
+  @override
+  Widget build(BuildContext context) => Card(
+    child: Column(
+      children: [
+        const ListTile(
+          leading: Icon(Icons.bar_chart_rounded),
+          title: Text(AppStrings.stats),
+        ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(12, 4, 12, 20),
+          child: ListenableBuilder(
+            listenable: Listenable.merge([widget.stats, widget.leaderboard]),
+            builder: (context, _) => ProfileStatTiles(
+              widget.stats.ownProfile().stats,
+              dayFirsts: widget.leaderboard?.dayFirsts ?? 0,
+            ),
+          ),
+        ),
+      ],
+    ),
+  );
+}
+
+/// How many badges, those earned, and the way to all of them.
 class _BadgesCard extends StatelessWidget {
   const _BadgesCard({required this.stats, required this.settings});
 
   final StatsStore stats;
   final SettingsStore settings;
 
-  /// The most medals shown here: two rows on a phone.
-  static const _shown = 10;
-
   @override
   Widget build(BuildContext context) {
     final byId = {for (final a in achievements) a.id: a};
-    // Kept in the order they were earned; the latest first here.
-    final earned = [
-      for (final id in stats.earnedBadges.toList().reversed) ?byId[id],
-    ];
+    final earned = [for (final id in stats.earnedBadges) ?byId[id]];
     return Card(
       clipBehavior: Clip.antiAlias,
       child: InkWell(
@@ -275,19 +317,8 @@ class _BadgesCard extends StatelessWidget {
             ),
             if (earned.isNotEmpty)
               Padding(
-                padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-                child: Wrap(
-                  alignment: WrapAlignment.center,
-                  spacing: 10,
-                  runSpacing: 10,
-                  children: [
-                    for (final a in earned.take(_shown))
-                      Semantics(
-                        label: a.title,
-                        child: AchievementMedal(achievement: a, earned: true),
-                      ),
-                  ],
-                ),
+                padding: const EdgeInsets.fromLTRB(12, 0, 12, 16),
+                child: BadgeMedals(earned),
               ),
           ],
         ),

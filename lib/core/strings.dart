@@ -97,7 +97,8 @@ abstract final class AppStrings {
   static const duelsPlayed = 'Düello';
   static const duelsWon = 'Kazanılan düello';
   static const tournamentsWon = 'Turnuva galibiyeti';
-  static const profileHint = 'Adın, maskotun, madalyaların ve rozetlerin';
+  static const profileHint =
+      'Adın, maskotun, madalyaların, istatistiklerin ve rozetlerin';
 
   // Game
   static String questionProgress(int current, int total) =>
