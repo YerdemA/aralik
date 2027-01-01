@@ -20,6 +20,8 @@ import '../../core/invite_link.dart';
 import '../../data/ads.dart';
 import '../../data/invite_links.dart';
 import '../../core/scoring.dart';
+import '../../core/season.dart';
+import '../../core/season_look.dart';
 import '../../core/strings.dart';
 import '../../core/theme.dart';
 import '../../core/answer_scale.dart';
@@ -32,6 +34,7 @@ import '../../data/ranked_client.dart';
 import '../../data/pending_match.dart';
 import '../../data/question_repository.dart';
 import '../../data/reminders.dart';
+import '../../data/season_clock.dart';
 import '../../data/settings_store.dart';
 import '../../data/sound.dart';
 import '../../data/answer_history.dart';
@@ -40,6 +43,7 @@ import '../../data/store_review.dart';
 import '../../data/tournament_client.dart';
 import '../../widgets/mascot.dart';
 import '../../widgets/reward_button.dart';
+import '../../widgets/season_art.dart';
 import '../game/game_controller.dart';
 import '../game/game_screen.dart';
 import '../achievements/achievements_screen.dart';
@@ -75,7 +79,15 @@ class HomeScreen extends StatefulWidget {
     this.scoringV2Day,
     this.scoringV3Day,
     this.invites,
+    this.season,
+    this.now = DateTime.now,
   });
+
+  /// Picks today's set; replaceable in tests and previews.
+  final DateTime Function() now;
+
+  /// Today's season, named under the title; null in tests.
+  final SeasonClock? season;
 
   /// Invite links the app was opened with (kabaca.app/d/KOD); each opens
   /// the duel or tournament screen with its code. Null in tests.
@@ -506,7 +518,17 @@ class _HomeScreenState extends State<HomeScreen> {
   );
 
   // Read on every build, so the screen rolls over at midnight on resume.
-  int get _today => dayIndexFor(DateTime.now());
+  int get _today => dayIndexFor(widget.now());
+
+  /// Under the title: what the game is about, or the season's day.
+  String get _tagline {
+    final today = widget.season?.value ?? SeasonDay.none;
+    return switch (today.season) {
+      Season.none => AppStrings.taglineHome,
+      Season.ramadan => AppStrings.ramadanDay(today.day),
+      Season.eid => AppStrings.eidDay(today.day),
+    };
+  }
 
   Future<void> _guarded(Future<void> Function() action) async {
     if (_loading) return;
@@ -1025,6 +1047,7 @@ class _HomeScreenState extends State<HomeScreen> {
             _stats,
             ?_leaderboard,
             ?widget.pending,
+            ?widget.season,
           ]),
           builder: (context, _) {
             final today = _today;
@@ -1091,7 +1114,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                         FittedBox(
                                           fit: BoxFit.scaleDown,
                                           child: Text(
-                                            AppStrings.taglineHome,
+                                            _tagline,
                                             softWrap: false,
                                             style: textTheme.bodySmall
                                                 ?.copyWith(
@@ -1302,12 +1325,12 @@ class _MascotCard extends StatelessWidget {
   final Widget button;
 
   static const _padding = 18.0;
-  static const _buttonHeight = 58.0;
   static const _mascotOverlap = 10.0;
   static const _footerHeight = 22.0;
 
   @override
   Widget build(BuildContext context) {
+    final look = SeasonLook.from(context);
     return Container(
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
@@ -1318,36 +1341,55 @@ class _MascotCard extends StatelessWidget {
           colors: colors,
         ),
       ),
-      child: Stack(
-        fit: StackFit.expand,
-        children: [
-          // The toga ends behind the button.
-          Positioned(
-            right: 0,
-            bottom: _padding + _buttonHeight - _mascotOverlap,
-            child: Mascot(size: mascotSize),
-          ),
-          Padding(
-            padding: const EdgeInsets.all(_padding),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                ...children,
-                const Spacer(),
-                // Room for the mascot, so he never covers the text. His
-                // bubble starts 16% down his square.
-                SizedBox(
-                  height: mascotSize * 0.84 - _mascotOverlap - _footerHeight,
-                ),
-                SizedBox(
-                  height: _footerHeight,
-                  child: Align(alignment: Alignment.topLeft, child: footer),
-                ),
-                SizedBox(width: double.infinity, child: button),
-              ],
+      child: Padding(
+        padding: const EdgeInsets.all(_padding),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            ...children,
+            Expanded(
+              child: Stack(
+                clipBehavior: Clip.none,
+                children: [
+                  if (look.art != SeasonArt.none)
+                    Positioned.fill(
+                      child: SeasonScene(
+                        look: look,
+                        mascotSize: mascotSize,
+                        bleed: _padding,
+                      ),
+                    ),
+                  // The toga ends behind the button, painted after it.
+                  Positioned(
+                    right: -_padding,
+                    bottom: -_mascotOverlap,
+                    child: Mascot(size: mascotSize),
+                  ),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Spacer(),
+                      // Room for the mascot, so he never covers the text.
+                      // His bubble starts 16% down his square.
+                      SizedBox(
+                        height:
+                            mascotSize * 0.84 - _mascotOverlap - _footerHeight,
+                      ),
+                      SizedBox(
+                        height: _footerHeight,
+                        child: Align(
+                          alignment: Alignment.topLeft,
+                          child: footer,
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
             ),
-          ),
-        ],
+            SizedBox(width: double.infinity, child: button),
+          ],
+        ),
       ),
     );
   }
@@ -1367,10 +1409,11 @@ class _SunButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final look = SeasonLook.from(context);
     return FilledButton.icon(
       style: FilledButton.styleFrom(
-        backgroundColor: Palette.sun,
-        foregroundColor: Palette.onSun,
+        backgroundColor: look.button,
+        foregroundColor: look.onButton,
       ),
       onPressed: onPressed,
       icon: Icon(icon, size: 28),
@@ -1406,7 +1449,7 @@ class _TodayCard extends StatelessWidget {
     final textTheme = Theme.of(context).textTheme;
     final done = results.length;
     return _MascotCard(
-      colors: const [Palette.heroTop, Palette.heroBottom],
+      colors: SeasonLook.from(context).hero,
       mascotSize: mascotSize,
       footer: _ProgressPips(results: results),
       button: _SunButton(
@@ -1473,10 +1516,10 @@ class _TodayDoneStrip extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(18, 14, 14, 14),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(24),
-        gradient: const LinearGradient(
+        gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [Palette.heroTop, Palette.heroBottom],
+          colors: SeasonLook.from(context).hero,
         ),
       ),
       child: Row(
@@ -1653,7 +1696,7 @@ class _FreePlayHero extends StatelessWidget {
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
     return _MascotCard(
-      colors: const [Palette.roundStart, Palette.roundEnd],
+      colors: SeasonLook.from(context).round,
       mascotSize: mascotSize,
       button: _SunButton(
         onPressed: onPlay,
@@ -1686,7 +1729,7 @@ class _FreePlayTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => _ModeTile(
-    colors: const [Palette.roundStart, Palette.roundEnd],
+    colors: SeasonLook.from(context).round,
     icon: Icons.all_inclusive_rounded,
     title: AppStrings.freePlay,
     hint: AppStrings.freePlayHint,
@@ -1702,7 +1745,7 @@ class _DuelTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => _ModeTile(
-    colors: const [Palette.duelMe, Palette.duelOpponent],
+    colors: SeasonLook.from(context).duel,
     icon: Icons.bolt_rounded,
     title: AppStrings.duel,
     hint: AppStrings.duelHomeHint,
@@ -1976,7 +2019,7 @@ class _TournamentTile extends StatelessWidget {
     icon: Icons.military_tech_rounded,
     title: AppStrings.tournament,
     hint: AppStrings.tournamentHomeHint,
-    colors: const [Palette.cupStart, Palette.cupEnd],
+    colors: SeasonLook.from(context).cup,
   );
 }
 
@@ -1992,7 +2035,7 @@ class _MathTile extends StatelessWidget {
     icon: Icons.calculate_rounded,
     title: AppStrings.categoryMath,
     hint: AppStrings.mathHomeHint,
-    colors: const [Palette.mathStart, Palette.mathEnd],
+    colors: SeasonLook.from(context).math,
   );
 }
 

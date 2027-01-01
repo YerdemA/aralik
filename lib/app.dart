@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import 'core/season.dart';
+import 'core/season_look.dart';
 import 'core/strings.dart';
 import 'core/theme.dart';
 import 'data/invite_links.dart';
@@ -8,6 +10,7 @@ import 'data/leaderboard.dart';
 import 'data/ranked_client.dart';
 import 'data/pending_match.dart';
 import 'data/question_repository.dart';
+import 'data/season_clock.dart';
 import 'data/settings_store.dart';
 import 'data/stats_store.dart';
 import 'data/store_link.dart';
@@ -30,7 +33,12 @@ class KabacaApp extends StatelessWidget {
     this.scoringV2Day,
     this.scoringV3Day,
     this.invites,
+    this.season,
   });
+
+  /// Today's season, which dresses the whole app; null keeps the everyday
+  /// look (tests).
+  final SeasonClock? season;
 
   /// Invite links the app was opened with; null in tests.
   final InviteLinks? invites;
@@ -65,41 +73,49 @@ class KabacaApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
-      listenable: settings,
-      builder: (context, _) => MaterialApp(
-        title: AppStrings.appName,
-        debugShowCheckedModeBanner: false,
-        // Every tap on an enabled button, card or key clicks softly.
-        theme: AppTheme.light.copyWith(
-          splashFactory: TapSoundSplash.splashFactory,
-        ),
-        darkTheme: AppTheme.dark.copyWith(
-          splashFactory: TapSoundSplash.splashFactory,
-        ),
-        themeMode: settings.themeMode,
-        navigatorObservers: [_pageSounds, adRouteObserver],
-        // Status bar icons follow the theme (dark icons on the light
-        // theme); the intro sets its own light icons on navy.
-        builder: (context, child) => AnnotatedRegion<SystemUiOverlayStyle>(
-          value: Theme.of(context).brightness == Brightness.dark
-              ? SystemUiOverlayStyle.light
-              : SystemUiOverlayStyle.dark,
-          child: child!,
-        ),
-        home: IntroScreen(
-          next: HomeScreen(
-            repository: repository,
-            stats: stats,
-            settings: settings,
-            leaderboard: leaderboard,
-            ranked: ranked,
-            pending: pending,
-            latestAppBuild: latestAppBuild,
-            openStore: openStore ?? openStorePage,
-            scoringV2Day: scoringV2Day,
-            scoringV3Day: scoringV3Day,
-            invites: invites,
-          ),
+      listenable: Listenable.merge([settings, ?season]),
+      builder: (context, _) => _app(season?.value ?? SeasonDay.none),
+    );
+  }
+
+  Widget _app(SeasonDay today) {
+    final look = SeasonLook.of(today.season);
+    return MaterialApp(
+      title: AppStrings.appName,
+      debugShowCheckedModeBanner: false,
+      // Every tap on an enabled button, card or key clicks softly.
+      theme: AppTheme.of(
+        Brightness.light,
+        look,
+      ).copyWith(splashFactory: TapSoundSplash.splashFactory),
+      darkTheme: AppTheme.of(
+        Brightness.dark,
+        look,
+      ).copyWith(splashFactory: TapSoundSplash.splashFactory),
+      themeMode: settings.themeMode,
+      navigatorObservers: [_pageSounds, adRouteObserver],
+      // Status bar icons follow the theme (dark icons on the light
+      // theme); the intro sets its own light icons on navy.
+      builder: (context, child) => AnnotatedRegion<SystemUiOverlayStyle>(
+        value: Theme.of(context).brightness == Brightness.dark
+            ? SystemUiOverlayStyle.light
+            : SystemUiOverlayStyle.dark,
+        child: child!,
+      ),
+      home: IntroScreen(
+        next: HomeScreen(
+          repository: repository,
+          stats: stats,
+          settings: settings,
+          leaderboard: leaderboard,
+          ranked: ranked,
+          pending: pending,
+          latestAppBuild: latestAppBuild,
+          openStore: openStore ?? openStorePage,
+          scoringV2Day: scoringV2Day,
+          scoringV3Day: scoringV3Day,
+          invites: invites,
+          season: season,
         ),
       ),
     );

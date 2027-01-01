@@ -10,6 +10,14 @@ abstract final class AppStrings {
   /// [tagline] on two even lines, beside the home screen's profile button.
   static const taglineHome = '%90 emin olduğun\naralığı ver.';
 
+  /// In Ramazan and bayram, in place of [taglineHome].
+  static String ramadanDay(int day) => "Ramazan'ın\n$day. günü";
+  static String eidDay(int day) => 'Bayramın kutlu olsun!\nRamazan Bayramı $day. gün';
+
+  /// The lamps between the minarets on the home screen: capitals drawn in
+  /// widgets/season_art.dart, which needs every letter used here.
+  static const mahya = ['HOŞ GELDİN', 'RAMAZAN'];
+
   // Number formatting
   static const million = 'milyon';
   static const billion = 'milyar';

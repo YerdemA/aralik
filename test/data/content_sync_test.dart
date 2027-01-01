@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:aralik/core/season.dart';
 import 'package:aralik/data/content_sync.dart';
 import 'package:aralik/data/question_repository.dart';
 import 'package:flutter/services.dart';
@@ -167,6 +168,19 @@ void main() {
     server['manifest.json'] = jsonEncode({...manifest, 'app_store_id': 'x'});
     await sync(force: true);
     expect(content().appStoreId, isNull);
+  });
+
+  test('the manifest can move or switch off the seasons', () async {
+    ContentSync content() =>
+        ContentSync(prefs, httpGet: fakeGet, clock: () => now);
+    final manifest = jsonDecode(server['manifest.json']!) as Map;
+    expect(content().seasons, same(SeasonCalendar.bundled));
+    server['manifest.json'] = jsonEncode({...manifest, 'seasons': []});
+    await sync(force: true);
+    expect(content().seasons.spans, isEmpty);
+    server['manifest.json'] = jsonEncode({...manifest, 'seasons': 'x'});
+    await sync(force: true);
+    expect(content().seasons, same(SeasonCalendar.bundled));
   });
 
   test('stores the scoring switch day from the manifest', () async {

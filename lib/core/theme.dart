@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 
 import '../data/question.dart';
 import 'scoring.dart';
+import 'season_look.dart';
 
 /// Brand colours. The indigo seeds the theme; the terracotta matches the
 /// philosopher's toga. The last group colours the result burst.
@@ -41,14 +42,18 @@ abstract final class Palette {
 
 /// App-wide light and dark themes (Material 3, system font).
 abstract final class AppTheme {
-  static ThemeData get light => _build(Brightness.light);
-  static ThemeData get dark => _build(Brightness.dark);
+  static ThemeData get light => of(Brightness.light);
+  static ThemeData get dark => of(Brightness.dark);
 
-  static ThemeData _build(Brightness brightness) {
+  /// The theme in a season's colours (core/season_look.dart).
+  static ThemeData of(
+    Brightness brightness, [
+    SeasonLook look = SeasonLook.classic,
+  ]) {
     final isLight = brightness == Brightness.light;
     final scheme =
         ColorScheme.fromSeed(
-          seedColor: Palette.indigo,
+          seedColor: look.seed,
           brightness: brightness,
           dynamicSchemeVariant: DynamicSchemeVariant.fidelity,
         ).copyWith(
@@ -60,8 +65,8 @@ abstract final class AppTheme {
           onTertiaryContainer: isLight
               ? const Color(0xFF3A1100)
               : const Color(0xFFFFDBCB),
-          surface: isLight ? const Color(0xFFFFF9F1) : const Color(0xFF14152B),
-          surfaceContainer: isLight ? null : const Color(0xFF1F2140),
+          surface: isLight ? look.surfaceLight : look.surfaceDark,
+          surfaceContainer: isLight ? null : look.containerDark,
         );
     final base = ThemeData(colorScheme: scheme, useMaterial3: true);
     const largeTarget = Size(64, 58);
@@ -141,7 +146,7 @@ abstract final class AppTheme {
         trackHeight: 10,
         thumbShape: RoundSliderThumbShape(enabledThumbRadius: 14),
       ),
-      extensions: [isLight ? GameColors.light : GameColors.dark],
+      extensions: [isLight ? GameColors.light : GameColors.dark, look],
     );
   }
 }
