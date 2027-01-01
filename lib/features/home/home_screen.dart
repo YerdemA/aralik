@@ -1255,7 +1255,10 @@ class _HomeScreenState extends State<HomeScreen> {
     await settings.markNameAsked();
     if (!mounted) return;
     var transfer = false;
-    await _askName(firstLaunch: true, onTransfer: () => transfer = true);
+    await _askName(
+      firstLaunch: true,
+      onTransfer: widget.backup == null ? null : () => transfer = true,
+    );
     if (transfer && mounted) await _openTransfer();
   }
 

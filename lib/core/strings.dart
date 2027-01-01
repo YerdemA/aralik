@@ -1608,7 +1608,8 @@ abstract final class AppStrings {
   static const backupCodeSaved = 'Kod galeriye kaydedildi.';
   static const backupCodeFileName = 'kabaca-tasima-kodu.png';
   static const backupCodeImageHint =
-      'Yeni telefonda: Ayarlar → Yedek ve taşıma → İlerlemem var';
+      'Yeni telefonda Ayarlar\'ı aç, Yedek ve taşıma bölümünde '
+      'İlerlemem var\'a dokun.';
   static const backupCodeRenew = 'Kodu yenile';
   static const backupCodeRenewHint = 'Eski kod hemen geçersiz olur.';
   static const backupCodeRenewed = 'Kod yenilendi. Yeni kodu kaydet.';
@@ -1622,7 +1623,7 @@ abstract final class AppStrings {
   static const transferTitle = 'İlerlemem var';
   static const transferHint = 'Başka telefondaki ilerlemeni buraya taşı.';
   static const transferBody =
-      'Eski telefonunda Ayarlar → Yedek ve taşıma bölümündeki ya da daha önce '
+      'Eski telefonunda Ayarlar\'ın Yedek ve taşıma bölümündeki ya da daha önce '
       'kaydettiğin 12 karakterlik kodu yaz.';
   static const transferCodeLabel = 'Taşıma kodu';
   static const transferCodeWrong =

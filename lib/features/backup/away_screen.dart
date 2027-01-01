@@ -52,7 +52,7 @@ class _AwayScreenState extends State<AwayScreen> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Icon(
-                    Icons.phonelink_rounded,
+                    Icons.phone_android_rounded,
                     size: 72,
                     color: Theme.of(context).colorScheme.primary,
                   ),
