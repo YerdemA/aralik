@@ -22,6 +22,7 @@ class StatsScreen extends StatelessWidget {
     required this.stats,
     required this.today,
     this.repository,
+    this.onPastDays,
   });
 
   final StatsStore stats;
@@ -29,6 +30,9 @@ class StatsScreen extends StatelessWidget {
 
   /// For the questions in "Cevapların"; null leaves the entry out.
   final QuestionRepository? repository;
+
+  /// Opens the earlier days' sets; null leaves the entry out.
+  final VoidCallback? onPastDays;
 
   @override
   Widget build(BuildContext context) {
@@ -50,6 +54,26 @@ class StatsScreen extends StatelessWidget {
                 children: [
                   if (repository case final repository?) ...[
                     _historyLink(context, repository),
+                    const SizedBox(height: 16),
+                  ],
+                  if (onPastDays != null) ...[
+                    Card(
+                      clipBehavior: Clip.antiAlias,
+                      child: ListTile(
+                        leading: const Icon(Icons.calendar_month_rounded),
+                        title: const Text(AppStrings.pastDays),
+                        subtitle: ListenableBuilder(
+                          listenable: stats,
+                          builder: (_, _) =>
+                              Text(switch (stats.unplayedDays(today).length) {
+                                0 => AppStrings.pastDaysAllDone,
+                                final n => AppStrings.pastDaysLeft(n),
+                              }),
+                        ),
+                        trailing: const Icon(Icons.chevron_right_rounded),
+                        onTap: onPastDays,
+                      ),
+                    ),
                     const SizedBox(height: 16),
                   ],
                   if (stats.answered > 0) ...[

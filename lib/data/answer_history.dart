@@ -6,7 +6,7 @@ import '../core/scoring.dart';
 import 'question.dart';
 
 /// Where a question was answered.
-enum AnswerMode { daily, free, math, duel, tournament, ramadan }
+enum AnswerMode { daily, free, math, duel, tournament, ramadan, past }
 
 /// Answers kept on the phone, newest last.
 const int answerHistoryLimit = 500;
