@@ -1,5 +1,5 @@
 {
- "approved": false,
+ "approved": true,
  "questions": [
   {
    "day": 8,
@@ -8,7 +8,10 @@
    "unit": "ayet",
    "kind": "magnitude",
    "source": "https://www.islamveihsan.com/surelerin-kurandaki-sirasi-mushaf-sirasi.html",
-   "fun_fact": "Mushaftaki son suredir."
+   "fun_fact": "Mushaftaki son suredir.",
+   "scale": {
+    "half": 3
+   }
   },
   {
    "day": 8,
@@ -17,7 +20,10 @@
    "unit": "vakit",
    "kind": "magnitude",
    "source": "https://islamansiklopedisi.org.tr/mirac",
-   "fun_fact": "Sonra beş vakte indirildi."
+   "fun_fact": "Sonra beş vakte indirildi.",
+   "scale": {
+    "factor": 2
+   }
   },
   {
    "day": 8,
@@ -26,7 +32,10 @@
    "unit": "yıl",
    "kind": "magnitude",
    "source": "https://islamansiklopedisi.org.tr/muhammed",
-   "fun_fact": ""
+   "fun_fact": "",
+   "scale": {
+    "half": 4
+   }
   },
   {
    "day": 8,
@@ -35,7 +44,10 @@
    "unit": "ayet",
    "kind": "magnitude",
    "source": "https://islamansiklopedisi.org.tr/tilavet-secdesi",
-   "fun_fact": "Bu ayetleri okuyan veya duyan kişi tilavet secdesi yapar."
+   "fun_fact": "Bu ayetleri okuyan veya duyan kişi tilavet secdesi yapar.",
+   "scale": {
+    "half": 5
+   }
   },
   {
    "day": 8,
@@ -44,7 +56,10 @@
    "unit": "kapı",
    "kind": "magnitude",
    "source": "https://islamansiklopedisi.org.tr/cehennem",
-   "fun_fact": ""
+   "fun_fact": "",
+   "scale": {
+    "half": 3
+   }
   },
   {
    "day": 9,
@@ -53,7 +68,10 @@
    "unit": "taş",
    "kind": "magnitude",
    "source": "https://islamansiklopedisi.org.tr/cemre",
-   "fun_fact": ""
+   "fun_fact": "",
+   "scale": {
+    "half": 3
+   }
   },
   {
    "day": 9,
@@ -62,7 +80,10 @@
    "unit": "kişi",
    "kind": "magnitude",
    "source": "https://islamansiklopedisi.org.tr/uhud-gazvesi",
-   "fun_fact": "Hz. Hamza da bu savaşta şehit oldu."
+   "fun_fact": "Hz. Hamza da bu savaşta şehit oldu.",
+   "scale": {
+    "factor": 2.5
+   }
   },
   {
    "day": 9,
@@ -71,7 +92,10 @@
    "unit": "cümle",
    "kind": "magnitude",
    "source": "https://islamansiklopedisi.org.tr/ezan",
-   "fun_fact": "Sabah ezanında bunlara iki cümle daha eklenir."
+   "fun_fact": "Sabah ezanında bunlara iki cümle daha eklenir.",
+   "scale": {
+    "half": 5
+   }
   },
   {
    "day": 9,
@@ -80,7 +104,10 @@
    "unit": "",
    "kind": "year",
    "source": "https://islamansiklopedisi.org.tr/ayasofya",
-   "fun_fact": ""
+   "fun_fact": "",
+   "scale": {
+    "half": 25
+   }
   },
   {
    "day": 9,
@@ -89,7 +116,10 @@
    "unit": "yıl",
    "kind": "magnitude",
    "source": "https://islamansiklopedisi.org.tr/osman",
-   "fun_fact": ""
+   "fun_fact": "",
+   "scale": {
+    "half": 4
+   }
   },
   {
    "day": 10,
@@ -98,7 +128,10 @@
    "unit": "",
    "kind": "year",
    "source": "https://islamansiklopedisi.org.tr/hatice",
-   "fun_fact": ""
+   "fun_fact": "",
+   "scale": {
+    "half": 25
+   }
   },
   {
    "day": 10,
@@ -107,7 +140,10 @@
    "unit": "secde",
    "kind": "magnitude",
    "source": "https://namaz.diyanet.gov.tr/namaz/html/kutuphane/HTML/NamazIlmihali/assets/common/downloads/publication.pdf",
-   "fun_fact": ""
+   "fun_fact": "",
+   "scale": {
+    "half": 3
+   }
   },
   {
    "day": 10,
@@ -116,7 +152,10 @@
    "unit": "oğul",
    "kind": "magnitude",
    "source": "https://islamansiklopedisi.org.tr/yusuf",
-   "fun_fact": "Hz. Yûsuf ile Bünyâmin aynı annedendi."
+   "fun_fact": "Hz. Yûsuf ile Bünyâmin aynı annedendi.",
+   "scale": {
+    "half": 4
+   }
   },
   {
    "day": 10,
@@ -125,7 +164,10 @@
    "unit": "sure",
    "kind": "magnitude",
    "source": "https://islamansiklopedisi.org.tr/kuran",
-   "fun_fact": "Yaygın görüşe göre böyledir."
+   "fun_fact": "Yaygın görüşe göre böyledir.",
+   "scale": {
+    "half": 12
+   }
   },
   {
    "day": 10,
@@ -134,7 +176,10 @@
    "unit": "ayet",
    "kind": "magnitude",
    "source": "https://www.islamveihsan.com/surelerin-kurandaki-sirasi-mushaf-sirasi.html",
-   "fun_fact": "Adını mağaraya sığınan gençlerden alır."
+   "fun_fact": "Adını mağaraya sığınan gençlerden alır.",
+   "scale": {
+    "factor": 2
+   }
   },
   {
    "day": 11,
@@ -143,7 +188,10 @@
    "unit": "ayet",
    "kind": "magnitude",
    "source": "https://www.islamveihsan.com/surelerin-kurandaki-sirasi-mushaf-sirasi.html",
-   "fun_fact": ""
+   "fun_fact": "",
+   "scale": {
+    "half": 3
+   }
   },
   {
    "day": 11,
@@ -152,7 +200,10 @@
    "unit": "kişi",
    "kind": "magnitude",
    "source": "https://islamansiklopedisi.org.tr/mescid-i-nebevi",
-   "fun_fact": ""
+   "fun_fact": "",
+   "scale": {
+    "factor": 3
+   }
   },
   {
    "day": 11,
@@ -161,7 +212,10 @@
    "unit": "",
    "kind": "year",
    "source": "https://islamansiklopedisi.org.tr/hilafet",
-   "fun_fact": ""
+   "fun_fact": "",
+   "scale": {
+    "half": 15
+   }
   },
   {
    "day": 11,
@@ -170,7 +224,10 @@
    "unit": "kapı",
    "kind": "magnitude",
    "source": "https://islamansiklopedisi.org.tr/cennet",
-   "fun_fact": "Reyyân kapısından oruç tutanlar girer."
+   "fun_fact": "Reyyân kapısından oruç tutanlar girer.",
+   "scale": {
+    "half": 3
+   }
   },
   {
    "day": 11,
@@ -179,7 +236,10 @@
    "unit": "m",
    "kind": "magnitude",
    "source": "https://islamansiklopedisi.org.tr/suleymaniye-camii-ve-kulliyesi",
-   "fun_fact": ""
+   "fun_fact": "",
+   "scale": {
+    "factor": 1.8
+   }
   },
   {
    "day": 12,
@@ -188,7 +248,10 @@
    "unit": "kez",
    "kind": "magnitude",
    "source": "https://islamansiklopedisi.org.tr/ezan",
-   "fun_fact": "Anlamı \"Haydi namaza\"dır."
+   "fun_fact": "Anlamı \"Haydi namaza\"dır.",
+   "scale": {
+    "half": 2
+   }
   },
   {
    "day": 12,
@@ -197,7 +260,10 @@
    "unit": "yaş",
    "kind": "magnitude",
    "source": "https://islamansiklopedisi.org.tr/muhammed",
-   "fun_fact": ""
+   "fun_fact": "",
+   "scale": {
+    "half": 8
+   }
   },
   {
    "day": 12,
@@ -206,7 +272,10 @@
    "unit": "kişi",
    "kind": "magnitude",
    "source": "https://islamansiklopedisi.org.tr/kurban",
-   "fun_fact": "Koyun ve keçi ise tek kişi adına kesilir."
+   "fun_fact": "Koyun ve keçi ise tek kişi adına kesilir.",
+   "scale": {
+    "half": 3
+   }
   },
   {
    "day": 12,
@@ -215,7 +284,10 @@
    "unit": "farz",
    "kind": "magnitude",
    "source": "https://namaz.diyanet.gov.tr/namaz/html/kutuphane/HTML/NamazIlmihali/assets/common/downloads/publication.pdf",
-   "fun_fact": "Yarısı namaza başlamadan önce, yarısı namazın içinde yerine getirilir."
+   "fun_fact": "Yarısı namaza başlamadan önce, yarısı namazın içinde yerine getirilir.",
+   "scale": {
+    "half": 4
+   }
   },
   {
    "day": 12,
@@ -224,7 +296,10 @@
    "unit": "cm",
    "kind": "magnitude",
    "source": "https://islamansiklopedisi.org.tr/kabe",
-   "fun_fact": ""
+   "fun_fact": "",
+   "scale": {
+    "factor": 2
+   }
   },
   {
    "day": 13,
@@ -233,7 +308,10 @@
    "unit": "ayet",
    "kind": "magnitude",
    "source": "https://www.islamveihsan.com/surelerin-kurandaki-sirasi-mushaf-sirasi.html",
-   "fun_fact": "Ebrehe'nin fillerle gelen ordusunu anlatır."
+   "fun_fact": "Ebrehe'nin fillerle gelen ordusunu anlatır.",
+   "scale": {
+    "half": 3
+   }
   },
   {
    "day": 13,
@@ -242,7 +320,10 @@
    "unit": "yıl",
    "kind": "magnitude",
    "source": "https://islamansiklopedisi.org.tr/suleymaniye-camii-ve-kulliyesi",
-   "fun_fact": "Mimarı Mimar Sinan'dır."
+   "fun_fact": "Mimarı Mimar Sinan'dır.",
+   "scale": {
+    "half": 4
+   }
   },
   {
    "day": 13,
@@ -251,7 +332,10 @@
    "unit": "sayfa",
    "kind": "magnitude",
    "source": "https://islamansiklopedisi.org.tr/suhuf",
-   "fun_fact": "Hz. Âdem, Şît, İdris ve İbrahim'e verilmiştir."
+   "fun_fact": "Hz. Âdem, Şît, İdris ve İbrahim'e verilmiştir.",
+   "scale": {
+    "factor": 2.5
+   }
   },
   {
    "day": 13,
@@ -260,7 +344,10 @@
    "unit": "",
    "kind": "year",
    "source": "https://islamansiklopedisi.org.tr/ebu-bekir",
-   "fun_fact": ""
+   "fun_fact": "",
+   "scale": {
+    "half": 25
+   }
   },
   {
    "day": 13,
@@ -269,16 +356,22 @@
    "unit": "kişi",
    "kind": "magnitude",
    "source": "https://islamansiklopedisi.org.tr/muhammed",
-   "fun_fact": "Kaynaklarda 313 sayısı da geçer."
+   "fun_fact": "Kaynaklarda 313 sayısı da geçer.",
+   "scale": {
+    "factor": 2.5
+   }
   },
   {
    "day": 14,
    "text": "Mevlid Kandili, Rebîülevvel ayının kaçıncı gecesidir?",
    "answer": 12,
-   "unit": "gece",
+   "unit": "",
    "kind": "magnitude",
    "source": "https://islamansiklopedisi.org.tr/mevlid",
-   "fun_fact": "Hz. Muhammed'in doğduğu gece kabul edilir."
+   "fun_fact": "Hz. Muhammed'in doğduğu gece kabul edilir.",
+   "scale": {
+    "half": 8
+   }
   },
   {
    "day": 14,
@@ -287,7 +380,10 @@
    "unit": "rekât",
    "kind": "magnitude",
    "source": "https://islamansiklopedisi.org.tr/namaz",
-   "fun_fact": ""
+   "fun_fact": "",
+   "scale": {
+    "half": 6
+   }
   },
   {
    "day": 14,
@@ -296,7 +392,10 @@
    "unit": "vakit",
    "kind": "magnitude",
    "source": "https://islamansiklopedisi.org.tr/bayram",
-   "fun_fact": "Arefe günü sabah namazıyla başlar."
+   "fun_fact": "Arefe günü sabah namazıyla başlar.",
+   "scale": {
+    "half": 8
+   }
   },
   {
    "day": 14,
@@ -305,7 +404,10 @@
    "unit": "yaş",
    "kind": "magnitude",
    "source": "https://islamansiklopedisi.org.tr/muhammed",
-   "fun_fact": ""
+   "fun_fact": "",
+   "scale": {
+    "half": 4
+   }
   },
   {
    "day": 14,
@@ -314,7 +416,10 @@
    "unit": "kez",
    "kind": "magnitude",
    "source": "https://islamansiklopedisi.org.tr/hac",
-   "fun_fact": "Her gidiş ve her geliş ayrı sayılır."
+   "fun_fact": "Her gidiş ve her geliş ayrı sayılır.",
+   "scale": {
+    "half": 3
+   }
   }
  ]
 }

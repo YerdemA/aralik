@@ -103,5 +103,26 @@
   "license": "CC BY-SA 4.0",
   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
   "url": "https://tr.wikipedia.org/"
+ },
+ {
+  "name": "TDV İslâm Ansiklopedisi",
+  "attribution": "TDV İslâm Ansiklopedisi, Türkiye Diyanet Vakfı. Ramazan sorularının çoğu buradaki bilgilere dayanır; metin alınmamıştır.",
+  "license": "Telifli eser; yalnızca olgusal bilgi kullanıldı",
+  "license_url": "https://islamansiklopedisi.org.tr/",
+  "url": "https://islamansiklopedisi.org.tr/"
+ },
+ {
+  "name": "Diyanet Namaz İlmihali",
+  "attribution": "Diyanet İşleri Başkanlığı, Namaz İlmihali. Ramazan setindeki bazı namaz soruları; metin alınmamıştır.",
+  "license": "Telifli eser; yalnızca olgusal bilgi kullanıldı",
+  "license_url": "https://namaz.diyanet.gov.tr/",
+  "url": "https://namaz.diyanet.gov.tr/"
+ },
+ {
+  "name": "İslam ve İhsan",
+  "attribution": "İslam ve İhsan, sure listesi. Ramazan setindeki bazı ayet sayıları; metin alınmamıştır.",
+  "license": "Telifli eser; yalnızca olgusal bilgi kullanıldı",
+  "license_url": "https://www.islamveihsan.com/",
+  "url": "https://www.islamveihsan.com/"
  }
 ]

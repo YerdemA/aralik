@@ -202,6 +202,38 @@ void main() {
         );
         await tester.pump(const Duration(milliseconds: 500));
         await snapPhone(tester, out, 'r-set-soru');
+        // How far the slider opens: a year, a small count, a large number.
+        final sets = await repository.ramadanSets();
+        for (final (name, text, guess) in [
+          ('yil', 'Hz. Ömer hangi yıl', '632'),
+          ('az', 'Cenaze namazında', '4'),
+          ('cok', 'Büyük Çamlıca Camii\'nde', '50000'),
+        ]) {
+          final q = sets
+              .expand((s) => s)
+              .firstWhere((q) => q.text.contains(text));
+          await tester.pumpWidget(
+            phoneApp(
+              GameScreen(
+                key: UniqueKey(),
+                questions: [q],
+                startQuestion: (_) => shown,
+                now: () => shown.add(const Duration(seconds: 4)),
+              ),
+              look: look,
+            ),
+          );
+          await tester.pump(const Duration(milliseconds: 500));
+          for (final digit in guess.split('')) {
+            await tester.tap(find.widgetWithText(InkWell, digit).first);
+            await tester.pump();
+          }
+          await tester.tap(find.text(AppStrings.next));
+          await tester.pump(const Duration(milliseconds: 500));
+          await tester.drag(find.byType(Slider), const Offset(900, 0));
+          await tester.pump(const Duration(milliseconds: 500));
+          await snapPhone(tester, out, 'r-aralik-$name');
+        }
         await tester.pumpWidget(
           phoneApp(
             SummaryScreen(

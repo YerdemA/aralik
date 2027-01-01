@@ -1,5 +1,5 @@
 {
- "approved": false,
+ "approved": true,
  "questions": [
   {
    "day": 22,
@@ -8,7 +8,10 @@
    "unit": "sahabi",
    "kind": "magnitude",
    "source": "https://islamansiklopedisi.org.tr/asere-i-mubessere",
-   "fun_fact": ""
+   "fun_fact": "",
+   "scale": {
+    "half": 4
+   }
   },
   {
    "day": 22,
@@ -17,7 +20,10 @@
    "unit": "hizb",
    "kind": "magnitude",
    "source": "https://islamansiklopedisi.org.tr/mushaf",
-   "fun_fact": ""
+   "fun_fact": "",
+   "scale": {
+    "half": 2
+   }
   },
   {
    "day": 22,
@@ -26,7 +32,10 @@
    "unit": "farz",
    "kind": "magnitude",
    "source": "https://islamansiklopedisi.org.tr/gusul",
-   "fun_fact": ""
+   "fun_fact": "",
+   "scale": {
+    "half": 2
+   }
   },
   {
    "day": 22,
@@ -35,16 +44,22 @@
    "unit": "",
    "kind": "year",
    "source": "https://islamansiklopedisi.org.tr/muhammed",
-   "fun_fact": ""
+   "fun_fact": "",
+   "scale": {
+    "half": 25
+   }
   },
   {
    "day": 22,
    "text": "Yâsîn, Kur'an'ın kaçıncı suresidir?",
    "answer": 36,
-   "unit": "sure",
+   "unit": "",
    "kind": "magnitude",
    "source": "https://www.islamveihsan.com/surelerin-kurandaki-sirasi-mushaf-sirasi.html",
-   "fun_fact": ""
+   "fun_fact": "",
+   "scale": {
+    "half": 30
+   }
   },
   {
    "day": 23,
@@ -53,7 +68,10 @@
    "unit": "tekbir",
    "kind": "magnitude",
    "source": "https://islamansiklopedisi.org.tr/cenaze",
-   "fun_fact": "Rükûsu ve secdesi yoktur, ayakta kılınır."
+   "fun_fact": "Rükûsu ve secdesi yoktur, ayakta kılınır.",
+   "scale": {
+    "half": 2
+   }
   },
   {
    "day": 23,
@@ -62,7 +80,10 @@
    "unit": "",
    "kind": "year",
    "source": "https://islamansiklopedisi.org.tr/ali",
-   "fun_fact": ""
+   "fun_fact": "",
+   "scale": {
+    "half": 25
+   }
   },
   {
    "day": 23,
@@ -71,7 +92,10 @@
    "unit": "m",
    "kind": "magnitude",
    "source": "https://en.wikipedia.org/wiki/%C3%87aml%C4%B1ca_Mosque",
-   "fun_fact": "Ölçü, İstanbul'un plaka kodundan gelir."
+   "fun_fact": "Ölçü, İstanbul'un plaka kodundan gelir.",
+   "scale": {
+    "factor": 1.8
+   }
   },
   {
    "day": 23,
@@ -80,7 +104,10 @@
    "unit": "yıl",
    "kind": "magnitude",
    "source": "https://islamansiklopedisi.org.tr/muhammed",
-   "fun_fact": ""
+   "fun_fact": "",
+   "scale": {
+    "half": 5
+   }
   },
   {
    "day": 23,
@@ -89,7 +116,10 @@
    "unit": "ayet",
    "kind": "magnitude",
    "source": "https://www.islamveihsan.com/surelerin-kurandaki-sirasi-mushaf-sirasi.html",
-   "fun_fact": "Halk arasında Tebâreke diye de bilinir."
+   "fun_fact": "Halk arasında Tebâreke diye de bilinir.",
+   "scale": {
+    "factor": 2
+   }
   },
   {
    "day": 24,
@@ -98,7 +128,10 @@
    "unit": "gün",
    "kind": "magnitude",
    "source": "https://islamansiklopedisi.org.tr/bayram",
-   "fun_fact": ""
+   "fun_fact": "",
+   "scale": {
+    "half": 2
+   }
   },
   {
    "day": 24,
@@ -107,7 +140,10 @@
    "unit": "peygamber",
    "kind": "magnitude",
    "source": "https://islamansiklopedisi.org.tr/peygamber",
-   "fun_fact": "Hz. Nûh, İbrahim, Mûsâ, Îsâ ve Muhammed."
+   "fun_fact": "Hz. Nûh, İbrahim, Mûsâ, Îsâ ve Muhammed.",
+   "scale": {
+    "half": 3
+   }
   },
   {
    "day": 24,
@@ -116,7 +152,10 @@
    "unit": "yaş",
    "kind": "magnitude",
    "source": "https://islamansiklopedisi.org.tr/muhammed",
-   "fun_fact": ""
+   "fun_fact": "",
+   "scale": {
+    "half": 8
+   }
   },
   {
    "day": 24,
@@ -125,16 +164,22 @@
    "unit": "kg",
    "kind": "magnitude",
    "source": "https://islamansiklopedisi.org.tr/zekat",
-   "fun_fact": ""
+   "fun_fact": "",
+   "scale": {
+    "factor": 2.5
+   }
   },
   {
    "day": 24,
    "text": "Berat Kandili, Şâban ayının kaçıncı gecesidir?",
    "answer": 15,
-   "unit": "gece",
+   "unit": "",
    "kind": "magnitude",
    "source": "https://islamansiklopedisi.org.tr/berat-gecesi",
-   "fun_fact": ""
+   "fun_fact": "",
+   "scale": {
+    "half": 8
+   }
   },
   {
    "day": 25,
@@ -143,7 +188,10 @@
    "unit": "kez",
    "kind": "magnitude",
    "source": "https://islamansiklopedisi.org.tr/kabe",
-   "fun_fact": "Her dönüşe \"şavt\" denir."
+   "fun_fact": "Her dönüşe \"şavt\" denir.",
+   "scale": {
+    "half": 3
+   }
   },
   {
    "day": 25,
@@ -152,7 +200,10 @@
    "unit": "ayet",
    "kind": "magnitude",
    "source": "https://www.islamveihsan.com/surelerin-kurandaki-sirasi-mushaf-sirasi.html",
-   "fun_fact": ""
+   "fun_fact": "",
+   "scale": {
+    "half": 3
+   }
   },
   {
    "day": 25,
@@ -161,7 +212,10 @@
    "unit": "m",
    "kind": "magnitude",
    "source": "https://islamansiklopedisi.org.tr/hendek-gazvesi",
-   "fun_fact": ""
+   "fun_fact": "",
+   "scale": {
+    "factor": 3
+   }
   },
   {
    "day": 25,
@@ -170,7 +224,10 @@
    "unit": "rekât",
    "kind": "magnitude",
    "source": "https://islamansiklopedisi.org.tr/namaz",
-   "fun_fact": ""
+   "fun_fact": "",
+   "scale": {
+    "half": 12
+   }
   },
   {
    "day": 25,
@@ -179,7 +236,10 @@
    "unit": "m",
    "kind": "magnitude",
    "source": "https://islamansiklopedisi.org.tr/zemzem",
-   "fun_fact": ""
+   "fun_fact": "",
+   "scale": {
+    "factor": 2.5
+   }
   },
   {
    "day": 26,
@@ -188,16 +248,22 @@
    "unit": "kez",
    "kind": "magnitude",
    "source": "https://islamansiklopedisi.org.tr/namaz",
-   "fun_fact": ""
+   "fun_fact": "",
+   "scale": {
+    "half": 2
+   }
   },
   {
    "day": 26,
    "text": "Kadir Gecesi yaygın olarak Ramazan'ın kaçıncı gecesinde kutlanır?",
    "answer": 27,
-   "unit": "gece",
+   "unit": "",
    "kind": "magnitude",
    "source": "https://islamansiklopedisi.org.tr/kadir-gecesi",
-   "fun_fact": ""
+   "fun_fact": "",
+   "scale": {
+    "half": 8
+   }
   },
   {
    "day": 26,
@@ -206,7 +272,10 @@
    "unit": "sure",
    "kind": "magnitude",
    "source": "https://islamansiklopedisi.org.tr/kuran",
-   "fun_fact": "Yaygın görüşe göre böyledir."
+   "fun_fact": "Yaygın görüşe göre böyledir.",
+   "scale": {
+    "half": 20
+   }
   },
   {
    "day": 26,
@@ -215,7 +284,10 @@
    "unit": "",
    "kind": "year",
    "source": "https://islamansiklopedisi.org.tr/muhammed",
-   "fun_fact": "İlk ayetler Alak Suresi'ndedir ve \"Oku\" emriyle başlar."
+   "fun_fact": "İlk ayetler Alak Suresi'ndedir ve \"Oku\" emriyle başlar.",
+   "scale": {
+    "half": 25
+   }
   },
   {
    "day": 26,
@@ -224,7 +296,10 @@
    "unit": "kubbe",
    "kind": "magnitude",
    "source": "https://en.wikipedia.org/wiki/Bursa_Grand_Mosque",
-   "fun_fact": "Kubbeler beşerli dört sıra hâlindedir."
+   "fun_fact": "Kubbeler beşerli dört sıra hâlindedir.",
+   "scale": {
+    "half": 8
+   }
   },
   {
    "day": 27,
@@ -233,7 +308,10 @@
    "unit": "ayet",
    "kind": "magnitude",
    "source": "https://www.islamveihsan.com/surelerin-kurandaki-sirasi-mushaf-sirasi.html",
-   "fun_fact": ""
+   "fun_fact": "",
+   "scale": {
+    "half": 5
+   }
   },
   {
    "day": 27,
@@ -242,7 +320,10 @@
    "unit": "kişi",
    "kind": "magnitude",
    "source": "https://islamansiklopedisi.org.tr/mescid-i-haram",
-   "fun_fact": ""
+   "fun_fact": "",
+   "scale": {
+    "factor": 3
+   }
   },
   {
    "day": 27,
@@ -251,7 +332,10 @@
    "unit": "yer",
    "kind": "magnitude",
    "source": "https://islamansiklopedisi.org.tr/cemre",
-   "fun_fact": "Bu yerlerin her birine \"cemre\" denir."
+   "fun_fact": "Bu yerlerin her birine \"cemre\" denir.",
+   "scale": {
+    "half": 2
+   }
   },
   {
    "day": 27,
@@ -260,7 +344,10 @@
    "unit": "kişi",
    "kind": "magnitude",
    "source": "https://islamansiklopedisi.org.tr/uhud-gazvesi",
-   "fun_fact": ""
+   "fun_fact": "",
+   "scale": {
+    "factor": 3
+   }
   },
   {
    "day": 27,
@@ -269,7 +356,10 @@
    "unit": "şart",
    "kind": "magnitude",
    "source": "https://islamansiklopedisi.org.tr/iman",
-   "fun_fact": ""
+   "fun_fact": "",
+   "scale": {
+    "half": 3
+   }
   },
   {
    "day": 28,
@@ -278,7 +368,10 @@
    "unit": "",
    "kind": "year",
    "source": "https://islamansiklopedisi.org.tr/ayasofya",
-   "fun_fact": ""
+   "fun_fact": "",
+   "scale": {
+    "half": 8
+   }
   },
   {
    "day": 28,
@@ -287,7 +380,10 @@
    "unit": "tekbir",
    "kind": "magnitude",
    "source": "https://islamansiklopedisi.org.tr/bayram",
-   "fun_fact": "Tekbirler iki rekâta eşit dağılır."
+   "fun_fact": "Tekbirler iki rekâta eşit dağılır.",
+   "scale": {
+    "half": 3
+   }
   },
   {
    "day": 28,
@@ -296,7 +392,10 @@
    "unit": "derece",
    "kind": "magnitude",
    "source": "https://islamansiklopedisi.org.tr/namaz",
-   "fun_fact": ""
+   "fun_fact": "",
+   "scale": {
+    "half": 8
+   }
   },
   {
    "day": 28,
@@ -305,7 +404,10 @@
    "unit": "sınıf",
    "kind": "magnitude",
    "source": "https://islamansiklopedisi.org.tr/zekat",
-   "fun_fact": ""
+   "fun_fact": "",
+   "scale": {
+    "half": 3
+   }
   },
   {
    "day": 28,
@@ -314,7 +416,10 @@
    "unit": "gün",
    "kind": "magnitude",
    "source": "https://islamansiklopedisi.org.tr/bayram",
-   "fun_fact": ""
+   "fun_fact": "",
+   "scale": {
+    "half": 2
+   }
   }
  ]
 }

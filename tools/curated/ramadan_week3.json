@@ -1,5 +1,5 @@
 {
- "approved": false,
+ "approved": true,
  "questions": [
   {
    "day": 15,
@@ -8,7 +8,10 @@
    "unit": "ayet",
    "kind": "magnitude",
    "source": "https://islamansiklopedisi.org.tr/kuran",
-   "fun_fact": "Asr ve Nasr sureleri de aynı sayıda ayetten oluşur."
+   "fun_fact": "Asr ve Nasr sureleri de aynı sayıda ayetten oluşur.",
+   "scale": {
+    "half": 3
+   }
   },
   {
    "day": 15,
@@ -17,7 +20,10 @@
    "unit": "besmele",
    "kind": "magnitude",
    "source": "https://islamansiklopedisi.org.tr/besmele",
-   "fun_fact": "Tevbe Suresi besmeleyle başlamaz, Neml Suresi'nde ise iki kez geçer."
+   "fun_fact": "Tevbe Suresi besmeleyle başlamaz, Neml Suresi'nde ise iki kez geçer.",
+   "scale": {
+    "half": 25
+   }
   },
   {
    "day": 15,
@@ -26,7 +32,10 @@
    "unit": "şerefe",
    "kind": "magnitude",
    "source": "https://islamansiklopedisi.org.tr/suleymaniye-camii-ve-kulliyesi",
-   "fun_fact": "Kanûnî'nin onuncu Osmanlı padişahı olduğuna işaret ettiği söylenir."
+   "fun_fact": "Kanûnî'nin onuncu Osmanlı padişahı olduğuna işaret ettiği söylenir.",
+   "scale": {
+    "half": 4
+   }
   },
   {
    "day": 15,
@@ -35,7 +44,10 @@
    "unit": "yıl",
    "kind": "magnitude",
    "source": "https://islamansiklopedisi.org.tr/yusuf",
-   "fun_fact": ""
+   "fun_fact": "",
+   "scale": {
+    "half": 3
+   }
   },
   {
    "day": 15,
@@ -44,7 +56,10 @@
    "unit": "kişi",
    "kind": "magnitude",
    "source": "https://islamansiklopedisi.org.tr/hendek-gazvesi",
-   "fun_fact": "Hendek kazma fikri Selmân-ı Fârisî'den geldi."
+   "fun_fact": "Hendek kazma fikri Selmân-ı Fârisî'den geldi.",
+   "scale": {
+    "factor": 3
+   }
   },
   {
    "day": 16,
@@ -53,7 +68,10 @@
    "unit": "gün",
    "kind": "magnitude",
    "source": "https://islamansiklopedisi.org.tr/oruc",
-   "fun_fact": ""
+   "fun_fact": "",
+   "scale": {
+    "half": 3
+   }
   },
   {
    "day": 16,
@@ -62,7 +80,10 @@
    "unit": "yıl",
    "kind": "magnitude",
    "source": "https://islamansiklopedisi.org.tr/ebu-bekir",
-   "fun_fact": ""
+   "fun_fact": "",
+   "scale": {
+    "half": 4
+   }
   },
   {
    "day": 16,
@@ -71,7 +92,10 @@
    "unit": "kat",
    "kind": "magnitude",
    "source": "https://islamansiklopedisi.org.tr/mescid-i-nebevi",
-   "fun_fact": "Mescid-i Harâm bunun dışındadır."
+   "fun_fact": "Mescid-i Harâm bunun dışındadır.",
+   "scale": {
+    "factor": 5
+   }
   },
   {
    "day": 16,
@@ -80,7 +104,10 @@
    "unit": "yıl",
    "kind": "magnitude",
    "source": "https://islamansiklopedisi.org.tr/hatice",
-   "fun_fact": ""
+   "fun_fact": "",
+   "scale": {
+    "half": 8
+   }
   },
   {
    "day": 16,
@@ -89,7 +116,10 @@
    "unit": "rekât",
    "kind": "magnitude",
    "source": "https://namaz.diyanet.gov.tr/namaz/html/kutuphane/HTML/NamazIlmihali/assets/common/downloads/publication.pdf",
-   "fun_fact": "Yatsı namazından sonra kılınır."
+   "fun_fact": "Yatsı namazından sonra kılınır.",
+   "scale": {
+    "half": 2
+   }
   },
   {
    "day": 17,
@@ -98,7 +128,10 @@
    "unit": "yıldız",
    "kind": "magnitude",
    "source": "https://islamansiklopedisi.org.tr/yusuf",
-   "fun_fact": ""
+   "fun_fact": "",
+   "scale": {
+    "half": 4
+   }
   },
   {
    "day": 17,
@@ -107,7 +140,10 @@
    "unit": "kişi",
    "kind": "magnitude",
    "source": "https://www.haberturk.com/pew-en-hizli-nufus-artisi-musluman-toplumlarda-3798370",
-   "fun_fact": ""
+   "fun_fact": "",
+   "scale": {
+    "half": 8
+   }
   },
   {
    "day": 17,
@@ -116,16 +152,22 @@
    "unit": "kişi",
    "kind": "magnitude",
    "source": "https://islamansiklopedisi.org.tr/muhammed",
-   "fun_fact": ""
+   "fun_fact": "",
+   "scale": {
+    "factor": 2.5
+   }
   },
   {
    "day": 17,
    "text": "Kurban Bayramı, Zilhicce ayının kaçıncı günü başlar?",
    "answer": 10,
-   "unit": "gün",
+   "unit": "",
    "kind": "magnitude",
    "source": "https://islamansiklopedisi.org.tr/bayram",
-   "fun_fact": ""
+   "fun_fact": "",
+   "scale": {
+    "half": 8
+   }
   },
   {
    "day": 17,
@@ -134,7 +176,10 @@
    "unit": "ayet",
    "kind": "magnitude",
    "source": "https://islamansiklopedisi.org.tr/fatiha-suresi",
-   "fun_fact": "Kur'an'ın ilk suresidir, adı \"açılış\" anlamına gelir."
+   "fun_fact": "Kur'an'ın ilk suresidir, adı \"açılış\" anlamına gelir.",
+   "scale": {
+    "half": 3
+   }
   },
   {
    "day": 18,
@@ -143,7 +188,10 @@
    "unit": "km",
    "kind": "magnitude",
    "source": "https://islamansiklopedisi.org.tr/hira",
-   "fun_fact": "İlk vahiy burada gelmiştir."
+   "fun_fact": "İlk vahiy burada gelmiştir.",
+   "scale": {
+    "factor": 3
+   }
   },
   {
    "day": 18,
@@ -152,16 +200,22 @@
    "unit": "",
    "kind": "year",
    "source": "https://islamansiklopedisi.org.tr/omer",
-   "fun_fact": ""
+   "fun_fact": "",
+   "scale": {
+    "half": 25
+   }
   },
   {
    "day": 18,
    "text": "Âyetü'l-kürsî, Bakara Suresi'nin kaçıncı ayetidir?",
    "answer": 255,
-   "unit": "ayet",
+   "unit": "",
    "kind": "magnitude",
    "source": "https://islamansiklopedisi.org.tr/ayetul-kursi",
-   "fun_fact": ""
+   "fun_fact": "",
+   "scale": {
+    "factor": 1.6
+   }
   },
   {
    "day": 18,
@@ -170,7 +224,10 @@
    "unit": "gün",
    "kind": "magnitude",
    "source": "https://islamansiklopedisi.org.tr/muhammed",
-   "fun_fact": ""
+   "fun_fact": "",
+   "scale": {
+    "half": 3
+   }
   },
   {
    "day": 18,
@@ -179,7 +236,10 @@
    "unit": "rekât",
    "kind": "magnitude",
    "source": "https://islamansiklopedisi.org.tr/namaz",
-   "fun_fact": ""
+   "fun_fact": "",
+   "scale": {
+    "half": 2
+   }
   },
   {
    "day": 19,
@@ -188,16 +248,22 @@
    "unit": "",
    "kind": "year",
    "source": "https://islamansiklopedisi.org.tr/mevlid",
-   "fun_fact": "Asıl adı Vesîletü'n-necât, yani \"kurtuluş vesilesi\"dir."
+   "fun_fact": "Asıl adı Vesîletü'n-necât, yani \"kurtuluş vesilesi\"dir.",
+   "scale": {
+    "half": 60
+   }
   },
   {
    "day": 19,
    "text": "Aşure Günü, Muharrem ayının kaçıncı günüdür?",
    "answer": 10,
-   "unit": "gün",
+   "unit": "",
    "kind": "magnitude",
    "source": "https://islamansiklopedisi.org.tr/asura",
-   "fun_fact": ""
+   "fun_fact": "",
+   "scale": {
+    "half": 8
+   }
   },
   {
    "day": 19,
@@ -206,7 +272,10 @@
    "unit": "rekât",
    "kind": "magnitude",
    "source": "https://islamansiklopedisi.org.tr/cuma",
-   "fun_fact": ""
+   "fun_fact": "",
+   "scale": {
+    "half": 2
+   }
   },
   {
    "day": 19,
@@ -215,7 +284,10 @@
    "unit": "kişi",
    "kind": "magnitude",
    "source": "https://en.wikipedia.org/wiki/%C3%87aml%C4%B1ca_Mosque",
-   "fun_fact": ""
+   "fun_fact": "",
+   "scale": {
+    "factor": 2.5
+   }
   },
   {
    "day": 19,
@@ -224,7 +296,10 @@
    "unit": "ayet",
    "kind": "magnitude",
    "source": "https://www.islamveihsan.com/surelerin-kurandaki-sirasi-mushaf-sirasi.html",
-   "fun_fact": "Hz. Yûsuf'un hayatını baştan sona anlatır."
+   "fun_fact": "Hz. Yûsuf'un hayatını baştan sona anlatır.",
+   "scale": {
+    "factor": 2
+   }
   },
   {
    "day": 20,
@@ -233,7 +308,10 @@
    "unit": "",
    "kind": "year",
    "source": "https://islamansiklopedisi.org.tr/muhammed",
-   "fun_fact": ""
+   "fun_fact": "",
+   "scale": {
+    "half": 25
+   }
   },
   {
    "day": 20,
@@ -242,7 +320,10 @@
    "unit": "peygamber",
    "kind": "magnitude",
    "source": "https://islamansiklopedisi.org.tr/peygamber",
-   "fun_fact": ""
+   "fun_fact": "",
+   "scale": {
+    "factor": 3
+   }
   },
   {
    "day": 20,
@@ -251,7 +332,10 @@
    "unit": "yaş",
    "kind": "magnitude",
    "source": "https://islamansiklopedisi.org.tr/muhammed",
-   "fun_fact": "Taşı bir örtüyle bütün kabilelere birlikte taşıttı."
+   "fun_fact": "Taşı bir örtüyle bütün kabilelere birlikte taşıttı.",
+   "scale": {
+    "half": 8
+   }
   },
   {
    "day": 20,
@@ -260,7 +344,10 @@
    "unit": "taş",
    "kind": "magnitude",
    "source": "https://islamansiklopedisi.org.tr/cemre",
-   "fun_fact": ""
+   "fun_fact": "",
+   "scale": {
+    "factor": 2
+   }
   },
   {
    "day": 20,
@@ -269,7 +356,10 @@
    "unit": "gün",
    "kind": "magnitude",
    "source": "https://islamansiklopedisi.org.tr/itikaf",
-   "fun_fact": "İtikâf, ibadet için camide kalmaktır."
+   "fun_fact": "İtikâf, ibadet için camide kalmaktır.",
+   "scale": {
+    "half": 4
+   }
   },
   {
    "day": 21,
@@ -278,7 +368,10 @@
    "unit": "rekât",
    "kind": "magnitude",
    "source": "https://islamansiklopedisi.org.tr/namaz",
-   "fun_fact": ""
+   "fun_fact": "",
+   "scale": {
+    "half": 2
+   }
   },
   {
    "day": 21,
@@ -287,7 +380,10 @@
    "unit": "",
    "kind": "year",
    "source": "https://islamansiklopedisi.org.tr/ayasofya",
-   "fun_fact": ""
+   "fun_fact": "",
+   "scale": {
+    "half": 15
+   }
   },
   {
    "day": 21,
@@ -296,16 +392,22 @@
    "unit": "yıl",
    "kind": "magnitude",
    "source": "https://islamansiklopedisi.org.tr/omer",
-   "fun_fact": ""
+   "fun_fact": "",
+   "scale": {
+    "half": 4
+   }
   },
   {
    "day": 21,
    "text": "Miraç Kandili, Receb ayının kaçıncı gecesidir?",
    "answer": 27,
-   "unit": "gece",
+   "unit": "",
    "kind": "magnitude",
    "source": "https://islamansiklopedisi.org.tr/mirac",
-   "fun_fact": ""
+   "fun_fact": "",
+   "scale": {
+    "half": 8
+   }
   },
   {
    "day": 21,
@@ -314,7 +416,10 @@
    "unit": "ayet",
    "kind": "magnitude",
    "source": "https://www.islamveihsan.com/surelerin-kurandaki-sirasi-mushaf-sirasi.html",
-   "fun_fact": ""
+   "fun_fact": "",
+   "scale": {
+    "factor": 2
+   }
   }
  ]
 }

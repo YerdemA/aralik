@@ -132,8 +132,17 @@ AnswerScale? scaleUnder(ScoreRule rule, Question q) => switch (rule) {
 /// The refined rule (v3): a question with its own [Question.scale] gets it
 /// (linear ± units, or a narrower ÷f … ×f); the rest, percentages and
 /// years keep [scaleOf].
+///
+/// Ramazan's own sets also bring a ± for their years: ±370 would be far too
+/// wide for dates everyone places around 600–660. Such a question is never
+/// in the bank, so the server has no such case.
 AnswerScale refinedScaleOf(Question q) {
   final own = q.scale;
+  if (q.kind == QuestionKind.year && q.category == QuestionCategory.islam) {
+    if (own?.half case final half?) {
+      return (maxFactor: 0, maxYearHalf: half, linearHalf: 0);
+    }
+  }
   if (own == null ||
       q.kind != QuestionKind.magnitude ||
       isPercentUnit(q.unit)) {

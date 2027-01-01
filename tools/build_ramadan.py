@@ -4,9 +4,10 @@ Usage:  python tools/build_ramadan.py            approved files only
         python tools/build_ramadan.py --draft OUT  every file, for previews
 
 Reads tools/curated/ramadan_week*.json: {"approved": bool, "questions":
-[{day, text, answer, unit, kind, source, fun_fact}]}, five questions a day.
+[{day, text, answer, unit, kind, scale, source, fun_fact}]}, five questions a day.
 The days must follow each other from 1, as the app picks the set by the day
-of Ramazan. They stay out of the bank, so no other mode asks them.
+of Ramazan. Each has its own slider scale, {"half": N} or {"factor": F} as in
+scales.json; unlike in the bank a year has one too, always a half. They stay out of the bank, so no other mode asks them.
 """
 
 from __future__ import annotations
@@ -18,7 +19,19 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "assets" / "questions" / "ramadan.json"
 PER_DAY = 5
-FACTOR = 3  # as culture_tr in scales.json
+MAX_HALF, MAX_FACTOR = 1000, 20  # as QuestionScale in question.dart
+
+
+def scale_of(path: Path, q: dict) -> dict:
+    scale = q.get("scale", {})
+    half, factor = scale.get("half"), scale.get("factor")
+    good = len(scale) == 1 and (
+        (isinstance(half, int) and 1 <= half <= MAX_HALF)
+        or (factor is not None and 1 < factor <= MAX_FACTOR and q["kind"] == "magnitude")
+    )
+    if not good:
+        sys.exit(f"{path.name}: bad scale: {q['text']}")
+    return scale
 
 
 def build(draft: bool) -> dict:
@@ -35,7 +48,9 @@ def build(draft: bool) -> dict:
             texts.add(q["text"])
             if q["kind"] not in ("magnitude", "year") or not q["source"].startswith("https://"):
                 sys.exit(f"{path.name}: bad kind or source: {q['text']}")
-            if (q["kind"] == "year") != (q["unit"] == ""):
+            # "Kaçıncı …" asks for a place in a row: a bare number.
+            bare = q["kind"] == "year" or "kaçıncı" in q["text"]
+            if bare != (q["unit"] == ""):
                 sys.exit(f"{path.name}: unit does not fit: {q['text']}")
             day = days.setdefault(q["day"], [])
             entry = {
@@ -51,8 +66,7 @@ def build(draft: bool) -> dict:
             }
             if q["fun_fact"]:
                 entry["fun_fact"] = q["fun_fact"]
-            if q["kind"] == "magnitude":
-                entry["scale"] = {"factor": FACTOR}
+            entry["scale"] = scale_of(path, q)
             day.append(entry)
     if sorted(days) != list(range(1, len(days) + 1)):
         sys.exit(f"days are not 1…n: {sorted(days)}")

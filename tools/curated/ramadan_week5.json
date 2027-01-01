@@ -1,5 +1,5 @@
 {
- "approved": false,
+ "approved": true,
  "questions": [
   {
    "day": 29,
@@ -8,7 +8,10 @@
    "unit": "gün",
    "kind": "magnitude",
    "source": "https://islamansiklopedisi.org.tr/oruc",
-   "fun_fact": ""
+   "fun_fact": "",
+   "scale": {
+    "half": 3
+   }
   },
   {
    "day": 29,
@@ -17,7 +20,10 @@
    "unit": "ayet",
    "kind": "magnitude",
    "source": "https://www.islamveihsan.com/surelerin-kurandaki-sirasi-mushaf-sirasi.html",
-   "fun_fact": ""
+   "fun_fact": "",
+   "scale": {
+    "factor": 2
+   }
   },
   {
    "day": 29,
@@ -26,7 +32,10 @@
    "unit": "rekât",
    "kind": "magnitude",
    "source": "https://islamansiklopedisi.org.tr/bayram",
-   "fun_fact": "Ezan ve kamet okunmadan, cemaatle kılınır."
+   "fun_fact": "Ezan ve kamet okunmadan, cemaatle kılınır.",
+   "scale": {
+    "half": 2
+   }
   },
   {
    "day": 29,
@@ -35,7 +44,10 @@
    "unit": "m",
    "kind": "magnitude",
    "source": "https://islamansiklopedisi.org.tr/zemzem",
-   "fun_fact": ""
+   "fun_fact": "",
+   "scale": {
+    "factor": 2.5
+   }
   },
   {
    "day": 29,
@@ -44,7 +56,10 @@
    "unit": "yaş",
    "kind": "magnitude",
    "source": "https://islamansiklopedisi.org.tr/muhammed",
-   "fun_fact": "Sonra amcası Ebû Tâlib'in yanında büyüdü."
+   "fun_fact": "Sonra amcası Ebû Tâlib'in yanında büyüdü.",
+   "scale": {
+    "half": 4
+   }
   }
  ]
 }

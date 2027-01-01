@@ -90,8 +90,8 @@ class Anchor {
 /// by tools/apply_scales.py from tools/scales.json; 2026-11-09, rule v3):
 /// either linear, guess ± up to [half] units (ages, grams in 100 g), or
 /// log, ÷[factor] … ×[factor] (narrower than the category's). Read only
-/// under the refined rule (answer_scale.dart); never for years or
-/// percentages. Must match `questionScale` in server/leaderboard/src/scoring.js.
+/// under the refined rule (answer_scale.dart); never for percentages, and
+/// for years only in Ramazan's sets, which the server never scores. Must match `questionScale` in server/leaderboard/src/scoring.js.
 class QuestionScale {
   const QuestionScale.linear(int this.half) : factor = null;
   const QuestionScale.log(double this.factor) : half = null;
@@ -209,6 +209,7 @@ class Question {
       );
     }
     final anchorJson = json['anchor'];
+    final category = QuestionCategory.fromJson(field<String>('category'));
 
     return Question(
       id: field<String>('id'),
@@ -216,7 +217,7 @@ class Question {
       answer: answer,
       unit: field<String>('unit'),
       kind: kind,
-      category: QuestionCategory.fromJson(field<String>('category')),
+      category: category,
       source: field<String>('source'),
       dataYear: field<int>('data_year'),
       funFact: field<String?>('fun_fact'),
@@ -224,7 +225,8 @@ class Question {
       anchor: anchorJson == null ? null : Anchor.fromJson(anchorJson),
       dataset: field<String?>('dataset'),
       retired: field<bool?>('retired') ?? false,
-      scale: kind == QuestionKind.magnitude
+      scale:
+          kind == QuestionKind.magnitude || category == QuestionCategory.islam
           ? QuestionScale.fromJson(json['scale'])
           : null,
     );
