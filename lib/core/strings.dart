@@ -1653,7 +1653,8 @@ abstract final class AppStrings {
   static const transferStartNew = 'Yeni başla';
   static const movedTitle = 'İlerlemen başka telefona taşındı';
   static const movedBody =
-      'Taşıma kodun başka bir telefonda kullanıldı. İlerlemen artık orada sürüyor.';
+      'Taşıma kodun başka bir telefonda kullanıldı. İlerlemen artık orada sürüyor. '
+      'Bu telefonu başkasına vereceksen önce fabrika ayarlarına döndür.';
   static const movedUndoHint =
       'Bunu sen yapmadıysan taşımadan sonraki 7 gün içinde geri alabilirsin. '
       'O zaman diğer telefonda kapanır ve kodun yenilenir.';
