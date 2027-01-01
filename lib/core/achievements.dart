@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../data/question.dart';
 import 'daily.dart';
 import 'scoring.dart';
+import 'season.dart';
 import 'stats.dart';
 import 'strings.dart';
 import 'theme.dart';
@@ -29,6 +30,9 @@ class PlayerRecord {
     this.tournamentsPlayed = 0,
     this.tournamentsWon = 0,
     this.mascotDesigned = false,
+    this.ramadanSets = const {},
+    this.kadirSet = false,
+    this.eidDays = const {},
   });
 
   final Set<int> completedDays;
@@ -50,6 +54,15 @@ class PlayerRecord {
   final int tournamentsPlayed;
   final int tournamentsWon;
   final bool mascotDesigned;
+
+  /// Results of each finished Ramazan set, of any year, by day index.
+  final Map<int, List<QuestionResult>> ramadanSets;
+
+  /// Whether a Ramazan set was finished on the day of Kadir Gecesi.
+  final bool kadirSet;
+
+  /// Days of a bayram on which the app was opened.
+  final Set<int> eidDays;
 }
 
 enum AchievementGroup {
@@ -58,7 +71,8 @@ enum AchievementGroup {
   aim('İsabet'),
   category('Kategoriler'),
   versus('Düello ve turnuva'),
-  explore('Keşif');
+  explore('Keşif'),
+  event('Ramazan ve bayram');
 
   const AchievementGroup(this.title);
   final String title;
@@ -74,6 +88,7 @@ class Achievement {
     required this.icon,
     required this.goal,
     required this.valueOf,
+    this.season = Season.none,
   });
 
   /// Stored once earned: never change or reuse one.
@@ -86,6 +101,9 @@ class Achievement {
 
   /// How far [PlayerRecord] is; [goal] or more is earned.
   final int Function(PlayerRecord r) valueOf;
+
+  /// The event it can be earned in, or none for an everyday badge.
+  final Season season;
 
   bool reached(PlayerRecord r) => valueOf(r) >= goal;
 }
@@ -158,6 +176,13 @@ int bullseyes(PlayerRecord r) => r.log
 /// Hits in category [c].
 int hitsIn(PlayerRecord r, QuestionCategory c) =>
     r.log.where((a) => a.category == c && a.outcome == Outcome.hit).length;
+
+/// Ramazan's day whose evening is Kadir Gecesi, the 27th night.
+const kadirDay = 26;
+
+/// Hits in Ramazan's own questions.
+int ramadanHits(PlayerRecord r) =>
+    r.ramadanSets.values.expand((day) => day).where((q) => q.hit).length;
 
 /// The categories with a badge: every one of the bank.
 const _categoryBadges = <(QuestionCategory, String, int)>[
@@ -471,6 +496,65 @@ final List<Achievement> achievements = List.unmodifiable([
     icon: Icons.face_rounded,
     goal: 1,
     valueOf: (r) => r.mascotDesigned ? 1 : 0,
+  ),
+
+  for (final (sets, title, icon) in const [
+    (1, 'İlk iftar', Icons.restaurant_rounded),
+    (15, 'Yolun yarısı', Icons.nightlight_round),
+    (29, 'On bir ayın sultanı', Icons.mosque_rounded),
+  ])
+    Achievement(
+      id: 'ramadan_$sets',
+      group: AchievementGroup.event,
+      title: title,
+      description: sets == 1
+          ? 'İlk Ramazan setini bitir.'
+          : '$sets Ramazan seti bitir.',
+      icon: icon,
+      goal: sets,
+      valueOf: (r) => r.ramadanSets.length,
+      season: Season.ramadan,
+    ),
+  Achievement(
+    id: 'ramadan_both_10',
+    group: AchievementGroup.event,
+    title: 'Çifte sofra',
+    description: '10 gün hem günün setini hem Ramazan setini bitir.',
+    icon: Icons.soup_kitchen_rounded,
+    goal: 10,
+    valueOf: (r) => r.ramadanSets.keys.where(r.completedDays.contains).length,
+    season: Season.ramadan,
+  ),
+  const Achievement(
+    id: 'ramadan_hits_75',
+    group: AchievementGroup.event,
+    title: 'İlim meraklısı',
+    description: 'Ramazan sorularında 75 isabet yap.',
+    icon: Icons.menu_book_rounded,
+    goal: 75,
+    valueOf: ramadanHits,
+    season: Season.ramadan,
+  ),
+  Achievement(
+    id: 'ramadan_kadir',
+    group: AchievementGroup.event,
+    title: 'Kadir Gecesi',
+    description:
+        'Kadir Gecesi günü, Ramazan’ın $kadirDay. gününde Ramazan setini bitir.',
+    icon: Icons.auto_awesome_rounded,
+    goal: 1,
+    valueOf: (r) => r.kadirSet ? 1 : 0,
+    season: Season.ramadan,
+  ),
+  Achievement(
+    id: 'eid_3',
+    group: AchievementGroup.event,
+    title: 'Bayramlaşma',
+    description: 'Bayramın üç gününde de günün setini bitir.',
+    icon: Icons.celebration_rounded,
+    goal: 3,
+    valueOf: (r) => r.eidDays.where(r.completedDays.contains).length,
+    season: Season.eid,
   ),
 ]);
 

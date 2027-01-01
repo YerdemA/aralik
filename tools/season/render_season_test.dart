@@ -4,6 +4,8 @@
 //   flutter test tools/season/render_season_test.dart
 import 'dart:io';
 
+import 'package:aralik/core/achievements.dart';
+import 'package:aralik/features/achievements/achievements_screen.dart';
 import 'package:aralik/core/daily.dart';
 import 'package:aralik/core/season_look.dart';
 import 'package:aralik/core/scoring.dart';
@@ -143,7 +145,7 @@ void main() {
     }
 
     await mascot('r-maskot', SeasonLook.ramadan, 'Fener');
-    await stats.markEidVisited();
+    await stats.markEidVisited(128);
     await mascot('b-maskot', SeasonLook.eid, 'Balonlar');
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString('duel_name', 'Ayşe');
@@ -255,6 +257,26 @@ void main() {
       );
       await tester.pump(const Duration(seconds: 1));
       await snapPhone(tester, out, '$p-istatistik');
+      await tester.pumpWidget(
+        phoneApp(
+          AchievementsScreen(
+            record: PlayerRecord(
+              completedDays: {for (var d = 99; d < 116; d++) d},
+              ramadanSets: {for (var d = 99; d < 116; d++) d: event(5)},
+              eidDays: const {115},
+            ),
+            earned: const {
+              'ramadan_1',
+              'ramadan_15',
+              'ramadan_both_10',
+              'ramadan_hits_75',
+            },
+          ),
+          look: look,
+        ),
+      );
+      await tester.pump();
+      await snapPhone(tester, out, '$p-rozetler');
     }
   });
 }

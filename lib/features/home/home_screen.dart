@@ -448,8 +448,10 @@ class _HomeScreenState extends State<HomeScreen> {
   /// Opening the app during bayram is all its mascot parts ask for. Told at
   /// once on a free screen; otherwise after the next game, or next launch.
   Future<void> _eidGift() async {
-    if (widget.season?.value.season != Season.eid || _stats.eidVisited) return;
-    await _stats.markEidVisited();
+    if (widget.season?.value.season != Season.eid) return;
+    final first = !_stats.eidVisited;
+    await _stats.markEidVisited(_today);
+    if (!first) return;
     if (!mounted || !widget.settings.tourSeen(TourPart.home)) return;
     await _showNewBadges();
   }
@@ -656,7 +658,12 @@ class _HomeScreenState extends State<HomeScreen> {
               outcome: a.outcome,
               points: a.points,
             );
-            _stats.recordRamadanAnswer(day, points: a.points, hit: a.hit);
+            _stats.recordRamadanAnswer(
+              day,
+              ramadanDay: ramadanDay,
+              points: a.points,
+              hit: a.hit,
+            );
             _stats.addHistory(a.toHistory(AnswerMode.ramadan));
           },
         ),

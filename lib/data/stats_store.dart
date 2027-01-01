@@ -60,6 +60,8 @@ class StatsStore extends ChangeNotifier {
   static const _tournamentsWonKey = 'tournaments_won';
   static const _eventDaysKey = 'ramadan_days';
   static const _eidVisitKey = 'eid_visited';
+  static const _eidDaysKey = 'eid_days';
+  static const _kadirKey = 'ramadan_kadir';
   static String _eventKey(int day) => 'ramadan_results_$day';
   static String _eventStartedKey(int day) => 'ramadan_started_$day';
   static String _dailyKey(int day) => 'daily_results_$day';
@@ -129,9 +131,11 @@ class StatsStore extends ChangeNotifier {
   };
 
   /// Adds a locked answer to [day]'s Ramazan set; [recordAnswer] counts it
-  /// in calibration like any other.
+  /// in calibration like any other. [ramadanDay] is the day within Ramazan,
+  /// from 1, for the badge of Kadir Gecesi.
   Future<void> recordRamadanAnswer(
     int day, {
+    int? ramadanDay,
     required int points,
     required bool hit,
   }) async {
@@ -139,6 +143,7 @@ class StatsStore extends ChangeNotifier {
     if (results.length > questionsPerDay) return;
     final writes = [_writeResults(_eventKey(day), results)];
     if (results.length == questionsPerDay) {
+      if (ramadanDay == kadirDay) writes.add(_prefs.setBool(_kadirKey, true));
       writes.add(
         _prefs.setStringList(_eventDaysKey, [
           for (final d in {..._daySet(_eventDaysKey), day}) '$d',
@@ -152,9 +157,16 @@ class StatsStore extends ChangeNotifier {
   /// Whether the app was ever opened during a bayram.
   bool get eidVisited => _prefs.getBool(_eidVisitKey) ?? false;
 
-  Future<void> markEidVisited() async {
-    if (eidVisited) return;
-    await _prefs.setBool(_eidVisitKey, true);
+  /// The app is open on [day] of a bayram.
+  Future<void> markEidVisited(int day) async {
+    final days = _daySet(_eidDaysKey);
+    if (eidVisited && days.contains(day)) return;
+    await Future.wait([
+      _prefs.setBool(_eidVisitKey, true),
+      _prefs.setStringList(_eidDaysKey, [
+        for (final d in {...days, day}) '$d',
+      ]),
+    ]);
     notifyListeners();
   }
 
@@ -366,6 +378,9 @@ class StatsStore extends ChangeNotifier {
       tournamentsPlayed: count(_tournamentsPlayedKey),
       tournamentsWon: count(_tournamentsWonKey),
       mascotDesigned: mascotDesigned,
+      ramadanSets: ramadanSets,
+      kadirSet: _prefs.getBool(_kadirKey) ?? false,
+      eidDays: _daySet(_eidDaysKey),
     );
   }
 

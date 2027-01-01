@@ -1,3 +1,4 @@
+import 'package:aralik/core/achievements.dart';
 import 'package:aralik/core/scoring.dart';
 import 'package:aralik/data/question.dart';
 import 'package:aralik/data/stats_store.dart';
@@ -237,7 +238,7 @@ void main() {
     expect(store.ramadanSets, isEmpty);
     await store.recordRamadanAnswer(99, points: 0, hit: false);
     await store.recordRamadanAnswer(99, points: 100, hit: true); // a sixth
-    await store.markEidVisited();
+    await store.markEidVisited(128);
 
     final again = await StatsStore.open();
     expect(again.ramadanSets.keys, [99]);
@@ -247,4 +248,27 @@ void main() {
     expect(again.completedDays, isEmpty);
     expect(again.answered, 0);
   });
+
+  test(
+    'Kadir Gecesi counts when its set is finished; eid days add up',
+    () async {
+      SharedPreferences.setMockInitialValues({});
+      final store = await StatsStore.open();
+      PlayerRecord record() => store.playerRecord(mascotDesigned: false);
+      for (var i = 0; i < 5; i++) {
+        expect(record().kadirSet, isFalse);
+        await store.recordRamadanAnswer(
+          124,
+          ramadanDay: 26,
+          points: 60,
+          hit: true,
+        );
+      }
+      expect(record().kadirSet, isTrue);
+      await store.markEidVisited(128);
+      await store.markEidVisited(128);
+      await store.markEidVisited(129);
+      expect(record().eidDays, {128, 129});
+    },
+  );
 }
