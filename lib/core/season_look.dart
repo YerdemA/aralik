@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'mascot_look.dart';
 import 'season.dart';
 import 'theme.dart';
 
@@ -27,6 +28,7 @@ class SeasonLook extends ThemeExtension<SeasonLook> {
     required this.glow,
     this.silhouette = const Color(0xC7071730),
     this.goldOnLight = const Color(0xFFC08A1E),
+    this.mascot = MascotLook.philosopher,
   });
 
   final SeasonArt art;
@@ -56,6 +58,10 @@ class SeasonLook extends ThemeExtension<SeasonLook> {
 
   /// Like [glow], visible on a light background.
   final Color goldOnLight;
+
+  /// What the app's own philosopher wears on the cards; the players' own
+  /// mascots stay as they made them.
+  final MascotLook mascot;
 
   /// The everyday look.
   static const classic = SeasonLook(
@@ -89,6 +95,11 @@ class SeasonLook extends ThemeExtension<SeasonLook> {
     button: Color(0xFFF6C453),
     onButton: Color(0xFF2B2100),
     glow: Color(0xFFFFD97A),
+    mascot: MascotLook(
+      hat: MascotHat.takke,
+      outfit: MascotOutfit.mahya,
+      extra: MascotExtra.lantern,
+    ),
   );
 
   /// Bayram: bunting, wrapped sweets and confetti.
@@ -106,6 +117,11 @@ class SeasonLook extends ThemeExtension<SeasonLook> {
     button: Color(0xFFFFD24A),
     onButton: Color(0xFF331A00),
     glow: Color(0xFFFFE28A),
+    mascot: MascotLook(
+      glasses: MascotGlasses.candy,
+      outfit: MascotOutfit.festive,
+      extra: MascotExtra.rooster,
+    ),
   );
 
   static SeasonLook of(Season season) => switch (season) {

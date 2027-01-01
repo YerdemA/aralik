@@ -7,6 +7,8 @@ import 'package:aralik/data/season_clock.dart';
 import 'package:aralik/data/settings_store.dart';
 import 'package:aralik/data/stats_store.dart';
 import 'package:aralik/features/home/home_screen.dart';
+import 'package:aralik/core/mascot_look.dart';
+import 'package:aralik/widgets/mascot.dart';
 import 'package:aralik/widgets/season_art.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -38,7 +40,19 @@ void main() {
     await tester.pump(const Duration(seconds: 1));
     SeasonLook look() =>
         SeasonLook.from(tester.element(find.byType(HomeScreen)));
+    MascotLook worn() => tester
+        .widgetList<CustomPaint>(
+          find.descendant(
+            of: find.byType(Mascot),
+            matching: find.byType(CustomPaint),
+          ),
+        )
+        .map((p) => p.painter)
+        .whereType<MascotPainter>()
+        .first
+        .look;
     expect(look(), SeasonLook.ramadan);
+    expect(worn().hat, MascotHat.takke);
     expect(find.text(AppStrings.ramadanDay(1)), findsOneWidget);
     expect(find.byType(SeasonScene), findsOneWidget);
 
@@ -47,6 +61,7 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(seconds: 1));
     expect(look(), SeasonLook.eid);
+    expect(worn().outfit, MascotOutfit.festive);
     expect(find.text(AppStrings.eidDay(2)), findsOneWidget);
 
     now = DateTime(2027, 3, 12, 12);
@@ -54,6 +69,7 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(seconds: 1));
     expect(look(), SeasonLook.classic);
+    expect(worn(), MascotLook.philosopher);
     expect(find.text(AppStrings.taglineHome), findsOneWidget);
     expect(find.byType(SeasonScene), findsNothing);
     season.dispose();
