@@ -33,6 +33,15 @@ class SettingsStore extends ChangeNotifier {
   final SharedPreferences _prefs;
   ThemeMode _themeMode;
 
+  /// Reads everything again: another phone's progress was written
+  /// underneath (data/backup.dart).
+  void reload() {
+    _themeMode =
+        ThemeMode.values.asNameMap()[_prefs.getString(_themeKey)] ??
+        ThemeMode.system;
+    notifyListeners();
+  }
+
   /// Light, dark, or follow the system (default).
   ThemeMode get themeMode => _themeMode;
 

@@ -17,22 +17,31 @@ import 'question.dart';
 /// profile leave the device, for a player on the leaderboard who does not
 /// hide it (LeaderboardStore.syncProfile).
 class StatsStore extends ChangeNotifier {
-  StatsStore(this._prefs)
-    : _seenIds = {...?_prefs.getStringList(_seenKey)},
-      _answered = _prefs.getInt(_answeredKey) ?? 0,
-      _hits = _prefs.getInt(_hitsKey) ?? 0,
-      _completedDays = {
-        for (final d in _prefs.getStringList(_completedKey) ?? const [])
-          int.parse(d),
-      },
-      _log = [
-        for (final entry in _prefs.getStringList(_logKey) ?? const [])
-          ?_decodeRecord(entry),
-      ],
-      _history = [
-        for (final entry in _prefs.getStringList(_historyKey) ?? const [])
-          ?HistoryEntry.decode(entry),
-      ];
+  StatsStore(this._prefs) {
+    _read();
+  }
+
+  void _read() {
+    _seenIds = {...?_prefs.getStringList(_seenKey)};
+    _answered = _prefs.getInt(_answeredKey) ?? 0;
+    _hits = _prefs.getInt(_hitsKey) ?? 0;
+    _completedDays = _daySet(_completedKey);
+    _log = [
+      for (final entry in _prefs.getStringList(_logKey) ?? const [])
+        ?_decodeRecord(entry),
+    ];
+    _history = [
+      for (final entry in _prefs.getStringList(_historyKey) ?? const [])
+        ?HistoryEntry.decode(entry),
+    ];
+  }
+
+  /// Reads everything again: another phone's progress was written
+  /// underneath (data/backup.dart).
+  void reload() {
+    _read();
+    notifyListeners();
+  }
 
   static Future<StatsStore> open() async =>
       StatsStore(await SharedPreferences.getInstance());
@@ -68,12 +77,12 @@ class StatsStore extends ChangeNotifier {
   static String _startedKey(int day) => 'daily_started_$day';
 
   final SharedPreferences _prefs;
-  final Set<String> _seenIds;
-  final Set<int> _completedDays;
-  final List<AnswerRecord> _log;
-  final List<HistoryEntry> _history;
-  int _answered;
-  int _hits;
+  late Set<String> _seenIds;
+  late Set<int> _completedDays;
+  late List<AnswerRecord> _log;
+  late List<HistoryEntry> _history;
+  late int _answered;
+  late int _hits;
 
   /// Every question id the player has locked an answer for, in any mode.
   /// Free play never repeats these.

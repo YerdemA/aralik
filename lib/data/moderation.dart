@@ -17,6 +17,12 @@ class Moderation extends ChangeNotifier {
     _blocked = [...?prefs?.getStringList(_blockedKey)];
   }
 
+  /// Reads the blocked names again (data/backup.dart wrote them).
+  void reload() {
+    _blocked = [...?_prefs?.getStringList(_blockedKey)];
+    notifyListeners();
+  }
+
   /// The app's one instance, set up in main.dart; tests get an empty one
   /// that keeps nothing.
   static Moderation instance = Moderation();
