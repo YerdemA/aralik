@@ -73,6 +73,8 @@ class StatsStore extends ChangeNotifier {
   static const _kadirKey = 'ramadan_kadir';
   static String _eventKey(int day) => 'ramadan_results_$day';
   static String _eventStartedKey(int day) => 'ramadan_started_$day';
+  static String _pastKey(int day) => 'past_results_$day';
+  static String _pastStartedKey(int day) => 'past_started_$day';
   static String _dailyKey(int day) => 'daily_results_$day';
   static String _startedKey(int day) => 'daily_started_$day';
 
@@ -162,6 +164,38 @@ class StatsStore extends ChangeNotifier {
     notifyListeners();
     await Future.wait(writes);
   }
+
+  /// Results of [day]'s set played after its day, in order, stored like
+  /// [dailyResults]. A set left unfinished on its own day goes on from
+  /// there. They are in no score, streak, badge of finished sets or
+  /// leaderboard; [recordAnswer] counts the answers themselves.
+  List<QuestionResult> pastResults(int day) {
+    final late = _readResults(_pastKey(day));
+    return late.isEmpty ? dailyResults(day) : late;
+  }
+
+  /// Whether any question of [day]'s set was answered after its day.
+  bool playedLate(int day) => _prefs.containsKey(_pastKey(day));
+
+  /// Adds a locked answer to [day]'s late set.
+  Future<void> recordPastAnswer(
+    int day, {
+    required int points,
+    required bool hit,
+  }) async {
+    final results = [...pastResults(day), (points: points, hit: hit)];
+    if (isDayComplete(day) || results.length > questionsPerDay) return;
+    final write = _writeResults(_pastKey(day), results);
+    notifyListeners();
+    await write;
+  }
+
+  /// Days before [today] whose set is not finished, neither on its day nor
+  /// later, newest first.
+  List<int> unplayedDays(int today) => [
+    for (var d = today - 1; d >= 0; d--)
+      if (pastResults(d).length < questionsPerDay) d,
+  ];
 
   /// Whether the app was ever opened during a bayram.
   bool get eidVisited => _prefs.getBool(_eidVisitKey) ?? false;
@@ -277,6 +311,10 @@ class StatsStore extends ChangeNotifier {
   /// [startDailyQuestion] for [day]'s Ramazan set.
   DateTime startRamadanQuestion(int day, int position, DateTime now) =>
       _start(_eventStartedKey(day), position, now);
+
+  /// [startDailyQuestion] for [day]'s set played late.
+  DateTime startPastQuestion(int day, int position, DateTime now) =>
+      _start(_pastStartedKey(day), position, now);
 
   DateTime _start(String key, int position, DateTime now) {
     final stored = _prefs.getString(key)?.split(':');
