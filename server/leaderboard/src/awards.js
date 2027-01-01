@@ -13,7 +13,7 @@
 // know the kinds.
 
 import { dayIndexOf, QUESTIONS_PER_DAY, turkeyDate, turkeyDayIndex } from './days.js';
-import { lookFields } from './look.js';
+import { latestLook, lookFields } from './look.js';
 
 /** The game's first year (day 0 is 2026-11-01). */
 export const FIRST_YEAR = 2026;
@@ -193,13 +193,9 @@ export async function settle(db, now) {
     ...winners.map((w) =>
       db
         .prepare(
-          // The mascot: the latest one sent with a score, else with a duel.
+          // The mascot is kept in case the rows it comes from are deleted.
           `INSERT INTO year_awards (year, kind, player_id, value, look)
-           VALUES (?1, ?2, ?3, ?4, COALESCE(
-             (SELECT look FROM scores WHERE player_id = ?3 AND look IS NOT NULL
-               ORDER BY day DESC LIMIT 1),
-             (SELECT look FROM duel_ratings WHERE player_id = ?3 AND look IS NOT NULL
-               ORDER BY updated_at DESC LIMIT 1)))`,
+           VALUES (?1, ?2, ?3, ?4, ${latestLook('?3')})`,
         )
         .bind(year, w.kind, w.id, w.value),
     ),
@@ -222,7 +218,8 @@ export async function awards(db, year, viewerId) {
   const order = (a, b) => kindOrder(a.kind) - kindOrder(b.kind);
   const { results: winners } = await db
     .prepare(
-      `SELECT a.kind, a.value, a.look, a.player_id, p.nickname,
+      `SELECT a.kind, a.value, a.player_id,
+              COALESCE(${latestLook('a.player_id')}, a.look) AS look, p.nickname,
               (SELECT COUNT(*) FROM year_awards o
                 WHERE o.kind = a.kind AND o.player_id = a.player_id AND o.year <= a.year) AS times
          FROM year_awards a ${shown}

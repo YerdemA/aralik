@@ -6,7 +6,7 @@
 // A hidden profile ("Profilimi gizle") shows the name and the mascot only,
 // and its badges and statistics are deleted here, not just left out.
 
-import { cleanLook, lookFields } from './look.js';
+import { cleanLook, latestLook, lookFields } from './look.js';
 import { firstsOf } from './awards.js';
 import { turkeyDayIndex } from './days.js';
 
@@ -102,11 +102,7 @@ export async function profileOf(db, key, now) {
   const row = await db
     .prepare(
       `SELECT p.id, p.nickname, r.hidden, r.badges, r.stats,
-              COALESCE(r.look,
-                (SELECT look FROM scores WHERE player_id = p.id AND look IS NOT NULL
-                  ORDER BY day DESC LIMIT 1),
-                (SELECT look FROM duel_ratings WHERE player_id = p.id AND look IS NOT NULL
-                  ORDER BY updated_at DESC LIMIT 1)) AS look
+              ${latestLook('p.id')} AS look
          FROM players p LEFT JOIN profiles r ON r.player_id = p.id
         WHERE p.nickname_key = ? AND p.hidden = 0`,
     )

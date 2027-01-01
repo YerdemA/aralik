@@ -24,7 +24,7 @@
 
 import { turkeyDate } from './days.js';
 import { isRanked } from './duel.js';
-import { lookFields } from './look.js';
+import { latestLook, lookFields } from './look.js';
 
 export const START = 0;
 export const FLOOR = 0;
@@ -222,7 +222,7 @@ function shown(row, rank) {
     // The average match total, and the share of hit intervals.
     average: row.played ? Math.round(row.points / row.played) : 0,
     hitRate: row.answered ? Math.round((100 * row.hits) / row.answered) : 0,
-    ...lookFields(row.look),
+    ...lookFields(row.current_look),
   };
 }
 
@@ -235,7 +235,7 @@ export async function table(db, month, mode, viewerId, limit) {
   const visible = 'p.hidden = 0';
   const { results } = await db
     .prepare(
-      `SELECT r.*, p.nickname FROM duel_ratings r JOIN players p ON p.id = r.player_id
+      `SELECT r.*, p.nickname, ${latestLook('r.player_id')} AS current_look FROM duel_ratings r JOIN players p ON p.id = r.player_id
         WHERE r.month = ? AND r.mode = ? AND ${visible}
         ORDER BY r.rating DESC, r.updated_at, r.player_id LIMIT ?`,
     )
@@ -252,7 +252,7 @@ export async function table(db, month, mode, viewerId, limit) {
   if (viewerId) {
     const row = await db
       .prepare(
-        `SELECT r.*, p.nickname FROM duel_ratings r JOIN players p ON p.id = r.player_id
+        `SELECT r.*, p.nickname, ${latestLook('r.player_id')} AS current_look FROM duel_ratings r JOIN players p ON p.id = r.player_id
           WHERE r.month = ? AND r.mode = ? AND r.player_id = ?`,
       )
       .bind(month, mode, viewerId)
