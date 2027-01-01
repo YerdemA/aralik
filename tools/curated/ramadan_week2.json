@@ -1,0 +1,320 @@
+{
+ "approved": false,
+ "questions": [
+  {
+   "day": 8,
+   "text": "Nâs Suresi kaç ayettir?",
+   "answer": 6,
+   "unit": "ayet",
+   "kind": "magnitude",
+   "source": "https://www.islamveihsan.com/surelerin-kurandaki-sirasi-mushaf-sirasi.html",
+   "fun_fact": "Mushaftaki son suredir."
+  },
+  {
+   "day": 8,
+   "text": "Miraç'ta namaz ilk olarak kaç vakit farz kılınmıştı?",
+   "answer": 50,
+   "unit": "vakit",
+   "kind": "magnitude",
+   "source": "https://islamansiklopedisi.org.tr/mirac",
+   "fun_fact": "Sonra beş vakte indirildi."
+  },
+  {
+   "day": 8,
+   "text": "Hz. Muhammed, hicretten vefatına kadar Medine'de yaklaşık kaç yıl yaşamıştır?",
+   "answer": 10,
+   "unit": "yıl",
+   "kind": "magnitude",
+   "source": "https://islamansiklopedisi.org.tr/muhammed",
+   "fun_fact": ""
+  },
+  {
+   "day": 8,
+   "text": "Hanefi mezhebine göre Kur'an'da kaç secde ayeti vardır?",
+   "answer": 14,
+   "unit": "ayet",
+   "kind": "magnitude",
+   "source": "https://islamansiklopedisi.org.tr/tilavet-secdesi",
+   "fun_fact": "Bu ayetleri okuyan veya duyan kişi tilavet secdesi yapar."
+  },
+  {
+   "day": 8,
+   "text": "Kur'an'a göre cehennemin kaç kapısı vardır?",
+   "answer": 7,
+   "unit": "kapı",
+   "kind": "magnitude",
+   "source": "https://islamansiklopedisi.org.tr/cehennem",
+   "fun_fact": ""
+  },
+  {
+   "day": 9,
+   "text": "Hacılar şeytan taşlarken bayramın ilk günü kaç taş atar?",
+   "answer": 7,
+   "unit": "taş",
+   "kind": "magnitude",
+   "source": "https://islamansiklopedisi.org.tr/cemre",
+   "fun_fact": ""
+  },
+  {
+   "day": 9,
+   "text": "Uhud Gazvesi'nde kaç Müslüman şehit olmuştur?",
+   "answer": 70,
+   "unit": "kişi",
+   "kind": "magnitude",
+   "source": "https://islamansiklopedisi.org.tr/uhud-gazvesi",
+   "fun_fact": "Hz. Hamza da bu savaşta şehit oldu."
+  },
+  {
+   "day": 9,
+   "text": "Tekrarlarla birlikte bir ezanda toplam kaç cümle okunur?",
+   "answer": 15,
+   "unit": "cümle",
+   "kind": "magnitude",
+   "source": "https://islamansiklopedisi.org.tr/ezan",
+   "fun_fact": "Sabah ezanında bunlara iki cümle daha eklenir."
+  },
+  {
+   "day": 9,
+   "text": "Ayasofya hangi yıl camiye çevrilmiştir?",
+   "answer": 1453,
+   "unit": "",
+   "kind": "year",
+   "source": "https://islamansiklopedisi.org.tr/ayasofya",
+   "fun_fact": ""
+  },
+  {
+   "day": 9,
+   "text": "Hz. Osman yaklaşık kaç yıl halifelik yapmıştır?",
+   "answer": 12,
+   "unit": "yıl",
+   "kind": "magnitude",
+   "source": "https://islamansiklopedisi.org.tr/osman",
+   "fun_fact": ""
+  },
+  {
+   "day": 10,
+   "text": "Hz. Hatice hangi yıl vefat etmiştir?",
+   "answer": 620,
+   "unit": "",
+   "kind": "year",
+   "source": "https://islamansiklopedisi.org.tr/hatice",
+   "fun_fact": ""
+  },
+  {
+   "day": 10,
+   "text": "Dört rekâtlık bir namazda kaç secde yapılır?",
+   "answer": 8,
+   "unit": "secde",
+   "kind": "magnitude",
+   "source": "https://namaz.diyanet.gov.tr/namaz/html/kutuphane/HTML/NamazIlmihali/assets/common/downloads/publication.pdf",
+   "fun_fact": ""
+  },
+  {
+   "day": 10,
+   "text": "Hz. Ya'kūb'un kaç oğlu vardı?",
+   "answer": 12,
+   "unit": "oğul",
+   "kind": "magnitude",
+   "source": "https://islamansiklopedisi.org.tr/yusuf",
+   "fun_fact": "Hz. Yûsuf ile Bünyâmin aynı annedendi."
+  },
+  {
+   "day": 10,
+   "text": "Kur'an'daki surelerin kaçı Medine döneminde inmiştir?",
+   "answer": 28,
+   "unit": "sure",
+   "kind": "magnitude",
+   "source": "https://islamansiklopedisi.org.tr/kuran",
+   "fun_fact": "Yaygın görüşe göre böyledir."
+  },
+  {
+   "day": 10,
+   "text": "Kehf Suresi kaç ayettir?",
+   "answer": 110,
+   "unit": "ayet",
+   "kind": "magnitude",
+   "source": "https://www.islamveihsan.com/surelerin-kurandaki-sirasi-mushaf-sirasi.html",
+   "fun_fact": "Adını mağaraya sığınan gençlerden alır."
+  },
+  {
+   "day": 11,
+   "text": "İhlâs Suresi kaç ayettir?",
+   "answer": 4,
+   "unit": "ayet",
+   "kind": "magnitude",
+   "source": "https://www.islamveihsan.com/surelerin-kurandaki-sirasi-mushaf-sirasi.html",
+   "fun_fact": ""
+  },
+  {
+   "day": 11,
+   "text": "Medine'deki Mescid-i Nebevî'de aynı anda kaç kişi ibadet edebilir?",
+   "answer": 650000,
+   "unit": "kişi",
+   "kind": "magnitude",
+   "source": "https://islamansiklopedisi.org.tr/mescid-i-nebevi",
+   "fun_fact": ""
+  },
+  {
+   "day": 11,
+   "text": "Türkiye'de halifelik hangi yıl kaldırılmıştır?",
+   "answer": 1924,
+   "unit": "",
+   "kind": "year",
+   "source": "https://islamansiklopedisi.org.tr/hilafet",
+   "fun_fact": ""
+  },
+  {
+   "day": 11,
+   "text": "Cennetin kaç kapısı olduğu kabul edilir?",
+   "answer": 8,
+   "unit": "kapı",
+   "kind": "magnitude",
+   "source": "https://islamansiklopedisi.org.tr/cennet",
+   "fun_fact": "Reyyân kapısından oruç tutanlar girer."
+  },
+  {
+   "day": 11,
+   "text": "Süleymaniye Camii'nin ana kubbesinin çapı yaklaşık kaç metredir?",
+   "answer": 27,
+   "unit": "m",
+   "kind": "magnitude",
+   "source": "https://islamansiklopedisi.org.tr/suleymaniye-camii-ve-kulliyesi",
+   "fun_fact": ""
+  },
+  {
+   "day": 12,
+   "text": "Bir ezanda \"Hayye ale's-salâh\" kaç kez söylenir?",
+   "answer": 2,
+   "unit": "kez",
+   "kind": "magnitude",
+   "source": "https://islamansiklopedisi.org.tr/ezan",
+   "fun_fact": "Anlamı \"Haydi namaza\"dır."
+  },
+  {
+   "day": 12,
+   "text": "Hz. Muhammed, Hz. Hatice ile evlendiğinde kaç yaşındaydı?",
+   "answer": 25,
+   "unit": "yaş",
+   "kind": "magnitude",
+   "source": "https://islamansiklopedisi.org.tr/muhammed",
+   "fun_fact": ""
+  },
+  {
+   "day": 12,
+   "text": "Bir sığırı en fazla kaç kişi ortak kurban edebilir?",
+   "answer": 7,
+   "unit": "kişi",
+   "kind": "magnitude",
+   "source": "https://islamansiklopedisi.org.tr/kurban",
+   "fun_fact": "Koyun ve keçi ise tek kişi adına kesilir."
+  },
+  {
+   "day": 12,
+   "text": "Namazın kaç farzı vardır?",
+   "answer": 12,
+   "unit": "farz",
+   "kind": "magnitude",
+   "source": "https://namaz.diyanet.gov.tr/namaz/html/kutuphane/HTML/NamazIlmihali/assets/common/downloads/publication.pdf",
+   "fun_fact": "Yarısı namaza başlamadan önce, yarısı namazın içinde yerine getirilir."
+  },
+  {
+   "day": 12,
+   "text": "Kâbe'nin kapısı yerden kaç santimetre yüksektedir?",
+   "answer": 192,
+   "unit": "cm",
+   "kind": "magnitude",
+   "source": "https://islamansiklopedisi.org.tr/kabe",
+   "fun_fact": ""
+  },
+  {
+   "day": 13,
+   "text": "Fîl Suresi kaç ayettir?",
+   "answer": 5,
+   "unit": "ayet",
+   "kind": "magnitude",
+   "source": "https://www.islamveihsan.com/surelerin-kurandaki-sirasi-mushaf-sirasi.html",
+   "fun_fact": "Ebrehe'nin fillerle gelen ordusunu anlatır."
+  },
+  {
+   "day": 13,
+   "text": "Süleymaniye Camii'nin yapımı yaklaşık kaç yıl sürmüştür?",
+   "answer": 7,
+   "unit": "yıl",
+   "kind": "magnitude",
+   "source": "https://islamansiklopedisi.org.tr/suleymaniye-camii-ve-kulliyesi",
+   "fun_fact": "Mimarı Mimar Sinan'dır."
+  },
+  {
+   "day": 13,
+   "text": "Rivayete göre peygamberlere verilen suhuf toplam kaç sayfadır?",
+   "answer": 100,
+   "unit": "sayfa",
+   "kind": "magnitude",
+   "source": "https://islamansiklopedisi.org.tr/suhuf",
+   "fun_fact": "Hz. Âdem, Şît, İdris ve İbrahim'e verilmiştir."
+  },
+  {
+   "day": 13,
+   "text": "Hz. Ebû Bekir hangi yıl halife olmuştur?",
+   "answer": 632,
+   "unit": "",
+   "kind": "year",
+   "source": "https://islamansiklopedisi.org.tr/ebu-bekir",
+   "fun_fact": ""
+  },
+  {
+   "day": 13,
+   "text": "Bedir Gazvesi'nde Müslümanların ordusu kaç kişiydi?",
+   "answer": 305,
+   "unit": "kişi",
+   "kind": "magnitude",
+   "source": "https://islamansiklopedisi.org.tr/muhammed",
+   "fun_fact": "Kaynaklarda 313 sayısı da geçer."
+  },
+  {
+   "day": 14,
+   "text": "Mevlid Kandili, Rebîülevvel ayının kaçıncı gecesidir?",
+   "answer": 12,
+   "unit": "gece",
+   "kind": "magnitude",
+   "source": "https://islamansiklopedisi.org.tr/mevlid",
+   "fun_fact": "Hz. Muhammed'in doğduğu gece kabul edilir."
+  },
+  {
+   "day": 14,
+   "text": "Beş vakit namazın sünnetleri günde toplam kaç rekâttır?",
+   "answer": 20,
+   "unit": "rekât",
+   "kind": "magnitude",
+   "source": "https://islamansiklopedisi.org.tr/namaz",
+   "fun_fact": ""
+  },
+  {
+   "day": 14,
+   "text": "Kurban Bayramı'nda teşrik tekbirleri kaç vakit namazın ardından getirilir?",
+   "answer": 23,
+   "unit": "vakit",
+   "kind": "magnitude",
+   "source": "https://islamansiklopedisi.org.tr/bayram",
+   "fun_fact": "Arefe günü sabah namazıyla başlar."
+  },
+  {
+   "day": 14,
+   "text": "Hz. Muhammed, annesi Âmine vefat ettiğinde kaç yaşındaydı?",
+   "answer": 6,
+   "unit": "yaş",
+   "kind": "magnitude",
+   "source": "https://islamansiklopedisi.org.tr/muhammed",
+   "fun_fact": ""
+  },
+  {
+   "day": 14,
+   "text": "Safâ ile Merve arasında kaç kez gidip gelinir?",
+   "answer": 7,
+   "unit": "kez",
+   "kind": "magnitude",
+   "source": "https://islamansiklopedisi.org.tr/hac",
+   "fun_fact": "Her gidiş ve her geliş ayrı sayılır."
+  }
+ ]
+}

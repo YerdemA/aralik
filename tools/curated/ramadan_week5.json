@@ -1,0 +1,50 @@
+{
+ "approved": false,
+ "questions": [
+  {
+   "day": 29,
+   "text": "Ramazan'dan sonra Şevval ayında kaç gün oruç tutmak tavsiye edilir?",
+   "answer": 6,
+   "unit": "gün",
+   "kind": "magnitude",
+   "source": "https://islamansiklopedisi.org.tr/oruc",
+   "fun_fact": ""
+  },
+  {
+   "day": 29,
+   "text": "Halk arasında \"Amme\" diye bilinen Nebe Suresi kaç ayettir?",
+   "answer": 40,
+   "unit": "ayet",
+   "kind": "magnitude",
+   "source": "https://www.islamveihsan.com/surelerin-kurandaki-sirasi-mushaf-sirasi.html",
+   "fun_fact": ""
+  },
+  {
+   "day": 29,
+   "text": "Bayram namazı kaç rekâttır?",
+   "answer": 2,
+   "unit": "rekât",
+   "kind": "magnitude",
+   "source": "https://islamansiklopedisi.org.tr/bayram",
+   "fun_fact": "Ezan ve kamet okunmadan, cemaatle kılınır."
+  },
+  {
+   "day": 29,
+   "text": "Zemzem kuyusu Kâbe'ye kaç metre uzaklıktadır?",
+   "answer": 19,
+   "unit": "m",
+   "kind": "magnitude",
+   "source": "https://islamansiklopedisi.org.tr/zemzem",
+   "fun_fact": ""
+  },
+  {
+   "day": 29,
+   "text": "Hz. Muhammed, dedesi Abdülmuttalib vefat ettiğinde kaç yaşındaydı?",
+   "answer": 8,
+   "unit": "yaş",
+   "kind": "magnitude",
+   "source": "https://islamansiklopedisi.org.tr/muhammed",
+   "fun_fact": "Sonra amcası Ebû Tâlib'in yanında büyüdü."
+  }
+ ]
+}

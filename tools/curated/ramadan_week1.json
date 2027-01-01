@@ -48,21 +48,12 @@
   },
   {
    "day": 2,
-   "text": "Kur'an'ın en uzun suresi Bakara kaç ayettir?",
-   "answer": 286,
-   "unit": "ayet",
-   "kind": "magnitude",
-   "source": "https://islamansiklopedisi.org.tr/bakara-suresi",
-   "fun_fact": null
-  },
-  {
-   "day": 2,
    "text": "Hz. Ömer hangi yıl halife olmuştur?",
    "answer": 634,
    "unit": "",
    "kind": "year",
    "source": "https://islamansiklopedisi.org.tr/omer",
-   "fun_fact": "Halifeliği 644'e kadar, on yıl sürdü."
+   "fun_fact": "Hicri takvim onun halifeliğinde kullanılmaya başlandı."
   },
   {
    "day": 2,
@@ -75,6 +66,24 @@
   },
   {
    "day": 2,
+   "text": "Ramazan, hicri yılın kaçıncı ayıdır?",
+   "answer": 9,
+   "unit": "ay",
+   "kind": "magnitude",
+   "source": "https://islamansiklopedisi.org.tr/ramazan",
+   "fun_fact": "Sonraki ay, bayramla başlayan Şevval'dir."
+  },
+  {
+   "day": 2,
+   "text": "Kur'an'ın en uzun suresi Bakara kaç ayettir?",
+   "answer": 286,
+   "unit": "ayet",
+   "kind": "magnitude",
+   "source": "https://islamansiklopedisi.org.tr/bakara-suresi",
+   "fun_fact": null
+  },
+  {
+   "day": 2,
    "text": "Kâbe'nin duvarları kaç metre yüksekliğindedir?",
    "answer": 15,
    "unit": "m",
@@ -83,13 +92,22 @@
    "fun_fact": "Yapının tabanı yaklaşık 10,70 x 12 metredir."
   },
   {
-   "day": 2,
-   "text": "Buhârî, Sahih adlı eserini kaç hadis arasından seçerek oluşturmuştur?",
-   "answer": 600000,
-   "unit": "hadis",
+   "day": 3,
+   "text": "Medine'deki Mescid-i Nebevî'nin kaç minaresi vardır?",
+   "answer": 10,
+   "unit": "minare",
    "kind": "magnitude",
-   "source": "https://islamansiklopedisi.org.tr/el-camius-sahih--buhari",
-   "fun_fact": "Esere tekrarlarıyla birlikte yaklaşık 7.300 hadis aldı."
+   "source": "https://islamansiklopedisi.org.tr/mescid-i-nebevi",
+   "fun_fact": "Yapımına 622'de, Hicret'in hemen ardından başlandı."
+  },
+  {
+   "day": 3,
+   "text": "Oruç kefareti kaç gün üst üste oruç tutmayı gerektirir?",
+   "answer": 60,
+   "unit": "gün",
+   "kind": "magnitude",
+   "source": "https://islamansiklopedisi.org.tr/oruc",
+   "fun_fact": "İki kamerî ay kadar sürer."
   },
   {
    "day": 3,
@@ -111,30 +129,21 @@
   },
   {
    "day": 3,
-   "text": "Oruç kefareti kaç gün üst üste oruç tutmayı gerektirir?",
-   "answer": 60,
-   "unit": "gün",
+   "text": "Uhud Gazvesi'nde tepeye kaç okçu yerleştirilmiştir?",
+   "answer": 50,
+   "unit": "okçu",
    "kind": "magnitude",
-   "source": "https://islamansiklopedisi.org.tr/oruc",
-   "fun_fact": "İki kamerî ay kadar sürer."
+   "source": "https://islamansiklopedisi.org.tr/uhud-gazvesi",
+   "fun_fact": ""
   },
   {
-   "day": 3,
-   "text": "Kazablanka'daki II. Hasan Camii hangi yıl tamamlanmıştır?",
-   "answer": 1993,
-   "unit": "",
-   "kind": "year",
-   "source": "https://en.wikipedia.org/wiki/Hassan_II_Mosque",
-   "fun_fact": null
-  },
-  {
-   "day": 3,
-   "text": "Medine'deki Mescid-i Nebevî'nin kaç minaresi vardır?",
-   "answer": 10,
-   "unit": "minare",
+   "day": 4,
+   "text": "Abdestin kaç farzı vardır?",
+   "answer": 4,
+   "unit": "farz",
    "kind": "magnitude",
-   "source": "https://islamansiklopedisi.org.tr/mescid-i-nebevi",
-   "fun_fact": "Yapımına 622'de, Hicret'in hemen ardından başlandı."
+   "source": "https://islamansiklopedisi.org.tr/abdest",
+   "fun_fact": "Yüzü ve kolları yıkamak, başı meshetmek, ayakları yıkamak."
   },
   {
    "day": 4,
@@ -147,6 +156,24 @@
   },
   {
    "day": 4,
+   "text": "Safâ ile Merve arasındaki sa'y alanı yaklaşık kaç metre uzunluğundadır?",
+   "answer": 390,
+   "unit": "m",
+   "kind": "magnitude",
+   "source": "https://islamansiklopedisi.org.tr/safa-ve-merve",
+   "fun_fact": ""
+  },
+  {
+   "day": 4,
+   "text": "Secdede vücudun kaç uzvu yere değer?",
+   "answer": 7,
+   "unit": "uzuv",
+   "kind": "magnitude",
+   "source": "https://islamansiklopedisi.org.tr/namaz",
+   "fun_fact": "Yüz, iki el, iki diz ve iki ayak."
+  },
+  {
+   "day": 4,
    "text": "Kur'an'a göre Ashâb-ı Kehf mağarada kaç yıl kalmıştır?",
    "answer": 309,
    "unit": "yıl",
@@ -155,40 +182,13 @@
    "fun_fact": "Ayette \"300 yıl kaldılar, dokuz da ilave ettiler\" denir."
   },
   {
-   "day": 4,
-   "text": "Safâ ile Merve arasındaki sa'y alanı yaklaşık kaç metre uzunluğundadır?",
-   "answer": 390,
-   "unit": "m",
-   "kind": "magnitude",
-   "source": "https://islamansiklopedisi.org.tr/safa-ve-merve",
-   "fun_fact": "Sa'yde bu yol yedi kez yürünür."
-  },
-  {
-   "day": 4,
-   "text": "Fas şehrindeki Karaviyyîn Camii hangi yıl yaptırılmıştır?",
-   "answer": 859,
-   "unit": "",
-   "kind": "year",
-   "source": "https://islamansiklopedisi.org.tr/karaviyyin-camii",
-   "fun_fact": "Fâtıma el-Fihrî adlı bir kadın yaptırdı."
-  },
-  {
-   "day": 4,
-   "text": "Kazablanka'daki II. Hasan Camii'nin minaresi kaç metre yüksekliğindedir?",
-   "answer": 210,
-   "unit": "m",
-   "kind": "magnitude",
-   "source": "https://en.wikipedia.org/wiki/Hassan_II_Mosque",
-   "fun_fact": null
-  },
-  {
    "day": 5,
-   "text": "Kur'an'a göre Hz. Nûh, kavminin arasında kaç yıl kalmıştır?",
-   "answer": 950,
-   "unit": "yıl",
+   "text": "Bir ezanda \"Allahü ekber\" kaç kez söylenir?",
+   "answer": 6,
+   "unit": "kez",
    "kind": "magnitude",
-   "source": "https://islamansiklopedisi.org.tr/nuh",
-   "fun_fact": "Ankebût Suresi'nin 14. ayetinde geçer."
+   "source": "https://islamansiklopedisi.org.tr/ezan",
+   "fun_fact": "Başta dört, sonda iki kez."
   },
   {
    "day": 5,
@@ -201,15 +201,6 @@
   },
   {
    "day": 5,
-   "text": "Müslümanların Habeşistan'a ilk hicreti hangi yıl olmuştur?",
-   "answer": 615,
-   "unit": "",
-   "kind": "year",
-   "source": "https://islamansiklopedisi.org.tr/muhammed",
-   "fun_fact": null
-  },
-  {
-   "day": 5,
    "text": "Sultanahmet Camii'nde yaklaşık kaç çini kullanılmıştır?",
    "answer": 21000,
    "unit": "çini",
@@ -219,39 +210,39 @@
   },
   {
    "day": 5,
-   "text": "Bir ezanda \"Allahü ekber\" kaç kez söylenir?",
-   "answer": 6,
-   "unit": "kez",
-   "kind": "magnitude",
-   "source": "https://islamansiklopedisi.org.tr/ezan",
-   "fun_fact": "Başta dört, sonda iki kez."
-  },
-  {
-   "day": 6,
-   "text": "Kâbe'nin örtüsü kaç parçadan meydana gelir?",
-   "answer": 48,
-   "unit": "parça",
-   "kind": "magnitude",
-   "source": "https://islamansiklopedisi.org.tr/kabe",
-   "fun_fact": "Her parça 14 metre uzunluğundadır."
-  },
-  {
-   "day": 6,
-   "text": "Kurtuba Ulucamii'nin yapımı hangi yıl başlamıştır?",
-   "answer": 786,
+   "text": "Müslümanların Habeşistan'a ilk hicreti hangi yıl olmuştur?",
+   "answer": 615,
    "unit": "",
    "kind": "year",
-   "source": "https://islamansiklopedisi.org.tr/kurtuba-ulucamii",
-   "fun_fact": "Yapımını Endülüs Emevi Devleti'nin kurucusu I. Abdurrahman başlattı."
+   "source": "https://islamansiklopedisi.org.tr/muhammed",
+   "fun_fact": null
+  },
+  {
+   "day": 5,
+   "text": "Kur'an'a göre Hz. Nûh, kavminin arasında kaç yıl kalmıştır?",
+   "answer": 950,
+   "unit": "yıl",
+   "kind": "magnitude",
+   "source": "https://islamansiklopedisi.org.tr/nuh",
+   "fun_fact": "Ankebût Suresi'nin 14. ayetinde geçer."
   },
   {
    "day": 6,
-   "text": "Buhârî, Sahih adlı eserini kaç yılda yazmıştır?",
-   "answer": 16,
-   "unit": "yıl",
+   "text": "Hanefi mezhebine göre kurban, bayramın ilk kaç gününde kesilebilir?",
+   "answer": 3,
+   "unit": "gün",
    "kind": "magnitude",
-   "source": "https://islamansiklopedisi.org.tr/el-camius-sahih--buhari",
-   "fun_fact": null
+   "source": "https://islamansiklopedisi.org.tr/kurban",
+   "fun_fact": ""
+  },
+  {
+   "day": 6,
+   "text": "Hz. Ebû Bekir kaç yaşında vefat etmiştir?",
+   "answer": 63,
+   "unit": "yaş",
+   "kind": "magnitude",
+   "source": "https://islamansiklopedisi.org.tr/ebu-bekir",
+   "fun_fact": ""
   },
   {
    "day": 6,
@@ -272,40 +263,13 @@
    "fun_fact": null
   },
   {
-   "day": 7,
-   "text": "Kahire'deki Ezher Camii hangi yıl ibadete açılmıştır?",
-   "answer": 972,
-   "unit": "",
-   "kind": "year",
-   "source": "https://islamansiklopedisi.org.tr/ezher",
-   "fun_fact": "İlk cuma namazı 7 Ramazan'da, yani bugün, kılındı."
-  },
-  {
-   "day": 7,
-   "text": "Günde beş vakit namazın farzları toplam kaç rekâttır?",
-   "answer": 17,
-   "unit": "rekât",
+   "day": 6,
+   "text": "Beş vakit namazın yalnızca farzlarında günde toplam kaç secde yapılır?",
+   "answer": 34,
+   "unit": "secde",
    "kind": "magnitude",
-   "source": "https://islamansiklopedisi.org.tr/namaz",
-   "fun_fact": "Sabah 2, öğle 4, ikindi 4, akşam 3, yatsı 4."
-  },
-  {
-   "day": 7,
-   "text": "Kurtuba Ulucamii'nin kemerleri kaç sütuna oturur?",
-   "answer": 860,
-   "unit": "sütun",
-   "kind": "magnitude",
-   "source": "https://islamansiklopedisi.org.tr/kurtuba-ulucamii",
-   "fun_fact": null
-  },
-  {
-   "day": 7,
-   "text": "Kazablanka'daki II. Hasan Camii ve avlusunda aynı anda kaç kişi namaz kılabilir?",
-   "answer": 105000,
-   "unit": "kişi",
-   "kind": "magnitude",
-   "source": "https://en.wikipedia.org/wiki/Hassan_II_Mosque",
-   "fun_fact": "25.000 kişi içeride, 80.000 kişi avluda."
+   "source": "https://namaz.diyanet.gov.tr/namaz/html/kutuphane/HTML/NamazIlmihali/assets/common/downloads/publication.pdf",
+   "fun_fact": ""
   },
   {
    "day": 7,
@@ -315,6 +279,42 @@
    "kind": "year",
    "source": "https://islamansiklopedisi.org.tr/sultan-ahmed-camii-ve-kulliyesi",
    "fun_fact": "Yapımı 1609'da başladı."
+  },
+  {
+   "day": 7,
+   "text": "Günde beş vakit namazın farzları toplam kaç rekâttır?",
+   "answer": 17,
+   "unit": "rekât",
+   "kind": "magnitude",
+   "source": "https://islamansiklopedisi.org.tr/namaz",
+   "fun_fact": "Sünnetler ve vitir bu sayıya dahil değildir."
+  },
+  {
+   "day": 7,
+   "text": "Hz. Muhammed'in Hz. Hatice'den kaç çocuğu olmuştur?",
+   "answer": 7,
+   "unit": "çocuk",
+   "kind": "magnitude",
+   "source": "https://islamansiklopedisi.org.tr/hatice",
+   "fun_fact": ""
+  },
+  {
+   "day": 7,
+   "text": "Zekât vermek için en az kaç koyuna sahip olmak gerekir?",
+   "answer": 40,
+   "unit": "koyun",
+   "kind": "magnitude",
+   "source": "https://islamansiklopedisi.org.tr/zekat",
+   "fun_fact": ""
+  },
+  {
+   "day": 7,
+   "text": "Hanefi mezhebine göre haccın kaç farzı vardır?",
+   "answer": 3,
+   "unit": "farz",
+   "kind": "magnitude",
+   "source": "https://islamansiklopedisi.org.tr/hac",
+   "fun_fact": "İhram, Arafat vakfesi ve ziyaret tavafı."
   }
  ]
 }
