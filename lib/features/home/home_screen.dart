@@ -4,6 +4,8 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../../widgets/math_skin.dart';
+import '../../data/backup.dart';
+import '../backup/backup_screen.dart';
 import '../past/past_days_screen.dart';
 import '../math/math_mode_screen.dart';
 import '../../widgets/coach_tour.dart';
@@ -82,8 +84,12 @@ class HomeScreen extends StatefulWidget {
     this.scoringV3Day,
     this.invites,
     this.season,
+    this.backup,
     this.now = DateTime.now,
   });
+
+  /// The backup of the progress; null in tests.
+  final BackupStore? backup;
 
   /// Picks today's set; replaceable in tests and previews.
   final DateTime Function() now;
@@ -151,10 +157,13 @@ class _HomeScreenState extends State<HomeScreen> {
     syncUserName(widget.settings, _leaderboard);
     _checkDevice().then((_) => _joinPending());
     _leaderboard?.addListener(_joinPending);
+    _leaderboard?.addListener(_serverArrived);
+    widget.backup?.addListener(_backupMoment);
     _useShield();
     _resumed = AppLifecycleListener(
       onResume: () {
         _useShield();
+        _checkBackup();
         _joinPending();
         _eidGift();
       },
@@ -173,6 +182,8 @@ class _HomeScreenState extends State<HomeScreen> {
     widget.season?.removeListener(_eidGift);
     widget.invites?.removeListener(_openInvite);
     _leaderboard?.removeListener(_joinPending);
+    _leaderboard?.removeListener(_serverArrived);
+    widget.backup?.removeListener(_backupMoment);
     _resumed.dispose();
     super.dispose();
   }
@@ -224,6 +235,10 @@ class _HomeScreenState extends State<HomeScreen> {
       _stats.playerRecord(mascotDesigned: widget.settings.mascotCode != null),
     );
     _leaderboard?.syncProfile().ignore();
+    final backup = widget.backup;
+    backup?.save().whenComplete(() {
+      if (backup.place != BackupPlace.here) _backupMoment();
+    }).ignore();
     final parts = onTop
         ? await unlockMascotParts(_stats, _leaderboard)
         : const <MascotPart>[];
@@ -446,6 +461,100 @@ class _HomeScreenState extends State<HomeScreen> {
     await _profileNotice();
     _leaderboard?.syncProfile().ignore();
     await _eidGift();
+    await _checkBackup();
+  }
+
+  /// On a first launch the server's address comes with the manifest, a
+  /// moment after the screen.
+  late bool _hadServer = _leaderboard?.isAvailable ?? false;
+  void _serverArrived() {
+    final has = _leaderboard?.isAvailable ?? false;
+    if (has && !_hadServer) _checkBackup();
+    _hadServer = has;
+  }
+
+  /// Asks whether the progress still lives on this phone, sends what the
+  /// backup misses, and shows what there is to say.
+  Future<void> _checkBackup() async {
+    final backup = widget.backup;
+    if (backup == null) return;
+    await backup.check();
+    await backup.save();
+    await _backupMoment();
+  }
+
+  bool _inBackupMoment = false;
+  bool _copyPutOff = false;
+
+  /// The name and the tour come first; see [_firstLaunchTour].
+  bool _firstLaunchDone = false;
+
+  /// One thing at a time, and only on a free home screen: a move that came
+  /// through, progress that left or was copied here, a backup this phone
+  /// had before, or the one question whether to back up.
+  Future<void> _backupMoment() async {
+    final backup = widget.backup;
+    if (backup == null || _inBackupMoment || !mounted) return;
+    if (!(ModalRoute.of(context)?.isCurrent ?? false)) return;
+    _inBackupMoment = true;
+    try {
+      if (backup.arrivedLate) {
+        backup.arrivedLate = false;
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text(AppStrings.transferArrived)),
+        );
+      }
+      switch (backup.place) {
+        case BackupPlace.copied when _copyPutOff:
+          return;
+        case BackupPlace.moved || BackupPlace.copied:
+          final answered = await Navigator.of(context).push<bool>(
+            MaterialPageRoute(
+              builder: (_) =>
+                  AwayScreen(backup: backup, settings: widget.settings),
+            ),
+          );
+          _copyPutOff = answered != true;
+          return;
+        case BackupPlace.here:
+      }
+      final fresh =
+          _stats.answered == 0 &&
+          _stats.mathAnswered == 0 &&
+          _stats.completedDays.isEmpty;
+      if (fresh) {
+        if (!_firstLaunchDone) return;
+        final found = await backup.offer();
+        if (found == null || !mounted) return;
+        if (!(ModalRoute.of(context)?.isCurrent ?? false)) return;
+        await _openTransfer(found: found);
+      } else if (!backup.asked &&
+          !backup.isOn &&
+          backup.isAvailable &&
+          widget.settings.tourSeen(TourPart.home)) {
+        if (!mounted) return;
+        await showBackupQuestion(context, backup, widget.settings);
+      }
+    } finally {
+      _inBackupMoment = false;
+    }
+  }
+
+  Future<void> _openTransfer({BackupPreview? found}) async {
+    final backup = widget.backup;
+    if (backup == null) return;
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => TransferScreen(
+          backup: backup,
+          settings: widget.settings,
+          found: found,
+        ),
+      ),
+    );
+    if (!mounted) return;
+    _leaderboard?.submitPending(_today).ignore();
+    _leaderboard?.refreshFirsts().ignore();
   }
 
   /// Opening the app during bayram is all its mascot parts ask for. Told at
@@ -1015,13 +1124,16 @@ class _HomeScreenState extends State<HomeScreen> {
   /// The player's name, asked for on the spot when there is none. One
   /// sheet at a time: an invite that arrives while it is open waits for
   /// the same answer.
-  Future<String?> _askName({bool firstLaunch = false}) =>
-      _nameAsk ??= askUserName(
-        context,
-        widget.settings,
-        _leaderboard,
-        firstLaunch: firstLaunch,
-      ).whenComplete(() => _nameAsk = null);
+  Future<String?> _askName({
+    bool firstLaunch = false,
+    VoidCallback? onTransfer,
+  }) => _nameAsk ??= askUserName(
+    context,
+    widget.settings,
+    _leaderboard,
+    firstLaunch: firstLaunch,
+    onTransfer: onTransfer,
+  ).whenComplete(() => _nameAsk = null);
 
   /// Before a duel or a tournament. Without a name the player stays here,
   /// except for an invite: its [code] must not be lost, so the screen
@@ -1077,6 +1189,7 @@ class _HomeScreenState extends State<HomeScreen> {
           settings: widget.settings,
           leaderboard: _leaderboard,
           onProfile: _openProfile,
+          backup: widget.backup,
         ),
       ),
     );
@@ -1118,6 +1231,8 @@ class _HomeScreenState extends State<HomeScreen> {
     await _firstLaunchName();
     if (!mounted) return;
     await _maybeTour();
+    _firstLaunchDone = true;
+    _backupMoment().ignore();
     // Ads ask for consent (a form in the EEA and the UK) only after the
     // tour, so the two never cover each other.
     if (mounted) Ads.instance.start().ignore();
@@ -1139,7 +1254,9 @@ class _HomeScreenState extends State<HomeScreen> {
     if (!mounted || !(ModalRoute.of(context)?.isCurrent ?? false)) return;
     await settings.markNameAsked();
     if (!mounted) return;
-    await _askName(firstLaunch: true);
+    var transfer = false;
+    await _askName(firstLaunch: true, onTransfer: () => transfer = true);
+    if (transfer && mounted) await _openTransfer();
   }
 
   Future<void> _maybeTour() async {

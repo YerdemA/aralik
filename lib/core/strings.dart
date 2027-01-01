@@ -1575,6 +1575,111 @@ abstract final class AppStrings {
   static const onboarding3 =
       '%90 emin olduğun aralığı ver. Uzun vadede 10 sorunun 9\'unu tutturmalısın.';
   static const start = 'Başla';
+
+  // Backup and moving to another phone (features/backup).
+  static const backupSection = 'Yedek ve taşıma';
+  static const backupTitle = 'İlerlemeni yedekle';
+  static const backupOffHint =
+      'Telefonun değişirse serin, rozetlerin ve maskot parçaların kaybolmasın.';
+  static const backupOnTitle = 'İlerlemen yedekleniyor';
+  static String backupSavedAt(DateTime at) =>
+      'Son yedek: ${dayLabel(at)} ${clock(at.hour * 60 + at.minute)}';
+  static const backupWaiting =
+      'İlk yedek internet bağlantısı gelince alınacak.';
+  static const backupBehind =
+      'Son oynadıkların henüz yedekte değil, internet gelince eklenecek.';
+  static const backupBody =
+      'Serin, rozetlerin, maskot parçaların, Ramazan setlerin ve istatistiklerin '
+      'sunucumuzda yedeklenir. Yeni telefonunda bir kod yazınca kaldığın yerden '
+      'devam edersin. iPhone ile Android arasında da çalışır.';
+  static const backupPrivacy =
+      'Yedekte oyun verin, son cevapların ve ayarların bulunur. E-posta ya da '
+      'telefon numarası istenmez. Yedeği istediğin an silebilirsin.';
+  static const backupAskTitle = 'İlerlemeni yedekleyelim mi?';
+  static const backupTurnOn = 'Yedekle';
+  static const backupNotNow = 'Şimdi değil';
+  static const backupCodeTitle = 'Taşıma kodun';
+  static const backupCodeHint =
+      'Bu kodu sakla: telefonun kaybolursa ilerlemeni yalnızca bununla geri '
+      'alırsın. Kimseyle paylaşma, kodu giren ilerlemeni kendi telefonuna taşır.';
+  static const backupCodeCopied = 'Kod kopyalandı.';
+  static const backupCodeCopy = 'Kopyala';
+  static const backupCodeSave = 'Görsel olarak kaydet';
+  static const backupCodeSaved = 'Kod galeriye kaydedildi.';
+  static const backupCodeFileName = 'kabaca-tasima-kodu.png';
+  static const backupCodeImageHint =
+      'Yeni telefonda: Ayarlar → Yedek ve taşıma → İlerlemem var';
+  static const backupCodeRenew = 'Kodu yenile';
+  static const backupCodeRenewHint = 'Eski kod hemen geçersiz olur.';
+  static const backupCodeRenewed = 'Kod yenilendi. Yeni kodu kaydet.';
+  static const backupDelete = 'Yedeği sil';
+  static const backupDeleteHint =
+      'Sunucudaki kopya ve kod silinir, bu telefondaki ilerlemen kalır.';
+  static const backupDeleteTitle = 'Yedek silinsin mi?';
+  static const backupDeleteBody =
+      'Kodun geçersiz olur. Telefonun kaybolursa ilerlemen geri gelmez.';
+  static const backupDeleted = 'Yedek silindi.';
+  static const transferTitle = 'İlerlemem var';
+  static const transferHint = 'Başka telefondaki ilerlemeni buraya taşı.';
+  static const transferBody =
+      'Eski telefonunda Ayarlar → Yedek ve taşıma bölümündeki ya da daha önce '
+      'kaydettiğin 12 karakterlik kodu yaz.';
+  static const transferCodeLabel = 'Taşıma kodu';
+  static const transferCodeWrong =
+      'Kod 12 harf ve rakamdan oluşur. 0, O, 1 ve I kullanılmaz.';
+  static const transferFind = 'Devam';
+  static const transferFound = 'Bu ilerleme bulundu';
+  static const transferHere = 'Bu telefonda daha önce bir ilerlemen vardı';
+  static const transferUnnamed = 'Adsız oyuncu';
+  static String transferStreak(int days) => '$days günlük seri';
+  static String transferDays(int days) => '$days gün oynanmış';
+  static String transferBadges(int n) => '$n rozet';
+  static const transferMerges =
+      'Bu telefonda oynadıkların silinmez, ikisi birleşir. Aynı gün iki kez sayılmaz.';
+  static const transferCloses = 'İlerlemen eski telefonda kapanır.';
+  static String transferEndsAccount(String own, String moved) =>
+      'Bu telefondaki “$own” hesabı, tablo puanları ve düello sıralamasıyla '
+      'birlikte silinir. Bundan sonra “$moved” adıyla oynarsın.';
+  static const transferConfirm = 'Bu telefona taşı';
+  static const transferRestore = 'Geri yükle';
+  static const transferOther = 'Başka kod gir';
+  static const transferDone = 'İlerlemen bu telefonda';
+  static const transferDoneBody =
+      'Kodun yenilendi, eski kod artık çalışmaz. Yeni kodu şimdi kaydet.';
+  static const transferDamaged =
+      'Yedeğin bir bölümü okunamadı. Okunabilen kısım geldi.';
+  static const transferArrived = 'İlerlemen bu telefona taşındı.';
+  static const transferStartNew = 'Yeni başla';
+  static const movedTitle = 'İlerlemen başka telefona taşındı';
+  static const movedBody =
+      'Taşıma kodun başka bir telefonda kullanıldı. İlerlemen artık orada sürüyor.';
+  static const movedUndoHint =
+      'Bunu sen yapmadıysan taşımadan sonraki 7 gün içinde geri alabilirsin. '
+      'O zaman diğer telefonda kapanır ve kodun yenilenir.';
+  static const movedUndo = 'Bunu ben yapmadım, geri al';
+  static const movedStartOver = 'Bu telefonda yeni başla';
+  static const movedStartOverTitle = 'Sıfırdan başlansın mı?';
+  static const movedStartOverBody =
+      'Bu telefondaki kopya silinir. Diğer telefondaki ilerlemen etkilenmez.';
+  static const copiedTitle = 'Yeni bir telefondasın';
+  static const copiedBody =
+      'İlerlemen telefonunun yedeğiyle buraya kopyalanmış, ama hâlâ eski '
+      'telefonuna bağlı. Buradan devam edelim mi? Edersen eski telefonda kapanır.';
+  static const copiedTake = 'Buradan devam et';
+  static const copiedLater = 'Sonra sor';
+  static const backupOffline =
+      'Sunucuya ulaşılamadı. İnternetini kontrol edip yeniden dene.';
+  static const backupNoBackup = 'Bu kodla bir yedek bulunamadı.';
+  static const backupCodeUsed =
+      'Bu kod kullanılmış. Güncel kod, ilerlemenin taşındığı telefonda yazıyor.';
+  static const backupUpdateApp =
+      'Bu yedek uygulamanın daha yeni bir sürümünden. Önce uygulamayı güncelle.';
+  static const backupMoveLimit =
+      'Bu ilerleme son 30 günde çok kez taşındı. Birkaç gün sonra yeniden dene.';
+  static const backupRateLimited =
+      'Çok fazla deneme yapıldı. Biraz bekleyip yeniden dene.';
+  static const backupUndoOver = 'Geri alma süresi doldu.';
+  static const backupServer = 'Bir sorun oldu. Biraz sonra yeniden dene.';
 }
 
 const _months = [

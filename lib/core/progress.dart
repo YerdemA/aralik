@@ -163,7 +163,10 @@ const _settingKeys = {
 };
 
 final _dayKey = RegExp(
-  '^(${[for (final (a, b) in _dayPairs) ...[a, b], _intervals].join('|')})'
+  '^(${[
+    for (final (a, b) in _dayPairs) ...[a, b],
+    _intervals,
+  ].join('|')})'
   r'-?\d{1,6}$',
 );
 
@@ -309,7 +312,8 @@ Progress mergeProgress({
           if (int.parse(d) <= today + 1) d,
       ],
       _Rule.either => a == true || b == true,
-      _Rule.larger => a == null || (b != null && (b as int) > (a as int)) ? b : a,
+      _Rule.larger =>
+        a == null || (b != null && (b as int) > (a as int)) ? b : a,
       _Rule.moved => a ?? b,
       _Rule.account => a,
     });
@@ -332,7 +336,8 @@ Progress mergeProgress({
     for (final (results, started) in _dayPairs) {
       final a = list(moved, '$results$day').length;
       final b = list(own, '$results$day').length;
-      final opened = a == b && !moved.containsKey('$started$day');
+      // Only looked at, not answered: the clock runs on from either phone.
+      final opened = a == 0 && b == 0 && !moved.containsKey('$started$day');
       final from = b > a || opened ? own : moved;
       put('$results$day', from['$results$day']);
       put('$started$day', from['$started$day']);
@@ -342,10 +347,7 @@ Progress mergeProgress({
     final fuller =
         list(own, 'daily_results_$day').length >
         list(moved, 'daily_results_$day').length;
-    put(
-      guesses,
-      fuller ? own[guesses] : moved[guesses] ?? own[guesses],
-    );
+    put(guesses, fuller ? own[guesses] : moved[guesses] ?? own[guesses]);
   }
   final history = {...list(moved, _history), ...list(own, _history)}.toList();
   if (history.isNotEmpty) {

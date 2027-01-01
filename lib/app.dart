@@ -5,6 +5,7 @@ import 'core/season.dart';
 import 'core/season_look.dart';
 import 'core/strings.dart';
 import 'core/theme.dart';
+import 'data/backup.dart';
 import 'data/invite_links.dart';
 import 'data/leaderboard.dart';
 import 'data/ranked_client.dart';
@@ -35,7 +36,11 @@ class KabacaApp extends StatelessWidget {
     this.scoringV3Day,
     this.invites,
     this.season,
+    this.backup,
   });
+
+  /// The backup of the progress; null in tests.
+  final BackupStore? backup;
 
   /// Today's season, which dresses the whole app; null keeps the everyday
   /// look (tests).
@@ -119,6 +124,7 @@ class KabacaApp extends StatelessWidget {
             scoringV3Day: scoringV3Day,
             invites: invites,
             season: season,
+            backup: backup,
           ),
         ),
       ),

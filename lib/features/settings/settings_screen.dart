@@ -8,6 +8,8 @@ import '../../data/reminders.dart';
 import '../../data/settings_store.dart';
 import '../../widgets/link_text.dart';
 import '../../widgets/mascot_portrait.dart';
+import '../../data/backup.dart';
+import '../backup/backup_screen.dart';
 import '../leaderboard/join_sheet.dart';
 import 'attributions_screen.dart';
 import 'connection_test_screen.dart';
@@ -21,7 +23,12 @@ class SettingsScreen extends StatelessWidget {
     required this.settings,
     this.leaderboard,
     this.onProfile,
+    this.backup,
   });
+
+  /// The backup of the progress; null (or no server) leaves its section
+  /// out.
+  final BackupStore? backup;
 
   final SettingsStore settings;
 
@@ -131,6 +138,11 @@ class SettingsScreen extends StatelessWidget {
                       )
                     : const SizedBox.shrink(),
               ),
+            if (backup case final backup? when backup.isAvailable) ...[
+              const SizedBox(height: 24),
+              const _SectionTitle(AppStrings.backupSection),
+              BackupCard(backup: backup, settings: settings),
+            ],
             const SizedBox(height: 24),
             const _SectionTitle(AppStrings.about),
             Card(

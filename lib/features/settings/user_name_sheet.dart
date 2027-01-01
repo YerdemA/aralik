@@ -27,12 +27,15 @@ Future<void> showUserNameSheet(
 
 /// The player's name, asking for it on the spot when there is none yet.
 /// Null when the player put it off. [firstLaunch] greets a new player
-/// instead of saying what the name is needed for.
+/// instead of saying what the name is needed for. [onTransfer] offers them
+/// to bring their progress from another phone instead; the sheet closes
+/// first.
 Future<String?> askUserName(
   BuildContext context,
   SettingsStore settings,
   LeaderboardStore? leaderboard, {
   bool firstLaunch = false,
+  VoidCallback? onTransfer,
 }) async {
   if (settings.userName == null) {
     await _showSheet(
@@ -40,6 +43,7 @@ Future<String?> askUserName(
       settings,
       leaderboard,
       firstLaunch ? _NameAsk.firstLaunch : _NameAsk.needed,
+      onTransfer: onTransfer,
     );
   }
   return settings.userName;
@@ -60,13 +64,18 @@ Future<void> _showSheet(
   BuildContext context,
   SettingsStore settings,
   LeaderboardStore? leaderboard,
-  _NameAsk ask,
-) => showModalBottomSheet<void>(
+  _NameAsk ask, {
+  VoidCallback? onTransfer,
+}) => showModalBottomSheet<void>(
   context: context,
   isScrollControlled: true,
   showDragHandle: true,
-  builder: (_) =>
-      _UserNameSheet(settings: settings, leaderboard: leaderboard, ask: ask),
+  builder: (_) => _UserNameSheet(
+    settings: settings,
+    leaderboard: leaderboard,
+    ask: ask,
+    onTransfer: onTransfer,
+  ),
 );
 
 /// Makes the name in Settings the leaderboard account's, when joined (an
@@ -90,7 +99,10 @@ class _UserNameSheet extends StatefulWidget {
     required this.settings,
     required this.ask,
     this.leaderboard,
+    this.onTransfer,
   });
+
+  final VoidCallback? onTransfer;
 
   final SettingsStore settings;
   final LeaderboardStore? leaderboard;
@@ -364,6 +376,18 @@ class _UserNameSheetState extends State<_UserNameSheet> {
                   )
                 : const Text(AppStrings.save),
           ),
+          if (widget.onTransfer case final onTransfer?) ...[
+            const SizedBox(height: 8),
+            OutlinedButton(
+              onPressed: _busy
+                  ? null
+                  : () {
+                      Navigator.of(context).pop();
+                      onTransfer();
+                    },
+              child: const Text(AppStrings.transferTitle),
+            ),
+          ],
           if (widget.ask != _NameAsk.settings) ...[
             const SizedBox(height: 4),
             TextButton(

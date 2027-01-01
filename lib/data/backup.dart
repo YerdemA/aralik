@@ -149,6 +149,9 @@ class BackupStore extends ChangeNotifier {
 
   bool get isAvailable => _leaderboard.isAvailable;
 
+  /// This phone's own leaderboard account, by its name.
+  String? get accountName => _leaderboard.account?.nickname;
+
   /// Whether the player turned the backup on.
   bool get isOn => _prefs.containsKey(_idKey);
 
@@ -171,6 +174,10 @@ class BackupStore extends ChangeNotifier {
 
   /// Whether this phone may still take moved progress back.
   bool get canUndo => _prefs.getString(_stateKey) == 'moved_undo';
+
+  /// A move whose answer had been lost came through in [check]: the home
+  /// screen says so and clears it.
+  bool arrivedLate = false;
 
   /// Whether the one question, to back up or not, was asked.
   bool get asked => _prefs.getBool(_askedKey) ?? false;
@@ -357,8 +364,10 @@ class BackupStore extends ChangeNotifier {
   /// without asking. Finishes a move the app was closed in.
   Future<void> start() => _inTurn(() async {
     if (_prefs.getString(_restoreKey) != null) await _apply();
-    _leaderboard.paused =
-        place != BackupPlace.here || (_hasOwner && await _otherPhone());
+    final other = await _otherPhone();
+    // A move begun on the phone this was copied from is not this one's.
+    if (other) await _prefs.remove(_nextKey);
+    _leaderboard.paused = place != BackupPlace.here || (_hasOwner && other);
   });
 
   bool get _hasOwner => isOn || _leaderboard.joined;
@@ -390,7 +399,11 @@ class BackupStore extends ChangeNotifier {
   Future<void> check() => _inTurn(() async {
     if (!isAvailable) return;
     try {
-      if (_prefs.getString(_nextKey) != null) await _sendMove();
+      if (_prefs.getString(_nextKey) != null) {
+        await _sendMove();
+        arrivedLate = true;
+        notifyListeners();
+      }
     } on BackupException catch (e) {
       if (e.failure == BackupFailure.offline) return;
     }
@@ -449,10 +462,20 @@ class BackupStore extends ChangeNotifier {
   /// there is nothing on it now and the player did not turn it down.
   /// Never throws.
   Future<BackupPreview?> offer() async {
-    if (_offerDeclined || isOn || !isAvailable) return null;
+    if (_offerDeclined) return null;
+    return findOwn();
+  }
+
+  bool _noneOfOwn = false;
+
+  /// As [offer], also after it was turned down: for the player who comes
+  /// looking for their progress.
+  Future<BackupPreview?> findOwn() async {
+    if (_noneOfOwn || isOn || !isAvailable) return null;
     try {
       return await peek(const DeviceSource());
-    } on BackupException {
+    } on BackupException catch (e) {
+      _noneOfOwn = e.failure == BackupFailure.noBackup;
       return null;
     }
   }
@@ -462,8 +485,34 @@ class BackupStore extends ChangeNotifier {
   /// [BackupException]; the progress then stays where it was, or comes with
   /// the next [check].
   Future<bool> take(BackupSource source) => _inTurn(() async {
-    await _planMove('claim', {'from': source.toJson()});
+    final from = source.toJson();
+    if (_prefs.getString(_nextKey) case final plan?) {
+      // The move before this one may have gone through without an answer.
+      // Asking anew would lose it, so that one is asked again first.
+      final same =
+          jsonEncode((jsonDecode(plan) as Map)['from']) == jsonEncode(from);
+      try {
+        final whole = await _sendMove();
+        if (same) return whole;
+      } on BackupException catch (e) {
+        if (same || e.failure == BackupFailure.offline) rethrow;
+      }
+    }
+    await _planMove('claim', {'from': from});
     return _sendMove();
+  });
+
+  /// Finishes a move whose answer got lost, as [take] would. Null when there
+  /// is none, or it did not go through after all. Throws when the server
+  /// cannot be reached.
+  Future<bool?> finish() => _inTurn(() async {
+    if (_prefs.getString(_nextKey) == null) return null;
+    try {
+      return await _sendMove();
+    } on BackupException catch (e) {
+      if (e.failure == BackupFailure.offline) rethrow;
+      return null;
+    }
   });
 
   /// Makes this phone, which only has a copy, the one to go on with.
@@ -473,7 +522,9 @@ class BackupStore extends ChangeNotifier {
         _prefs.getString(_idKey)!,
         _prefs.getString(_keyKey)!,
       );
-      await _planMove('claim', {'from': copy.toJson()});
+      if (_prefs.getString(_nextKey) == null) {
+        await _planMove('claim', {'from': copy.toJson()});
+      }
       return _sendMove();
     }
     // No backup: only the account has to follow.
@@ -490,6 +541,10 @@ class BackupStore extends ChangeNotifier {
 
   /// "Bunu ben yapmadım, geri al". Throws [BackupException].
   Future<bool> undo() => _inTurn(() async {
+    final plan = _prefs.getString(_nextKey);
+    if (plan != null && (jsonDecode(plan) as Map)['action'] == 'undo') {
+      return _sendMove();
+    }
     await _planMove('undo', {
       'backup': {
         'id': _prefs.getString(_idKey),
@@ -621,6 +676,6 @@ class _Moved implements Exception {
   final bool canUndo;
 }
 
-class _CodeTaken implements Exception {
-  const _CodeTaken();
+class _CodeTaken extends BackupException {
+  const _CodeTaken() : super(BackupFailure.server);
 }
