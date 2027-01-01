@@ -6,6 +6,7 @@
   account id (User ID), the day's intervals and, unless the profile is
   hidden, badges and game statistics (Gameplay Content) and a hash of
   a random device id kept in the keychain (Device ID, against cheating).
+  The optional backup of the progress sends the same three kinds.
   See docs/privacy-policy.md.
 -->
 <plist version="1.0">

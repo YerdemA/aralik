@@ -37,6 +37,20 @@
 //      days it already sent, so the app does not offer them again. Nothing
 //      is stored for a device that never joined.
 //
+// The player's progress, to go on on another phone (backup.js). Each body
+// also has {device, player?: {id, token}}; `own` is the backup of the phone
+// that takes another one over:
+//   POST /v1/backup/save    {id, key, code, format, data, summary} → {saved_at}
+//   POST /v1/backup/status  {backup?: {id, key}}     → {backup: ok|moved|gone|null,
+//      elsewhere, can_undo?}
+//   POST /v1/backup/peek    {from: {code}|{backup}|{device: true}}
+//                                                    → {summary, saved_at, format, account}
+//   POST /v1/backup/claim   {from, key, code, format, own?}
+//                                                    → {id, data, format, saved_at, account}
+//   POST /v1/backup/undo    {backup: {id, key}, key, code, own?} → as claim
+//   POST /v1/backup/account {}                       → {account}
+//   POST /v1/backup/delete  {id, key}                → {deleted: true}
+//
 // Real-time duels (no account needed; see duel.js for the protocol):
 //   POST /v1/duel/rooms                              → {code}
 //   GET  /v1/duel/rooms/{code}?v=1&name=…&bank=N     WebSocket to the room
@@ -81,6 +95,8 @@ import * as admin from './admin.js';
 import { overview } from './admin_stats.js';
 import { appOf, countUse, noteApp } from './platform.js';
 import * as ranked from './ranked.js';
+import * as backup from './backup.js';
+import { HttpError, randomToken, sha256 } from './util.js';
 import { archive } from './archive.js';
 import { awards, firstsOf, settle } from './awards.js';
 import { profileOf, saveProfile } from './profiles.js';
@@ -132,15 +148,6 @@ const HOUR_MS = 60 * 60 * 1000;
 const ARCHIVE_CACHE_SECONDS = 60;
 const MAX_BODY_BYTES = 4096;
 
-class HttpError extends Error {
-  constructor(status, code, extra = {}) {
-    super(code);
-    this.status = status;
-    this.code = code;
-    this.extra = extra;
-  }
-}
-
 /**
  * Per-IP limit for requests that cost the server without an account:
  * opening duel rooms, joining them and the random lobby. Cloudflare's
@@ -173,25 +180,9 @@ function setting(env, name) {
   return Number(env[name] ?? DEFAULTS[name]);
 }
 
-async function sha256(text) {
-  const bytes = new TextEncoder().encode(text);
-  const digest = await crypto.subtle.digest('SHA-256', bytes);
-  return [...new Uint8Array(digest)]
-    .map((b) => b.toString(16).padStart(2, '0'))
-    .join('');
-}
-
-function randomToken(bytes = 32) {
-  const raw = crypto.getRandomValues(new Uint8Array(bytes));
-  return btoa(String.fromCharCode(...raw))
-    .replace(/\+/g, '-')
-    .replace(/\//g, '_')
-    .replace(/=+$/, '');
-}
-
-async function readBody(request) {
+async function readBody(request, maxBytes = MAX_BODY_BYTES) {
   const text = await request.text();
-  if (text.length > MAX_BODY_BYTES) throw new HttpError(413, 'too_large');
+  if (text.length > maxBytes) throw new HttpError(413, 'too_large');
   try {
     const body = JSON.parse(text);
     if (body && typeof body === 'object' && !Array.isArray(body)) return body;
@@ -737,21 +728,25 @@ async function community(day, env, now) {
   return json(200, body);
 }
 
+/** Everything of [player] {id, nickname} goes; their backup stays theirs. */
+function removal(db, player) {
+  return [
+    db.prepare('DELETE FROM scores WHERE player_id = ?').bind(player.id),
+    db.prepare('DELETE FROM duel_ratings WHERE player_id = ?').bind(player.id),
+    db.prepare('DELETE FROM year_awards WHERE player_id = ?').bind(player.id),
+    db.prepare('DELETE FROM profiles WHERE player_id = ?').bind(player.id),
+    db.prepare('UPDATE backups SET player_id = NULL WHERE player_id = ?').bind(player.id),
+    db.prepare('DELETE FROM players WHERE id = ?').bind(player.id),
+    db
+      .prepare("DELETE FROM mod_log WHERE kind = 'name' AND target = ?")
+      .bind(nicknameKey(player.nickname)),
+  ];
+}
+
 async function remove(request, env, now) {
   const body = await readBody(request);
   const player = await authenticate(env.DB, body);
-  await env.DB.batch([
-    env.DB.prepare('DELETE FROM scores WHERE player_id = ?').bind(player.id),
-    env.DB.prepare('DELETE FROM duel_ratings WHERE player_id = ?').bind(
-      player.id,
-    ),
-    env.DB.prepare('DELETE FROM year_awards WHERE player_id = ?').bind(player.id),
-    env.DB.prepare('DELETE FROM profiles WHERE player_id = ?').bind(player.id),
-    env.DB.prepare('DELETE FROM players WHERE id = ?').bind(player.id),
-    env.DB.prepare("DELETE FROM mod_log WHERE kind = 'name' AND target = ?").bind(
-      nicknameKey(player.nickname),
-    ),
-  ]);
+  await env.DB.batch(removal(env.DB, player));
   await dropCachedNames(now);
   await countUse(env.DB, request, 'leave', now);
   return json(200, { deleted: true });
@@ -931,6 +926,52 @@ async function findOpponent(request, env, now) {
   return env.DUEL_LOBBY.get(env.DUEL_LOBBY.idFromName(name)).fetch(request);
 }
 
+/**
+ * /v1/backup/…: the player's progress, kept and moved (backup.js). [action]
+ * is the last part of the path.
+ */
+async function backups(request, env, action, now) {
+  await limit(request, env, `backup-${action}`);
+  const body = await readBody(request, backup.MAX_SAVE_BYTES);
+  const db = env.DB;
+  const device = await deviceHash(env, body.device);
+  const context = { device, player: null, ownBackup: body.own, remove: removal };
+  if (body.player) {
+    // An account that is gone is no reason to lose the progress too.
+    context.player = await authenticate(db, body.player).catch((e) => {
+      if (e instanceof HttpError) return null;
+      throw e;
+    });
+  }
+  switch (action) {
+    case 'save': {
+      const ip = request.headers.get('cf-connecting-ip') ?? 'unknown';
+      context.ipHash = await sha256(`${env.IP_SALT ?? 'kabaca'}:${ip}`);
+      return json(200, await backup.save(db, body, context, now));
+    }
+    case 'status':
+      return json(200, await backup.status(db, body, context, now));
+    case 'peek':
+      return json(200, await backup.peek(db, body, context, now));
+    case 'claim':
+    case 'undo': {
+      const result = await backup[action](db, body, context, now);
+      await dropCachedNames(now);
+      return json(200, result);
+    }
+    case 'account': {
+      // A copied account without a backup: only the account moves.
+      if (!context.player) throw new HttpError(401, 'unauthorized');
+      const account = await backup.moveAccount(db, context.player.id, context, now);
+      await dropCachedNames(now);
+      return json(200, { account });
+    }
+    case 'delete':
+      return json(200, await backup.erase(db, body, now));
+  }
+  throw new HttpError(404, 'not_found');
+}
+
 async function deviceStatus(request, env, now) {
   const body = await readBody(request);
   const device = await deviceHash(env, body.device);
@@ -1098,6 +1139,9 @@ export async function handle(request, env, now = Date.now(), fetchFn = fetch) {
       throw new HttpError(404, 'not_found');
     }
     if (request.method === 'POST') {
+      if (path.startsWith('/v1/backup/')) {
+        return await backups(request, env, path.slice('/v1/backup/'.length), now);
+      }
       switch (path) {
         case '/v1/register':
           return await register(request, env, now);
@@ -1146,6 +1190,7 @@ export async function cleanUp(env, now = Date.now()) {
   await env.DB.prepare('DELETE FROM question_reports WHERE at < ?')
     .bind(now - QUESTION_REPORT_DAYS * 24 * HOUR_MS)
     .run();
+  await backup.cleanUp(env.DB, now);
   // First: a year that cannot be settled keeps its duels until it is.
   await settle(env.DB, now);
   await ranked.cleanUp(env.DB, now);

@@ -5,7 +5,10 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'app.dart';
 import 'data/ranked_client.dart';
+import 'core/daily.dart';
+import 'data/backup.dart';
 import 'data/content_sync.dart';
+import 'features/settings/user_name_sheet.dart';
 import 'data/invite_links.dart';
 import 'data/leaderboard.dart';
 import 'data/moderation.dart';
@@ -46,6 +49,25 @@ Future<void> main() async {
     look: () => settings.mascotCode,
     ownProfile: stats.ownProfile,
   );
+  // The backup of the progress and its way to another phone. First of all
+  // it finds out whether this phone only holds a copy.
+  final backup = BackupStore(
+    prefs,
+    leaderboard: leaderboard,
+    summary: () => (
+      name: settings.userName,
+      streak: stats.streak(dayIndexFor(DateTime.now())),
+      days: stats.completedDays.length,
+      badges: stats.earnedBadges.length,
+    ),
+    reload: () {
+      stats.reload();
+      settings.reload();
+      Moderation.instance.reload();
+      syncUserName(settings, leaderboard).ignore();
+    },
+  );
+  await backup.start();
   // Warm the bank cache. A failure is retried on play.
   repository.load().ignore();
   // The monthly ranked duel tables and the month-end recap.
@@ -90,6 +112,7 @@ Future<void> main() async {
       scoringV3Day: () => content.scoringV3Day,
       invites: InviteLinks.instance,
       season: season,
+      backup: backup,
     ),
   );
 
@@ -105,6 +128,8 @@ Future<void> main() async {
   syncContent().ignore();
   // A first launch without network: look again when the app comes back.
   AppLifecycleListener(
+    // Whatever changed goes into the backup before the app is left.
+    onHide: () => backup.save().ignore(),
     onResume: () {
       season.refresh();
       reminders.refresh().ignore();

@@ -2,8 +2,8 @@
 layout: page
 title: Gizlilik Politikası
 lead: Kabaca hangi verileri nasıl kullanır? Kısa cevap, neredeyse hiçbirini.
-description: Kabaca kişisel veri toplamaz. Oyun verileri cihazda kalır; istisnalar, kullanıcı adı seçersen girdiğin liderlik tablosu, düello ve turnuva ile Android'deki Google AdMob reklamlarıdır.
-updated: 28 Aralık 2026
+description: Kabaca kişisel veri toplamaz. Oyun verileri cihazda kalır; istisnalar, kullanıcı adı seçersen girdiğin liderlik tablosu, düello ve turnuva, açarsan ilerleme yedeği ile Android'deki Google AdMob reklamlarıdır.
+updated: 2 Ocak 2027
 ---
 
 Kabaca, Yusuf Erdem Aykaç tarafından geliştirilen bir tahmin oyunudur. Bu politika uygulamanın hangi verileri nasıl kullandığını açıklar.
@@ -11,9 +11,9 @@ Kabaca, Yusuf Erdem Aykaç tarafından geliştirilen bir tahmin oyunudur. Bu pol
 ## Kısaca
 - **Kişisel veri toplamayız.** Hesap, giriş ya da üçüncü taraf analiz ve takip aracı yoktur.
 - **Android'de reklam var, Google AdMob ile.** Reklamları Google gösterir ve bunun için cihazından bazı bilgileri (reklam kimliği gibi) kendisi toplar. Biz bu bilgileri görmeyiz. iPhone sürümünde reklam yoktur. Ayrıntılar aşağıda.
-- **Oyun verilerin cihazında kalır.** Skorların, serin, kalibrasyonun ve cevapladığın soruların listesi telefonunda saklanır. Liderlik tablosuna katılırsan rozetlerin ve özet istatistiklerin profilinde görünmek için sunucuya da gönderilir; profilini gizlersen gönderilmez.
-- **İstisnalar isteğe bağlı: liderlik tablosu, aylık düello sıralaması, düello ve turnuva.** Uygulamayı ad seçmeden de oynayabilirsin. 1.3.0 sürümünden itibaren yeni oyuncular bir kullanıcı adı seçip kaydettiklerinde tabloya da katılır; ad ekranı bunu kaydetmeden önce söyler. Katıldığında seçtiğin ad, maskotun, cevapların ve (tabloya katıldıysan) profilindeki bilgiler gönderilir. Katılmazsan hiçbir şey gönderilmez.
-- **İnternet yalnızca gerektiğinde.** Uygulama yeni soruları indirmek ve (katıldıysan) liderlik tablosu, düello ya da turnuva için bağlanır.
+- **Oyun verilerin cihazında kalır.** Skorların, serin, kalibrasyonun ve cevapladığın soruların listesi telefonunda saklanır. Liderlik tablosuna katılırsan rozetlerin ve özet istatistiklerin profilinde görünmek için sunucuya da gönderilir; profilini gizlersen gönderilmez. İlerleme yedeğini açarsan oyun verilerinin bir kopyası da sunucuda durur.
+- **İstisnalar isteğe bağlı: liderlik tablosu, aylık düello sıralaması, düello, turnuva ve ilerleme yedeği.** Uygulamayı ad seçmeden de oynayabilirsin. 1.3.0 sürümünden itibaren yeni oyuncular bir kullanıcı adı seçip kaydettiklerinde tabloya da katılır; ad ekranı bunu kaydetmeden önce söyler. Katıldığında seçtiğin ad, maskotun, cevapların ve (tabloya katıldıysan) profilindeki bilgiler gönderilir. Katılmazsan ve yedeği açmazsan oyun verilerin gönderilmez.
+- **İnternet yalnızca gerektiğinde.** Uygulama yeni soruları indirmek, (katıldıysan) liderlik tablosu, düello ya da turnuva ve (açtıysan) yedek için bağlanır.
 {: .summary}
 
 ## İnternet bağlantısı
@@ -81,11 +81,32 @@ Günün liderleri tablosuna katıldıysan, tabloda adına dokunan herkes profili
 - **kullanıcı adın, maskotun, Yılın Enleri madalyaların ve kaç günü birinci bitirdiğin** (sunucuda zaten bulunan bilgiler),
 - **rozetlerin ve özet istatistiklerin:** oynadığın gün sayısı, en uzun serin, ortalama ve en iyi günlük puanın, cevap ve isabet sayın, oynadığın ve kazandığın düello sayısı, kazandığın turnuva sayısı.
 
-Rozetlerin ve bu sayılar telefonunda tutulduğu için, değiştikçe uygulama tarafından sunucuya gönderilir ve hesabına bağlı olarak saklanır; sunucuda yalnızca son hâlleri durur. Hangi soruya ne cevap verdiğin gönderilmez ve gösterilmez. Tabloya bu özellikten önce katıldıysan uygulama sana önce sorar; sen seçim yapana kadar rozetlerin ve istatistiklerin gönderilmez.
+Rozetlerin ve bu sayılar telefonunda tutulduğu için, değiştikçe uygulama tarafından sunucuya gönderilir ve hesabına bağlı olarak saklanır; sunucuda yalnızca son hâlleri durur. Hangi soruya ne cevap verdiğin profil için gönderilmez ve kimseye gösterilmez (ilerleme yedeğini açtıysan son cevapların yalnızca yedeğinde bulunur). Tabloya bu özellikten önce katıldıysan uygulama sana önce sorar; sen seçim yapana kadar rozetlerin ve istatistiklerin gönderilmez.
 
 **Profilini gizlemek için:** Ana ekranda maskotuna dokun → Profilimi gizle. Gizlediğinde diğer oyuncular profilinde yalnızca adını, maskotunu ve profilinin gizli olduğunu görür; sunucudaki rozetlerin ve istatistiklerin hemen silinir, yenileri gönderilmez. Günün tablosu, aylık sıralama, Arşiv ve Yılın Enleri listelerindeki satırların görünmeye devam eder. **Tablodan ayrıldığında** profilin tamamen silinir.
 
 Profillerin toplu olarak kopyalanmasını önlemek için profil açma istekleri de IP adresi başına dakikalık bir sınırla sayılır. Bu sayımı Cloudflare kısa süreliğine yapar; IP adresini biz saklamayız.
+
+## İlerleme yedeği ve telefon değiştirme (isteğe bağlı)
+Bu bölüm, yedek özelliği bulunan uygulama sürümleri için geçerlidir. Yedek sen açmadan başlamaz. Uygulama bir kez "İlerlemeni yedekleyelim mi?" diye sorar; sonradan Ayarlar → Yedek ve taşıma bölümünden açabilirsin. Amacı, telefonun değiştiğinde ya da kaybolduğunda ilerlemeni geri verebilmektir. E-posta, telefon numarası ya da giriş istenmez.
+
+Açtığında şunlar Cloudflare üzerinde çalışan sunucumuza gönderilir ve saklanır; ilerlemen değiştikçe yenilenir ve sunucuda yalnızca son hâli durur:
+- **Oyun ilerlemen:** oynadığın günler ve o günlerin sonuçları, serin ve korumaların, rozetlerin, maskot parçaların, etkinlik setlerin, cevap ve isabet sayıların, gördüğün soruların listesi, **son 500 cevabın** (hangi soruya ne dediğin), düello ve turnuva sayıların.
+- **Adın, maskotun, engellediğin adlar ve ayarların** (tema, ses, hatırlatma saati gibi).
+- Kod girildiğinde gösterilen kısa özet (adın, serin, oynadığın gün ve rozet sayısı) ile yedeğin zamanı.
+- Uygulamanın ürettiği **rastgele bir kimlik**, bir **gizli anahtar** ve 12 karakterlik **taşıma kodu**. Anahtarın ve kodun kendisi sunucuda saklanmaz, yalnızca tek yönlü özetleri saklanır.
+- Yukarıda anlatılan **cihazının tek yönlü özeti** ve tabloya katıldıysan hesabınla bağı.
+
+Yedeğin kimseye gösterilmez, puan ya da sıralama hesaplamakta kullanılmaz, satılmaz ve başka şirketlerle paylaşılmaz. Veriler sunucuya şifreli bağlantıyla (HTTPS) gider.
+
+**Taşıma kodu:** Kodu giren kişi önce kısa özetini görür, onaylarsa ilerlemeni (tabloya katıldıysan hesabınla birlikte) kendi telefonuna taşır. Bu yüzden kodunu kimseyle paylaşma. İlerlemen aynı anda tek telefonda yaşar: taşınınca eski telefonda kapanır ve kod yenilenir. Taşımayı sen yapmadıysan eski telefonundan 7 gün içinde geri alabilirsin. Yeni telefonda daha önce açılmış bir tablo hesabı varsa o hesap ve puanları silinir; uygulama bunu onaydan önce söyler.
+
+**Cihaz sorgusu:** İlerlemenin hangi telefonda sürdüğünü anlamak için, yedeği açtıysan ya da tabloya katıldıysan uygulama açılışta cihaz özetini sunucuya gönderir. Telefonda hiç ilerleme yoksa ya da "İlerlemem var" ekranını açarsan, o cihazın bir yedeği olup olmadığı da aynı özetle sorulur. Yedeği olmayan bir cihaz için bu sorgudan sunucuda hiçbir şey saklanmaz.
+
+Kötüye kullanımı önlemek için yeni yedek açılırken IP adresinin tek yönlü özeti en fazla 24 saat, taşımaların zamanı en fazla 30 gün saklanır. IP adresinin kendisi saklanmaz.
+
+**Yedeği silmek için:** Ayarlar → Yedek ve taşıma → Yedeği sil. Sunucudaki kopya ve kod hemen silinir, telefonundaki ilerlemen kalır. Tablodan ayrılmak yedeği silmez, ikisi ayrıdır. 24 ay boyunca hiç kullanılmayan yedek kendiliğinden silinir.
+{: .callout}
 
 ## Bildirme ve engelleme
 Tabloda, düelloda ya da turnuvada gördüğün başka bir oyuncunun adına dokunarak onu **bildirebilir** ya da **engelleyebilirsin** (tabloda profili açılır, bu seçenekler sağ üstteki menüdedir).
@@ -107,7 +128,7 @@ Reklam gösterebilmek için Google'ın uygulamaya eklenmiş yazılımı, cihazı
 Google'ın bu verileri nasıl kullandığını [Google'ın iş ortaklarının sitelerini ya da uygulamalarını kullandığınızda Google'ın verileri nasıl kullandığı](https://policies.google.com/technologies/partner-sites) ve [Google Gizlilik Politikası](https://policies.google.com/privacy) sayfalarında okuyabilirsin.
 
 ## Telefonunda kalanlar
-Son 500 cevabın ("Cevapların" ekranı için), seri korumanın durumu, matematik modundaki cevapların ayrı bir kalibrasyon olarak, tanıtımı görüp görmediğin bilgisi, engellediğin adlar, ayarların (hatırlatma saatin dahil) ve tam ekran reklamların ne zaman gösterildiği (sıklık sınırı için) yalnızca telefonunda saklanır. Rozetlerin, oyun istatistiklerin, oynadığın düello ve turnuva sayısı da tabloya katılmadıysan ya da profilini gizlediysen telefonundan çıkmaz (bkz. Oyuncu profili).
+Son 500 cevabın ("Cevapların" ekranı için), seri korumanın durumu, matematik modundaki cevapların ayrı bir kalibrasyon olarak, tanıtımı görüp görmediğin bilgisi, engellediğin adlar, ayarların (hatırlatma saatin dahil) ve tam ekran reklamların ne zaman gösterildiği (sıklık sınırı için) ilerleme yedeğini açmadıysan yalnızca telefonunda saklanır. Tam ekran reklam kayıtları yedeğe de girmez. Rozetlerin, oyun istatistiklerin, oynadığın düello ve turnuva sayısı da tabloya katılmadıysan ya da profilini gizlediysen, yedeği de açmadıysan telefonundan çıkmaz (bkz. Oyuncu profili).
 
 **Günün soruları hatırlatması:** Günün setini bitirmediysen günde bir kez gelen bildirimi telefonunun kendisi kurar. Bunun için sunucuya hiçbir şey gönderilmez. Saatini Ayarlar'dan değiştirebilir ya da kapatabilirsin.
 
@@ -118,7 +139,7 @@ Son 500 cevabın ("Cevapların" ekranı için), seri korumanın durumu, matemati
 "Paylaş" düğmesine bastığında skor kartın, senin seçtiğin uygulamaya (örneğin bir mesajlaşma uygulamasına) telefonunun paylaşım penceresi üzerinden gönderilir. Bu yalnızca sen istediğinde olur ve içerik yalnızca skorun, kısa bir davet cümlesi ve kabaca.app bağlantısıdır.
 
 ## Verilerin silinmesi
-Cihazındaki tüm oyun verilerini (kullanıcı adın dahil) silmek için uygulamayı kaldırman ya da Android ayarlarından uygulamanın verilerini temizlemen yeterlidir. iPhone'da cihaz özetinin kaynağı olan rastgele kimlik, uygulama kaldırılsa da anahtar zincirinde kalır; yalnızca o cihazda tabloya katıldığında kullanılır, tek başına seninle ilişkilendirilemez. Liderlik tablosuna katıldıysan, önce Ayarlar → Liderlik tablosu → Tablodan ayrıl ile sunucudaki verini sil.
+Cihazındaki tüm oyun verilerini (kullanıcı adın dahil) silmek için uygulamayı kaldırman ya da Android ayarlarından uygulamanın verilerini temizlemen yeterlidir. iPhone'da cihaz özetinin kaynağı olan rastgele kimlik, uygulama kaldırılsa da anahtar zincirinde kalır; yalnızca o cihazda tabloya katıldığında ya da yedeği açtığında kullanılır, tek başına seninle ilişkilendirilemez. Liderlik tablosuna katıldıysan, önce Ayarlar → Liderlik tablosu → Tablodan ayrıl ile sunucudaki verini sil. İlerleme yedeğini açtıysan onu da Ayarlar → Yedek ve taşıma → Yedeği sil ile sil; uygulamayı kaldırmak yedeği silmez.
 
 ## Çocuklar
 Uygulama hiçbir yaş grubundan kişisel veri istemez ve çocuklara yönelik değildir. Kullanıcı adı seçerken gerçek adını kullanmamanı öneririz. Android'deki reklamlar yukarıda anlatıldığı gibi Google tarafından gösterilir.

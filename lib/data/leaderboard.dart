@@ -307,8 +307,53 @@ class LeaderboardStore extends ChangeNotifier {
     return turn;
   }
 
+  /// Set while this phone may hold only a copy of progress that lives on
+  /// another one (data/backup.dart): no score goes out and no account is
+  /// asked for until the player said where to go on.
+  bool paused = false;
+
+  /// This device's key for the server, or null.
+  Future<String?> get ownDeviceKey => _deviceKey();
+
+  /// One request for data/backup.dart, with the server's own answer. Throws
+  /// [LeaderboardException] only when nothing came back.
+  Future<JsonReply> post(String path, Map<String, Object?> body) async {
+    final base = serviceUri;
+    if (base == null) {
+      throw const LeaderboardException(LeaderboardFailure.offline);
+    }
+    try {
+      return await _request('POST', base.resolve(path), body);
+    } on Object {
+      throw const LeaderboardException(LeaderboardFailure.offline);
+    }
+  }
+
+  /// Runs [act] while no one joins, leaves or asks for the device's
+  /// account.
+  Future<T> withAccount<T>(Future<T> Function() act) => _inAccountTurn(act);
+
+  /// Takes over the account that came with the progress from another
+  /// phone, in place of this phone's own. Call it in [withAccount].
+  Future<void> adoptAccount(LeaderboardAccount account) async {
+    await _clearAccount();
+    await _prefs.setString(_idKey, account.id);
+    await _prefs.setString(_tokenKey, account.token);
+    await _prefs.setString(_nicknameKey, account.nickname);
+    notifyListeners();
+  }
+
+  /// The account went on to another phone, or this phone starts over:
+  /// forgets it here, nothing is deleted on the server.
+  Future<void> dropAccount() async {
+    await _clearAccount();
+    await _prefs.remove(_devicePlayedKey);
+    await _prefs.remove(_deviceCheckedKey);
+    notifyListeners();
+  }
+
   Future<bool> _checkDevice(int today) async {
-    if (joined || !isAvailable) return false;
+    if (joined || paused || !isAvailable) return false;
     if (_prefs.getInt(_deviceCheckedKey) == today) return false;
     final key = await _deviceKey();
     if (key == null) return false;
@@ -415,6 +460,7 @@ class LeaderboardStore extends ChangeNotifier {
     if (isSent(day)) return true;
     final intervals = dailyIntervals(day);
     if (!joined ||
+        paused ||
         !isAvailable ||
         intervals.length != questionsPerDay ||
         !_sending.add(day)) {
@@ -652,7 +698,7 @@ class LeaderboardStore extends ChangeNotifier {
     if (_ownProfile == null) return;
     try {
       await _inProfileTurn(() async {
-        if (!joined || !isAvailable || profileNoticeDue) return;
+        if (!joined || paused || !isAvailable || profileNoticeDue) return;
         final body = _profileBody();
         if (_prefs.getString(_profileSentKey) == jsonEncode(body)) return;
         await _sendProfile(body);
@@ -708,6 +754,11 @@ class LeaderboardStore extends ChangeNotifier {
   }
 
   Future<void> _forgetAccount() async {
+    await _clearAccount();
+    notifyListeners();
+  }
+
+  Future<void> _clearAccount() async {
     await _prefs.remove(_idKey);
     await _prefs.remove(_tokenKey);
     await _prefs.remove(_nicknameKey);
@@ -719,7 +770,6 @@ class LeaderboardStore extends ChangeNotifier {
     for (final d in _days) {
       await _prefs.remove(_sentKey(d));
     }
-    notifyListeners();
   }
 
   Future<Object?> _call(
