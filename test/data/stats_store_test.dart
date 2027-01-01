@@ -227,4 +227,24 @@ void main() {
     expect(stats.completedDays, {40, 41, 42});
     expect((await StatsStore.open()).savedDays, {43});
   });
+
+  test('Ramazan sets are kept apart from the daily ones', () async {
+    SharedPreferences.setMockInitialValues({});
+    final store = await StatsStore.open();
+    for (var i = 0; i < 4; i++) {
+      await store.recordRamadanAnswer(99, points: 80, hit: true);
+    }
+    expect(store.ramadanSets, isEmpty);
+    await store.recordRamadanAnswer(99, points: 0, hit: false);
+    await store.recordRamadanAnswer(99, points: 100, hit: true); // a sixth
+    await store.markEidVisited();
+
+    final again = await StatsStore.open();
+    expect(again.ramadanSets.keys, [99]);
+    expect(again.ramadanSets[99], hasLength(5));
+    expect(again.ramadanSets[99]!.last, (points: 0, hit: false));
+    expect(again.eidVisited, isTrue);
+    expect(again.completedDays, isEmpty);
+    expect(again.answered, 0);
+  });
 }

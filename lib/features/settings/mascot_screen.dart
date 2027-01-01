@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/mascot_look.dart';
 import '../../core/mascot_parts.dart';
+import '../../core/season.dart';
 import '../../core/strings.dart';
 import '../../core/theme.dart';
 import '../../data/leaderboard.dart';
@@ -9,6 +10,7 @@ import '../../data/mascot_unlocks.dart';
 import '../../data/settings_store.dart';
 import '../../data/stats_store.dart';
 import '../../widgets/mascot_portrait.dart';
+import '../../widgets/season_tag.dart';
 import '../../widgets/reward_button.dart';
 
 /// Profilin → Maskotunu tasarla: the player dresses up their philosopher. One
@@ -70,6 +72,9 @@ class _MascotScreenState extends State<MascotScreen> {
   /// The locked part being tried on.
   MascotPart? _trying;
 
+  /// An open part of an event, whose card says how it was earned.
+  MascotPart? _told;
+
   @override
   void initState() {
     super.initState();
@@ -104,6 +109,9 @@ class _MascotScreenState extends State<MascotScreen> {
   void _pick(MascotFeature f, int i) {
     setState(() {
       _trying = null;
+      // An event's part says where it came from.
+      final part = mascotPartOf(f, i);
+      _told = part?.season == Season.none ? null : part;
       // A woman starts from a woman's look the first time she is picked.
       if (f == MascotFeature.gender &&
           i == MascotGender.woman.index &&
@@ -163,6 +171,7 @@ class _MascotScreenState extends State<MascotScreen> {
     final changed = saved == null || _look.code != saved;
     final open = widget.stats.unlockedParts;
     final trying = _trying;
+    final told = _told;
     final shown = trying?.wornBy(_look) ?? _look;
     return Scaffold(
       appBar: AppBar(title: const Text(AppStrings.mascotTitle)),
@@ -181,7 +190,14 @@ class _MascotScreenState extends State<MascotScreen> {
                 ),
               ),
             ),
-            if (trying == null)
+            if (told != null)
+              _PartCard(
+                part: told,
+                open: true,
+                value: told.goal,
+                onClose: () => setState(() => _told = null),
+              )
+            else if (trying == null)
               Padding(
                 padding: const EdgeInsets.fromLTRB(20, 6, 20, 6),
                 child: Text(
@@ -192,8 +208,9 @@ class _MascotScreenState extends State<MascotScreen> {
                 ),
               )
             else
-              _TryingCard(
+              _PartCard(
                 part: trying,
+                open: false,
                 value: trying.valueOf(
                   partsRecordOf(widget.stats, widget.leaderboard),
                 ),
@@ -213,7 +230,14 @@ class _MascotScreenState extends State<MascotScreen> {
                         trying: trying,
                         enabled: next == null,
                         onPick: (i) => _pick(f, i),
-                        onTry: (part) => setState(() => _trying = part),
+                        onTry: (part) => setState(() {
+                          _trying = part;
+                          _told = null;
+                        }),
+                        onTell: (part) => setState(() {
+                          _trying = null;
+                          _told = part;
+                        }),
                       ),
                 ],
               ),
@@ -268,15 +292,18 @@ class _MascotScreenState extends State<MascotScreen> {
   }
 }
 
-/// What opens the locked part being tried on, and how far it is.
-class _TryingCard extends StatelessWidget {
-  const _TryingCard({
+/// What opens the locked part being tried on, and how far it is; for an
+/// [open] part of an event, how it was earned.
+class _PartCard extends StatelessWidget {
+  const _PartCard({
     required this.part,
+    required this.open,
     required this.value,
     required this.onClose,
   });
 
   final MascotPart part;
+  final bool open;
   final int value;
   final VoidCallback onClose;
 
@@ -293,7 +320,10 @@ class _TryingCard extends StatelessWidget {
           padding: const EdgeInsets.fromLTRB(16, 8, 4, 8),
           child: Row(
             children: [
-              const Icon(Icons.lock_rounded),
+              Icon(
+                open ? Icons.check_circle_rounded : Icons.lock_rounded,
+                semanticLabel: open ? AppStrings.partOpen : null,
+              ),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(
@@ -301,7 +331,11 @@ class _TryingCard extends StatelessWidget {
                   children: [
                     Text(part.name, style: theme.textTheme.titleSmall),
                     Text(part.condition, style: theme.textTheme.bodyMedium),
-                    if (part.goal > 1) ...[
+                    if (part.season != Season.none) ...[
+                      const SizedBox(height: 6),
+                      SeasonTag(season: part.season),
+                    ],
+                    if (!open && part.goal > 1) ...[
                       const SizedBox(height: 6),
                       Row(
                         children: [
@@ -325,7 +359,9 @@ class _TryingCard extends StatelessWidget {
               ),
               IconButton(
                 onPressed: onClose,
-                tooltip: AppStrings.partTryEnd,
+                tooltip: open
+                    ? AppStrings.partCardClose
+                    : AppStrings.partTryEnd,
                 icon: const Icon(Icons.close_rounded),
               ),
             ],
@@ -349,6 +385,7 @@ class _FeatureRow extends StatelessWidget {
     required this.enabled,
     required this.onPick,
     required this.onTry,
+    required this.onTell,
   });
 
   final MascotFeature feature;
@@ -363,6 +400,9 @@ class _FeatureRow extends StatelessWidget {
   final bool enabled;
   final ValueChanged<int> onPick;
   final ValueChanged<MascotPart> onTry;
+
+  /// An open part of an event was tapped while the mascot cannot change.
+  final ValueChanged<MascotPart> onTell;
 
   @override
   Widget build(BuildContext context) {
@@ -425,11 +465,14 @@ class _FeatureRow extends StatelessWidget {
                     ? part == trying
                     : trying?.feature != feature && i == look.optionOf(feature),
                 locked: locked,
+                season: part?.season ?? Season.none,
                 isNew: part != null && !locked && fresh.contains(part.id),
                 onTap: locked
                     ? () => onTry(part)
                     : enabled
                     ? () => onPick(i)
+                    : part != null && part.season != Season.none
+                    ? () => onTell(part)
                     : null,
               );
             },
@@ -447,6 +490,7 @@ class _OptionTile extends StatelessWidget {
     required this.look,
     required this.on,
     required this.locked,
+    required this.season,
     required this.isNew,
     required this.onTap,
   });
@@ -456,6 +500,7 @@ class _OptionTile extends StatelessWidget {
   final MascotLook look;
   final bool on;
   final bool locked;
+  final Season season;
   final bool isNew;
   final VoidCallback? onTap;
 
@@ -482,7 +527,8 @@ class _OptionTile extends StatelessWidget {
       button: true,
       label:
           '${AppStrings.mascotFeatureTitle(feature)}: $name'
-          '${locked ? ', ${AppStrings.partLocked}' : ''}',
+          '${locked ? ', ${AppStrings.partLocked}' : ''}'
+          '${season == Season.none ? '' : ', ${AppStrings.seasonOnly(season)}'}',
       excludeSemantics: true,
       child: Material(
         // A light tint and a bold frame: the label stays legible.
@@ -538,6 +584,12 @@ class _OptionTile extends StatelessWidget {
                         color: scheme.onInverseSurface,
                       ),
                     ),
+                  ),
+                if (season != Season.none && !isNew)
+                  Positioned(
+                    top: 6,
+                    left: 6,
+                    child: SeasonMark(season: season),
                   ),
                 if (isNew)
                   Positioned(

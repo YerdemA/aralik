@@ -1,3 +1,4 @@
+import 'season.dart';
 import '../data/question.dart';
 import 'mascot_look.dart';
 import 'invite_link.dart';
@@ -557,6 +558,13 @@ abstract final class AppStrings {
   static String optionsCountSpoken(int n, int total) =>
       '$total seçenekten $n tanesi açık';
   static const partLocked = 'kilitli';
+  static const partOpen = 'Açıldı';
+  static const partCardClose = 'Kapat';
+
+  /// The event a part (or a badge) can be earned in.
+  static String seasonOnly(Season season) => season == Season.eid
+      ? 'Ramazan Bayramı’na özel'
+      : 'Ramazan etkinliğine özel';
   static const partNew = 'Yeni';
   static const partTryEnd = 'Denemeyi bitir';
   static String partsNew(int n) => n == 1

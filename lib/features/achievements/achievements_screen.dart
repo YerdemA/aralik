@@ -4,7 +4,9 @@ import '../../core/achievements.dart';
 import '../../core/mascot_look.dart';
 import '../../core/mascot_parts.dart';
 import '../../core/strings.dart';
+import '../../core/season.dart';
 import '../../widgets/mascot_portrait.dart';
+import '../../widgets/season_tag.dart';
 import '../../core/theme.dart';
 
 /// "Rozetler": every badge by group, earned ones in colour, the others
@@ -225,7 +227,16 @@ Future<void> showNewAchievements(
                   title: Text(
                     '${AppStrings.mascotFeatureTitle(p.feature)}: ${p.name}',
                   ),
-                  subtitle: Text(p.condition),
+                  subtitle: p.season == Season.none
+                      ? Text(p.condition)
+                      : Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(p.condition),
+                            const SizedBox(height: 4),
+                            SeasonTag(season: p.season),
+                          ],
+                        ),
                 ),
               if (moreParts > 0) more(AppStrings.partsMore(moreParts)),
               const SizedBox(height: 16),

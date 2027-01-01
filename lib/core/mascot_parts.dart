@@ -2,7 +2,10 @@ import 'package:flutter/foundation.dart';
 
 import '../data/question.dart';
 import 'achievements.dart';
+import 'daily.dart';
 import 'mascot_look.dart';
+import 'scoring.dart';
+import 'season.dart';
 import 'strings.dart';
 import 'year_awards.dart';
 
@@ -17,6 +20,8 @@ class PartsRecord {
     this.player = const PlayerRecord(),
     this.dayFirsts = 0,
     this.awards = const {},
+    this.ramadanSets = const {},
+    this.eidVisited = false,
   });
 
   /// The player's own history, on the device.
@@ -27,13 +32,25 @@ class PartsRecord {
 
   /// "Yılın Enleri" won, in any year.
   final Set<AwardKind> awards;
+
+  /// Results of each finished Ramazan set by day index, of any year.
+  final Map<int, List<QuestionResult>> ramadanSets;
+
+  /// The app was opened during a bayram.
+  final bool eidVisited;
 }
 
 @immutable
 class MascotPart {
-  MascotPart(this.feature, Enum option, this.condition, this.goal, this.valueOf)
-    : option = option.index,
-      id = '${feature.name}_${option.name}';
+  MascotPart(
+    this.feature,
+    Enum option,
+    this.condition,
+    this.goal,
+    this.valueOf, {
+    this.season = Season.none,
+  }) : option = option.index,
+       id = '${feature.name}_${option.name}';
 
   final MascotFeature feature;
 
@@ -49,6 +66,9 @@ class MascotPart {
 
   /// How far [PartsRecord] is; [goal] or more opens it.
   final int Function(PartsRecord r) valueOf;
+
+  /// The event it can be earned in; [Season.none] for any time.
+  final Season season;
 
   String get name => AppStrings.mascotOptionNames(feature)[option];
 
@@ -113,6 +133,33 @@ MascotPart _award(MascotFeature f, Enum o, AwardKind kind) => MascotPart(
   'Bir kez ${kind.title} ol.',
   1,
   (r) => r.awards.contains(kind) ? 1 : 0,
+);
+
+MascotPart _ramadan(
+  MascotFeature f,
+  Enum o,
+  String condition,
+  int goal,
+  int Function(Map<int, List<QuestionResult>> sets) valueOf,
+) => MascotPart(
+  f,
+  o,
+  condition,
+  goal,
+  (r) => valueOf(r.ramadanSets),
+  season: Season.ramadan,
+);
+
+MascotPart _ramadanSets(MascotFeature f, Enum o, int sets) =>
+    _ramadan(f, o, '$sets Ramazan seti bitir.', sets, (s) => s.length);
+
+MascotPart _eid(MascotFeature f, Enum o) => MascotPart(
+  f,
+  o,
+  'Ramazan Bayramı’nda uygulamaya gir.',
+  1,
+  (r) => r.eidVisited ? 1 : 0,
+  season: Season.eid,
 );
 
 /// Every part that has to be earned, by feature, the easier first.
@@ -189,6 +236,14 @@ final List<MascotPart> mascotParts = List.unmodifiable([
   ),
   _award(MascotFeature.glasses, MascotGlasses.gladiator, AwardKind.gladiator),
   _award(MascotFeature.glasses, MascotGlasses.scope, AwardKind.sniper),
+  _ramadan(
+    MascotFeature.glasses,
+    MascotGlasses.crescent,
+    'Bir Ramazan setinde 5’te 5 isabet et.',
+    1,
+    (sets) => sets.values.where((s) => s.every((q) => q.hit)).length,
+  ),
+  _eid(MascotFeature.glasses, MascotGlasses.candy),
 
   _sets(MascotFeature.hat, MascotHat.cap, 7),
   _firsts(MascotFeature.hat, MascotHat.cowboy, 1),
@@ -211,6 +266,14 @@ final List<MascotPart> mascotParts = List.unmodifiable([
   _firsts(MascotFeature.hat, MascotHat.crown, 10),
   _award(MascotFeature.hat, MascotHat.wolf, AwardKind.wolf),
   _award(MascotFeature.hat, MascotHat.headband, AwardKind.marathon),
+  _ramadanSets(MascotFeature.hat, MascotHat.takke, 3),
+  _ramadan(
+    MascotFeature.hat,
+    MascotHat.crescentCrown,
+    'Ramazan setlerinden toplam 5.000 puan topla.',
+    5000,
+    (sets) => sets.values.fold(0, (sum, s) => sum + totalPoints(s)),
+  ),
 
   _sets(MascotFeature.outfit, MascotOutfit.striped, 3),
   _hits(MascotFeature.outfit, MascotOutfit.starry, QuestionCategory.space, 10),
@@ -231,6 +294,8 @@ final List<MascotPart> mascotParts = List.unmodifiable([
   _duels(MascotFeature.outfit, MascotOutfit.armor, 100),
   _sets(MascotFeature.outfit, MascotOutfit.gold, 365),
   _award(MascotFeature.outfit, MascotOutfit.formula, AwardKind.mathematician),
+  _ramadanSets(MascotFeature.outfit, MascotOutfit.mahya, 20),
+  _eid(MascotFeature.outfit, MascotOutfit.festive),
 
   MascotPart(
     MascotFeature.extra,
@@ -246,6 +311,16 @@ final List<MascotPart> mascotParts = List.unmodifiable([
   _award(MascotFeature.extra, MascotExtra.chain, AwardKind.treasurer),
   _award(MascotFeature.extra, MascotExtra.knight, AwardKind.strategist),
   _award(MascotFeature.extra, MascotExtra.comet, AwardKind.record),
+  _ramadan(
+    MascotFeature.extra,
+    MascotExtra.drum,
+    '7 gün üst üste Ramazan seti bitir.',
+    7,
+    (sets) => longestStreak(sets.keys.toSet()),
+  ),
+  _ramadanSets(MascotFeature.extra, MascotExtra.lantern, 10),
+  _eid(MascotFeature.extra, MascotExtra.rooster),
+  _eid(MascotFeature.extra, MascotExtra.balloons),
 ]);
 
 /// The part that option [i] of [f] is, or null when it is free.

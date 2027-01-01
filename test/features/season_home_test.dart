@@ -96,4 +96,50 @@ void main() {
       expect(find.byType(SeasonScene), findsOneWidget);
     }
   });
+
+  testWidgets('opening the app in bayram gives the parts, once', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1080, 2400);
+    tester.view.devicePixelRatio = 2.75;
+    addTearDown(tester.view.reset);
+    var now = DateTime(2027, 3, 8, 23);
+    final season = SeasonClock(clock: () => now);
+    final stats = await StatsStore.open();
+    final settings = await SettingsStore.open();
+    Future<void> open() async {
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.light,
+          home: HomeScreen(
+            key: UniqueKey(),
+            repository: QuestionRepository(),
+            stats: stats,
+            settings: settings,
+            season: season,
+            now: () => now,
+          ),
+        ),
+      );
+      await tester.pump(const Duration(seconds: 1));
+      await tester.pump(const Duration(seconds: 1));
+    }
+
+    await open();
+    expect(stats.eidVisited, isFalse);
+    expect(stats.unlockedParts, isEmpty);
+
+    now = DateTime(2027, 3, 9, 9);
+    season.refresh();
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pump(const Duration(seconds: 1));
+    expect(stats.unlockedParts, hasLength(4));
+    expect(find.text(AppStrings.partsNew(4)), findsOneWidget);
+
+    await tester.pumpWidget(const SizedBox());
+    await open();
+    expect(find.text(AppStrings.partsNew(4)), findsNothing);
+    await tester.pumpWidget(const SizedBox());
+    season.dispose();
+  });
 }

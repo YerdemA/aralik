@@ -58,6 +58,9 @@ class StatsStore extends ChangeNotifier {
   static const _mathDuelsWonKey = 'math_duels_won';
   static const _tournamentsPlayedKey = 'tournaments_played';
   static const _tournamentsWonKey = 'tournaments_won';
+  static const _eventDaysKey = 'ramadan_days';
+  static const _eidVisitKey = 'eid_visited';
+  static String _eventKey(int day) => 'ramadan_results_$day';
   static String _dailyKey(int day) => 'daily_results_$day';
   static String _startedKey(int day) => 'daily_started_$day';
 
@@ -102,10 +105,56 @@ class StatsStore extends ChangeNotifier {
 
   /// Results of the daily questions locked so far on [day], in order.
   /// Stored as `"85:1"` (points:hit).
-  List<QuestionResult> dailyResults(int day) => List.unmodifiable([
-    for (final entry in _prefs.getStringList(_dailyKey(day)) ?? const [])
+  List<QuestionResult> dailyResults(int day) => _readResults(_dailyKey(day));
+
+  List<QuestionResult> _readResults(String key) => List.unmodifiable([
+    for (final entry in _prefs.getStringList(key) ?? const [])
       (points: int.parse(entry.split(':').first), hit: entry.endsWith(':1')),
   ]);
+
+  Future<bool> _writeResults(String key, List<QuestionResult> results) =>
+      _prefs.setStringList(key, [
+        for (final r in results) '${r.points}:${r.hit ? 1 : 0}',
+      ]);
+
+  /// Results of Ramazan's own questions locked so far on [day], in order,
+  /// stored like [dailyResults]. They count for the event's mascot parts
+  /// only: not in the day's score, the streak or the leaderboard.
+  List<QuestionResult> ramadanResults(int day) => _readResults(_eventKey(day));
+
+  /// Every finished Ramazan set by day index, of any year.
+  Map<int, List<QuestionResult>> get ramadanSets => {
+    for (final d in _daySet(_eventDaysKey)) d: ramadanResults(d),
+  };
+
+  /// Records a locked answer of [day]'s Ramazan set.
+  Future<void> recordRamadanAnswer(
+    int day, {
+    required int points,
+    required bool hit,
+  }) async {
+    final results = [...ramadanResults(day), (points: points, hit: hit)];
+    if (results.length > questionsPerDay) return;
+    final writes = [_writeResults(_eventKey(day), results)];
+    if (results.length == questionsPerDay) {
+      writes.add(
+        _prefs.setStringList(_eventDaysKey, [
+          for (final d in {..._daySet(_eventDaysKey), day}) '$d',
+        ]),
+      );
+    }
+    notifyListeners();
+    await Future.wait(writes);
+  }
+
+  /// Whether the app was ever opened during a bayram.
+  bool get eidVisited => _prefs.getBool(_eidVisitKey) ?? false;
+
+  Future<void> markEidVisited() async {
+    if (eidVisited) return;
+    await _prefs.setBool(_eidVisitKey, true);
+    notifyListeners();
+  }
 
   bool isDayComplete(int day) => _completedDays.contains(day);
 
@@ -248,11 +297,7 @@ class StatsStore extends ChangeNotifier {
     }
     if (dailyDay != null) {
       final daily = [...dailyResults(dailyDay), (points: points, hit: hit)];
-      writes.add(
-        _prefs.setStringList(_dailyKey(dailyDay), [
-          for (final r in daily) '${r.points}:${r.hit ? 1 : 0}',
-        ]),
-      );
+      writes.add(_writeResults(_dailyKey(dailyDay), daily));
       if (daily.length >= questionsPerDay && _completedDays.add(dailyDay)) {
         writes.add(
           _prefs.setStringList(_completedKey, [

@@ -8,7 +8,7 @@
 const SIZES = [2, 3, 5, 5, 4, 4, 4, 6, 5];
 // The same with today's options, then outfit and extra: the lengths of the
 // app's MascotFeature options.
-const FULL_SIZES = [2, 3, 7, 7, 8, 14, 6, 13, 9, 12, 9];
+const FULL_SIZES = [2, 3, 7, 7, 8, 16, 6, 15, 9, 14, 13];
 
 function valid(text, sizes) {
   return (

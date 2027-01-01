@@ -159,17 +159,20 @@ class _HomeScreenState extends State<HomeScreen> {
       onResume: () {
         _useShield();
         _joinPending();
+        _eidGift();
       },
     );
     _checkPending();
     WidgetsBinding.instance.addPostFrameCallback((_) => _firstLaunchTour());
     _announcements();
+    widget.season?.addListener(_eidGift);
     widget.invites?.addListener(_openInvite);
     WidgetsBinding.instance.addPostFrameCallback((_) => _openInvite());
   }
 
   @override
   void dispose() {
+    widget.season?.removeListener(_eidGift);
     widget.invites?.removeListener(_openInvite);
     _leaderboard?.removeListener(_joinPending);
     _resumed.dispose();
@@ -423,6 +426,16 @@ class _HomeScreenState extends State<HomeScreen> {
     await _monthEnd();
     await _profileNotice();
     _leaderboard?.syncProfile().ignore();
+    await _eidGift();
+  }
+
+  /// Opening the app during bayram is all its mascot parts ask for. Told at
+  /// once on a free screen; otherwise after the next game, or next launch.
+  Future<void> _eidGift() async {
+    if (widget.season?.value.season != Season.eid || _stats.eidVisited) return;
+    await _stats.markEidVisited();
+    if (!mounted || !widget.settings.tourSeen(TourPart.home)) return;
+    await _showNewBadges();
   }
 
   /// A player who joined before profiles could be opened hears of it once,

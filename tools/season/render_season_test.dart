@@ -16,6 +16,7 @@ import 'package:aralik/data/settings_store.dart';
 import 'package:aralik/features/duel/duel_lobby_screen.dart';
 import 'package:aralik/features/game/game_screen.dart';
 import 'package:aralik/features/home/home_screen.dart';
+import 'package:aralik/features/settings/mascot_screen.dart';
 import 'package:aralik/features/stats/stats_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -90,6 +91,42 @@ void main() {
     await home('normal', DateTime(2027, 3, 12));
 
     final stats = await seededStats(bank, 101);
+    // The mascot screen: a locked part of Ramazan, and what bayram gave.
+    for (final day in [99, 100, 101, 102]) {
+      for (var i = 0; i < 5; i++) {
+        await stats.recordRamadanAnswer(day, points: 70, hit: i != 2);
+      }
+    }
+    Future<void> mascot(String name, SeasonLook look, String label) async {
+      final prefs = await SharedPreferences.getInstance();
+      await tester.pumpWidget(
+        phoneApp(
+          MascotScreen(
+            key: UniqueKey(),
+            settings: SettingsStore(prefs),
+            stats: stats,
+            leaderboard: null,
+          ),
+          look: look,
+        ),
+      );
+      await tester.pump(const Duration(seconds: 1));
+      // To the last row, then to its end.
+      await tester.drag(find.byType(ListView).first, const Offset(0, -3000));
+      await tester.pump(const Duration(milliseconds: 300));
+      await tester.drag(find.byType(ListView).last, const Offset(-3000, 0));
+      await tester.pump(const Duration(milliseconds: 300));
+      final option = find.text(label);
+      await tester.tap(option);
+      // The tap, then the end of the mascot's change.
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+      await snapPhone(tester, out, name);
+    }
+
+    await mascot('r-maskot', SeasonLook.ramadan, 'Fener');
+    await stats.markEidVisited();
+    await mascot('b-maskot', SeasonLook.eid, 'Balonlar');
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString('duel_name', 'Ayşe');
     for (final (p, look) in [
