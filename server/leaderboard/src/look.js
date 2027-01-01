@@ -38,6 +38,21 @@ export function lookFields(code) {
   return code === look ? { look } : { look, look2: code };
 }
 
+/**
+ * SQL for the mascot of the player whose id is [id] (a column or ?n), as it
+ * is now: the last one their app sent, with the profile (on every change,
+ * from 1.3.0 on), a score or a ranked duel. Null when none ever came. Every
+ * table draws this one, so a new mascot shows on old rows too, like a new
+ * name does.
+ */
+export function latestLook(id) {
+  return `(SELECT look FROM (
+      SELECT look, updated_at AS at FROM profiles WHERE player_id = ${id}
+      UNION ALL SELECT look, submitted_at FROM scores WHERE player_id = ${id}
+      UNION ALL SELECT look, updated_at FROM duel_ratings WHERE player_id = ${id})
+    WHERE look IS NOT NULL ORDER BY at DESC LIMIT 1)`;
+}
+
 /** The same for a duel's two seats: `looks` and, when needed, `looks2`. */
 export function looksOf(codes) {
   const fields = codes.map(lookFields);

@@ -23,7 +23,8 @@ CREATE TABLE IF NOT EXISTS scores (
   hits INTEGER NOT NULL,
   submitted_at INTEGER NOT NULL,
   suspect INTEGER NOT NULL DEFAULT 0,  -- 1: points at or above SUSPECT_POINTS
-  look TEXT,                     -- mascot code sent with the score (archive)
+  look TEXT,                     -- mascot code sent with the score; the tables show
+                                 -- the player's latest (latestLook in src/look.js)
   hit_mask INTEGER,              -- bit k: question k of the set was a hit;
                                  -- null for scores from before 2026-12-25
   PRIMARY KEY (day, player_id)
@@ -98,7 +99,7 @@ CREATE TABLE IF NOT EXISTS duel_ratings (
   points INTEGER NOT NULL,       -- sum of the player's match totals
   hits INTEGER NOT NULL,
   answered INTEGER NOT NULL,
-  look TEXT,                     -- mascot code last used, for the card
+  look TEXT,                     -- mascot code last used (see scores.look)
   updated_at INTEGER NOT NULL,
   PRIMARY KEY (month, mode, player_id)
 );
@@ -180,7 +181,7 @@ CREATE TABLE IF NOT EXISTS year_awards (
   kind TEXT NOT NULL,            -- see AWARDS in src/awards.js
   player_id TEXT NOT NULL,
   value INTEGER NOT NULL,        -- the number shown: wins, days, points, %
-  look TEXT,                     -- mascot code when settled
+  look TEXT,                     -- mascot code when settled, if no later one is known
   PRIMARY KEY (year, kind)
 );
 CREATE INDEX IF NOT EXISTS year_awards_player ON year_awards (player_id);

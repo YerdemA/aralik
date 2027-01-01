@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { createD1 } from './d1.js';
 import { handle } from '../src/index.js';
 import * as archive from '../src/archive.js';
+import { createHash } from 'node:crypto';
 
 // 2026-11-11 12:00 in Turkey: day 10, November.
 const NOW = Date.UTC(2026, 10, 11, 9);
@@ -39,7 +40,7 @@ function seed() {
 test('the last week of day leaders, newest first, hidden left out', async () => {
   const leaders = await archive.dayLeaders(seed(), 10);
   assert.deepEqual(leaders, [
-    // Bora sent no mascot: their latest duel one stands in.
+    // Bora sent no mascot with a score: their latest duel one.
     { day: 9, nickname: 'Bora', points: 300, look: '100000000' },
     // Aslan's latest duel mascot is this month's.
     { day: 8, nickname: 'Aslan', points: 200, look: '022200000' },
@@ -55,7 +56,58 @@ test('GET /v1/archive: day leaders and last month podiums', async () => {
   assert.deepEqual(body.days.map((d) => d.day), [9, 8]);
   assert.deepEqual(body.duels.bank, [
     { rank: 1, nickname: 'Bora', rating: 60, look: '100000000' },
-    { rank: 2, nickname: 'Aslan', rating: 40, look: '011100000' },
+    { rank: 2, nickname: 'Aslan', rating: 40, look: '022200000' },
   ]);
   assert.deepEqual(body.duels.math.map((d) => d.nickname), ['Bora']);
+});
+
+test('a new name and mascot show on every table, old rows too', async () => {
+  const db = seed();
+  const hash = createHash('sha256').update('t').digest('hex');
+  db.raw.prepare("UPDATE players SET token_hash = ? WHERE id = 'a'").run(hash);
+  db.raw.prepare("INSERT INTO year_awards VALUES (2026, 'wolf', 'a', 9, '111111111')").run();
+  // The edge cache, as in a Worker.
+  const kept = new Map();
+  globalThis.caches = {
+    default: {
+      match: async (key) => kept.get(key.url)?.clone(),
+      put: async (key, reply) => void kept.set(key.url, reply),
+      delete: async (key) => kept.delete(key.url),
+    },
+  };
+  try {
+    const call = async (path, body) => {
+      const r = await handle(
+        new Request(`https://lb.example${path}`, body && {
+          method: 'POST',
+          body: JSON.stringify({ id: 'a', token: 't', ...body }),
+        }),
+        { DB: db },
+        NOW,
+      );
+      assert.equal(r.status, 200, path);
+      return r.json();
+    };
+    const rows = async () => {
+      const old = await call('/v1/archive');
+      return [
+        old.days.find((d) => d.day === 8),
+        old.duels.bank[1],
+        (await call('/v1/duel/ranked?mode=bank')).top[0],
+        (await call('/v1/duel/ranked?mode=bank&month=202610&player=a')).me,
+        (await call('/v1/awards?year=2026')).winners[0],
+      ].map((r) => [r.nickname, r.look, r.look2]);
+    };
+    const today = async () => (await call('/v1/day/10')).top[0].nickname;
+    assert.deepEqual(await rows(), Array(5).fill(['Aslan', '022200000', undefined]));
+    assert.equal(await today(), 'Aslan');
+
+    await call('/v1/rename', { nickname: 'Pars' });
+    const look2 = '01110000001110000000';
+    await call('/v1/profile', { look: look2, hidden: true });
+    assert.deepEqual(await rows(), Array(5).fill(['Pars', '011100000', look2]));
+    assert.equal(await today(), 'Pars');
+  } finally {
+    delete globalThis.caches;
+  }
 });

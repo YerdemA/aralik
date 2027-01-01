@@ -3,12 +3,10 @@
 // the month that ended in both duel tables. Names, mascots and the
 // numbers only; hidden players are left out, so the next one leads.
 //
-// A day's mascot is the one sent with that day's score (scores.look,
-// apps from 1.1.6 on); older apps send none, so the player's latest duel
-// mascot stands in, and the app draws the philosopher when there is
-// neither.
+// Names and mascots are the players' current ones (latestLook), not those
+// of the day; the app draws the philosopher for a player who sent none.
 
-import { lookFields } from './look.js';
+import { latestLook, lookFields } from './look.js';
 import * as ranked from './ranked.js';
 
 export const ARCHIVE_DAYS = 7;
@@ -21,18 +19,14 @@ export async function dayLeaders(db, today) {
   if (to < from) return [];
   const { results } = await db
     .prepare(
-      `SELECT day, nickname, look, points FROM (
-         SELECT s.day, p.nickname, s.points,
-                COALESCE(s.look, (
-                  SELECT r.look FROM duel_ratings r
-                   WHERE r.player_id = s.player_id AND r.look IS NOT NULL
-                   ORDER BY r.updated_at DESC LIMIT 1)) AS look,
+      `SELECT day, nickname, ${latestLook('leader.player_id')} AS look, points FROM (
+         SELECT s.day, s.player_id, p.nickname, s.points,
                 ROW_NUMBER() OVER (
                   PARTITION BY s.day
                   ORDER BY s.points DESC, s.submitted_at ASC, s.player_id ASC
                 ) AS place
            FROM scores s JOIN players p ON p.id = s.player_id
-          WHERE s.day BETWEEN ? AND ? AND p.hidden = 0)
+          WHERE s.day BETWEEN ? AND ? AND p.hidden = 0) AS leader
         WHERE place = 1
         ORDER BY day DESC`,
     )

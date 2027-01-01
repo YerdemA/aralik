@@ -125,8 +125,11 @@ const QUESTION_REPORT_DAYS = 30;
 const QUESTION_REASONS = new Set(['answer', 'unclear', 'outdated', 'typo']);
 
 const HOUR_MS = 60 * 60 * 1000;
-/** How long the archive is served from the edge cache. */
-const ARCHIVE_CACHE_SECONDS = 600;
+/**
+ * How long the archive is served from the edge cache. Short, because a new
+ * name or mascot only clears the cache of the data centre it reached.
+ */
+const ARCHIVE_CACHE_SECONDS = 60;
 const MAX_BODY_BYTES = 4096;
 
 class HttpError extends Error {
@@ -431,6 +434,7 @@ async function rename(request, env, now) {
   )
     .bind(name, key, now, player.id)
     .run();
+  await dropCachedNames(now);
   return json(200, { nickname: name });
 }
 
@@ -571,6 +575,26 @@ function boardCache() {
 
 function boardCacheKey(day) {
   return new Request(`https://board.cache/v1/day/${day}`);
+}
+
+function archiveCacheKey(today) {
+  return new Request(`https://board.cache/v1/archive/${today}`);
+}
+
+/**
+ * A player's name or mascot changed, or they left: the next read of the
+ * archive and the open days' boards is fresh, so they see it at once.
+ */
+async function dropCachedNames(now) {
+  const cache = boardCache();
+  if (!cache) return;
+  const today = turkeyDayIndex(now);
+  await Promise.all(
+    [
+      archiveCacheKey(today),
+      ...[today - 1, today, today + 1].map(boardCacheKey),
+    ].map((key) => cache.delete(key)),
+  );
 }
 
 function communityCacheKey(day) {
@@ -728,6 +752,7 @@ async function remove(request, env, now) {
       nicknameKey(player.nickname),
     ),
   ]);
+  await dropCachedNames(now);
   await countUse(env.DB, request, 'leave', now);
   return json(200, { deleted: true });
 }
@@ -818,7 +843,7 @@ function requireWebSocket(request, env) {
 async function archiveOf(env, now) {
   const today = turkeyDayIndex(now);
   const cache = boardCache();
-  const key = new Request(`https://board.cache/v1/archive/${today}`);
+  const key = archiveCacheKey(today);
   const hit = await cache?.match(key);
   if (hit) return hit;
   const body = await archive(env.DB, today, ranked.monthOf(now));
@@ -889,6 +914,7 @@ async function writeProfile(request, env, now) {
   const player = await authenticate(env.DB, body);
   const saved = await saveProfile(env.DB, player.id, body, now);
   if (!saved) throw new HttpError(400, 'bad_profile');
+  await dropCachedNames(now);
   return json(200, saved);
 }
 
