@@ -942,7 +942,9 @@ extension _EarnedParts on Philosopher {
     MascotOutfit.jersey ||
     MascotOutfit.tuxedo ||
     MascotOutfit.kaftan ||
-    MascotOutfit.armor => false,
+    MascotOutfit.armor ||
+    MascotOutfit.mahya ||
+    MascotOutfit.festive => false,
     _ => true,
   };
 
@@ -954,6 +956,8 @@ extension _EarnedParts on Philosopher {
           MascotOutfit.green ||
           MascotOutfit.black:
         return;
+      case MascotOutfit.mahya || MascotOutfit.festive:
+        _seasonOutfit(c, g);
       case MascotOutfit.striped:
         for (var x = -0.42; x < 0.45; x += 0.085) {
           c.drawPath(
@@ -1190,7 +1194,9 @@ extension _EarnedParts on Philosopher {
   void _neckwear(Canvas c, _Pen g, Path cloth) {
     // A ribbon and a chain go over the shoulders, not past them.
     final hangs =
-        look.extra == MascotExtra.medal || look.extra == MascotExtra.chain;
+        look.extra == MascotExtra.medal ||
+        look.extra == MascotExtra.chain ||
+        look.extra == MascotExtra.drum;
     if (!hangs) return _hangNeckwear(c, g);
     c.save();
     c.clipPath(cloth);
@@ -1200,6 +1206,8 @@ extension _EarnedParts on Philosopher {
 
   void _hangNeckwear(Canvas c, _Pen g) {
     switch (look.extra) {
+      case MascotExtra.drum:
+        _drum(c, g);
       case MascotExtra.scarf:
         const red = Color(0xFFD8333F);
         const cream = Color(0xFFFFF3DC);
@@ -1330,8 +1338,15 @@ extension _EarnedParts on Philosopher {
       case MascotExtra.none ||
           MascotExtra.scarf ||
           MascotExtra.medal ||
-          MascotExtra.chain:
+          MascotExtra.chain ||
+          MascotExtra.drum:
         return;
+      case MascotExtra.lantern:
+        _onShoulder(c, g, cloth, x, _lantern);
+      case MascotExtra.rooster:
+        _onShoulder(c, g, cloth, x, _rooster);
+      case MascotExtra.balloons:
+        _balloons(c, g);
       case MascotExtra.bowTie:
         const red = Color(0xFFD0213F);
         final y = switch (look.shownBeard) {

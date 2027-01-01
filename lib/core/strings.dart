@@ -450,6 +450,8 @@ abstract final class AppStrings {
     'Taç',
     'Koşu bandı',
     'Kurt',
+    'Takke',
+    'Hilal taç',
   ];
   static const mascotEyesNames = [
     'Nokta',
@@ -473,6 +475,8 @@ abstract final class AppStrings {
     'Piksel',
     'Gladyatör',
     'Nişangâh',
+    'Hilal',
+    'Şeker',
   ];
   static const mascotHairColorNames = [
     'Beyaz',
@@ -500,6 +504,8 @@ abstract final class AppStrings {
     'Zırh',
     'Formüllü',
     'Altın',
+    'Mahya',
+    'Bayramlık',
   ];
   static const mascotExtraNames = [
     'Yok',
@@ -511,6 +517,10 @@ abstract final class AppStrings {
     'Altın zincir',
     'Satranç atı',
     'Kuyruklu yıldız',
+    'Fener',
+    'Ramazan davulu',
+    'Horoz şekeri',
+    'Balonlar',
   ];
   static String mascotFeatureTitle(MascotFeature f) => switch (f) {
     MascotFeature.gender => mascotGender,
