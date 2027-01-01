@@ -2,10 +2,12 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../core/mascot_look.dart';
+import '../core/season_look.dart';
 import 'philosopher.dart';
 
 /// The philosopher on screen; his "?" bubble wobbles once when he appears.
-/// Decorative, so screen readers skip him.
+/// He dresses for the season. Decorative, so screen readers skip him.
 class Mascot extends StatelessWidget {
   const Mascot({super.key, required this.size});
 
@@ -13,6 +15,7 @@ class Mascot extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final look = SeasonLook.from(context).mascot;
     return ExcludeSemantics(
       child: RepaintBoundary(
         child: TweenAnimationBuilder<double>(
@@ -20,9 +23,10 @@ class Mascot extends StatelessWidget {
           duration: const Duration(milliseconds: 900),
           // The toga runs past the square; keep it inside.
           builder: (context, wobble, _) => ClipRect(
+            clipper: _Square(left: look.extra == MascotExtra.none ? 0 : 0.15),
             child: CustomPaint(
               size: Size.square(size),
-              painter: MascotPainter(wobble: wobble),
+              painter: MascotPainter(wobble: wobble, look: look),
             ),
           ),
         ),
@@ -31,13 +35,34 @@ class Mascot extends StatelessWidget {
   }
 }
 
+/// The mascot's square, with room on the [left] for what he carries on
+/// that shoulder.
+class _Square extends CustomClipper<Rect> {
+  const _Square({required this.left});
+
+  /// Of the square's width.
+  final double left;
+
+  @override
+  Rect getClip(Size size) =>
+      Rect.fromLTRB(-left * size.width, 0, size.width, size.height);
+
+  @override
+  bool shouldReclip(_Square old) => old.left != left;
+}
+
 /// The icon's composition in a square; the bubble wobbles with [wobble]
 /// (0 → 1, still at both ends). [circular] clips to the launch icon's circle.
 class MascotPainter extends CustomPainter {
-  const MascotPainter({required this.wobble, this.circular = false});
+  const MascotPainter({
+    required this.wobble,
+    this.circular = false,
+    this.look = MascotLook.philosopher,
+  });
 
   final double wobble;
   final bool circular;
+  final MascotLook look;
 
   // Where Philosopher.paintScene puts the bubble, in design units.
   static const _bubbleFrom = Offset(0.6, 0.33);
@@ -54,7 +79,7 @@ class MascotPainter extends CustomPainter {
         ),
       );
     }
-    const mascot = Philosopher();
+    final mascot = Philosopher(look: look);
     mascot.paintPhilosopher(canvas, const Offset(0.4, 0.52), 1.25);
 
     // A damped wiggle with a little bounce in size.
@@ -70,5 +95,5 @@ class MascotPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(MascotPainter old) =>
-      old.wobble != wobble || old.circular != circular;
+      old.wobble != wobble || old.circular != circular || old.look != look;
 }

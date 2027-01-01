@@ -2,7 +2,7 @@
 layout: page
 title: Veri kaynakları ve lisanslar
 lead: Kabaca'daki soruların cevapları bu açık kaynaklara dayanır.
-updated: 2026-12-25
+updated: 2027-01-01
 ---
 
 Kabaca'daki sorular ve cevapları aşağıdaki kaynaklara dayanır. Her soruda, cevabın
@@ -84,3 +84,18 @@ aynı liste yer alır.
 - Vikipedi gönüllüleri (tarih, bilim, coğrafya, mimari, sanat, edebiyat, müzik, sinema, şirket, spor, vücut, mutfak, ulaşım, uzay ve hayvan sorularının cevapları bu maddelerden doğrulandı; metin kopyalanmadı), CC BY-SA 4.0
 - Lisans: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 - Adres: https://tr.wikipedia.org/
+
+## TDV İslâm Ansiklopedisi
+- TDV İslâm Ansiklopedisi, Türkiye Diyanet Vakfı. Ramazan sorularının çoğu buradaki bilgilere dayanır; metin alınmamıştır.
+- Lisans: [Telifli eser; yalnızca olgusal bilgi kullanıldı](https://islamansiklopedisi.org.tr/)
+- Adres: https://islamansiklopedisi.org.tr/
+
+## Diyanet Namaz İlmihali
+- Diyanet İşleri Başkanlığı, Namaz İlmihali. Ramazan setindeki bazı namaz soruları; metin alınmamıştır.
+- Lisans: [Telifli eser; yalnızca olgusal bilgi kullanıldı](https://namaz.diyanet.gov.tr/)
+- Adres: https://namaz.diyanet.gov.tr/
+
+## İslam ve İhsan
+- İslam ve İhsan, sure listesi. Ramazan setindeki bazı ayet sayıları; metin alınmamıştır.
+- Lisans: [Telifli eser; yalnızca olgusal bilgi kullanıldı](https://www.islamveihsan.com/)
+- Adres: https://www.islamveihsan.com/

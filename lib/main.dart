@@ -13,6 +13,7 @@ import 'data/pending_match.dart';
 import 'data/question_reports.dart';
 import 'data/question_repository.dart';
 import 'data/reminders.dart';
+import 'data/season_clock.dart';
 import 'data/settings_store.dart';
 import 'data/sound.dart';
 import 'data/stats_store.dart';
@@ -73,6 +74,8 @@ Future<void> main() async {
     leaderboard: leaderboard,
   );
   reminders.start().ignore();
+  // Ramazan and bayram dress the app by the phone's date.
+  final season = SeasonClock(calendar: () => content.seasons);
   runApp(
     KabacaApp(
       repository: repository,
@@ -86,6 +89,7 @@ Future<void> main() async {
       scoringV2Day: () => content.scoringV2Day,
       scoringV3Day: () => content.scoringV3Day,
       invites: InviteLinks.instance,
+      season: season,
     ),
   );
 
@@ -95,12 +99,14 @@ Future<void> main() async {
   Future<void> syncContent() async {
     await content.sync(accept: repository.acceptsContent);
     leaderboard.serviceChanged();
+    season.refresh();
   }
 
   syncContent().ignore();
   // A first launch without network: look again when the app comes back.
   AppLifecycleListener(
     onResume: () {
+      season.refresh();
       reminders.refresh().ignore();
       if (!leaderboard.isAvailable) syncContent().ignore();
     },

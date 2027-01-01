@@ -5,6 +5,7 @@ import '../core/day_mood.dart';
 import '../core/mascot_look.dart';
 
 part 'philosopher_parts.dart';
+part 'philosopher_season_parts.dart';
 
 /// How the philosopher ends a duel: won, lost or drew.
 enum DuelPose { champion, defeated, even }
@@ -91,6 +92,8 @@ class Philosopher {
     MascotOutfit.armor => (const Color(0xFFAEB9C9), const Color(0xFF7B8798)),
     MascotOutfit.formula => (const Color(0xFF23573F), const Color(0xFF173D2C)),
     MascotOutfit.gold => (const Color(0xFFF4C23A), const Color(0xFFC98F14)),
+    MascotOutfit.mahya => (const Color(0xFF1E4479), const Color(0xFF12305C)),
+    MascotOutfit.festive => (const Color(0xFFC92C78), const Color(0xFF8E1F72)),
   };
 
   Color get _toga => _cloth.$1;
@@ -1178,6 +1181,8 @@ class Philosopher {
           MascotGlasses.gladiator ||
           MascotGlasses.scope:
         _earnedGlasses(c, _Pen(Offset(hx, hy), k));
+      case MascotGlasses.crescent || MascotGlasses.candy:
+        _seasonGlasses(c, _Pen(Offset(hx, hy), k));
       case MascotGlasses.round:
         // Thin gold wire.
         final wire = _line(const Color(0xFFB8871A), s(0.009));
@@ -1309,6 +1314,8 @@ class Philosopher {
           MascotHat.headband ||
           MascotHat.wolf:
         _earnedHat(c, _Pen(Offset(hx, hy), k));
+      case MascotHat.takke || MascotHat.crescentCrown:
+        _seasonHat(c, _Pen(Offset(hx, hy), k));
       case MascotHat.fez:
         const red = Color(0xFFC8302E);
         const redShade = Color(0xFF9E2220);

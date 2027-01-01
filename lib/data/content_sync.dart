@@ -5,6 +5,7 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../core/season.dart';
 import 'net.dart';
 
 /// Fetches a URL as text; throws on any failure.
@@ -60,6 +61,7 @@ class ContentSync implements RemoteContent {
   static const _appBuildKey = 'latest_app_build';
   static const _iosBuildKey = 'latest_ios_build';
   static const _appStoreIdKey = 'app_store_id';
+  static const _seasonsKey = 'seasons';
   static const _scoringDayKey = 'scoring_v2_day';
   static const _scoringV3DayKey = 'scoring_v3_day';
 
@@ -109,6 +111,15 @@ class ContentSync implements RemoteContent {
   /// [scoringV2Day], the server reads the same field.
   int? get scoringV3Day => _prefs.getInt(_scoringV3DayKey);
 
+  /// The days of the seasonal looks: the manifest's (`"seasons"`), or the
+  /// app's own while it names none.
+  SeasonCalendar get seasons {
+    final stored = _prefs.getString(_seasonsKey);
+    return stored == null
+        ? SeasonCalendar.bundled
+        : SeasonCalendar.tryParse(jsonDecode(stored)) ?? SeasonCalendar.bundled;
+  }
+
   /// Checks for new content. [accept] decides whether the downloaded files
   /// may replace the current ones; they are stored all together or not at
   /// all.
@@ -131,6 +142,12 @@ class ContentSync implements RemoteContent {
       await _storeLeaderboard(manifest['leaderboard']);
       await _storeDay(_scoringDayKey, manifest['scoring_v2_day']);
       await _storeDay(_scoringV3DayKey, manifest['scoring_v3_day']);
+      final seasons = manifest['seasons'];
+      if (SeasonCalendar.tryParse(seasons) != null) {
+        await _prefs.setString(_seasonsKey, jsonEncode(seasons));
+      } else {
+        await _prefs.remove(_seasonsKey);
+      }
       await _storeBuild(_appBuildKey, manifest['app_build']);
       await _storeBuild(_iosBuildKey, manifest['ios_build']);
       final storeId = manifest['app_store_id'];

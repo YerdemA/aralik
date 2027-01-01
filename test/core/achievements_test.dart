@@ -1,5 +1,6 @@
 import 'package:aralik/core/achievements.dart';
 import 'package:aralik/core/scoring.dart';
+import 'package:aralik/core/season.dart';
 import 'package:aralik/core/stats.dart';
 import 'package:aralik/data/question.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -27,7 +28,12 @@ void main() {
       hasLength(achievements.length),
     );
     for (final c in QuestionCategory.values) {
-      if (c == QuestionCategory.math || c == QuestionCategory.other) continue;
+      const notInBank = {
+        QuestionCategory.islam,
+        QuestionCategory.math,
+        QuestionCategory.other,
+      };
+      if (notInBank.contains(c)) continue;
       expect(achievements.any((a) => a.id == 'category_${c.name}'), isTrue);
     }
     for (final g in AchievementGroup.values) {
@@ -80,5 +86,31 @@ void main() {
     final sure = _ids(PlayerRecord(log: allHits));
     expect(sure, containsAll(['run_10', 'run_20']));
     expect(sure, isNot(contains('calibrated')));
+  });
+
+  test('event badges name their event and follow its own sets', () {
+    for (final a in achievements) {
+      expect(a.group == AchievementGroup.event, a.season != Season.none);
+    }
+    expect(
+      _ids(
+        PlayerRecord(
+          completedDays: {for (var d = 99; d < 109; d++) d, 128, 129},
+          ramadanSets: {for (var d = 99; d < 114; d++) d: _day(300)},
+          eidDays: const {128, 129, 130},
+        ),
+      ).where((id) => id.startsWith('ramadan') || id.startsWith('eid')),
+      {'ramadan_1', 'ramadan_15', 'ramadan_both_10', 'ramadan_hits_75'},
+    );
+    expect(
+      _ids(
+        const PlayerRecord(
+          completedDays: {128, 129, 130},
+          eidDays: {128, 129, 130},
+          kadirSet: true,
+        ),
+      ),
+      containsAll(['eid_3', 'ramadan_kadir']),
+    );
   });
 }

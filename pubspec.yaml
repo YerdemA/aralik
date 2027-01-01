@@ -23,6 +23,7 @@ flutter:
   assets:
     - assets/questions/questions.json
     - assets/questions/schedule.json
+    - assets/questions/ramadan.json
     - assets/data/places.json
     - assets/data/attributions.json
     - assets/sounds/

@@ -2,8 +2,9 @@ import 'package:flutter/material.dart';
 
 import '../core/mascot_look.dart';
 import '../core/strings.dart';
-import '../core/theme.dart';
+import '../core/season_look.dart';
 import 'mascot_portrait.dart';
+import 'season_art.dart';
 
 /// The two ways into a match, one card each: [LobbyCard.main] in the home
 /// card's indigo with a yellow button, the other plain.
@@ -28,9 +29,9 @@ class LobbyCard extends StatelessWidget {
   final bool main;
 
   /// The main card's button.
-  static ButtonStyle get mainButton => FilledButton.styleFrom(
-    backgroundColor: Palette.sun,
-    foregroundColor: Palette.onSun,
+  static ButtonStyle mainButton(BuildContext context) => FilledButton.styleFrom(
+    backgroundColor: SeasonLook.from(context).button,
+    foregroundColor: SeasonLook.from(context).onButton,
     disabledBackgroundColor: Colors.white.withValues(alpha: .16),
     disabledForegroundColor: Colors.white.withValues(alpha: .6),
   );
@@ -65,16 +66,25 @@ class LobbyCard extends StatelessWidget {
       ),
     );
     if (!main) return Card(child: content);
-    return DecoratedBox(
+    final look = SeasonLook.from(context);
+    return Container(
+      clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(24),
-        gradient: const LinearGradient(
+        gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [Palette.heroTop, Palette.heroBottom],
+          colors: look.hero,
         ),
       ),
-      child: content,
+      child: look.art == SeasonArt.none
+          ? content
+          : Stack(
+              children: [
+                Positioned.fill(child: SeasonCardArt(look: look)),
+                content,
+              ],
+            ),
     );
   }
 }

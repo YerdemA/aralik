@@ -46,6 +46,8 @@ enum MascotHat {
   crown,
   headband,
   wolf,
+  takke,
+  crescentCrown,
 }
 
 /// How open eyes look (closed, laughing eyes keep their arcs).
@@ -67,6 +69,8 @@ enum MascotGlasses {
   pixel,
   gladiator,
   scope,
+  crescent,
+  candy,
 }
 
 /// For hair, beard and moustache; [white] is the original philosopher's.
@@ -96,6 +100,8 @@ enum MascotOutfit {
   armor,
   formula,
   gold,
+  mahya,
+  festive,
 }
 
 /// Something round the neck, on the shoulder or by the head.
@@ -109,6 +115,10 @@ enum MascotExtra {
   chain,
   knight,
   comet,
+  lantern,
+  drum,
+  rooster,
+  balloons,
 }
 
 /// The features in the order of the code; the first nine are 1.2.0's.
@@ -215,6 +225,7 @@ class MascotLook {
     MascotHat.none ||
     MascotHat.laurel ||
     MascotHat.crown ||
+    MascotHat.crescentCrown ||
     MascotHat.headband => false,
     _ => true,
   };
@@ -265,7 +276,10 @@ class MascotLook {
       _ => eyes,
     },
     glasses: switch (glasses) {
-      MascotGlasses.heart || MascotGlasses.star => MascotGlasses.round,
+      MascotGlasses.heart ||
+      MascotGlasses.star ||
+      MascotGlasses.crescent ||
+      MascotGlasses.candy => MascotGlasses.round,
       MascotGlasses.threeD => MascotGlasses.square,
       MascotGlasses.pixel ||
       MascotGlasses.gladiator => MascotGlasses.sunglasses,

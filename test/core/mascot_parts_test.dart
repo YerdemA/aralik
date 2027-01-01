@@ -1,3 +1,8 @@
+import 'package:aralik/core/season.dart';
+import 'package:aralik/core/scoring.dart';
+
+import 'dart:io';
+
 import 'package:aralik/core/achievements.dart';
 import 'package:aralik/core/mascot_look.dart';
 import 'package:aralik/core/mascot_parts.dart';
@@ -49,5 +54,53 @@ void main() {
     expect(_ids(const PartsRecord(awards: {AwardKind.gladiator})), {
       'glasses_gladiator',
     });
+  });
+
+  List<QuestionResult> set(int points, {bool hit = true}) => [
+    for (var i = 0; i < 5; i++) (points: points, hit: hit),
+  ];
+
+  test('Ramazan’s parts open by its own sets', () {
+    Set<String> ids(Map<int, List<QuestionResult>> sets) =>
+        _ids(PartsRecord(ramadanSets: sets));
+    Map<int, List<QuestionResult>> every(int n, {int step = 1}) => {
+      for (var i = 0; i < n; i++) 99 + i * step: set(10, hit: false),
+    };
+    expect(ids(every(2)), isEmpty);
+    expect(ids(every(3)), {'hat_takke'});
+    expect(ids(every(7)), {'hat_takke', 'extra_drum'});
+    expect(ids(every(7, step: 2)), {'hat_takke'}, reason: 'not in a row');
+    expect(ids(every(10, step: 2)), {'hat_takke', 'extra_lantern'});
+    expect(ids(every(19, step: 2)), isNot(contains('outfit_mahya')));
+    expect(ids(every(20)), contains('outfit_mahya'));
+    expect(ids({99: set(80)}), {'glasses_crescent'});
+    expect(
+      ids({
+        99: [...set(80).take(4), (points: 80, hit: false)],
+      }),
+      isEmpty,
+    );
+    final ten = {for (var d = 0; d < 10; d++) 99 + d: set(100)};
+    expect(ids(ten), contains('hat_crescentCrown'));
+    ten[99] = [...set(100).take(4), (points: 99, hit: true)];
+    expect(ids(ten), isNot(contains('hat_crescentCrown')));
+  });
+
+  test('opening the app in bayram gives its four parts', () {
+    final eid = [
+      for (final p in mascotParts)
+        if (p.season == Season.eid) p.id,
+    ];
+    expect(eid, hasLength(4));
+    expect(_ids(const PartsRecord(eidVisited: true)), eid.toSet());
+  });
+
+  test('the server knows every option', () {
+    final sizes = RegExp(r'FULL_SIZES = \[([^\]]*)\]')
+        .firstMatch(File('server/leaderboard/src/look.js').readAsStringSync())!
+        .group(1)!;
+    expect(sizes.split(',').map((s) => int.parse(s.trim())), [
+      for (final f in MascotFeature.values) f.options.length,
+    ]);
   });
 }

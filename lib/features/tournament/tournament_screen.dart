@@ -13,6 +13,7 @@ import '../../core/question_timer.dart';
 import '../../core/reaction.dart';
 import '../../core/scoring.dart';
 import '../../core/strings.dart';
+import '../../core/season_look.dart';
 import '../../core/theme.dart';
 import '../../core/tournament.dart';
 import '../../data/answer_history.dart';
@@ -660,10 +661,10 @@ class _LobbyView extends StatelessWidget {
           padding: const EdgeInsets.fromLTRB(20, 12, 8, 12),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(22),
-            gradient: const LinearGradient(
+            gradient: LinearGradient(
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
-              colors: [Palette.heroTop, Palette.heroBottom],
+              colors: SeasonLook.from(context).hero,
             ),
           ),
           child: Row(

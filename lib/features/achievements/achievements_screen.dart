@@ -4,7 +4,10 @@ import '../../core/achievements.dart';
 import '../../core/mascot_look.dart';
 import '../../core/mascot_parts.dart';
 import '../../core/strings.dart';
+import '../../core/season.dart';
+import '../../core/season_look.dart';
 import '../../widgets/mascot_portrait.dart';
+import '../../widgets/season_tag.dart';
 import '../../core/theme.dart';
 
 /// "Rozetler": every badge by group, earned ones in colour, the others
@@ -22,6 +25,13 @@ class AchievementsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    // The event's own come first while it is on, last the rest of the year.
+    final inSeason = SeasonLook.from(context) != SeasonLook.classic;
+    final groups = [
+      if (inSeason) AchievementGroup.event,
+      for (final g in AchievementGroup.values)
+        if (!inSeason || g != AchievementGroup.event) g,
+    ];
     final have = achievements.where((a) => earned.contains(a.id)).length;
     return Scaffold(
       appBar: AppBar(title: const Text(AppStrings.badges)),
@@ -39,7 +49,7 @@ class AchievementsScreen extends StatelessWidget {
               minHeight: 10,
               borderRadius: BorderRadius.circular(5),
             ),
-            for (final group in AchievementGroup.values) ...[
+            for (final group in groups) ...[
               const SizedBox(height: 24),
               Text(group.title, style: theme.textTheme.titleLarge),
               const SizedBox(height: 4),
@@ -90,6 +100,10 @@ class _AchievementRow extends StatelessWidget {
                   achievement.description,
                   style: theme.textTheme.bodySmall?.copyWith(color: muted),
                 ),
+                if (achievement.season != Season.none) ...[
+                  const SizedBox(height: 4),
+                  SeasonTag(season: achievement.season),
+                ],
                 if (!earned && achievement.goal > 1) ...[
                   const SizedBox(height: 6),
                   Row(
@@ -166,6 +180,18 @@ const _namedInSheet = 4;
 
 enum _SheetChoice { badges, mascot }
 
+/// How something was won and, for an event's, which event.
+Widget _told(String condition, Season season) => season == Season.none
+    ? Text(condition)
+    : Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(condition),
+          const SizedBox(height: 4),
+          SeasonTag(season: season),
+        ],
+      );
+
 /// Badges just earned and mascot parts just opened, on a sheet over the
 /// home screen. The parts are shown on the player's own [look].
 Future<void> showNewAchievements(
@@ -209,7 +235,7 @@ Future<void> showNewAchievements(
                 ListTile(
                   leading: AchievementMedal(achievement: a, earned: true),
                   title: Text(a.title),
-                  subtitle: Text(a.description),
+                  subtitle: _told(a.description, a.season),
                 ),
               if (moreBadges > 0) more(AppStrings.badgesMore(moreBadges)),
               if (fresh.isNotEmpty && parts.isNotEmpty)
@@ -225,7 +251,7 @@ Future<void> showNewAchievements(
                   title: Text(
                     '${AppStrings.mascotFeatureTitle(p.feature)}: ${p.name}',
                   ),
-                  subtitle: Text(p.condition),
+                  subtitle: _told(p.condition, p.season),
                 ),
               if (moreParts > 0) more(AppStrings.partsMore(moreParts)),
               const SizedBox(height: 16),

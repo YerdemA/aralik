@@ -34,6 +34,8 @@ class SummaryScreen extends StatelessWidget {
     this.dayIndex,
     this.onLeaderboard,
     this.roundLabel,
+    this.ramadanDay,
+    this.tomorrow = AppStrings.comeBackTomorrow,
     this.calibrationTitle,
     this.math = false,
     this.mascot = MascotLook.philosopher,
@@ -80,7 +82,14 @@ class SummaryScreen extends StatelessWidget {
   /// or Wordle-style text).
   final int? dayIndex;
 
-  bool get _isDaily => dayIndex != null;
+  /// Set for Ramazan's own set: its day of Ramazan. Shown like the daily
+  /// set, without its leaderboard.
+  final int? ramadanDay;
+
+  /// Under a set; null on the last day.
+  final String? tomorrow;
+
+  bool get _isDaily => dayIndex != null || ramadanDay != null;
 
   /// The share preview: the day's card, or the round's.
   void _openShare(BuildContext context) => showModalBottomSheet<void>(
@@ -90,7 +99,9 @@ class SummaryScreen extends StatelessWidget {
     builder: (_) => ShareSheet(
       card: ShareCardData(
         dayIndex: dayIndex,
-        label: roundLabel,
+        label: ramadanDay == null
+            ? roundLabel
+            : AppStrings.ramadanSetOf(ramadanDay!),
         math: math,
         results: results,
         hits: hits,
@@ -161,7 +172,11 @@ class SummaryScreen extends StatelessWidget {
         children: [
           const Spacer(),
           Text(
-            _isDaily ? AppStrings.daySummary : AppStrings.roundSummary,
+            ramadanDay != null
+                ? AppStrings.ramadanSetDone
+                : _isDaily
+                ? AppStrings.daySummary
+                : AppStrings.roundSummary,
             style: theme.textTheme.titleLarge,
             textAlign: TextAlign.center,
           ),
@@ -259,10 +274,10 @@ class SummaryScreen extends StatelessWidget {
             const SizedBox(height: 12),
             _CommunityCard(everyone: everyone, points: total, sent: sent),
           ],
-          if (_isDaily) ...[
+          if (_isDaily && tomorrow != null) ...[
             const SizedBox(height: 8),
             Text(
-              AppStrings.comeBackTomorrow,
+              tomorrow!,
               style: theme.textTheme.bodyMedium,
               textAlign: TextAlign.center,
             ),

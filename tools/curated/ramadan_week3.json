@@ -1,0 +1,425 @@
+{
+ "approved": true,
+ "questions": [
+  {
+   "day": 15,
+   "text": "Kur'an'ın en kısa suresi Kevser kaç ayettir?",
+   "answer": 3,
+   "unit": "ayet",
+   "kind": "magnitude",
+   "source": "https://islamansiklopedisi.org.tr/kuran",
+   "fun_fact": "Asr ve Nasr sureleri de aynı sayıda ayetten oluşur.",
+   "scale": {
+    "half": 3
+   }
+  },
+  {
+   "day": 15,
+   "text": "Kur'an'da toplam kaç besmele vardır?",
+   "answer": 114,
+   "unit": "besmele",
+   "kind": "magnitude",
+   "source": "https://islamansiklopedisi.org.tr/besmele",
+   "fun_fact": "Tevbe Suresi besmeleyle başlamaz, Neml Suresi'nde ise iki kez geçer.",
+   "scale": {
+    "half": 25
+   }
+  },
+  {
+   "day": 15,
+   "text": "Süleymaniye Camii'nin minarelerinde toplam kaç şerefe vardır?",
+   "answer": 10,
+   "unit": "şerefe",
+   "kind": "magnitude",
+   "source": "https://islamansiklopedisi.org.tr/suleymaniye-camii-ve-kulliyesi",
+   "fun_fact": "Kanûnî'nin onuncu Osmanlı padişahı olduğuna işaret ettiği söylenir.",
+   "scale": {
+    "half": 4
+   }
+  },
+  {
+   "day": 15,
+   "text": "Hz. Yûsuf'un yorumladığı rüyaya göre Mısır'da kıtlık kaç yıl sürmüştür?",
+   "answer": 7,
+   "unit": "yıl",
+   "kind": "magnitude",
+   "source": "https://islamansiklopedisi.org.tr/yusuf",
+   "fun_fact": "",
+   "scale": {
+    "half": 3
+   }
+  },
+  {
+   "day": 15,
+   "text": "Hendek Gazvesi'nde Medine'yi savunan Müslümanlar yaklaşık kaç kişiydi?",
+   "answer": 3000,
+   "unit": "kişi",
+   "kind": "magnitude",
+   "source": "https://islamansiklopedisi.org.tr/hendek-gazvesi",
+   "fun_fact": "Hendek kazma fikri Selmân-ı Fârisî'den geldi.",
+   "scale": {
+    "factor": 3
+   }
+  },
+  {
+   "day": 16,
+   "text": "Bayram günleri sebebiyle yılda kaç gün oruç tutulmaz?",
+   "answer": 5,
+   "unit": "gün",
+   "kind": "magnitude",
+   "source": "https://islamansiklopedisi.org.tr/oruc",
+   "fun_fact": "",
+   "scale": {
+    "half": 3
+   }
+  },
+  {
+   "day": 16,
+   "text": "Hz. Ebû Bekir yaklaşık kaç yıl halifelik yapmıştır?",
+   "answer": 2,
+   "unit": "yıl",
+   "kind": "magnitude",
+   "source": "https://islamansiklopedisi.org.tr/ebu-bekir",
+   "fun_fact": "",
+   "scale": {
+    "half": 4
+   }
+  },
+  {
+   "day": 16,
+   "text": "Hadise göre Mescid-i Nebevî'de kılınan namaz, diğer mescitlerdekinden kaç kat faziletlidir?",
+   "answer": 1000,
+   "unit": "kat",
+   "kind": "magnitude",
+   "source": "https://islamansiklopedisi.org.tr/mescid-i-nebevi",
+   "fun_fact": "Mescid-i Harâm bunun dışındadır.",
+   "scale": {
+    "factor": 5
+   }
+  },
+  {
+   "day": 16,
+   "text": "Hz. Muhammed ile Hz. Hatice'nin evliliği yaklaşık kaç yıl sürmüştür?",
+   "answer": 25,
+   "unit": "yıl",
+   "kind": "magnitude",
+   "source": "https://islamansiklopedisi.org.tr/hatice",
+   "fun_fact": "",
+   "scale": {
+    "half": 8
+   }
+  },
+  {
+   "day": 16,
+   "text": "Vitir namazı kaç rekâttır?",
+   "answer": 3,
+   "unit": "rekât",
+   "kind": "magnitude",
+   "source": "https://namaz.diyanet.gov.tr/namaz/html/kutuphane/HTML/NamazIlmihali/assets/common/downloads/publication.pdf",
+   "fun_fact": "Yatsı namazından sonra kılınır.",
+   "scale": {
+    "half": 2
+   }
+  },
+  {
+   "day": 17,
+   "text": "Hz. Yûsuf rüyasında Güneş ve Ay'la birlikte kaç yıldızın secde ettiğini görmüştür?",
+   "answer": 11,
+   "unit": "yıldız",
+   "kind": "magnitude",
+   "source": "https://islamansiklopedisi.org.tr/yusuf",
+   "fun_fact": "",
+   "scale": {
+    "half": 4
+   }
+  },
+  {
+   "day": 17,
+   "text": "2020'de dünyadaki her 100 kişiden yaklaşık kaçı Müslümandı?",
+   "answer": 26,
+   "unit": "kişi",
+   "kind": "magnitude",
+   "source": "https://www.haberturk.com/pew-en-hizli-nufus-artisi-musluman-toplumlarda-3798370",
+   "fun_fact": "",
+   "scale": {
+    "half": 8
+   }
+  },
+  {
+   "day": 17,
+   "text": "Bedir Gazvesi'nde Kureyş ordusu yaklaşık kaç kişiydi?",
+   "answer": 1000,
+   "unit": "kişi",
+   "kind": "magnitude",
+   "source": "https://islamansiklopedisi.org.tr/muhammed",
+   "fun_fact": "",
+   "scale": {
+    "factor": 2.5
+   }
+  },
+  {
+   "day": 17,
+   "text": "Kurban Bayramı, Zilhicce ayının kaçıncı günü başlar?",
+   "answer": 10,
+   "unit": "",
+   "kind": "magnitude",
+   "source": "https://islamansiklopedisi.org.tr/bayram",
+   "fun_fact": "",
+   "scale": {
+    "half": 8
+   }
+  },
+  {
+   "day": 17,
+   "text": "Fâtiha Suresi kaç ayettir?",
+   "answer": 7,
+   "unit": "ayet",
+   "kind": "magnitude",
+   "source": "https://islamansiklopedisi.org.tr/fatiha-suresi",
+   "fun_fact": "Kur'an'ın ilk suresidir, adı \"açılış\" anlamına gelir.",
+   "scale": {
+    "half": 3
+   }
+  },
+  {
+   "day": 18,
+   "text": "Hira Mağarası'nın bulunduğu dağ Kâbe'ye yaklaşık kaç kilometre uzaklıktadır?",
+   "answer": 5,
+   "unit": "km",
+   "kind": "magnitude",
+   "source": "https://islamansiklopedisi.org.tr/hira",
+   "fun_fact": "İlk vahiy burada gelmiştir.",
+   "scale": {
+    "factor": 3
+   }
+  },
+  {
+   "day": 18,
+   "text": "Hz. Ömer, Kudüs'ü hangi yıl teslim almıştır?",
+   "answer": 638,
+   "unit": "",
+   "kind": "year",
+   "source": "https://islamansiklopedisi.org.tr/omer",
+   "fun_fact": "",
+   "scale": {
+    "half": 25
+   }
+  },
+  {
+   "day": 18,
+   "text": "Âyetü'l-kürsî, Bakara Suresi'nin kaçıncı ayetidir?",
+   "answer": 255,
+   "unit": "",
+   "kind": "magnitude",
+   "source": "https://islamansiklopedisi.org.tr/ayetul-kursi",
+   "fun_fact": "",
+   "scale": {
+    "factor": 1.6
+   }
+  },
+  {
+   "day": 18,
+   "text": "Hz. Muhammed ile Hz. Ebû Bekir, hicret sırasında Sevr Mağarası'nda kaç gün kalmıştır?",
+   "answer": 3,
+   "unit": "gün",
+   "kind": "magnitude",
+   "source": "https://islamansiklopedisi.org.tr/muhammed",
+   "fun_fact": "",
+   "scale": {
+    "half": 3
+   }
+  },
+  {
+   "day": 18,
+   "text": "Öğle namazının farzı kaç rekâttır?",
+   "answer": 4,
+   "unit": "rekât",
+   "kind": "magnitude",
+   "source": "https://islamansiklopedisi.org.tr/namaz",
+   "fun_fact": "",
+   "scale": {
+    "half": 2
+   }
+  },
+  {
+   "day": 19,
+   "text": "Süleyman Çelebi, Mevlid'ini hangi yıl yazmıştır?",
+   "answer": 1409,
+   "unit": "",
+   "kind": "year",
+   "source": "https://islamansiklopedisi.org.tr/mevlid",
+   "fun_fact": "Asıl adı Vesîletü'n-necât, yani \"kurtuluş vesilesi\"dir.",
+   "scale": {
+    "half": 60
+   }
+  },
+  {
+   "day": 19,
+   "text": "Aşure Günü, Muharrem ayının kaçıncı günüdür?",
+   "answer": 10,
+   "unit": "",
+   "kind": "magnitude",
+   "source": "https://islamansiklopedisi.org.tr/asura",
+   "fun_fact": "",
+   "scale": {
+    "half": 8
+   }
+  },
+  {
+   "day": 19,
+   "text": "Cuma namazının farzı kaç rekâttır?",
+   "answer": 2,
+   "unit": "rekât",
+   "kind": "magnitude",
+   "source": "https://islamansiklopedisi.org.tr/cuma",
+   "fun_fact": "",
+   "scale": {
+    "half": 2
+   }
+  },
+  {
+   "day": 19,
+   "text": "İstanbul'daki Büyük Çamlıca Camii'nde aynı anda kaç kişi namaz kılabilir?",
+   "answer": 63000,
+   "unit": "kişi",
+   "kind": "magnitude",
+   "source": "https://en.wikipedia.org/wiki/%C3%87aml%C4%B1ca_Mosque",
+   "fun_fact": "",
+   "scale": {
+    "factor": 2.5
+   }
+  },
+  {
+   "day": 19,
+   "text": "Yûsuf Suresi kaç ayettir?",
+   "answer": 111,
+   "unit": "ayet",
+   "kind": "magnitude",
+   "source": "https://www.islamveihsan.com/surelerin-kurandaki-sirasi-mushaf-sirasi.html",
+   "fun_fact": "Hz. Yûsuf'un hayatını baştan sona anlatır.",
+   "scale": {
+    "factor": 2
+   }
+  },
+  {
+   "day": 20,
+   "text": "Mekke'nin fethi hangi yıl gerçekleşmiştir?",
+   "answer": 630,
+   "unit": "",
+   "kind": "year",
+   "source": "https://islamansiklopedisi.org.tr/muhammed",
+   "fun_fact": "",
+   "scale": {
+    "half": 25
+   }
+  },
+  {
+   "day": 20,
+   "text": "Rivayete göre toplam kaç peygamber gönderilmiştir?",
+   "answer": 124000,
+   "unit": "peygamber",
+   "kind": "magnitude",
+   "source": "https://islamansiklopedisi.org.tr/peygamber",
+   "fun_fact": "",
+   "scale": {
+    "factor": 3
+   }
+  },
+  {
+   "day": 20,
+   "text": "Hz. Muhammed, Hacerülesved için hakemlik yaptığında kaç yaşındaydı?",
+   "answer": 35,
+   "unit": "yaş",
+   "kind": "magnitude",
+   "source": "https://islamansiklopedisi.org.tr/muhammed",
+   "fun_fact": "Taşı bir örtüyle bütün kabilelere birlikte taşıttı.",
+   "scale": {
+    "half": 8
+   }
+  },
+  {
+   "day": 20,
+   "text": "Mina'da dört gün kalan bir hacı şeytan taşlarken toplam kaç taş atar?",
+   "answer": 70,
+   "unit": "taş",
+   "kind": "magnitude",
+   "source": "https://islamansiklopedisi.org.tr/cemre",
+   "fun_fact": "",
+   "scale": {
+    "factor": 2
+   }
+  },
+  {
+   "day": 20,
+   "text": "İtikâf, Ramazan'ın son kaç gününde yapılır?",
+   "answer": 10,
+   "unit": "gün",
+   "kind": "magnitude",
+   "source": "https://islamansiklopedisi.org.tr/itikaf",
+   "fun_fact": "İtikâf, ibadet için camide kalmaktır.",
+   "scale": {
+    "half": 4
+   }
+  },
+  {
+   "day": 21,
+   "text": "Akşam namazının farzı kaç rekâttır?",
+   "answer": 3,
+   "unit": "rekât",
+   "kind": "magnitude",
+   "source": "https://islamansiklopedisi.org.tr/namaz",
+   "fun_fact": "",
+   "scale": {
+    "half": 2
+   }
+  },
+  {
+   "day": 21,
+   "text": "Ayasofya'nın müze yapılmasına hangi yıl karar verilmiştir?",
+   "answer": 1934,
+   "unit": "",
+   "kind": "year",
+   "source": "https://islamansiklopedisi.org.tr/ayasofya",
+   "fun_fact": "",
+   "scale": {
+    "half": 15
+   }
+  },
+  {
+   "day": 21,
+   "text": "Hz. Ömer yaklaşık kaç yıl halifelik yapmıştır?",
+   "answer": 10,
+   "unit": "yıl",
+   "kind": "magnitude",
+   "source": "https://islamansiklopedisi.org.tr/omer",
+   "fun_fact": "",
+   "scale": {
+    "half": 4
+   }
+  },
+  {
+   "day": 21,
+   "text": "Miraç Kandili, Receb ayının kaçıncı gecesidir?",
+   "answer": 27,
+   "unit": "",
+   "kind": "magnitude",
+   "source": "https://islamansiklopedisi.org.tr/mirac",
+   "fun_fact": "",
+   "scale": {
+    "half": 8
+   }
+  },
+  {
+   "day": 21,
+   "text": "Meryem Suresi kaç ayettir?",
+   "answer": 98,
+   "unit": "ayet",
+   "kind": "magnitude",
+   "source": "https://www.islamveihsan.com/surelerin-kurandaki-sirasi-mushaf-sirasi.html",
+   "fun_fact": "",
+   "scale": {
+    "factor": 2
+   }
+  }
+ ]
+}

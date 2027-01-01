@@ -961,5 +961,15 @@ test('kabaca.app opens the iOS app for invites once the Team ID is set', async (
   assert.equal(r.headers.get('content-type'), 'application/json');
   const { applinks } = await r.json();
   assert.deepEqual(applinks.details[0].appIDs, ['AB12CD34EF.com.yerdema.kabaca']);
-  assert.deepEqual(applinks.details[0].components, [{ '/': '/d/*' }, { '/': '/t/*' }]);
+  assert.deepEqual(applinks.details[0].components, [
+    { '/': '/d/*' },
+    { '/': '/t/*' },
+    { '/': '/etkinlik' },
+  ]);
+});
+
+test('the event link leads to the site when the app is not there', async () => {
+  const r = await handle(new Request('https://kabaca.app/etkinlik'), env);
+  assert.equal(r.status, 302);
+  assert.equal(r.headers.get('location'), 'https://kabaca.app/');
 });

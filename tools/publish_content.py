@@ -199,6 +199,8 @@ def main(argv: list[str]) -> int:
             if args.scoring_v3_day is None
             else (None if args.scoring_v3_day < 0 else args.scoring_v3_day)
         ),
+        # Edited by hand in the manifest (lib/core/season.dart): kept as is.
+        "seasons": manifest.get("seasons"),
     }
 
     def with_extras(m: dict) -> dict:

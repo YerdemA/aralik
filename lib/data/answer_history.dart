@@ -6,7 +6,7 @@ import '../core/scoring.dart';
 import 'question.dart';
 
 /// Where a question was answered.
-enum AnswerMode { daily, free, math, duel, tournament }
+enum AnswerMode { daily, free, math, duel, tournament, ramadan }
 
 /// Answers kept on the phone, newest last.
 const int answerHistoryLimit = 500;
@@ -48,7 +48,8 @@ class HistoryEntry {
     generated: isGenerated(q.id) ? q : null,
   );
 
-  /// Generated ids are `dist:…` and `math:…`; the bank's are `q0001`.
+  /// Generated ids are `dist:…` and `math:…`, Ramazan's sets `ram:…`; the
+  /// bank's are `q0001`.
   static bool isGenerated(String id) => id.contains(':');
 
   final String questionId;

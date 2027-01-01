@@ -14,5 +14,7 @@ PartsRecord partsRecordOf(StatsStore stats, LeaderboardStore? leaderboard) =>
       // No part depends on the mascot itself.
       player: stats.playerRecord(mascotDesigned: false),
       dayFirsts: leaderboard?.dayFirsts ?? 0,
+      ramadanSets: stats.ramadanSets,
+      eidVisited: stats.eidVisited,
       awards: {for (final a in leaderboard?.ownAwards ?? const []) a.kind},
     );

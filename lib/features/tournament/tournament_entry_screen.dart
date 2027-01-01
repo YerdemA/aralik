@@ -174,7 +174,7 @@ class _TournamentEntryScreenState extends State<TournamentEntryScreen> {
                 hint: AppStrings.tournamentNewHint,
                 children: [
                   FilledButton.icon(
-                    style: LobbyCard.mainButton,
+                    style: LobbyCard.mainButton(context),
                     onPressed: ready ? _create : null,
                     icon: _busy
                         ? const SizedBox.square(

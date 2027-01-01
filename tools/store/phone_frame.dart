@@ -13,6 +13,7 @@ import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:aralik/core/scoring.dart';
+import 'package:aralik/core/season_look.dart';
 import 'package:aralik/core/theme.dart';
 import 'package:aralik/data/question.dart';
 import 'package:aralik/data/stats_store.dart';
@@ -215,18 +216,22 @@ List<Widget> _iosChrome(Color ink) => [
 
 /// [home] in the app's theme inside the phone. [lightChrome] for a screen
 /// that is dark in the light theme too (the chalkboard).
-Widget phoneApp(Widget home, {bool dark = false, bool lightChrome = false}) =>
-    _Phone(
-      lightChrome: dark || lightChrome,
-      child: MaterialApp(
-        key: UniqueKey(),
-        debugShowCheckedModeBanner: false,
-        theme: _withRoboto(AppTheme.light),
-        darkTheme: _withRoboto(AppTheme.dark),
-        themeMode: dark ? ThemeMode.dark : ThemeMode.light,
-        home: home,
-      ),
-    );
+Widget phoneApp(
+  Widget home, {
+  bool dark = false,
+  bool lightChrome = false,
+  SeasonLook look = SeasonLook.classic,
+}) => _Phone(
+  lightChrome: dark || lightChrome,
+  child: MaterialApp(
+    key: UniqueKey(),
+    debugShowCheckedModeBanner: false,
+    theme: _withRoboto(AppTheme.of(Brightness.light, look)),
+    darkTheme: _withRoboto(AppTheme.of(Brightness.dark, look)),
+    themeMode: dark ? ThemeMode.dark : ThemeMode.light,
+    home: home,
+  ),
+);
 
 /// Writes the phone as it is now to [out]/[name].png.
 Future<void> snapPhone(WidgetTester tester, Directory out, String name) async {

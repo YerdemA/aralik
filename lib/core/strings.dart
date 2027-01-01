@@ -1,3 +1,4 @@
+import 'season.dart';
 import '../data/question.dart';
 import 'mascot_look.dart';
 import 'invite_link.dart';
@@ -9,6 +10,32 @@ abstract final class AppStrings {
 
   /// [tagline] on two even lines, beside the home screen's profile button.
   static const taglineHome = '%90 emin olduğun\naralığı ver.';
+
+  /// In Ramazan and bayram, in place of [taglineHome].
+  static String ramadanDay(int day) => "Ramazan'ın\n$day. günü";
+  static String eidDay(int day) =>
+      'Bayramın kutlu olsun!\nRamazan Bayramı $day. gün';
+
+  /// The lamps between the minarets on [day] of Ramazan, as the greeting
+  /// gives way to sayings seen on real mahyas. Capitals drawn in
+  /// widgets/season_art.dart, which needs every letter used here.
+  static List<String> mahya(int day) => switch (day) {
+    <= 5 => const ['HOŞ GELDİN', 'RAMAZAN'],
+    <= 12 => const ['ON BİR AYIN', 'SULTANI'],
+    <= 19 => const ['SEVELİM', 'SEVİLELİM'],
+    <= 25 => const ['ORUÇ TUT', 'SIHHAT BUL'],
+    26 => const ['KADİR GECEN', 'KUTLU OLSUN'],
+    _ => const ['ELVEDA', 'RAMAZAN'],
+  };
+
+  static const ramadanSet = "Ramazan'ın 5 sorusu";
+  static const ramadanSetHint = 'Bugüne özel, İslam kültüründen';
+  static const ramadanSetPlay = "Ramazan setini oyna";
+  static const ramadanSetDone = 'Ramazan seti';
+  static String ramadanSetOf(int day) => "Ramazan'ın $day. günü";
+  static const ramadanTomorrow =
+      "Yarın Ramazan'ın 5 yeni sorusu seni bekliyor.";
+  static const todayDoneShort = 'Günün seti';
 
   // Number formatting
   static const million = 'milyon';
@@ -427,6 +454,8 @@ abstract final class AppStrings {
     'Taç',
     'Koşu bandı',
     'Kurt',
+    'Takke',
+    'Hilal taç',
   ];
   static const mascotEyesNames = [
     'Nokta',
@@ -450,6 +479,8 @@ abstract final class AppStrings {
     'Piksel',
     'Gladyatör',
     'Nişangâh',
+    'Hilal',
+    'Şeker',
   ];
   static const mascotHairColorNames = [
     'Beyaz',
@@ -477,6 +508,8 @@ abstract final class AppStrings {
     'Zırh',
     'Formüllü',
     'Altın',
+    'Mahya',
+    'Bayramlık',
   ];
   static const mascotExtraNames = [
     'Yok',
@@ -488,6 +521,10 @@ abstract final class AppStrings {
     'Altın zincir',
     'Satranç atı',
     'Kuyruklu yıldız',
+    'Fener',
+    'Ramazan davulu',
+    'Horoz şekeri',
+    'Balonlar',
   ];
   static String mascotFeatureTitle(MascotFeature f) => switch (f) {
     MascotFeature.gender => mascotGender,
@@ -524,6 +561,13 @@ abstract final class AppStrings {
   static String optionsCountSpoken(int n, int total) =>
       '$total seçenekten $n tanesi açık';
   static const partLocked = 'kilitli';
+  static const partOpen = 'Açıldı';
+  static const partCardClose = 'Kapat';
+
+  /// The event a part (or a badge) can be earned in.
+  static String seasonOnly(Season season) => season == Season.eid
+      ? 'Ramazan Bayramı’na özel'
+      : 'Ramazan etkinliğine özel';
   static const partNew = 'Yeni';
   static const partTryEnd = 'Denemeyi bitir';
   static String partsNew(int n) => n == 1
@@ -576,6 +620,7 @@ abstract final class AppStrings {
   static const historyModeMath = 'Matematik';
   static const historyModeDuel = 'Düello';
   static const historyModeTournament = 'Turnuva';
+  static const historyModeRamadan = 'Ramazan seti';
   static const reviewTitle = 'Soru ve cevabın';
   static const summaryReviewHint = 'Soruyu görmek için karesine dokun.';
   // Everyone's results on the day's summary ("Herkes ne dedi?").
@@ -644,6 +689,7 @@ abstract final class AppStrings {
   static const categoryFood = 'Mutfak';
   static const categoryTransport = 'Ulaşım';
   static const categorySpace = 'Uzay';
+  static const categoryIslam = 'İslam kültürü';
   static const categoryOther = 'Diğer';
 
   // Math mode: question texts (lib/core/math/math_problem.dart). Every
@@ -1567,6 +1613,7 @@ String categoryName(QuestionCategory c) => switch (c) {
   QuestionCategory.food => AppStrings.categoryFood,
   QuestionCategory.transport => AppStrings.categoryTransport,
   QuestionCategory.space => AppStrings.categorySpace,
+  QuestionCategory.islam => AppStrings.categoryIslam,
   QuestionCategory.math => AppStrings.categoryMath,
   QuestionCategory.other => AppStrings.categoryOther,
 };

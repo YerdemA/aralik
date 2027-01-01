@@ -58,6 +58,12 @@ class StatsStore extends ChangeNotifier {
   static const _mathDuelsWonKey = 'math_duels_won';
   static const _tournamentsPlayedKey = 'tournaments_played';
   static const _tournamentsWonKey = 'tournaments_won';
+  static const _eventDaysKey = 'ramadan_days';
+  static const _eidVisitKey = 'eid_visited';
+  static const _eidDaysKey = 'eid_days';
+  static const _kadirKey = 'ramadan_kadir';
+  static String _eventKey(int day) => 'ramadan_results_$day';
+  static String _eventStartedKey(int day) => 'ramadan_started_$day';
   static String _dailyKey(int day) => 'daily_results_$day';
   static String _startedKey(int day) => 'daily_started_$day';
 
@@ -102,10 +108,67 @@ class StatsStore extends ChangeNotifier {
 
   /// Results of the daily questions locked so far on [day], in order.
   /// Stored as `"85:1"` (points:hit).
-  List<QuestionResult> dailyResults(int day) => List.unmodifiable([
-    for (final entry in _prefs.getStringList(_dailyKey(day)) ?? const [])
+  List<QuestionResult> dailyResults(int day) => _readResults(_dailyKey(day));
+
+  List<QuestionResult> _readResults(String key) => List.unmodifiable([
+    for (final entry in _prefs.getStringList(key) ?? const [])
       (points: int.parse(entry.split(':').first), hit: entry.endsWith(':1')),
   ]);
+
+  Future<bool> _writeResults(String key, List<QuestionResult> results) =>
+      _prefs.setStringList(key, [
+        for (final r in results) '${r.points}:${r.hit ? 1 : 0}',
+      ]);
+
+  /// Results of Ramazan's own questions locked so far on [day], in order,
+  /// stored like [dailyResults]. They open the event's mascot parts, and
+  /// are not in the day's score, the streak or the leaderboard.
+  List<QuestionResult> ramadanResults(int day) => _readResults(_eventKey(day));
+
+  /// Every finished Ramazan set by day index, of any year.
+  Map<int, List<QuestionResult>> get ramadanSets => {
+    for (final d in _daySet(_eventDaysKey)) d: ramadanResults(d),
+  };
+
+  /// Adds a locked answer to [day]'s Ramazan set; [recordAnswer] counts it
+  /// in calibration like any other. [ramadanDay] is the day within Ramazan,
+  /// from 1, for the badge of Kadir Gecesi.
+  Future<void> recordRamadanAnswer(
+    int day, {
+    int? ramadanDay,
+    required int points,
+    required bool hit,
+  }) async {
+    final results = [...ramadanResults(day), (points: points, hit: hit)];
+    if (results.length > questionsPerDay) return;
+    final writes = [_writeResults(_eventKey(day), results)];
+    if (results.length == questionsPerDay) {
+      if (ramadanDay == kadirDay) writes.add(_prefs.setBool(_kadirKey, true));
+      writes.add(
+        _prefs.setStringList(_eventDaysKey, [
+          for (final d in {..._daySet(_eventDaysKey), day}) '$d',
+        ]),
+      );
+    }
+    notifyListeners();
+    await Future.wait(writes);
+  }
+
+  /// Whether the app was ever opened during a bayram.
+  bool get eidVisited => _prefs.getBool(_eidVisitKey) ?? false;
+
+  /// The app is open on [day] of a bayram.
+  Future<void> markEidVisited(int day) async {
+    final days = _daySet(_eidDaysKey);
+    if (eidVisited && days.contains(day)) return;
+    await Future.wait([
+      _prefs.setBool(_eidVisitKey, true),
+      _prefs.setStringList(_eidDaysKey, [
+        for (final d in {...days, day}) '$d',
+      ]),
+    ]);
+    notifyListeners();
+  }
 
   bool isDayComplete(int day) => _completedDays.contains(day);
 
@@ -199,17 +262,21 @@ class StatsStore extends ChangeNotifier {
   /// When the daily question at [position] (0-based) of [day] was first
   /// shown. The first call stores [now]; later calls return that moment,
   /// so leaving and coming back does not restart the countdown.
-  DateTime startDailyQuestion(int day, int position, DateTime now) {
-    final stored = _prefs.getString(_startedKey(day))?.split(':');
+  DateTime startDailyQuestion(int day, int position, DateTime now) =>
+      _start(_startedKey(day), position, now);
+
+  /// [startDailyQuestion] for [day]'s Ramazan set.
+  DateTime startRamadanQuestion(int day, int position, DateTime now) =>
+      _start(_eventStartedKey(day), position, now);
+
+  DateTime _start(String key, int position, DateTime now) {
+    final stored = _prefs.getString(key)?.split(':');
     if (stored != null && stored.length == 2 && stored[0] == '$position') {
       final millis = int.tryParse(stored[1]);
       if (millis != null) return DateTime.fromMillisecondsSinceEpoch(millis);
     }
     // One entry per day is enough: only the current question can be open.
-    _prefs.setString(
-      _startedKey(day),
-      '$position:${now.millisecondsSinceEpoch}',
-    );
+    _prefs.setString(key, '$position:${now.millisecondsSinceEpoch}');
     return now;
   }
 
@@ -248,11 +315,7 @@ class StatsStore extends ChangeNotifier {
     }
     if (dailyDay != null) {
       final daily = [...dailyResults(dailyDay), (points: points, hit: hit)];
-      writes.add(
-        _prefs.setStringList(_dailyKey(dailyDay), [
-          for (final r in daily) '${r.points}:${r.hit ? 1 : 0}',
-        ]),
-      );
+      writes.add(_writeResults(_dailyKey(dailyDay), daily));
       if (daily.length >= questionsPerDay && _completedDays.add(dailyDay)) {
         writes.add(
           _prefs.setStringList(_completedKey, [
@@ -315,6 +378,9 @@ class StatsStore extends ChangeNotifier {
       tournamentsPlayed: count(_tournamentsPlayedKey),
       tournamentsWon: count(_tournamentsWonKey),
       mascotDesigned: mascotDesigned,
+      ramadanSets: ramadanSets,
+      kadirSet: _prefs.getBool(_kadirKey) ?? false,
+      eidDays: _daySet(_eidDaysKey),
     );
   }
 

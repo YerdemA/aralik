@@ -1,3 +1,4 @@
+import 'package:aralik/core/season.dart';
 import 'package:aralik/core/mascot_look.dart';
 import 'package:aralik/core/mascot_parts.dart';
 import 'package:aralik/core/strings.dart';
@@ -174,5 +175,30 @@ void main() {
       find.widgetWithText(FilledButton, AppStrings.save),
     );
     expect(save.onPressed, isNull);
+  });
+
+  testWidgets('an event’s part names the event and its condition', (
+    tester,
+  ) async {
+    final settings = await _settings({'eid_visited': true});
+    await _open(tester, settings);
+    await _pick(
+      tester,
+      '${AppStrings.mascotHat}: Takke, kilitli, Ramazan etkinliğine özel',
+    );
+    expect(find.text('3 Ramazan seti bitir.'), findsOneWidget);
+    expect(find.text(AppStrings.badgeProgress(0, 3)), findsOneWidget);
+    expect(find.text(AppStrings.seasonOnly(Season.ramadan)), findsOneWidget);
+
+    // Open ones too, and they can be worn.
+    await _pick(
+      tester,
+      '${AppStrings.mascotExtra}: Balonlar, Ramazan Bayramı’na özel',
+    );
+    expect(find.text('Ramazan Bayramı’nda uygulamaya gir.'), findsOneWidget);
+    expect(find.text(AppStrings.seasonOnly(Season.eid)), findsOneWidget);
+    await tester.tap(find.text(AppStrings.save));
+    await tester.pumpAndSettle();
+    expect(settings.mascot.extra, MascotExtra.balloons);
   });
 }
