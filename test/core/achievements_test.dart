@@ -27,7 +27,12 @@ void main() {
       hasLength(achievements.length),
     );
     for (final c in QuestionCategory.values) {
-      if (c == QuestionCategory.math || c == QuestionCategory.other) continue;
+      const notInBank = {
+        QuestionCategory.islam,
+        QuestionCategory.math,
+        QuestionCategory.other,
+      };
+      if (notInBank.contains(c)) continue;
       expect(achievements.any((a) => a.id == 'category_${c.name}'), isTrue);
     }
     for (final g in AchievementGroup.values) {

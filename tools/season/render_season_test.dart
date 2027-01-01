@@ -16,13 +16,29 @@ import 'package:aralik/data/settings_store.dart';
 import 'package:aralik/features/duel/duel_lobby_screen.dart';
 import 'package:aralik/features/game/game_screen.dart';
 import 'package:aralik/features/home/home_screen.dart';
+import 'package:aralik/features/result/summary_screen.dart';
 import 'package:aralik/features/settings/mascot_screen.dart';
 import 'package:aralik/features/stats/stats_screen.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../store/phone_frame.dart';
+
+/// The app's assets with every Ramazan question, approved or not:
+///
+///   python tools/build_ramadan.py --draft build/ramadan_draft.json
+class _DraftBundle extends CachingAssetBundle {
+  @override
+  Future<ByteData> load(String key) => rootBundle.load(key);
+
+  @override
+  Future<String> loadString(String key, {bool cache = true}) =>
+      key == QuestionRepository.ramadanAssetPath
+      ? Future.value(File('build/ramadan_draft.json').readAsStringSync())
+      : rootBundle.loadString(key, cache: cache);
+}
 
 void main() {
   final out = Directory('build/season')..createSync(recursive: true);
@@ -32,7 +48,7 @@ void main() {
     await tester.runAsync(loadPhoneFonts);
     // ignore: invalid_use_of_visible_for_testing_member
     HomeScreen.updateOffered = true;
-    final repository = QuestionRepository();
+    final repository = QuestionRepository(bundle: _DraftBundle());
     final bank = (await tester.runAsync(repository.load))!;
     const played = [88, 74, 95, 61, 92];
     List<QuestionResult> event(int n) => [
@@ -48,6 +64,9 @@ void main() {
     }) async {
       final day = dayIndexFor(date);
       final stats = await seededStats(bank, done ? day + 1 : day);
+      for (final r in event(eventDone ?? 0)) {
+        await stats.recordRamadanAnswer(day, points: r.points, hit: r.hit);
+      }
       final prefs = await SharedPreferences.getInstance();
       final season = SeasonClock(clock: () => date);
       await tester.pumpWidget(
@@ -59,7 +78,6 @@ void main() {
             settings: SettingsStore(prefs),
             season: season,
             now: () => date,
-            ramadanResults: eventDone == null ? null : event(eventDone),
             leaderboard: LeaderboardStore(
               prefs,
               serviceUri: () => Uri.parse('https://lb.example/'),
@@ -168,6 +186,38 @@ void main() {
       );
       await tester.pump(const Duration(seconds: 1));
       await snapPhone(tester, out, '$p-duello');
+      if (look == SeasonLook.ramadan) {
+        final set = (await repository.ramadanSets()).first;
+        await tester.pumpWidget(
+          phoneApp(
+            GameScreen(
+              key: UniqueKey(),
+              questions: set.skip(1).toList(),
+              alreadyAnswered: 1,
+              startQuestion: (_) => shown,
+              now: () => shown.add(const Duration(seconds: 4)),
+            ),
+            look: look,
+          ),
+        );
+        await tester.pump(const Duration(milliseconds: 500));
+        await snapPhone(tester, out, 'r-set-soru');
+        await tester.pumpWidget(
+          phoneApp(
+            SummaryScreen(
+              results: event(5),
+              hits: 64,
+              answered: 70,
+              ramadanDay: 2,
+              tomorrow: AppStrings.ramadanTomorrow,
+            ),
+            look: look,
+          ),
+        );
+        await tester.pump(const Duration(seconds: 2));
+        await tester.pump(const Duration(seconds: 2));
+        await snapPhone(tester, out, 'r-ozet');
+      }
       await tester.pumpWidget(
         phoneApp(StatsScreen(stats: stats, today: 101), look: look),
       );

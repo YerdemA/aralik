@@ -241,6 +241,7 @@ extension CategoryStyle on QuestionCategory {
     QuestionCategory.food => Icons.restaurant_rounded,
     QuestionCategory.transport => Icons.directions_car_rounded,
     QuestionCategory.space => Icons.rocket_launch_rounded,
+    QuestionCategory.islam => Icons.nightlight_round,
     QuestionCategory.math => Icons.calculate_rounded,
     QuestionCategory.other => Icons.category_rounded,
   };
@@ -278,6 +279,8 @@ extension CategoryStyle on QuestionCategory {
         light ? const Color(0xFF1565C0) : const Color(0xFF90C2FF),
       QuestionCategory.space =>
         light ? const Color(0xFF3949AB) : const Color(0xFFAAB4FF),
+      QuestionCategory.islam =>
+        light ? const Color(0xFF14606B) : const Color(0xFF8AD3DD),
       QuestionCategory.math =>
         light ? const Color(0xFFB45309) : const Color(0xFFFBBF6A),
       QuestionCategory.other =>

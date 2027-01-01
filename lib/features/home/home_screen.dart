@@ -32,6 +32,7 @@ import '../../data/store_link.dart';
 import '../../data/leaderboard.dart';
 import '../../data/ranked_client.dart';
 import '../../data/pending_match.dart';
+import '../../data/question.dart';
 import '../../data/question_repository.dart';
 import '../../data/reminders.dart';
 import '../../data/season_clock.dart';
@@ -80,13 +81,8 @@ class HomeScreen extends StatefulWidget {
     this.scoringV3Day,
     this.invites,
     this.season,
-    this.ramadanResults,
     this.now = DateTime.now,
   });
-
-  /// The answers of Ramazan's own five questions today; null hides their
-  /// card. (A preview: the set itself is not built yet.)
-  final List<QuestionResult>? ramadanResults;
 
   /// Picks today's set; replaceable in tests and previews.
   final DateTime Function() now;
@@ -162,6 +158,7 @@ class _HomeScreenState extends State<HomeScreen> {
         _eidGift();
       },
     );
+    _loadRamadan();
     _checkPending();
     WidgetsBinding.instance.addPostFrameCallback((_) => _firstLaunchTour());
     _announcements();
@@ -180,6 +177,25 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   late final AppLifecycleListener _resumed;
+
+  /// Ramazan's own sets, by the day of Ramazan; empty hides their card.
+  List<List<Question>> _ramadan = const [];
+
+  Future<void> _loadRamadan() async {
+    try {
+      final sets = await _repository.ramadanSets();
+      if (mounted && sets.isNotEmpty) setState(() => _ramadan = sets);
+    } on Object {
+      // The app goes on without them.
+    }
+  }
+
+  /// Today's day of Ramazan when it has a set, else null.
+  int? get _ramadanDay => switch (widget.season?.value) {
+    SeasonDay(season: Season.ramadan, :final day) when day <= _ramadan.length =>
+      day,
+    _ => null,
+  };
 
   /// A missed yesterday is covered by the streak's shield, if it has one
   /// (core/rewards.dart), and the player is told.
@@ -611,6 +627,75 @@ class _HomeScreenState extends State<HomeScreen> {
     // The rating waits for a day with nothing else to say.
     if (!badges && !reminder) _maybeAskReview(day);
   });
+
+  /// Ramazan's own five questions: timed and resumed like the daily set,
+  /// but outside its score, streak and leaderboard. A finished set shows
+  /// its summary again.
+  Future<void> _playRamadan() => _guarded(() async {
+    final ramadanDay = _ramadanDay;
+    if (ramadanDay == null) return;
+    final day = _today;
+    final questions = _ramadan[ramadanDay - 1];
+    final done = _stats.ramadanResults(day).length;
+    if (done >= questions.length) {
+      await _showRamadanSummary(day, ramadanDay);
+      return;
+    }
+    final answers = await Navigator.of(context).push<List<RoundAnswer>>(
+      MaterialPageRoute(
+        builder: (_) => GameScreen(
+          settings: widget.settings,
+          questions: questions.skip(done).toList(),
+          alreadyAnswered: done,
+          startQuestion: (position) =>
+              _stats.startRamadanQuestion(day, position, DateTime.now()),
+          onLocked: (a) {
+            _stats.recordAnswer(
+              questionId: a.question.id,
+              category: a.question.category,
+              outcome: a.outcome,
+              points: a.points,
+            );
+            _stats.recordRamadanAnswer(day, points: a.points, hit: a.hit);
+            _stats.addHistory(a.toHistory(AnswerMode.ramadan));
+          },
+        ),
+      ),
+    );
+    if (!mounted || answers == null) return;
+    Sounds.play(Sfx.done);
+    await _showRamadanSummary(day, ramadanDay);
+    await _showNewBadges();
+  });
+
+  Future<void> _showRamadanSummary(int day, int ramadanDay) async {
+    final entries = {
+      for (final e in _stats.history)
+        // A set may run past midnight; last year's has the same ids.
+        if (e.mode == AnswerMode.ramadan &&
+            dayIndexFor(e.at) - day >= 0 &&
+            dayIndexFor(e.at) - day <= 1)
+          e.questionId: e,
+    };
+    await Navigator.of(context).push(
+      MaterialPageRoute<SummaryAction>(
+        builder: (_) => SummaryScreen(
+          mascot: widget.settings.mascot,
+          results: _stats.ramadanResults(day),
+          answers: [
+            for (final q in _ramadan[ramadanDay - 1])
+              if (entries[q.id] case final e?) RoundAnswer.fromHistory(e, q),
+          ],
+          hits: _stats.hits,
+          answered: _stats.answered,
+          ramadanDay: ramadanDay,
+          tomorrow: ramadanDay < _ramadan.length
+              ? AppStrings.ramadanTomorrow
+              : null,
+        ),
+      ),
+    );
+  }
 
   /// After the first finished set, once: explains the daily reminder
   /// before the phone's own permission question. Not needed where
@@ -1079,9 +1164,10 @@ class _HomeScreenState extends State<HomeScreen> {
             final mahya = seasonDay.season == Season.ramadan
                 ? AppStrings.mahya(seasonDay.day)
                 : const <String>[];
-            final event = seasonDay.season == Season.ramadan
-                ? widget.ramadanResults
-                : null;
+            final event = _ramadanDay == null
+                ? null
+                : _stats.ramadanResults(today);
+            final playRamadan = _loading ? null : _playRamadan;
             final eventDone = event != null && event.length >= questionsPerDay;
             final left = widget.pending?.current;
             final pending = left != null && left.isLive(DateTime.now())
@@ -1232,7 +1318,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                           results: event,
                                           colors: SeasonLook.from(context)
                                               .event,
-                                          onShare: () {},
+                                          onShare: playRamadan,
                                         ),
                                       ),
                                     ],
@@ -1257,7 +1343,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                     results: event,
                                     mahya: mahya,
                                     mascotSize: mascotSize,
-                                    onPlay: () {},
+                                    onPlay: playRamadan,
                                   ),
                                 ),
                                 const SizedBox(height: 12),
@@ -1335,7 +1421,10 @@ class _HomeScreenState extends State<HomeScreen> {
                                 ),
                               if (event != null) ...[
                                 const SizedBox(height: 12),
-                                _RamadanCard(results: event, onPlay: () {}),
+                                _RamadanCard(
+                                  results: event,
+                                  onPlay: playRamadan,
+                                ),
                               ],
                               const SizedBox(height: 12),
                               _ModeTileRow(
@@ -1654,7 +1743,7 @@ class _RamadanCard extends StatelessWidget {
   const _RamadanCard({required this.results, required this.onPlay});
 
   final List<QuestionResult> results;
-  final VoidCallback onPlay;
+  final VoidCallback? onPlay;
 
   @override
   Widget build(BuildContext context) {
@@ -1722,7 +1811,7 @@ class _RamadanHero extends StatelessWidget {
   final List<QuestionResult> results;
   final List<String> mahya;
   final double mascotSize;
-  final VoidCallback onPlay;
+  final VoidCallback? onPlay;
 
   @override
   Widget build(BuildContext context) {

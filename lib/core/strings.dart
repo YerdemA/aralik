@@ -32,6 +32,9 @@ abstract final class AppStrings {
   static const ramadanSetHint = 'Bugüne özel, İslam kültüründen';
   static const ramadanSetPlay = "Ramazan setini oyna";
   static const ramadanSetDone = 'Ramazan seti';
+  static String ramadanSetOf(int day) => "Ramazan'ın $day. günü";
+  static const ramadanTomorrow =
+      "Yarın Ramazan'ın 5 yeni sorusu seni bekliyor.";
   static const todayDoneShort = 'Günün seti';
 
   // Number formatting
@@ -617,6 +620,7 @@ abstract final class AppStrings {
   static const historyModeMath = 'Matematik';
   static const historyModeDuel = 'Düello';
   static const historyModeTournament = 'Turnuva';
+  static const historyModeRamadan = 'Ramazan seti';
   static const reviewTitle = 'Soru ve cevabın';
   static const summaryReviewHint = 'Soruyu görmek için karesine dokun.';
   // Everyone's results on the day's summary ("Herkes ne dedi?").
@@ -685,6 +689,7 @@ abstract final class AppStrings {
   static const categoryFood = 'Mutfak';
   static const categoryTransport = 'Ulaşım';
   static const categorySpace = 'Uzay';
+  static const categoryIslam = 'İslam kültürü';
   static const categoryOther = 'Diğer';
 
   // Math mode: question texts (lib/core/math/math_problem.dart). Every
@@ -1608,6 +1613,7 @@ String categoryName(QuestionCategory c) => switch (c) {
   QuestionCategory.food => AppStrings.categoryFood,
   QuestionCategory.transport => AppStrings.categoryTransport,
   QuestionCategory.space => AppStrings.categorySpace,
+  QuestionCategory.islam => AppStrings.categoryIslam,
   QuestionCategory.math => AppStrings.categoryMath,
   QuestionCategory.other => AppStrings.categoryOther,
 };

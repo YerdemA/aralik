@@ -24,6 +24,23 @@ List<Question> parseQuestions(String source) {
   ]);
 }
 
+/// Parses ramadan.json, `{"days": [[question, …], …]}`. Throws
+/// [FormatException] on invalid data.
+List<List<Question>> parseRamadanSets(String source) {
+  if (jsonDecode(source) case {'days': final List<Object?> days}) {
+    return List.unmodifiable([
+      for (final day in days)
+        if (day is List && day.length == questionsPerDay)
+          List<Question>.unmodifiable([
+            for (final q in day) Question.fromJson(q as Map<String, dynamic>),
+          ])
+        else
+          throw FormatException('A day needs $questionsPerDay questions: $day'),
+    ]);
+  }
+  throw const FormatException('ramadan.json must have "days"');
+}
+
 /// [parseQuestions] on a background isolate. The bank is ~700 KB of JSON
 /// and ~2000 objects: tens of milliseconds on a slow phone, which would
 /// stall the intro animation on the UI thread.
@@ -66,6 +83,7 @@ class QuestionRepository {
   static const questionsAssetPath = 'assets/questions/questions.json';
   static const placesAssetPath = 'assets/data/places.json';
   static const scheduleAssetPath = 'assets/questions/schedule.json';
+  static const ramadanAssetPath = 'assets/questions/ramadan.json';
 
   final AssetBundle _bundle;
   final RemoteContent? remote;
@@ -74,6 +92,7 @@ class QuestionRepository {
   Future<Schedule>? _bundledScheduleCache;
   Future<Schedule>? _scheduleCache;
   Future<DistanceQuestions>? _distanceCache;
+  Future<List<List<Question>>>? _ramadanCache;
 
   /// The bank shipped with the app.
   Future<List<Question>> bundledBank() {
@@ -177,6 +196,17 @@ class QuestionRepository {
     } catch (_) {
       return null; // corrupt download: fall back to the bundled asset
     }
+  }
+
+  /// Ramazan's own sets (tools/build_ramadan.py), the first day's first.
+  Future<List<List<Question>>> ramadanSets() {
+    return _ramadanCache ??= _bundle
+        .loadString(ramadanAssetPath)
+        .then(parseRamadanSets)
+        .catchError((Object error, StackTrace stackTrace) {
+          _ramadanCache = null; // allow a retry
+          Error.throwWithStackTrace(error, stackTrace);
+        });
   }
 
   /// The five questions of [dayIndex], in schedule order.

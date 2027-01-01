@@ -30,6 +30,10 @@ enum QuestionCategory {
   transport('ulaşım'),
   space('uzay'),
 
+  /// Ramazan's own daily sets (assets/questions/ramadan.json); never in
+  /// the bank.
+  islam('islam'),
+
   /// Math mode's generated questions (lib/core/math/); never in the bank.
   math('matematik'),
 
