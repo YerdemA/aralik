@@ -1,4 +1,5 @@
 import 'dart:math' as math;
+import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 
@@ -809,16 +810,51 @@ void _gift(Canvas canvas, Offset at, double s, Color color) {
 /// A season's picture for the stores' event cards (tools/store/
 /// render_event_test.dart), drawn with the same shapes as the app. No
 /// letters anywhere: both stores refuse text in event images.
-void paintSeasonPoster(Canvas canvas, Size size, SeasonLook look) {
-  final unit = size.shortestSide / 360;
-  final w = size.width / unit;
-  final h = size.height / unit;
+///
+/// With [scene] the mosque, the mascot and the rest stand in that part and
+/// the background runs on around it, to leave room for a slogan; no star or
+/// confetti falls in [quiet], where the slogan is.
+void paintSeasonPoster(
+  Canvas canvas,
+  Size size,
+  SeasonLook look, {
+  Rect? scene,
+  Rect? quiet,
+}) {
+  final box = scene ?? Offset.zero & size;
+  final unit = box.shortestSide / 360;
+  final w = box.width / unit;
+  final h = box.height / unit;
   final tall = h > w * 1.2;
   canvas
     ..save()
     ..clipRect(Offset.zero & size)
+    ..translate(box.left, box.top)
     ..scale(unit);
-  final all = Rect.fromLTWH(0, 0, w, h);
+  // The whole picture, as the scene counts.
+  final all = Rect.fromLTWH(
+    -box.left / unit,
+    -box.top / unit,
+    size.width / unit,
+    size.height / unit,
+  );
+  void loose(VoidCallback draw) {
+    canvas.save();
+    if (quiet != null) {
+      canvas.clipRect(
+        Rect.fromLTRB(
+          (quiet.left - box.left) / unit,
+          (quiet.top - box.top) / unit,
+          (quiet.right - box.left) / unit,
+          (quiet.bottom - box.top) / unit,
+        ),
+        clipOp: ui.ClipOp.difference,
+      );
+    }
+    draw();
+    canvas.restore();
+  }
+
   canvas.drawRect(
     all,
     Paint()
@@ -838,11 +874,12 @@ void paintSeasonPoster(Canvas canvas, Size size, SeasonLook look) {
     case SeasonArt.none:
       break;
     case SeasonArt.mahya:
-      _stars(canvas, all, (w * h / 2600).round());
+      loose(() => _stars(canvas, all, (all.width * all.height / 2600).round()));
       final base = tall ? h * .62 : h * .80;
       final left = tall ? w * .13 : w * .15;
       final right = w - left;
-      final path = Path()..addRect(Rect.fromLTRB(0, base, w, h));
+      final path = Path()
+        ..addRect(Rect.fromLTRB(all.left, base, all.right, all.bottom));
       final r = tall ? w * .33 : w * .17;
       _dome(path, mid, base, r);
       for (final side in [-1, 1]) {
@@ -865,11 +902,21 @@ void paintSeasonPoster(Canvas canvas, Size size, SeasonLook look) {
         (w * .05, h * .20, 1.0),
         (w * .95, h * .26, .85),
       ]) {
-        _lantern(canvas, Offset(x, drop), s, look.glow);
+        _lantern(canvas, Offset(x, drop), s, look.glow, top: all.top);
       }
     case SeasonArt.candy:
-      _confetti(canvas, all, (w * h / 1500).round());
-      _bunting(canvas, 0, w, 0, sag: 34, flags: (w / 42).round(), drop: 34);
+      loose(
+        () => _confetti(canvas, all, (all.width * all.height / 1500).round()),
+      );
+      _bunting(
+        canvas,
+        all.left,
+        all.right,
+        all.top,
+        sag: 34,
+        flags: (all.width / 42).round(),
+        drop: 34,
+      );
       for (final (x, y, s, i) in [
         (.13, .36, 1.7, 3),
         (.23, .50, 1.3, 2),
@@ -894,7 +941,7 @@ void paintSeasonPoster(Canvas canvas, Size size, SeasonLook look) {
     canvas,
     const Offset(.5, .46),
     1.25,
-    bottom: (h - top) / m + .1,
+    bottom: (all.bottom - top) / m + .1,
   );
   canvas.restore();
 }
