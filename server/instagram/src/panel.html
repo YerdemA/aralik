@@ -27,7 +27,7 @@
   <ul id="accounts"></ul>
   <form id="connect">
     <label>Meta'dan aldığın erişim anahtarı <input id="token" type="password" autocomplete="off" required></label>
-    <button>Hesabı bağla</button>
+    <button>Hesapları bağla</button>
   </form>
   <h2>Gönderiler</h2>
   <ul id="posts"></ul>
@@ -76,7 +76,7 @@
     document.querySelector('main').hidden = false;
     $('accounts').replaceChildren(...accounts.map((a) => {
       const item = el('li', '');
-      item.append(el('strong', '@' + a.username), el('div', 'Bağlantı ' + when(a.expires_at) + ' tarihine kadar geçerli, kendiliğinden yenilenir.'));
+      item.append(el('strong', '@' + a.username), el('div', a.expires_at ? 'Bağlantı ' + when(a.expires_at) + ' tarihine kadar geçerli.' : 'Bağlı, süresiz.'));
       if (a.error) item.append(el('div', a.error, 'error'));
       item.append(confirmButton('Bağlantıyı kaldır', () => api('disconnect', { account: a.username })));
       return item;

@@ -1,5 +1,6 @@
-// The few Instagram API calls this server makes (Instagram API with
-// Instagram Login, graph.instagram.com).
+// The few Instagram API calls this server makes (Instagram API with Unified
+// Login, graph.facebook.com). The access key belongs to a business
+// portfolio's system user and may reach several Instagram accounts.
 
 export class GraphError extends Error {
   constructor(message, { code = null, status = 0 } = {}) {
@@ -42,16 +43,22 @@ export function createGraph({ base, version, fetch }) {
   }
 
   return {
-    me: (token) =>
-      call('GET', `${version}/me`, {
-        fields: 'user_id,username,account_type',
-        access_token: token,
-      }),
-    refresh: (token) =>
-      call('GET', 'refresh_access_token', {
-        grant_type: 'ig_refresh_token',
-        access_token: token,
-      }),
+    // A key may ask about itself: is it valid, until when, what may it do.
+    inspect: async (token) =>
+      (
+        await call('GET', `${version}/debug_token`, {
+          input_token: token,
+          access_token: token,
+        })
+      ).data,
+    accounts: async (token) =>
+      (
+        await call('GET', `${version}/me/assigned_instagram_accounts`, {
+          fields: 'id,username',
+          limit: '50',
+          access_token: token,
+        })
+      ).data,
     createReel: (userId, token, { videoUrl, coverUrl, caption, ai }) =>
       call('POST', `${version}/${userId}/media`, {
         media_type: 'REELS',

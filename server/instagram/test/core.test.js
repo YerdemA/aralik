@@ -17,7 +17,7 @@ function fakeInstagram() {
   const ig = {
     containers: new Map(),
     live: [],
-    refreshes: 0,
+    key: { is_valid: true, expires_at: 0, scopes: ['instagram_basic', 'instagram_content_publish'] },
     fail: {}, // method name → error to throw (once)
     loseAnswer: false,
     nextStatus: 'FINISHED',
@@ -28,11 +28,14 @@ function fakeInstagram() {
     if (e) throw e;
   };
   ig.graph = {
-    me: async (token) => ({ user_id: `id-${token}`, username: token.split('-')[0] }),
-    refresh: async () => {
-      trap('refresh');
-      return { access_token: `fresh-${++ig.refreshes}`, expires_in: 5_184_000 };
+    inspect: async () => {
+      trap('inspect');
+      return ig.key;
     },
+    accounts: async () => [
+      { id: '1', username: 'kabaca.app' },
+      { id: '2', username: 'ikinci' },
+    ],
     createReel: async (userId, token, reel) => {
       trap('createReel');
       const id = `c${ig.containers.size + 1}`;
@@ -190,16 +193,32 @@ test('an edit replaces the prepared caption', async () => {
   assert.deepEqual(w.ig.live.map((r) => r.caption), ['Yeni']);
 });
 
-test('tokens are renewed, never shown, and a failure is visible', async () => {
+test('one key connects every account it reaches, and is never shown', async () => {
   const w = await setup();
-  await w.runTo(START + 3 * DAY);
-  assert.equal(w.ig.refreshes, 1);
-  assert.ok(!JSON.stringify(w.core.overview()).includes('fresh'));
-  w.ig.fail.refresh = new GraphError('expired', { code: 190 });
-  await w.runTo(START + 9 * DAY + 1);
-  assert.match(w.core.overview().accounts[0].error, /yenilenemedi/);
-  await w.runTo(START + 11 * DAY);
-  assert.equal(w.core.overview().accounts[0].error, null);
+  const shown = w.core.overview();
+  assert.deepEqual(shown.accounts.map((a) => a.username), ['ikinci', 'kabaca.app']);
+  assert.ok(!JSON.stringify(shown).includes('token-long-enough'));
+  w.ig.key = { ...w.ig.key, scopes: ['instagram_basic'] };
+  await assert.rejects(w.core.connect('x'.repeat(30)), /instagram_content_publish/);
+  w.ig.key = { is_valid: false };
+  await assert.rejects(w.core.connect('x'.repeat(30)), /geçersiz/);
+});
+
+test('a dying key is reported before a post is due, and clears', async () => {
+  const w = await setup();
+  const error = () => w.core.overview().accounts[0].error;
+  await w.runTo(START + 2 * DAY);
+  assert.equal(error(), null);
+  const good = w.ig.key;
+  w.ig.key = { ...good, expires_at: (START + 10 * DAY) / 1000 };
+  await w.runTo(START + 3 * DAY + 1);
+  assert.match(error(), /dolmak üzere/);
+  w.ig.key = { ...good, is_valid: false };
+  await w.runTo(START + 4 * DAY + 1);
+  assert.match(error(), /geçersiz/);
+  w.ig.key = good;
+  await w.runTo(START + 5 * DAY + 1);
+  assert.equal(error(), null);
 });
 
 test('bad plans are refused', async () => {
