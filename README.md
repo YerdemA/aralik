@@ -57,6 +57,7 @@ lib/                  Flutter uygulaması
   features/           ekranlar
   widgets/            ortak bileşenler ve CustomPaint çizimleri
 server/leaderboard/   Cloudflare Worker: liderlik, düello, turnuva, aylık sıralama, yönetim paneli ve kabaca.app sitesi
+server/instagram/     Cloudflare Worker: hazır Reels videolarını planlanan saatte Instagram'da yayınlar
 tools/                Python veri hattı ve görsel üreticiler
 test/                 birim ve widget testleri
 docs/                 GitHub Pages: yayınlanan içerik, gizlilik politikası, atıflar

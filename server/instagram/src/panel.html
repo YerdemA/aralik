@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="tr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instagram yayın paneli</title>
+<style>
+  :root { color-scheme: light dark; --line: light-dark(#d9d4c7, #3a3d4d); }
+  body { font: 16px/1.5 system-ui, sans-serif; max-width: 720px; margin: 0 auto; padding: 24px 16px;
+    background: light-dark(#faf7f0, #171a26); color: light-dark(#22252f, #eceae4); }
+  h1 { font-size: 22px; } h2 { font-size: 17px; margin-top: 32px; }
+  input, button { font: inherit; padding: 9px 12px; border-radius: 8px; border: 1px solid var(--line); }
+  input { width: 100%; box-sizing: border-box; margin-bottom: 8px; }
+  button { cursor: pointer; }
+  li { padding: 12px 0; border-top: 1px solid var(--line); }
+  ul { list-style: none; padding: 0; }
+  .caption { white-space: pre-line; opacity: .75; font-size: 14px; overflow-wrap: anywhere; }
+  .error { color: light-dark(#b3261e, #ff9a8f); }
+</style>
+<h1>Instagram yayın paneli</h1>
+<form id="login">
+  <label>Panel anahtarı <input id="key" type="password" autocomplete="current-password" required></label>
+  <button>Gir</button>
+</form>
+<p id="message" role="status"></p>
+<main hidden>
+  <h2>Hesaplar</h2>
+  <ul id="accounts"></ul>
+  <form id="connect">
+    <label>Meta'dan aldığın erişim anahtarı <input id="token" type="password" autocomplete="off" required></label>
+    <button>Hesabı bağla</button>
+  </form>
+  <h2>Gönderiler</h2>
+  <ul id="posts"></ul>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const STATUS = { planned: 'Planlandı', processing: 'Instagram videoyu hazırlıyor', ready: 'Hazır, saatini bekliyor',
+    publishing: 'Yayınlanıyor', published: 'Yayınlandı', failed: 'Yayınlanamadı', cancelled: 'İptal edildi', unknown: 'Belirsiz' };
+  const when = (iso) => new Date(iso).toLocaleString('tr-TR', { timeZone: 'Europe/Istanbul', dateStyle: 'full', timeStyle: 'short' });
+  let key = sessionStorage.getItem('key');
+
+  async function api(path, body) {
+    const response = await fetch('/api/' + path, {
+      method: body ? 'POST' : 'GET',
+      headers: { authorization: 'Bearer ' + key, 'content-type': 'application/json' },
+      body: body && JSON.stringify(body),
+    });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error);
+    return data;
+  }
+  function el(tag, text, className) {
+    const node = document.createElement(tag);
+    node.textContent = text;
+    if (className) node.className = className;
+    return node;
+  }
+  // The first press arms the button, the second one acts.
+  function confirmButton(label, act) {
+    const button = el('button', label);
+    button.onclick = () => {
+      if (button.dataset.armed) return run(act);
+      button.dataset.armed = '1';
+      button.textContent = 'Emin misin? Yeniden bas';
+    };
+    return button;
+  }
+  async function run(act) {
+    $('message').textContent = '';
+    try { await act(); await load(); } catch (e) { $('message').textContent = e.message; }
+  }
+  async function load() {
+    const { accounts, posts } = await api('overview');
+    sessionStorage.setItem('key', key);
+    $('login').hidden = true;
+    document.querySelector('main').hidden = false;
+    $('accounts').replaceChildren(...accounts.map((a) => {
+      const item = el('li', '');
+      item.append(el('strong', '@' + a.username), el('div', 'Bağlantı ' + when(a.expires_at) + ' tarihine kadar geçerli, kendiliğinden yenilenir.'));
+      if (a.error) item.append(el('div', a.error, 'error'));
+      item.append(confirmButton('Bağlantıyı kaldır', () => api('disconnect', { account: a.username })));
+      return item;
+    }));
+    if (!accounts.length) $('accounts').append(el('li', 'Henüz bağlı hesap yok.'));
+    $('posts').replaceChildren(...posts.map((p) => {
+      const item = el('li', '');
+      item.append(el('strong', (p.account ? '@' + p.account : 'Kaldırılmış hesap') + ' · ' + STATUS[p.status]),
+        el('div', when(p.publish_at)), el('div', p.caption, 'caption'));
+      if (p.error) item.append(el('div', p.error, 'error'));
+      if (p.permalink?.startsWith('https://')) {
+        const link = el('a', "Instagram'da aç");
+        link.href = p.permalink; link.rel = 'noreferrer';
+        item.append(link);
+      }
+      if (['planned', 'processing', 'ready', 'failed'].includes(p.status)) {
+        item.append(confirmButton('İptal et', () => api('post/' + p.id + '/cancel', {})));
+      }
+      return item;
+    }));
+    if (!posts.length) $('posts').append(el('li', 'Planlı gönderi yok.'));
+  }
+  $('login').onsubmit = (e) => { e.preventDefault(); key = $('key').value.trim(); run(async () => {}); };
+  $('connect').onsubmit = (e) => {
+    e.preventDefault();
+    run(async () => { await api('connect', { token: $('token').value }); $('token').value = ''; });
+  };
+  if (key) run(async () => {});
+</script>
+</html>

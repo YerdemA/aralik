@@ -1,0 +1,26 @@
+# Publishes finished Reels to Instagram at their planned time. Separate from
+# the game's server, so a fault here cannot touch the game.
+name = "kabaca-instagram"
+main = "src/worker.js"
+compatibility_date = "2026-11-01"
+workers_dev = false
+# Instagram downloads the videos from this address.
+routes = [{ pattern = "yayin.kabaca.app", custom_domain = true }]
+
+[vars]
+PUBLIC_BASE = "https://yayin.kabaca.app"
+GRAPH_BASE = "https://graph.instagram.com"
+GRAPH_VERSION = "v26.0"
+
+# Secrets, each at least 32 characters (npx wrangler secret put NAME):
+#   OWNER_KEY    the panel: may also connect and remove Instagram accounts
+#   PLANNER_KEY  tools/instagram.py: may only upload and plan
+
+# Accounts, plans and video files. SQLite-backed: runs on the free plan.
+[[durable_objects.bindings]]
+name = "PUBLISHER"
+class_name = "Publisher"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Publisher"]
