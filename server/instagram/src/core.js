@@ -20,14 +20,15 @@ export const LATE_MS = 60 * MINUTE; // after this, don't post at an odd hour
 export const MAX_ATTEMPTS = 5;
 export const CHUNK_BYTES = 1_500_000; // a stored row may hold 2 MB
 export const MAX_FILE_BYTES = 100_000_000; // Cloudflare's request limit
-const TOKEN_LIFE_MS = 60 * DAY;
-const REFRESH_EVERY_MS = 7 * DAY;
+const CHECK_EVERY_MS = DAY;
+const WARN_MS = 14 * DAY; // a key that ends is reported this long before
+const SCOPES = ['instagram_basic', 'instagram_content_publish'];
 const KEEP_FILES_MS = 7 * DAY;
 
 const SCHEMA = `
-CREATE TABLE IF NOT EXISTS accounts (
+CREATE TABLE IF NOT EXISTS ig_accounts (
   user_id TEXT PRIMARY KEY, username TEXT NOT NULL, token TEXT NOT NULL,
-  expires_at INTEGER NOT NULL, refresh_at INTEGER NOT NULL, error TEXT);
+  expires_at INTEGER NOT NULL, check_at INTEGER NOT NULL, error TEXT);
 CREATE TABLE IF NOT EXISTS files (
   id TEXT PRIMARY KEY, type TEXT NOT NULL, size INTEGER, created_at INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS chunks (
@@ -92,29 +93,45 @@ export class Core {
 
   // ---- accounts
 
+  // One key may open several accounts; all of them are connected.
   async connect(token) {
     if (typeof token !== 'string' || token.trim().length < 20) {
       throw new UserError('Anahtar eksik');
     }
     token = token.trim();
-    const me = await this.graph.me(token);
-    const userId = String(me.user_id ?? me.id);
-    const now = this.now();
-    // A new token can be refreshed only after a day.
-    this.sql(
-      `INSERT INTO accounts (user_id, username, token, expires_at, refresh_at, error)
-       VALUES (?, ?, ?, ?, ?, NULL)
-       ON CONFLICT (user_id) DO UPDATE SET username = excluded.username,
-         token = excluded.token, expires_at = excluded.expires_at,
-         refresh_at = excluded.refresh_at, error = NULL`,
-      userId,
-      me.username,
-      token,
-      now + TOKEN_LIFE_MS,
-      now + 2 * DAY,
-    );
+    const { expiresAt, problem } = await this.inspect(token);
+    if (problem) throw new UserError(problem);
+    const accounts = await this.graph.accounts(token);
+    if (!accounts?.length) {
+      throw new UserError('Bu anahtara atanmış Instagram hesabı yok');
+    }
+    for (const { id, username } of accounts) {
+      this.sql(
+        `INSERT INTO ig_accounts (user_id, username, token, expires_at, check_at, error)
+         VALUES (?, ?, ?, ?, ?, NULL)
+         ON CONFLICT (user_id) DO UPDATE SET username = excluded.username,
+           token = excluded.token, expires_at = excluded.expires_at,
+           check_at = excluded.check_at, error = NULL`,
+        String(id),
+        username,
+        token,
+        expiresAt,
+        this.now() + CHECK_EVERY_MS,
+      );
+    }
     await this.schedule();
-    return { username: me.username };
+    return { accounts: accounts.map((a) => a.username) };
+  }
+
+  // expiresAt 0: the key does not end by itself.
+  async inspect(token) {
+    const info = await this.graph.inspect(token);
+    const expiresAt = (info.expires_at ?? 0) * 1000;
+    const missing = SCOPES.filter((s) => !info.scopes?.includes(s));
+    let problem = null;
+    if (!info.is_valid) problem = 'Anahtar geçersiz, yenisi alınmalı';
+    else if (missing.length) problem = `Anahtarda izin eksik: ${missing.join(', ')}`;
+    return { expiresAt, problem };
   }
 
   async disconnect(username) {
@@ -129,13 +146,13 @@ export class Core {
        WHERE user_id = ? AND status IN ('planned', 'processing', 'ready')`,
       account.user_id,
     );
-    this.sql('DELETE FROM accounts WHERE user_id = ?', account.user_id);
+    this.sql('DELETE FROM ig_accounts WHERE user_id = ?', account.user_id);
     await this.schedule();
   }
 
   account(username) {
     const [account] = this.sql(
-      'SELECT * FROM accounts WHERE username = ?',
+      'SELECT * FROM ig_accounts WHERE username = ?',
       String(username ?? '').replace(/^@/, '').toLowerCase(),
     );
     if (!account) throw new UserError(`Bağlı hesap yok: ${username}`, 404);
@@ -315,12 +332,12 @@ export class Core {
     const iso = (ms) => new Date(ms).toISOString();
     return {
       accounts: this.sql(
-        'SELECT username, expires_at, error FROM accounts ORDER BY username',
-      ).map((a) => ({ ...a, expires_at: iso(a.expires_at) })),
+        'SELECT username, expires_at, error FROM ig_accounts ORDER BY username',
+      ).map((a) => ({ ...a, expires_at: a.expires_at ? iso(a.expires_at) : null })),
       posts: this.sql(
         `SELECT p.id, a.username AS account, p.caption, p.ai, p.publish_at,
            p.status, p.permalink, p.error, p.video, p.cover
-         FROM posts p LEFT JOIN accounts a ON a.user_id = p.user_id
+         FROM posts p LEFT JOIN ig_accounts a ON a.user_id = p.user_id
          ORDER BY p.publish_at DESC LIMIT 100`,
       ).map((p) => ({ ...p, ai: !!p.ai, publish_at: iso(p.publish_at) })),
     };
@@ -333,7 +350,7 @@ export class Core {
     const [work] = this.sql(
       `SELECT MIN(t) AS t FROM (
          SELECT next_at AS t FROM posts WHERE next_at IS NOT NULL
-         UNION ALL SELECT refresh_at FROM accounts)`,
+         UNION ALL SELECT check_at FROM ig_accounts)`,
     );
     const cleanAt = clean?.value ?? this.now() + DAY;
     await this.setAlarm(
@@ -351,10 +368,10 @@ export class Core {
         await this.step(post);
       }
       for (const account of this.sql(
-        'SELECT * FROM accounts WHERE refresh_at <= ?',
+        'SELECT * FROM ig_accounts WHERE check_at <= ?',
         now,
       )) {
-        await this.refresh(account);
+        await this.check(account);
       }
       this.clean();
     } finally {
@@ -380,7 +397,7 @@ export class Core {
   async step(post) {
     const now = this.now();
     const [account] = this.sql(
-      'SELECT * FROM accounts WHERE user_id = ?',
+      'SELECT * FROM ig_accounts WHERE user_id = ?',
       post.user_id,
     );
     const late = now > post.publish_at + LATE_MS;
@@ -391,7 +408,7 @@ export class Core {
       const error = e.message;
       if (e.tokenDead) {
         this.sql(
-          'UPDATE accounts SET error = ? WHERE user_id = ?',
+          'UPDATE ig_accounts SET error = ? WHERE user_id = ?',
           error,
           post.user_id,
         );
@@ -515,30 +532,32 @@ export class Core {
     }
   }
 
-  async refresh(account) {
+  // Once a day: would this key still publish? Shown in the panel before a
+  // post is due, instead of after it failed.
+  async check(account) {
     const now = this.now();
+    let error;
+    let expiresAt = account.expires_at;
     try {
-      const fresh = await this.graph.refresh(account.token);
-      this.sql(
-        `UPDATE accounts SET token = ?, expires_at = ?, refresh_at = ?, error = NULL
-         WHERE user_id = ? AND token = ?`,
-        fresh.access_token,
-        now + fresh.expires_in * 1000,
-        now + REFRESH_EVERY_MS,
-        account.user_id,
-        account.token,
-      );
+      const info = await this.inspect(account.token);
+      expiresAt = info.expiresAt;
+      error = info.problem;
+      if (!error && expiresAt && expiresAt < now + WARN_MS) {
+        error = 'Anahtarın süresi dolmak üzere, yenisi alınmalı';
+      }
     } catch (e) {
       if (!(e instanceof GraphError)) throw e;
-      this.sql(
-        `UPDATE accounts SET refresh_at = ?, error = ?
-         WHERE user_id = ? AND token = ?`,
-        now + DAY,
-        `Anahtar yenilenemedi: ${e.message}`,
-        account.user_id,
-        account.token,
-      );
+      error = e.message;
     }
+    this.sql(
+      `UPDATE ig_accounts SET check_at = ?, expires_at = ?, error = ?
+       WHERE user_id = ? AND token = ?`,
+      now + CHECK_EVERY_MS,
+      expiresAt,
+      error,
+      account.user_id,
+      account.token,
+    );
   }
 
   // Once a day: files no post needs any more.
