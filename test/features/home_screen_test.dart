@@ -561,6 +561,8 @@ void main() {
       tester,
       withServer: true,
       prefs: {'lb_id': 'p1', 'lb_token': 't', 'lb_nickname': 'Kaplan'},
+      // In January the year's awards are asked for first.
+      request: (method, uri, [body]) async => (status: 503, body: null),
     );
     await tester.pumpAndSettle();
     expect(find.text(AppStrings.profileNoticeTitle), findsOneWidget);
